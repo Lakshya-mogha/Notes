@@ -1,0 +1,1 @@
+get a dataset for keywords from hugging face or github and get trends from ga4 or any other resources and use keywords accordingly

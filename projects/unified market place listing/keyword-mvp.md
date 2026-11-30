@@ -2,6 +2,8 @@
 
 How we build a keyword block using only the seller's own data and Amazon's own product APIs. No scraping, no third-party data, no ad account.
 
+> **Data sources and the "is this keyword worth using" question have their own note: [[keyword-data-and-worth]] (30 November 2026).** It supersedes step 5 below in one respect. Amazon is moving keyword reporting into Data Kiosk and will retire the Reports API versions once they are onboarded.
+
 ## The job
 
 A shopper types words into Amazon. If those words are not in our seller's listing, the listing does not show up. So we need two things: words that describe the product truthfully, and words that already exist in that category.

@@ -1,6 +1,5 @@
 # V2 competitor research
 
-
 ## The short version
 
 We can name a seller's competitors, track their prices, discounts, content, sales rank and rating counts on every marketplace we connect, and on Amazon we can also show which search terms a competitor is taking clicks on. What we cannot do is produce query volume for Flipkart, Myntra or Nykaa. Flipkart does show its own sellers query demand, keywords, traffic and sales rank, but only inside Flipkart's browser extension, and that data is not available to us.
@@ -82,14 +81,14 @@ One judgement call to make once and keep. Competitors should be per SKU, not per
 
 ## What we track, and what each field is worth
 
-| Signal | What it tells the seller | Amazon | Flipkart | Myntra, Nykaa |
-| :--- | :--- | :--- | :--- | :--- |
-| Price and discount depth | Whether they are being undercut, and by how much | API | Page read or seller input | Page read or seller input |
-| Availability | Whether a rival runout is an opening | API | Page read | Page read |
-| Title, images, attributes | What rivals say that we do not | API | Page read | Page read |
-| Sales rank | How the category is moving, from the marketplace's own ranking | API | Not published to us | Not published to us |
-| Rating count movement | A demand proxy where no rank exists | API | Page read | Page read |
-| Query share | Which searches the money is on | Real, brand gated | None | None |
+| Signal                    | What it tells the seller                                       | Amazon            | Flipkart                  | Myntra, Nykaa             |
+| :------------------------ | :------------------------------------------------------------- | :---------------- | :------------------------ | :------------------------ |
+| Price and discount depth  | Whether they are being undercut, and by how much               | API               | Page read or seller input | Page read or seller input |
+| Availability              | Whether a rival runout is an opening                           | API               | Page read                 | Page read                 |
+| Title, images, attributes | What rivals say that we do not                                 | API               | Page read                 | Page read                 |
+| Sales rank                | How the category is moving, from the marketplace's own ranking | API               | Not published to us       | Not published to us       |
+| Rating count movement     | A demand proxy where no rank exists                            | API               | Page read                 | Page read                 |
+| Query share               | Which searches the money is on                                 | Real, brand gated | None                      | None                      |
 
 Sales rank is the best demand signal on Amazon and it arrives in an API call, which removes most of the guesswork there. On the other three it does not exist, so rating count is the fallback. It is a cumulative counter shown on the page, so week over week change is a rough proxy for units.
 
@@ -185,34 +184,45 @@ A repricer that writes prices automatically. Watching is V2. Changing a price wi
 All accessed 21 November 2026.
 
 Helium 10 on how their Amazon search volume is calculated, and on Brand Analytics as the way to check it. Bradley Sutton, 26 April 2022.
+
 https://www.helium10.com/blog/helium-10-search-volume-exposed-2/
 
 Amazon Search Terms report, India help page. Top three clicked products, click share, conversion share, search frequency rank, weekly refresh, Brand Representative requirement.
+
 https://sellercentral.amazon.in/help/hub/reference/external/G5NXWNY8HUD3VDCW
 
 Amazon SP-API analytics report types. Search Terms, Search Query Performance, Brand Registry and role requirements, India availability, seventeen months of monthly history.
+
 https://developer-docs.amazon.com/sp-api/docs/report-type-values-analytics
 
 Amazon Catalog Items API v2022-04-01. Keyword search, estimated result count, thousand ASIN paging limit, images and attributes datasets, sales ranks.
+
 https://developer-docs.amazon.com/sp-api/docs/catalog-items-api-v2022-04-01-reference
 
 Amazon Product Pricing API. getCompetitivePricing, twenty ASINs per call, half a request per second, competitive price and offer counts.
+
 https://developer-docs.amazon.com/sp-api/reference/getcompetitivepricing
 
 Flipkart listing API reference. `POST /listings/v3/product/search`, mandatory internalState, optional searchText, twenty listings per batch.
+
 https://seller.flipkart.com/api-docs/listing-api-docs/LMAPIRef.html
 
 Flipkart report types. Fifteen report types, none carrying keywords, impressions, traffic or competitor data.
+
 https://seller.flipkart.com/api-docs/reports-api-docs/ReportTypes.html
 
 Flipkart Affiliate API product reference. Keyword search capped at ten results with a deprecation notice, category feeds and delta feeds. Registration and FAQ pages return 404.
+
 https://affiliate.flipkart.com/api-docs/af_prod_ref.html
 
 Seller Lens by Flipkart. Over one lakh sellers, 4.1 rating, search query demand, keywords, traffic, conversion, sales rank, price history, settlement.
+
 https://seller.flipkart.com/seller-lens
 
 Myntra partner API v4. Catalogue through the DIY portal, discount and inventory pushes, orders and returns. No analytics surface.
+
 https://mmip.myntrainfo.com/documentation/myntra-ppmp-api-v4
 
 Nykaa onboarding through Fynd. Brand approval, Nykaa managed cataloging at twenty five to thirty days, parent code and child vendor codes, seller panel credentials.
+
 https://documentation.fynd.com/commerce/docs/openapi/new-seller-onboarding/nykaa/nykaa

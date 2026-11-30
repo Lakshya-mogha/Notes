@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "df9d630c3c51bc10",
+        "id": "722aa3015bdc8048",
         "type": "tabs",
         "children": [
           {
-            "id": "59a7bea155e97638",
+            "id": "2bb6cfe7378e8959",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/unified market place listing/v2-competitor-research.md",
+                "file": "projects/unified market place listing/keyword-data-and-worth.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,10 +28,49 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "v2-competitor-research"
+              "title": "keyword-data-and-worth"
+            }
+          },
+          {
+            "id": "80b4c8707215d635",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "notes/daily notes/2026-11-30.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "2026-11-30"
+            }
+          },
+          {
+            "id": "26662f31b4629074",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://developer-docs.amazon/sp-api/docs/report-type-values",
+                "title": "Report Type Values",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Report Type Values"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -220,13 +259,19 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "59a7bea155e97638",
+  "active": "80b4c8707215d635",
   "lastOpenFiles": [
-    "projects/unified market place listing/v2-monitoring-research.md",
     "projects/unified market place listing/v2-competitor-research.md",
+    "projects/unified market place listing/v2-monitoring-research.md",
+    "Untitled.md",
+    "projects/unified market place listing/keyword-data-and-worth.md",
+    "projects/unified market place listing/keyword-research-methods.md",
+    "notes/daily notes/2026-11-30.md",
+    "Pasted image 20260903182022.png",
+    "notes/daily notes/2026-06-16.md",
+    "notes/daily notes/2026-07-07.md",
     "projects/unified market place listing/keyword-mvp.md",
     "projects/unified market place listing/architecture.md",
-    "projects/unified market place listing/keyword-research-methods.md",
     "education/languages/french/The Complete Idiots Guide to Learning French on Your Own (Gail Stein) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "education/languages/french/Practice Makes Perfect Complete French All-In-One 3rd Edition (Annie Heminway) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "projects/real time video upscalling/reseach papers/todo.md",
@@ -235,9 +280,7 @@
     "education/languages",
     "projects/real time video upscalling/reseach papers/super resolution for single image.pdf",
     "projects/real time video upscalling/notes.md",
-    "Pasted image 20260903182022.png",
     "projects/unified market place listing/v1.md",
-    "Untitled.md",
     "projects/unified market place listing/mvp.md",
     "projects/unified market place listing/mvp_draft.md",
     "projects/unified market place listing/product_spec.md",
@@ -255,10 +298,6 @@
     "Untitled",
     "education/Study notes",
     "notes/daily notes/2026-07-13.md",
-    "notes/daily notes/2026-07-11.md",
-    "notes/daily notes/2026-07-09.md",
-    "notes/daily notes/2026-07-07.md",
-    "education/college notes/optimisation/Week 9 Exam Study Guide- Simplex Method.md",
     "time table.png",
     "Untitled.canvas",
     "topic3_hse_instruction 1.png",
