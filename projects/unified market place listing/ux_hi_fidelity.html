@@ -1,0 +1,2365 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aisle — UI design system &amp; high-fidelity screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root{
+  --font-ui:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-disp:'IBM Plex Serif',ui-serif,Georgia,'Times New Roman',serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* light — "paper" */
+  --paper:#f5f4f1;
+  --surface:#ffffff;
+  --surface-2:#fbfaf8;
+  --surface-3:#efede8;
+  --ink:#1a1917;
+  --ink-2:#4e4c47;
+  --ink-3:#6b675e;
+  --ink-4:#a6a299;
+  --line:#e3e0d8;
+  --line-2:#eeece6;
+  --line-strong:#cac6bc;
+
+  --accent:#2f4156;
+  --accent-2:#22303f;
+  --accent-ink:#ffffff;
+  --accent-tint:#ebeff4;
+  --ring:rgba(47,65,86,.30);
+
+  --ok:#1c6a44;   --ok-tint:#e6f2ec;   --ok-line:#c4e0d1;
+  --warn:#8a6310; --warn-tint:#faf2da; --warn-line:#ebdda4;
+  --fail:#a12a2a; --fail-tint:#f8e9e9; --fail-line:#efcbcb;
+  --pend:#6c6962; --pend-tint:#efede8; --pend-line:#dcd8cf;
+
+  --sh-1:0 1px 2px rgba(26,25,23,.05);
+  --sh-2:0 4px 14px rgba(26,25,23,.09);
+
+  --r1:3px; --r2:4px; --r3:6px; --r4:8px;
+  --row-pad:10px; --ctl-h:32px; --ctl-px:13px;
+}
+html[data-theme=dark]{
+  --paper:#131318; --surface:#1a1b20; --surface-2:#1f2026; --surface-3:#25262d;
+  --ink:#f1f0ec; --ink-2:#c0beb7; --ink-3:#9d9b94; --ink-4:#6e6c66;
+  --line:#2b2c32; --line-2:#24252a; --line-strong:#3b3c43;
+  --accent:#8ba7c9; --accent-2:#a2bbd8; --accent-ink:#12161c; --accent-tint:#1d2632;
+  --ring:rgba(139,167,201,.38);
+  --ok:#5fbd8d;   --ok-tint:#13251c;   --ok-line:#25402f;
+  --warn:#d6a84a; --warn-tint:#261e10; --warn-line:#433516;
+  --fail:#e08989; --fail-tint:#271616; --fail-line:#442424;
+  --pend:#8c8a84; --pend-tint:#22232a; --pend-line:#33343c;
+  --sh-1:0 1px 2px rgba(0,0,0,.3); --sh-2:0 6px 18px rgba(0,0,0,.45);
+}
+html[data-density=compact]{ --row-pad:6px; --ctl-h:27px; --ctl-px:10px; }
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:13px/1.45 var(--font-ui);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:var(--r1)}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.012em}
+p{margin:0}
+.mono{font-family:var(--font-mono);font-size:.94em}
+.num{font-variant-numeric:tabular-nums}
+.hint{color:var(--ink-3);font-size:11.5px;line-height:1.5}
+.mut{color:var(--ink-2)}
+.faint{color:var(--ink-4)}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip,.pill,.app-nav-i,.mk a{transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+}
+
+/* ============================================================
+   3. DOCUMENT SHELL (this file's own UI)
+   ============================================================ */
+.doc-top{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line);
+}
+.doc-brand{font-family:var(--font-disp);font-size:15px;font-weight:600;letter-spacing:-.02em}
+.doc-sub{color:var(--ink-3);font-size:11.5px;border-left:1px solid var(--line);padding-left:12px}
+.doc-sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r2);overflow:hidden}
+.seg button{
+  background:var(--surface);border:0;padding:5px 11px;font-size:11.5px;color:var(--ink-2);cursor:pointer;
+}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.tag-flag{
+  font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);
+  background:var(--warn-tint);border:1px solid var(--warn-line);border-radius:999px;padding:3px 9px;
+}
+.doc-wrap{display:grid;grid-template-columns:252px minmax(0,1fr);gap:20px;padding:18px;align-items:start}
+@media (max-width:1000px){ .doc-wrap{grid-template-columns:1fr} }
+
+.doc-nav{position:sticky;top:60px;max-height:calc(100vh - 82px);overflow:auto;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:8px}
+.doc-nav h5{
+  margin:12px 8px 5px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink-4);font-weight:600;
+}
+.doc-nav h5:first-child{margin-top:5px}
+.doc-nav-i{
+  display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:var(--r2);
+  cursor:pointer;font-size:12px;color:var(--ink-2);
+}
+.doc-nav-i:hover{background:var(--surface-3)}
+.doc-nav-i[aria-current=true]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.doc-nav-i .n{font-family:var(--font-mono);font-size:10px;opacity:.65;min-width:15px;text-align:right}
+
+.doc-main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.doc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.doc-head h2{font-family:var(--font-disp);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.doc-head .ix{font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.doc-head .rt{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.doc-lead{color:var(--ink-2);font-size:13.5px;line-height:1.6;max-width:82ch}
+
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;box-shadow:var(--sh-1)}
+.frame-bar{
+  display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--surface-2);
+  border-bottom:1px solid var(--line);
+}
+.frame-bar .d{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.frame-bar .u{
+  margin-left:8px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 10px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+.below{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:16px}
+@media (max-width:1120px){ .below{grid-template-columns:1fr} }
+.note-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:15px}
+.note-card h4{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);margin-bottom:9px}
+.note-card ul{margin:0;padding-left:16px;color:var(--ink-2);font-size:12.3px;line-height:1.6}
+.note-card li{margin-bottom:7px}
+.note-card li:last-child{margin-bottom:0}
+.note-card b{color:var(--ink);font-weight:600}
+.callout{
+  background:var(--warn-tint);border:1px solid var(--warn-line);color:var(--warn);
+  border-radius:var(--r2);padding:9px 11px;font-size:11.5px;line-height:1.5;margin-bottom:11px;
+}
+.callout.info{background:var(--accent-tint);border-color:var(--line-strong);color:var(--accent)}
+html[data-theme=dark] .callout.info{color:var(--accent-2)}
+.linkrow{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ============================================================
+   4. APP MOCK — shell
+   ============================================================ */
+.app{display:grid;grid-template-columns:172px minmax(0,1fr);background:var(--surface);min-height:520px}
+.app-side{background:var(--surface-2);border-right:1px solid var(--line);padding:12px 9px;display:flex;flex-direction:column;gap:1px}
+.app-brand{display:flex;align-items:center;gap:7px;padding:2px 7px 14px}
+.app-mark{
+  width:19px;height:19px;border-radius:var(--r1);background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-family:var(--font-disp);font-size:12px;font-weight:600;
+}
+.app-word{font-family:var(--font-disp);font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.app-nav-i{
+  display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r2);
+  font-size:12.3px;color:var(--ink-2);cursor:default;
+}
+.app-nav-i:hover{background:var(--surface-3)}
+.app-nav-i[aria-current=true]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.app-nav-i .cnt{margin-left:auto;font-family:var(--font-mono);font-size:10px;opacity:.7}
+.app-nav-gap{height:9px}
+.app-side-f{height:1px;background:var(--line);margin:9px 4px}
+.app-main{min-width:0;display:flex;flex-direction:column}
+.app-top{
+  display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);
+  background:var(--surface);min-height:44px;flex-wrap:wrap;
+}
+.crumb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
+.crumb b{color:var(--ink);font-weight:600}
+.crumb .sep{color:var(--ink-4)}
+.app-top .sp{flex:1}
+.ws-pick{
+  display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--r2);
+  padding:4px 8px;font-size:11.5px;color:var(--ink-2);background:var(--surface-2);
+}
+.ws-pick .caret{color:var(--ink-4);font-size:9px}
+.avatar{
+  width:24px;height:24px;border-radius:50%;background:var(--surface-3);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:10px;color:var(--ink-2);font-variant-numeric:tabular-nums;
+}
+.app-body{padding:16px;flex:1;min-width:0}
+.app-body.tight{padding:0}
+
+/* ============================================================
+   5. COMPONENTS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:var(--ctl-h);padding:0 var(--ctl-px);border-radius:var(--r2);cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  font-size:12px;font-weight:500;white-space:nowrap;
+}
+.btn:hover{background:var(--surface-3)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn.gh{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.gh:hover{background:var(--surface-3);color:var(--ink)}
+.btn.dng{border-color:var(--fail-line);color:var(--fail);background:var(--fail-tint)}
+.btn.sm{height:24px;padding:0 9px;font-size:11px;border-radius:var(--r1)}
+.btn[aria-disabled=true]{opacity:.42;cursor:not-allowed;text-decoration:none}
+.btn[aria-disabled=true]:hover{background:var(--surface)}
+.btn.pri[aria-disabled=true]:hover{background:var(--accent)}
+
+.lbl{display:block;font-size:11px;font-weight:500;color:var(--ink-2);margin-bottom:5px}
+.lbl .req{color:var(--fail);font-weight:400;margin-left:3px}
+.inp{
+  width:100%;height:var(--ctl-h);padding:0 11px;border:1px solid var(--line-strong);border-radius:var(--r2);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;display:flex;align-items:center;
+}
+.inp[data-ph]{color:var(--ink-4)}
+.inp.ta{height:auto;min-height:74px;padding:9px 11px;align-items:flex-start;line-height:1.55}
+.inp[aria-invalid=true]{border-color:var(--fail);box-shadow:0 0 0 3px var(--fail-tint)}
+.inp.lock{background:var(--surface-3);color:var(--ink-2)}
+.focus-demo{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.err-msg{color:var(--fail);font-size:11px;margin-top:4px}
+.fld{margin-bottom:13px}
+.fld:last-child{margin-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;
+  padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink-2);white-space:nowrap;
+}
+.chip.ok{background:var(--ok-tint);border-color:var(--ok-line);color:var(--ok)}
+.chip.warn{background:var(--warn-tint);border-color:var(--warn-line);color:var(--warn)}
+.chip.fail{background:var(--fail-tint);border-color:var(--fail-line);color:var(--fail)}
+.chip.pend{background:var(--pend-tint);border-color:var(--pend-line);color:var(--pend)}
+.chip.acc{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.out{background:transparent;border-style:dashed;color:var(--ink-3)}
+.chip.tiny{font-size:10px;padding:1px 6px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;
+  padding:2px 9px 2px 7px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink-2);white-space:nowrap;
+}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pill.ok{background:var(--ok-tint);border-color:var(--ok-line);color:var(--ok)}
+.pill.warn{background:var(--warn-tint);border-color:var(--warn-line);color:var(--warn)}
+.pill.fail{background:var(--fail-tint);border-color:var(--fail-line);color:var(--fail)}
+.pill.pend{background:var(--pend-tint);border-color:var(--pend-line);color:var(--pend)}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:no-preference){ .pill.live .dot{animation:live 1.6s ease-in-out infinite} }
+
+.panel{border:1px solid var(--line);border-radius:var(--r3);background:var(--surface)}
+.panel-h{
+  display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid var(--line-2);
+  flex-wrap:wrap;
+}
+.panel-h h4{font-size:12.5px;font-weight:600}
+.panel-h .sp{flex:1}
+.panel-b{padding:13px}
+.panel.flush .panel-b{padding:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:900px){ .grid3,.grid4,.grid5{grid-template-columns:repeat(2,1fr)} }
+.row{display:flex;align-items:center;gap:9px}
+.row.wrap{flex-wrap:wrap}
+.row.top{align-items:flex-start}
+.sp{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:9px}
+.stack.sm{gap:5px}
+.stack.lg{gap:15px}
+.rule{height:1px;background:var(--line);margin:14px 0}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);font-weight:600;margin-bottom:7px}
+
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.3px}
+.tbl th{
+  text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-4);
+  font-weight:600;padding:8px 11px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  white-space:nowrap;position:sticky;top:0;
+}
+.tbl td{padding:var(--row-pad) 11px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--surface-2)}
+.tbl tr[aria-selected=true] td{background:var(--accent-tint)}
+.tbl td.strong{color:var(--ink);font-weight:500}
+.tbl .idn{font-family:var(--font-mono);font-size:11.3px;color:var(--ink-2)}
+
+.mkt{display:flex;flex-direction:column;gap:3px;font-size:11px}
+.mkt span{display:flex;align-items:center;gap:5px;color:var(--ink-3)}
+.mkt .dot{width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.mkt .dot.ok{background:var(--ok)} .mkt .dot.fail{background:var(--fail)} .mkt .dot.warn{background:var(--warn)}
+
+.finding{border:1px solid var(--fail-line);background:var(--fail-tint);border-radius:var(--r2);padding:11px 12px}
+.finding.warn{border-color:var(--warn-line);background:var(--warn-tint)}
+.finding-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.finding-h .path{font-family:var(--font-mono);font-size:11.3px;font-weight:500;color:var(--ink)}
+.finding-h .code{
+  font-family:var(--font-mono);font-size:10.3px;padding:2px 6px;border-radius:var(--r1);
+  background:var(--surface);border:1px solid var(--fail-line);color:var(--fail);
+}
+.finding.warn .finding-h .code{border-color:var(--warn-line);color:var(--warn)}
+.finding p{color:var(--ink-2);font-size:12.3px;line-height:1.55}
+.finding .fix{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:5px}
+.finding .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.src{
+  font-family:var(--font-mono);font-size:10px;color:var(--ink-4);border:1px solid var(--line);
+  border-radius:var(--r1);padding:1px 5px;background:var(--surface);
+}
+
+.imgtile{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--surface-2)}
+.imgph{
+  aspect-ratio:1;display:grid;place-items:center;color:var(--ink-4);
+  background:
+    linear-gradient(45deg,transparent 47%,var(--line) 47%,var(--line) 53%,transparent 53%),
+    linear-gradient(-45deg,transparent 47%,var(--line) 47%,var(--line) 53%,transparent 53%),
+    var(--surface-3);
+  font-family:var(--font-mono);font-size:10.5px;
+}
+.imgtile-f{padding:6px 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.imgtile-f .s{font-size:10.5px;color:var(--ink-3);font-family:var(--font-mono)}
+
+.kpi{border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);padding:12px 13px}
+.kpi .v{font-size:21px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .l{font-size:11px;color:var(--ink-3);margin-top:3px}
+.kpi .d{font-size:11px;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .d.up{color:var(--ok)} .kpi .d.dn{color:var(--fail)}
+.kpi[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+
+.counter{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.counter .seg2{
+  display:flex;align-items:baseline;gap:5px;font-size:11.5px;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:var(--r2);padding:4px 9px;background:var(--surface);
+}
+.counter .seg2 b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.counter .seg2.ok{border-color:var(--ok-line);background:var(--ok-tint)}
+.counter .seg2.fail{border-color:var(--fail-line);background:var(--fail-tint)}
+.arrow{color:var(--ink-4);font-size:11px}
+
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps .st{flex:1;display:flex;flex-direction:column;gap:6px}
+.steps .bar{height:3px;border-radius:2px;background:var(--line-strong)}
+.steps .st[data-done=true] .bar{background:var(--accent)}
+.steps .st[data-now=true] .bar{background:var(--accent)}
+.steps .nm{font-size:10.5px;color:var(--ink-4)}
+.steps .st[data-done=true] .nm,.steps .st[data-now=true] .nm{color:var(--ink-2)}
+.steps .st[data-now=true] .nm{font-weight:600;color:var(--ink)}
+
+.scrim{position:relative;min-height:340px}
+.scrim-bg{filter:saturate(.4) opacity(.42);pointer-events:none}
+.scrim-modal{
+  position:absolute;inset:0;display:grid;place-items:center;padding:18px;
+  background:color-mix(in srgb,var(--ink) 12%,transparent);
+}
+.modal{width:min(440px,100%);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r4);box-shadow:var(--sh-2)}
+.modal-h{padding:13px 15px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:9px}
+.modal-b{padding:15px}
+.modal-f{padding:12px 15px;border-top:1px solid var(--line-2);display:flex;gap:8px;background:var(--surface-2);border-radius:0 0 var(--r4) var(--r4)}
+
+.empty{border:1px dashed var(--line-strong);border-radius:var(--r3);padding:26px 18px;text-align:center;background:var(--surface-2)}
+.empty h4{font-size:13px;margin-bottom:5px}
+.empty p{color:var(--ink-3);font-size:12px;max-width:46ch;margin:0 auto 12px}
+
+.banner{border:1px solid var(--line-strong);background:var(--accent-tint);border-radius:var(--r2);padding:11px 13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner .sp{flex:1}
+.banner.warn{background:var(--warn-tint);border-color:var(--warn-line)}
+.banner.fail{background:var(--fail-tint);border-color:var(--fail-line)}
+
+/* ============================================================
+   6. MARKETING MOCK
+   ============================================================ */
+.mk{background:var(--surface);color:var(--ink)}
+.mk-nav{display:flex;align-items:center;gap:14px;padding:16px 34px;border-bottom:1px solid var(--line)}
+.mk-nav .links{display:flex;gap:18px;margin-left:auto;font-size:12.5px;color:var(--ink-2)}
+.mk-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:38px;padding:54px 34px 46px;align-items:center}
+@media (max-width:980px){ .mk-hero{grid-template-columns:1fr;padding:36px 22px} }
+.mk-hero h1{
+  font-family:var(--font-disp);font-weight:600;font-size:clamp(31px,3.5vw,47px);
+  line-height:1.05;letter-spacing:-.025em;margin-bottom:16px;text-wrap:balance;
+}
+.mk-hero .sub{font-size:15px;line-height:1.6;color:var(--ink-2);max-width:44ch;margin-bottom:22px}
+.mk-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.mk-trust{font-size:11.5px;color:var(--ink-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mk-art{border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--surface-2);box-shadow:var(--sh-2)}
+.mk-art-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--surface-3)}
+.mk-art-bar .d{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+.mk-art-bar .t{margin-left:6px;font-family:var(--font-mono);font-size:10px;color:var(--ink-3)}
+.mk-sect{padding:38px 34px;border-top:1px solid var(--line)}
+@media (max-width:980px){ .mk-sect{padding:26px 22px} }
+.mk-sect h2{font-family:var(--font-disp);font-size:clamp(20px,2.1vw,27px);font-weight:600;letter-spacing:-.02em;margin-bottom:7px}
+.mk-sect .lede{color:var(--ink-2);font-size:13.5px;max-width:62ch;line-height:1.6;margin-bottom:22px}
+.ledger{border-top:1px solid var(--line-strong)}
+.ledger-r{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1.1fr);gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+@media (max-width:820px){ .ledger-r{grid-template-columns:30px 1fr} .ledger-r .cost{display:none} }
+.ledger-r .no{font-family:var(--font-mono);font-size:11px;color:var(--ink-4);padding-top:2px}
+.ledger-r h4{font-size:13.5px;margin-bottom:3px}
+.ledger-r p{font-size:12.3px;color:var(--ink-2);line-height:1.55}
+.ledger-r .cost{font-size:12.3px;color:var(--ink-3);line-height:1.55;border-left:1px solid var(--line);padding-left:16px}
+.pipe{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r3);overflow:hidden}
+.pipe-s{flex:1;min-width:132px;padding:15px 14px;border-right:1px solid var(--line);background:var(--surface)}
+.pipe-s:last-child{border-right:0}
+.pipe-s .k{font-family:var(--font-mono);font-size:10px;color:var(--ink-4);margin-bottom:8px}
+.pipe-s h4{font-size:12.5px;margin-bottom:5px}
+.pipe-s p{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.mk-contrast{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r3);overflow:hidden}
+@media (max-width:820px){ .mk-contrast{grid-template-columns:1fr} }
+.mk-contrast .c{padding:22px}
+.mk-contrast .c:first-child{border-right:1px solid var(--line);background:var(--surface-2)}
+@media (max-width:820px){ .mk-contrast .c:first-child{border-right:0;border-bottom:1px solid var(--line)} }
+.mk-contrast h3{font-family:var(--font-disp);font-size:16px;margin-bottom:9px}
+.mk-contrast ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.mk-contrast li{margin-bottom:6px}
+.mk-cta{padding:44px 34px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;background:var(--surface-2)}
+@media (max-width:820px){ .mk-cta{grid-template-columns:1fr;padding:28px 22px} }
+.mk-cta h2{font-family:var(--font-disp);font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;margin-bottom:7px}
+.mk-cta p{color:var(--ink-2);font-size:13px;max-width:52ch}
+
+/* ============================================================
+   7. DS BOARD
+   ============================================================ */
+.ds-sect{margin-bottom:26px}
+.ds-sect:last-child{margin-bottom:0}
+.ds-h{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line-strong);margin-bottom:15px}
+.ds-h h3{font-family:var(--font-disp);font-size:16px}
+.ds-h .sp{flex:1}
+.ds-h .note{font-size:11.5px;color:var(--ink-3)}
+.sw{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--surface)}
+.sw .c2{height:44px}
+.sw .m{padding:7px 9px;border-top:1px solid var(--line)}
+.sw .nm2{font-size:11px;font-weight:500}
+.sw .vv{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);margin-top:2px}
+.tspec{display:flex;flex-direction:column;gap:13px}
+.tspec .t2{border-bottom:1px solid var(--line-2);padding-bottom:11px}
+.tspec .meta{font-family:var(--font-mono);font-size:10px;color:var(--ink-4);margin-bottom:6px}
+.law{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.law:last-child{border-bottom:0;padding-bottom:0}
+.law .n2{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-4);padding-top:2px}
+.law b{display:block;font-size:12.5px;margin-bottom:3px}
+.law p{font-size:12.3px;color:var(--ink-2);line-height:1.55}
+</style>
+</head>
+<body>
+
+<div class="doc-top">
+  <span class="doc-brand">Aisle</span>
+  <span class="doc-sub">UI design system &amp; high-fidelity screens</span>
+  <span class="doc-sp"></span>
+  <span class="tag-flag">visual direction, not shipped code</span>
+  <div class="seg" id="themeSeg">
+    <button data-theme-set="light" aria-pressed="true">Paper</button>
+    <button data-theme-set="dark" aria-pressed="false">Ink</button>
+  </div>
+  <div class="seg" id="densSeg">
+    <button data-dens-set="comfortable" aria-pressed="true">Comfortable</button>
+    <button data-dens-set="compact" aria-pressed="false">Compact</button>
+  </div>
+</div>
+
+<div class="doc-wrap">
+  <aside class="doc-nav" id="nav"></aside>
+  <main class="doc-main">
+    <div class="doc-head">
+      <span class="ix" id="ix"></span>
+      <h2 id="ttl"></h2>
+      <span class="rt" id="rt"></span>
+    </div>
+    <p class="doc-lead" id="lead"></p>
+    <div class="frame">
+      <div class="frame-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u" id="url"></span></div>
+      <div id="stage"></div>
+    </div>
+    <div class="below">
+      <div class="note-card">
+        <h4>Design decisions</h4>
+        <div id="callout"></div>
+        <ul id="notes"></ul>
+      </div>
+      <div class="note-card">
+        <h4>Connects to</h4>
+        <div class="linkrow" id="goes"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   helpers
+   ============================================================ */
+const e=s=>String(s==null?'':s);
+const Btn=(l,o={})=>`<span class="btn ${o.k||''} ${o.sm?'sm':''}" ${o.go?`data-go="${o.go}"`:''} ${o.dis?'aria-disabled="true"':''}>${l}</span>`;
+const Chip=(l,k='',sm)=>`<span class="chip ${k} ${sm?'tiny':''}">${l}</span>`;
+const Pill=(l,k='')=>`<span class="pill ${k}">${k==='live'||k==='pend'?'<span class="dot"></span>':''}${l}</span>`;
+const Fld=(l,v='',o={})=>`
+  <div class="fld">
+    <label class="lbl">${l}${o.req?'<span class="req">*</span>':''}</label>
+    <div class="inp ${o.ta?'ta':''} ${o.cls||''}" ${o.ph?'data-ph':''} ${o.invalid?'aria-invalid="true"':''} ${o.w?`style="width:${o.w}"`:''}>${v||o.ph||''}</div>
+    ${o.err?`<div class="err-msg">${o.err}</div>`:''}
+    ${o.hint?`<div class="hint" style="margin-top:5px">${o.hint}</div>`:''}
+  </div>`;
+const Panel=(title,body,o={})=>`
+  <div class="panel ${o.flush?'flush':''}">
+    ${title?`<div class="panel-h">${title}${o.act?`<span class="sp"></span>${o.act}`:''}</div>`:''}
+    <div class="panel-b">${body}</div>
+  </div>`;
+const Tbl=(head,rows)=>`
+  <table class="tbl"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(r=>`<tr ${r.sel?'aria-selected="true"':''}>${(r.c||r).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const Mkt=(a,b)=>`<div class="mkt"><span><i class="dot ${a[1]||''}"></i>${a[0]}</span><span><i class="dot ${b[1]||''}"></i>${b[0]}</span></div>`;
+const Finding=(f,warn)=>`
+  <div class="finding ${warn?'warn':''}">
+    <div class="finding-h">
+      <span class="path">${f.path}</span>
+      <span class="code">${f.code}</span>
+      <span class="sp"></span>
+      <span class="src">${f.src}</span>
+      ${f.mkt?Chip(f.mkt,'',1):''}
+    </div>
+    <p>${f.msg}</p>
+    ${f.fix?`<div class="fix">${f.fix}</div>`:''}
+    ${f.acts?`<div class="acts">${f.acts}</div>`:''}
+  </div>`;
+const ImgTile=(slot,verdict,note)=>{
+  const k=verdict==='pass'?'ok':verdict==='warn'?'warn':'fail';
+  return `<div class="imgtile"><div class="imgph">${slot}</div><div class="imgtile-f">
+    <span class="s">${slot}</span>${Chip(note||verdict,k,1)}</div></div>`;
+};
+const Kpi=(v,l,d,cur)=>`
+  <div class="kpi" ${cur?'aria-current="true"':''}>
+    <div class="v">${v}</div><div class="l">${l}</div>
+    ${d?`<div class="d ${d[1]||''}">${d[0]}</div>`:''}
+  </div>`;
+const Counter=items=>`<div class="counter">${items.map((it,i)=>
+  `${i?`<span class="arrow">→</span>`:''}<span class="seg2 ${it[2]||''}">${it[0]} <b>${it[1]}</b></span>`).join('')}</div>`;
+const Steps=(labels,now)=>`
+  <div class="steps">${labels.map((l,i)=>`
+    <div class="st" data-done="${i<now}" data-now="${i===now}"><div class="bar"></div><div class="nm">${l}</div></div>`).join('')}</div>`;
+const Banner=(inner,kind='')=>`<div class="banner ${kind}">${inner}</div>`;
+
+const NAV=['Dashboard','Catalog','Import','Review','Publishing','Analytics','Settings'];
+const App=(active,crumb,body,o={})=>`
+  <div class="app">
+    <div class="app-side">
+      <div class="app-brand"><span class="app-mark">A</span><span class="app-word">Aisle</span></div>
+      ${NAV.map(n=>`<div class="app-nav-i" ${n===active?'aria-current="true"':''}>${n}${o.counts&&o.counts[n]?`<span class="cnt">${o.counts[n]}</span>`:''}</div>`).join('')}
+      <div class="app-nav-gap"></div>
+      <div class="app-nav-i">Brand context</div>
+      <div class="app-nav-i">Team</div>
+      <div class="app-side-f"></div>
+      <div class="app-nav-i" style="font-size:11.5px;color:var(--ink-3)">CSV-only mode</div>
+    </div>
+    <div class="app-main">
+      <div class="app-top">
+        <div class="crumb">${crumb}</div>
+        <span class="sp"></span>
+        <span class="ws-pick">Example Brand <span class="caret">▾</span></span>
+        <span class="avatar">PR</span>
+      </div>
+      <div class="app-body">${body}</div>
+    </div>
+  </div>`;
+
+const S=[];
+const G=['Start here','Entry','Onboarding','Import','Catalog','Publish','Admin'];
+
+/* ------------------------------------------------------------------
+   DESIGN SYSTEM BOARD
+   ------------------------------------------------------------------ */
+const SW=[
+ ['paper','--paper','Canvas behind panels. Never used for text.'],
+ ['surface','--surface','Panels, tables, inputs.'],
+ ['surface-3','--surface-3','Hover, locked fields, wells.'],
+ ['ink','--ink','Primary text. 17.6:1 on surface.'],
+ ['ink-3','--ink-3','Secondary text. 4.8:1 on the darkest surface. The floor for body copy.'],
+ ['line','--line','Hairlines. Do not darken for emphasis, use weight instead.'],
+ ['accent','--accent','Primary action, selection, focus.'],
+ ['ok','--ok','Validation passed, published.'],
+ ['warn','--warn','Warnings, needs attention, internal-only labels.'],
+ ['fail','--fail','Errors, blocked jobs, rejections.'],
+ ['pend','--pend','Queued, generating, draft, unknown.'],
+];
+S.push({id:'ds',g:'Start here',t:'Design system',url:'aisle.app — tokens',
+lead:'The visual vocabulary every screen below inherits. Committed direction, so the screens can be argued about individually instead of relitigated from zero.',
+notes:[
+ '<b>Neutrals carry the interface, colour carries state.</b> This is the single decision that shapes everything. In a validation product, colour is the product: a listing is green, amber or red. Decorative colour would compete with that, so there is none. One slate accent for action and selection, four semantic families, and nothing else.',
+ '<b>IBM Plex Serif for display, Plex Sans for UI, Plex Mono for identifiers.</b> One superfamily, three jobs. Analytics default to a geometric sans and an indigo accent; that reads as every other dashboard. Serif display carries the document heritage of the thing being made, which is a listing.',
+ '<b>Mono is information design, not decoration.</b> Error codes, dotted field paths, SKUs, ASINs and FSNs are identifiers that get compared character by character. Monospace and tabular numerals make that possible. Prose stays in the sans.',
+ '<b>No card for everything.</b> Hierarchy comes from scale, weight and rules. A panel with a header rule and a table beats a fieldset of tinted rounded boxes.',
+ '<b>Small radii, low elevation.</b> 3 to 6px, one hairline border, shadow only on overlays. The rounded-16px-plus-drop-shadow look is what makes internal tools feel like a marketing page.',
+ '<b>Density is a user setting, not a designer opinion.</b> Operators live in this eight hours a day, so compact is one click away. Both modes use the same tokens, only the paddings change.'
+],
+callout:'Two screen-level constraints worth carrying through the whole set. Colour never appears without meaning: if something is coloured, something passed, warned or failed. And an error is never a sentence, it is a field path plus a code plus a fix.',
+goes:['flow','catalog','review','dashboard'],
+body:`
+<div class="app-body" style="padding:22px">
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Colour</h3><span class="sp"></span><span class="note">Warm paper neutrals, one slate accent, four semantic families. No gradients.</span></div>
+    <div class="grid4">
+      ${SW.map(([n,v,use])=>`
+        <div class="sw">
+          <div class="c2" style="background:var(${v})"></div>
+          <div class="m"><div class="nm2">${n}</div><div class="vv">var(${v})</div>
+          <div class="hint" style="margin-top:5px">${use}</div></div>
+        </div>`).join('')}
+    </div>
+    <div class="hint" style="margin-top:11px">Rejected on purpose: indigo/violet accent, blue-violet gradient, glassmorphism, coloured left rails on cards, oversized radii.</div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Type</h3><span class="sp"></span><span class="note">One superfamily. Serif for display, sans for interface, mono for machine strings.</span></div>
+    <div class="grid2">
+      <div class="tspec">
+        <div class="t2">
+          <div class="meta">IBM Plex Serif 600 · 34/1.05 · tracking −.025em</div>
+          <div style="font-family:var(--font-disp);font-weight:600;font-size:34px;line-height:1.05;letter-spacing:-.025em">Publish without the guesswork</div>
+        </div>
+        <div class="t2">
+          <div class="meta">IBM Plex Sans 600 · 22/1.2 · the screen title</div>
+          <div style="font-size:22px;font-weight:600;letter-spacing:-.02em">Review workspace</div>
+        </div>
+        <div class="t2">
+          <div class="meta">IBM Plex Sans 600 · 13/1.45 · panel header</div>
+          <div style="font-size:13px;font-weight:600">Validation findings</div>
+        </div>
+        <div class="t2">
+          <div class="meta">IBM Plex Sans 400 · 12.5/1.55 · body, the default</div>
+          <div style="font-size:12.5px;line-height:1.55;color:var(--ink-2)">Amazon accepted the listing and rejected the main image. Retrying re-pushes the image only, never the fields that already succeeded.</div>
+        </div>
+        <div class="t2">
+          <div class="meta">IBM Plex Sans 500 · 11/1.4 · label, uppercase at 10px</div>
+          <div class="lbl" style="margin:0">BANNED TERMS</div>
+        </div>
+        <div>
+          <div class="meta">IBM Plex Mono 400/500 · 11.3/1.5 · identifiers, codes, numbers</div>
+          <div class="mono" style="font-size:11.3px;color:var(--ink-2)">bullets[2] · TITLE_TOO_LONG · EX-TS-NVY-L · ₹2.40</div>
+        </div>
+      </div>
+      <div class="stack">
+        ${Panel('Type rules',`
+          <div class="law"><span class="n2">01</span><div><b>Three families, no more.</b><p>Every new face costs a load, a fallback and a consistency argument. The superfamily already covers display, UI and data.</p></div></div>
+          <div class="law"><span class="n2">02</span><div><b>Dashboard screens reuse the display serif sparingly.</b><p>Serif at screen-title size only. Inside a table it would slow scanning, which is the exact opposite of the job.</p></div></div>
+          <div class="law"><span class="n2">03</span><div><b>Tabular numerals everywhere a number can change.</b><p>Counts, prices, character counters, token costs. Proportional digits make columns jitter as values update.</p></div></div>
+          <div class="law"><span class="n2">04</span><div><b>11px is the floor for text a user must read.</b><p>Below that only for machine strings, which are scanned not read. Everything labelled 10px is uppercase, tracked, and a label.</p></div></div>
+          <div class="law"><span class="n2">05</span><div><b>Sentence case for headings and buttons.</b><p>Title Case And Every Word Capitalised is a default nobody chose. Sentence case reads faster.</p></div></div>
+        `)}
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Controls</h3><span class="sp"></span><span class="note">Every state designed, not just the resting one.</span></div>
+    <div class="grid2">
+      ${Panel('Buttons',`
+        <div class="row wrap" style="gap:8px;margin-bottom:11px">
+          ${Btn('Publish 3 listings',{k:'pri'})}${Btn('Validate')}${Btn('Edit manually',{k:'gh'})}${Btn('Reject',{k:'dng'})}
+        </div>
+        <div class="row wrap" style="gap:8px;margin-bottom:11px">
+          ${Btn('Regenerate field',{sm:1})}${Btn('Open',{sm:1,k:'pri'})}${Btn('Ignore',{sm:1,k:'gh'})}
+        </div>
+        <div class="row wrap" style="gap:8px;margin-bottom:11px">
+          ${Btn('Publishing…',{k:'pri',dis:1})}${Btn('No marketplace connected',{dis:1})}
+        </div>
+        <div class="hint">Disabled carries the reason in its label where the reason is knowable. A grey button with no explanation produces a support message.</div>
+      `)}
+      ${Panel('Fields',`
+        ${Fld('Brand name','Example Brand')}
+        ${Fld('Email','priya@example-brand.com',{cls:'lock',hint:'Locked to the invited address. The invite token is bound to it.'})}
+        ${Fld('Title',`<span style="color:var(--ink)">Organic Cotton Kurta Set, Handloom, Indigo</span>`,{cls:'focus-demo',hint:'Focus ring is the accent at 3px, always visible for keyboard users.'})}
+        ${Fld('Backend keywords','',{invalid:1,ph:'At least one search term is required',err:'MISSING_ATTRIBUTE — Amazon requires three backend keywords for this category.'})}
+      `)}
+    </div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>State vocabulary</h3><span class="sp"></span><span class="note">The same five states everywhere: passed, warning, failed, pending, informational.</span></div>
+    <div class="grid2">
+      ${Panel('Chips and status pills',`
+        <div class="row wrap" style="gap:7px;margin-bottom:12px">
+          ${Chip('Passed','ok')}${Chip('Warnings','warn')}${Chip('Failed','fail')}${Chip('Generating','pend')}${Chip('Internal only','warn')}
+        </div>
+        <div class="row wrap" style="gap:7px;margin-bottom:12px">
+          ${Pill('Published','ok')}${Pill('Needs review','warn')}${Pill('Blocked','fail')}${Pill('Validating','live pend')}
+        </div>
+        <div class="hint">Chips label a value or a finding. Pills describe the state of a thing over time and always carry the dot. The dot is the only animated element in the product, and only while something is genuinely in flight.</div>
+      `)}
+      ${Panel('Marketplace split',`
+        <div class="row top" style="gap:22px">
+          <div><div class="lbl">Per-marketplace cell</div>${Mkt(['live','ok'],['rejected','fail'])}</div>
+          <div><div class="lbl">Nothing pushed yet</div>${Mkt(['—',''],['—',''])}</div>
+          <div><div class="lbl">One side pending</div>${Mkt(['live','ok'],['queued','warn'])}</div>
+        </div>
+        <div class="hint" style="margin-top:12px">Both marketplaces always shown, stacked, in the same cell. The interesting case is one accepted and one rejected on the same product, and it must be visible without opening the row.</div>
+      `)}
+    </div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Signature component — the validation finding</h3><span class="sp"></span><span class="note">This is the component the product is judged on. Everything else is furniture.</span></div>
+    <div class="grid2">
+      <div class="stack">
+        ${Finding({path:'title',code:'TITLE_TOO_LONG',src:'rules_engine',mkt:'amazon',
+          msg:'Title is 221 characters. The Amazon limit for this category is 200.',
+          fix:'Shorten to 200 characters or fewer and move the detail into a bullet.',
+          acts:Btn('Fix with AI',{sm:1,k:'pri'})+Btn('Edit manually',{sm:1})})}
+        ${Finding({path:'bullets[2]',code:'BANNED_TERM',src:'rules_engine',mkt:'flipkart',
+          msg:'Contains "best", which is restricted on Flipkart.',
+          fix:'Replace with a factual claim, for example "Premium quality fabric".'})}
+      </div>
+      <div class="stack">
+        ${Finding({path:'main_image',code:'BACKGROUND_OFF',src:'vision_model',mkt:'amazon',
+          msg:'Background is RGB 248 250 249, not pure white.',
+          fix:'Replace with pure white, or run background removal.'},1)}
+        ${Panel('Why this shape',`
+          <ul style="margin:0;padding-left:16px;font-size:12.3px;color:var(--ink-2);line-height:1.6">
+            <li>Field path first, in mono. It is the same dotted path the correction agent writes back to, so the screen and the graph share one addressing scheme.</li>
+            <li>Code second, so a reviewer learns to triage by code rather than by re-reading prose.</li>
+            <li>The submitted value is always shown. Without it the reviewer cannot judge the fix.</li>
+            <li>The suggestion is a sentence, not a diff. Fix with AI is the primary action because hand-editing is the fallback, not the workflow.</li>
+            <li>Source badge names which layer produced it: rules engine, vision model, or an adapter. Trust depends on knowing whether a rule or a model spoke.</li>
+          </ul>
+        `)}
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Data display</h3><span class="sp"></span><span class="note">Tables first. A table is the densest honest way to show a catalog.</span></div>
+    ${Panel('Table, in both densities',
+      `<div style="margin:-13px">
+        ${Tbl(['SKU','Product','Variants','Status','Amazon / Flipkart','Updated'],[
+          ['<span class="idn">EX-TS-NVY-L</span>','<span class="strong">Example cotton tee</span>','6',Pill('Needs review','warn'),Mkt(['—',''],['—','']),'2m'],
+          ['<span class="idn">EX-DR-BLK</span>','<span class="strong">Midi dress</span>','3',Pill('Published','ok'),Mkt(['live','ok'],['live','ok']),'1h'],
+          ['<span class="idn">EX-SC-NVY</span>','<span class="strong">Scarf</span>','2',Pill('Published','ok'),Mkt(['live','ok'],['rejected','fail']),'3h']
+        ])}
+      </div>`,{flush:1})}
+    <div class="grid3" style="margin-top:13px">
+      ${Kpi('250','Products in catalog','12 added this week')}
+      ${Kpi('18','Needs review',['oldest 2 days','dn'])}
+      ${Kpi('87%','First-pass accepted',['+4 pts','up'])}
+    </div>
+    <div class="hint" style="margin-top:10px">KPI tiles carry no sparkline and no icon. A number, what it is, and whether it moved. Anything more is decoration competing with the table that actually answers the question.</div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Async state</h3><span class="sp"></span><span class="note">Bulk work is the reason people pay. It has to be legible while it runs and after it ends.</span></div>
+    <div class="grid2">
+      ${Panel('Job counters',`
+        <div class="eyebrow">Running</div>
+        ${Counter([['parsed','1,240'],['mapped','1,198'],['generated','402'],['validated','361','ok'],['failed','12','fail']])}
+        <div class="rule"></div>
+        <div class="eyebrow">Finished, with failures isolated</div>
+        ${Counter([['published','1,228','ok'],['failed','12','fail'],['blocked the batch','0']])}
+        <div class="hint" style="margin-top:11px">Failure is never a single boolean and never stops the batch. Row-level outcomes are the product for a bulk user.</div>
+      `)}
+      ${Panel('Empty, loading and error',`
+        <div class="empty" style="margin-bottom:11px;padding:18px 14px">
+          <h4>No listings have run yet</h4>
+          <p>Import a catalog and the pipeline drafts, validates and prepares every row for review.</p>
+          ${Btn('Import products',{k:'pri',sm:1})}
+        </div>
+        <div class="stack sm">
+          ${Pill('Validating 402 of 1,240','live pend')}
+          ${Banner(Chip('Needs attention','warn')+'<span class="hint">Flipkart refresh failed twice. Reconnect before the next publish.</span>',"warn")}
+        </div>
+      `)}
+    </div>
+  </div>
+
+  <div class="ds-sect">
+    <div class="ds-h"><h3>Layout laws</h3><span class="sp"></span><span class="note">The rules that keep twenty-four screens from drifting into twenty-four designs.</span></div>
+    ${Panel('',`
+      <div class="law"><span class="n2">01</span><div><b>Commit to the surface before the pixels.</b><p>Operate screens (catalog, review, publish) get density and selection state. Monitor screens (dashboard, analytics) get glanceable hierarchy. Configure screens (onboarding, settings) get progressive disclosure. The landing page is the only Decide surface, and the only place a hero is correct.</p></div></div>
+      <div class="law"><span class="n2">02</span><div><b>One primary action per screen.</b><p>It is the accent button, there is exactly one, and it names the outcome: "Publish 3 listings", not "Submit".</p></div></div>
+      <div class="law"><span class="n2">03</span><div><b>Errors sit beside the field they belong to.</b><p>Never a summary banner at the top of the page while the broken field is three scrolls down.</p></div></div>
+      <div class="law"><span class="n2">04</span><div><b>Nothing is hidden that changes a decision.</b><p>Marketplace scope, validation state and connection health are all visible on the surface where they matter. A tooltip is not a place to put a fact someone needed before clicking.</p></div></div>
+      <div class="law"><span class="n2">05</span><div><b>Every disabled control states why.</b><p>In its own label when the reason is knowable, in adjacent text when it is not.</p></div></div>
+      <div class="law"><span class="n2">06</span><div><b>Draft states are designed, not skipped.</b><p>Empty, loading, partial success, blocked after three attempts, token expired. These are the states users actually hit, and the ones that get skipped when time runs short.</p></div></div>
+    `)}
+  </div>
+
+</div>`});
+
+/* ------------------------------------------------------------------
+   FLOW MAP
+   ------------------------------------------------------------------ */
+S.push({id:'flow',g:'Start here',t:'Flow map',url:'— platform overview —',
+lead:'The whole platform at once, with the entry model you chose: invite-only shipped, public signup designed and parked.',
+notes:[
+ '<b>The pipeline screen for every backend stage.</b> Generate and validate have no screen of their own because nothing needs deciding during them. They appear as states inside the catalog and the job view instead.',
+ '<b>The correction loop is bounded at three and invisible.</b> It only reaches a screen when it exhausts, and it arrives as a blocked row with its error report intact.',
+ '<b>The CSV path runs the identical pipeline.</b> Publish is the only stage that needs a connection, so everything before it works for a seller who has never connected an account.',
+ '<b>Absent on purpose.</b> No optimization agent, no auto-publish, no sales attribution, no version history. Nothing scaffolded, no dead menu items.',
+ '<b>The download path is a real branch, not a fallback.</b> Publish and Download are two destinations at the same stage. No marketplace connection routes you to a file you upload yourself, and that path runs the identical pipeline.'
+],
+callout:'Grey-outlined nodes are states with no screen. Click any solid node to open that screen.',
+goes:['ds','request-access','ob-1','dashboard','catalog','review','publish'],
+body:`
+<div class="app-body" style="padding:22px">
+  <div class="eyebrow">Entry — invite-only, the shipped path</div>
+  <div class="pipe" style="margin-bottom:20px">
+    ${[['Landing','request-access'],['Request access','request-access'],['Invite issued','account'],['Create account','account'],['Token consumed','']]
+      .map((x,i)=>`<div class="pipe-s" ${x[1]?`data-go="${x[1]}" style="cursor:pointer"`:''}>
+        <div class="k">${String(i+1).padStart(2,'0')}</div><h4>${x[0]}</h4>
+        <p>${['Public, one CTA only.','Qualifies and sets expectations.','Batched, manual, single-use token.','Creates the user and the workspace.','No half-formed accounts.'][i]}</p></div>`).join('')}
+  </div>
+
+  <div class="eyebrow">Parked variant — behind a flag</div>
+  <div class="pipe" style="margin-bottom:20px">
+    ${[['Landing','request-access'],['Sign up','signup'],['Onboarding','ob-1']]
+      .map((x,i)=>`<div class="pipe-s" data-go="${x[1]}" style="cursor:pointer">
+        <div class="k">${String(i+1).padStart(2,'0')}</div><h4>${x[0]}</h4>
+        <p>${['Same page.','Email or Google. Costs account-resolution logic.','Same four steps.'][i]}</p></div>`).join('')}
+  </div>
+
+  <div class="eyebrow">Onboarding — four steps, connection last</div>
+  <div class="pipe" style="margin-bottom:20px">
+    ${[['Profile type','ob-1'],['Details','ob-2'],['Brand context','ob-3'],['Connection','ob-4'],['Complete','ob-5']]
+      .map((x,i)=>`<div class="pipe-s" data-go="${x[1]}" style="cursor:pointer">
+        <div class="k">STEP ${i+1}</div><h4>${x[0]}</h4>
+        <p>${['Branches the rest.','Agency or individual.','Feeds brand voice retrieval.','Skippable. CSV path stays open.','One primary action.'][i]}</p></div>`).join('')}
+  </div>
+
+  <div class="eyebrow">Import</div>
+  <div class="pipe" style="margin-bottom:20px">
+    ${[['Import hub','import'],['Map columns','map'],['Validate + queue','job'],['Catalog','catalog']]
+      .map((x,i)=>`<div class="pipe-s" data-go="${x[1]}" style="cursor:pointer">
+        <div class="k">0${i+1}</div><h4>${x[0]}</h4>
+        <p>${['CSV, manual, or sync.','Auto-mapped first, confidence flagged.','Per-row failure isolated.','Filtered by pipeline state.'][i]}</p></div>`).join('')}
+  </div>
+
+  <div class="eyebrow">Core pipeline</div>
+  <div class="pipe" style="margin-bottom:14px">
+    ${[['Catalog','catalog'],['Generate',''],['Validate',''],['Review','review'],['Publish','publish'],['Per-field results','results']]
+      .map((x,i)=>`<div class="pipe-s" ${x[1]?`data-go="${x[1]}" style="cursor:pointer"`:''}>
+        <div class="k">0${i+1}</div><h4>${x[0]}</h4>
+        <p>${['Select and act in bulk.','Agents draft. No screen.','Rules engine plus image checks. No screen.','The screen the product lives or dies on.','Gated per item on validation.','Which field failed, and why.'][i]}</p></div>`).join('')}
+  </div>
+  ${Banner(`${Chip('Correction loop','warn')}<span class="hint">Validation failure routes to the agent that produced the failing field, up to three attempts, then the row blocks with its error report intact. It only reaches the UI when it exhausts.</span>`,'warn')}
+</div>`});
+
+/* ------------------------------------------------------------------
+   LANDING
+   ------------------------------------------------------------------ */
+S.push({id:'landing',g:'Entry',t:'Landing page',url:'aisle.app',
+lead:'The only Decide surface in the product, and the only page where a hero is correct. Access is invite-only, so there is exactly one call to action.',
+notes:[
+ '<b>No sign up button, by design.</b> The primary action is Request access. A visible Sign up contradicts invite-only and invites traffic that has to be told no.',
+ '<b>The hero shows a validation finding, not a dashboard.</b> The finding is the thing that makes this product worth paying for, so it is the thing on the first screen. A fake analytics dashboard would promise the wrong product.',
+ '<b>Four problems, priced in the buyer\'s own currency.</b> Each row names the manual cost, not a feeling. Three of them are things the buyer already complains about.',
+ '<b>Set the balance between AI and rules early.</b> The two-column contrast is the trust argument, and it belongs on the landing page because it is the reason someone chooses this over a prompt and a spreadsheet.',
+ '<b>Bulk gets its own band.</b> It is the feature the buyer actually pays for. Single-listing polish is a rounding error next to ten thousand rows.',
+ '<b>Request access is presented as admission, not as a waitlist.</b> Batching invites is honest about the current stage and it raises the perceived bar.'
+],
+callout:'Emphasis comes from one serif headline and rules, not from icons in coloured squares. No stock photography, no gradient, no testimonial wall.',
+goes:['request-access','ob-1'],
+body:`
+<div class="mk">
+  <div class="mk-nav">
+    <span class="app-mark">A</span><span class="app-word">Aisle</span>
+    <span class="links"><span>How it works</span><span>Marketplaces</span><span>Bulk</span><span>Pricing</span></span>
+    <span data-go="request-access" style="cursor:pointer;margin-left:8px">${Btn('Request access',{k:'pri'})}</span>
+  </div>
+
+  <div class="mk-hero">
+    <div>
+      <h1>Two marketplaces. Two rulebooks. One catalog.</h1>
+      <p class="sub">Aisle drafts your Amazon and Flipkart listings, checks every field against the rules that actually reject them, and waits for your approval before anything is published.</p>
+      <div class="mk-ctas">
+        <span data-go="request-access" style="cursor:pointer">${Btn('Request access',{k:'pri'})}</span>
+        ${Btn('See how it works',{k:'gh'})}
+      </div>
+      <div class="mk-trust">
+        ${Chip('Invite-only early access','out')}${Chip('Amazon + Flipkart','out')}${Chip('Nothing publishes without approval','out')}
+      </div>
+    </div>
+
+    <div class="mk-art">
+      <div class="mk-art-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">review · EX-KR-SET-02 · Medium / Indigo</span></div>
+      <div style="padding:15px;display:flex;flex-direction:column;gap:12px;background:var(--surface)">
+        <div class="row" style="gap:7px">
+          ${Chip('Amazon','acc')}${Chip('Flipkart')}<span class="sp"></span>${Pill('Needs review','warn')}
+        </div>
+        <div>
+          <div class="lbl">Title</div>
+          <div style="font-size:13px;line-height:1.5;color:var(--ink)">Example Brand Women's Handloom Cotton Kurta Set with Straight Palazzo and Dupatta, Indigo, Medium, Regular Fit</div>
+          <div class="row" style="margin-top:7px;gap:7px">${Chip('221 / 200 characters','fail',1)}<span class="hint">limit for this category is 200</span></div>
+        </div>
+        ${Finding({path:'title',code:'TITLE_TOO_LONG',src:'rules_engine',mkt:'amazon',
+          msg:'Title is 221 characters. The Amazon limit for this category is 200.',
+          fix:'Shorten to 200 characters. Move the fit and the dupatta detail into a bullet.'})}
+        ${Finding({path:'bullets[2]',code:'BANNED_TERM',src:'rules_engine',mkt:'flipkart',
+          msg:'Contains "best", which is restricted on Flipkart.',
+          fix:'Replace with a factual claim, for example "Premium quality fabric".'})}
+        <div class="row" style="gap:8px">${Btn('Fix with AI',{k:'pri',sm:1})}${Btn('Reject with reason',{sm:1})}<span class="sp"></span><span class="hint">2 errors · 1 warning</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-sect">
+    <h2>Listing a catalog is manual work with a cost nobody measures</h2>
+    <p class="lede">Not a workflow problem. Four specific things that cost operator time on every single SKU.</p>
+    <div class="ledger">
+      ${[
+        ['Every marketplace has its own schema',
+         'Amazon wants browse nodes, item type keywords and roughly two hundred attributes per category. Flipkart wants its own category tree, brand approvals and handling fee fields. Neither resembles the other.',
+         'Your team learns two rulebooks, keeps both current, and still guesses on the edges.'],
+        ['Content cannot be reused across platforms',
+         'A title that passes on Flipkart gets rejected by Amazon for length, for a superlative, or for an attribute nobody filled in.',
+         'So every listing is written twice, by hand, from the same product data.'],
+        ['Volume multiplies the work silently',
+         'A shirt is not one listing. It is a product with size and colour variants, and each variant needs its own SKU, price, stock, dimensions and weight.',
+         'A hundred-SKU catalog becomes several hundred listing rows nobody counted on.'],
+        ['Rejection arrives days late and explains nothing',
+         'The error string names a field, not a fix. You correct one value, resubmit, and wait again.',
+         'One listing, several round trips, and the operator time disappears into the gaps.'],
+      ].map(([t,d,c],i)=>`
+        <div class="ledger-r">
+          <span class="no">${String(i+1).padStart(2,'0')}</span>
+          <div><h4>${t}</h4><p>${d}</p></div>
+          <div class="cost">${c}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="mk-sect">
+    <h2>One workflow, from raw spreadsheet to published listing</h2>
+    <p class="lede">The same pipeline runs whether it was triggered by one product or ten thousand rows.</p>
+    <div class="pipe">
+      ${[['Import','CSV, Excel, manual entry or a catalog sync. Messy rows map to one clean product model.'],
+         ['Generate','Agents draft the title, bullets, description, keywords and attributes, and read the images.'],
+         ['Validate','A deterministic rules engine checks every field against Amazon and Flipkart limits. Code, not a model.'],
+         ['Approve','A human reviews the draft beside the exact field-level errors. Nothing skips this step.'],
+         ['Publish','Adapters push to each marketplace and report back per field, not per listing.']]
+        .map(([t,d],i)=>`<div class="pipe-s"><div class="k">STEP ${i+1}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="mk-sect">
+    <h2>AI proposes. The rules engine decides.</h2>
+    <p class="lede">Generation is probabilistic. Validation is not. Your account health depends on the difference, so the two jobs are never done by the same thing.</p>
+    <div class="mk-contrast">
+      <div class="c">
+        <h3>What the agent does</h3>
+        <ul>
+          <li>Drafts the title, bullets, description and backend keywords</li>
+          <li>Proposes structured attributes matched to the category template</li>
+          <li>Reads your product images and reports background, fill and overlay problems</li>
+          <li>Learns your tone, glossary and banned terms from what you configured</li>
+          <li>Regenerates only the fields that failed, using the exact error as its instruction</li>
+        </ul>
+      </div>
+      <div class="c">
+        <h3>What the agent never does</h3>
+        <ul>
+          <li>Decide whether its own output ships</li>
+          <li>Pass its own validation, or judge another model's work</li>
+          <li>Override a character limit, a banned term or a mandatory attribute</li>
+          <li>Publish anything without a human approval record against it</li>
+          <li>Silently retry forever. Three correction attempts, then it stops and shows you why</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-sect">
+    <h2>Ten thousand rows is the same job as one</h2>
+    <p class="lede">A bulk upload fans out into parallel runs with a bounded concurrency per marketplace, so you stay inside the rate limits without babysitting them. A failing row never stops the batch, and every row keeps its own error report so a retry never needs you to reconstruct context.</p>
+    <div class="pipe">
+      ${[['Upload','1,240 rows parsed from a messy Excel workbook.'],
+         ['Map','Fourteen columns resolved to the canonical model. Two flagged for a glance.'],
+         ['Generate','Agents run in parallel, bounded per marketplace.'],
+         ['Validate','Rules engine and image checks return field-level results per row.'],
+         ['Review','Per-row approval, with the error beside the field.'],
+         ['Publish','1,228 published. Twelve failed, isolated, and re-runnable as they were.']]
+        .map(([t,d],i)=>`<div class="pipe-s"><div class="k">${String(i+1).padStart(2,'0')}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="mk-sect">
+    <h2>Supported marketplaces</h2>
+    <p class="lede">Two implemented properly against one adapter interface, rather than one platform with a bolt-on.</p>
+    <div class="grid3">
+      ${Panel('<h4>Amazon</h4>'+Chip('Live','ok'),`
+        <p class="hint">SP-API over the website authorization workflow. Batching and per-endpoint rate limits handled inside the adapter.</p>
+        <div style="margin-top:11px">${Btn('Connect Amazon',{sm:1})}</div>`)}
+      ${Panel('<h4>Flipkart</h4>'+Chip('Live','ok'),`
+        <p class="hint">Seller API v3.0 with key and signature auth. Brand and category mapping resolved before a push, not during one.</p>
+        <div style="margin-top:11px">${Btn('Connect Flipkart',{sm:1})}</div>`)}
+      ${Panel('<h4>Myntra, Ajio, others</h4>'+Chip('Later','out'),`
+        <p class="hint">A new adapter against the same interface, not a rewrite. No date attached, and no logo wall pretending otherwise.</p>`)}
+    </div>
+  </div>
+
+  <div class="mk-cta">
+    <div>
+      <h2>Access is invite-only while we onboard in batches</h2>
+      <p>Tell us what you sell and roughly how many SKUs move each month. We will send an invite when there is room, and a walkthrough of the first listing with it.</p>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <span data-go="request-access" style="cursor:pointer">${Btn('Request access',{k:'pri'})}</span>
+      ${Btn('See how it works')}
+    </div>
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   REQUEST ACCESS
+   ------------------------------------------------------------------ */
+S.push({id:'request-access',g:'Entry',t:'Request access',url:'aisle.app/request-access',
+lead:'The only entry point in v1. Collects the two facts that decide whether to invite someone, then sets an honest expectation about timing.',
+notes:[
+ '<b>Profile type and SKU volume are asked here, not in onboarding.</b> They are qualification signals. Asking after an invite is issued spends an invite on someone out of scope.',
+ '<b>No password on this screen.</b> Credentials are created only when an invite is issued, so there is never a half-formed account sitting in the database.',
+ '<b>One field per line, no two-column layout.</b> This form is filled on a phone as often as a laptop, and a two-column form on a phone reads as an accident.',
+ '<b>The success state replaces the form in place.</b> Navigating to a thank-you URL loses the one place where we can tell them what happens next.',
+ '<b>Batching is stated plainly.</b> "Onboarding in small batches" is true and it reads as admission control. A fake "we will be in touch shortly" produces a follow-up email within the hour.'
+],
+callout:'Sixty seconds of honesty about timing is worth more than a polished thank-you page.',
+goes:['account','landing'],
+body:`
+<div style="display:grid;place-items:center;padding:34px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:440px">
+    <div class="row" style="gap:8px;margin-bottom:20px;justify-content:center">
+      <span class="app-mark">A</span><span class="app-word">Aisle</span>
+    </div>
+    ${Panel('',`
+      <h3 style="font-family:var(--font-disp);font-size:19px;margin-bottom:5px">Request access</h3>
+      <p class="hint" style="margin-bottom:18px">Invite-only while we run early access in batches. Two minutes to read, and we will tell you where you are in the queue.</p>
+      ${Fld('Work email','',{ph:'you@brand.com',req:1})}
+      <div class="fld">
+        <label class="lbl">I am<span class="req">*</span></label>
+        <div class="row" style="gap:8px">
+          <span style="cursor:pointer">${Chip('A brand or individual','acc')}</span>
+          <span style="cursor:pointer">${Chip('An agency or freelancer')}</span>
+        </div>
+      </div>
+      ${Fld('Estimated monthly SKUs','',{ph:'250',req:1,hint:'A round number is fine. It sets the batch size we plan for.'})}
+      ${Fld('How did you hear about us?','',{ph:'Optional'})}
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+        ${Btn('Request access',{k:'pri'})}
+        <span class="hint">We onboard in small batches. If there is no room this week, you will get a date rather than silence.</span>
+      </div>
+    `)}
+
+    <div class="eyebrow" style="margin:26px 0 10px">Success state, replacing the form in place</div>
+    ${Panel('',`
+      <div class="row" style="gap:9px;margin-bottom:11px">${Chip('Request received','ok')}</div>
+      <h3 style="font-size:15px;margin-bottom:6px">You are on the list, Priya.</h3>
+      <p class="hint" style="line-height:1.6;margin-bottom:14px">Requests are reviewed on Mondays. If Example Brand is a fit for the current batch, an invite lands at <span class="mono">priya@example-brand.com</span>. It is single-use and expires seven days after it is sent.</p>
+      <div class="stack sm">
+        <div class="row" style="gap:8px">${Chip('1','ok',1)}<span class="hint">Request logged</span></div>
+        <div class="row" style="gap:8px">${Chip('2','pend',1)}<span class="hint">Reviewed Monday</span></div>
+        <div class="row" style="gap:8px">${Chip('3','out',1)}<span class="hint">Invite sent, or a date if there is no room</span></div>
+      </div>
+    `)}
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   ONBOARDING 3 — BRAND CONTEXT
+   ------------------------------------------------------------------ */
+S.push({id:'ob-3',g:'Onboarding',t:'Onboarding 3 / 4 — Brand context',url:'aisle.app/onboarding/brand',
+lead:'The step that decides whether generated copy sounds like the brand or like a model. Everything here is chunked, embedded, and retrieved into every generation prompt.',
+notes:[
+ '<b>This is why onboarding is four steps and not two.</b> Tone, glossary and banned terms are the raw material behind brand voice retrieval. Skip it and the output stays generic forever, which is the difference between this and a prompt.',
+ '<b>Tone is chips, not a slider and not free text.</b> Retrieved chunks need discrete, consistent vocabulary. A slider from formal to friendly produces a number the retriever cannot match on.',
+ '<b>Glossary and banned terms are tag inputs.</b> They become discrete chunks, so a sentence-shaped answer is the wrong shape for the data being stored.',
+ '<b>Pain points is labelled internal on the screen itself.</b> It must never reach a model prompt, and an unlabelled field invites people to write things they would not want generated into a listing.',
+ '<b>Skip is present and de-emphasised, not hidden.</b> A brand with no voice rules still gets compliant listings, just not distinctive ones. Blocking the flow here would cost more than the generic output does.',
+ '<b>Every field is optional except the brand name.</b> Step three of four is a drop-off point, and each required field past the first one makes it worse.'
+],
+callout:'Warning-coloured "internal only" label on pain points. Same colour family the validator uses for warnings, so the meaning is consistent: read this, it does not go where you think.',
+goes:['ob-2','ob-4'],
+body:`
+<div style="display:grid;place-items:center;padding:30px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:620px">
+    ${Steps(['Profile type','Details','Brand context','Connection'],2)}
+    ${Panel('',`
+      <div style="margin-bottom:18px">
+        <h3 style="font-family:var(--font-disp);font-size:19px;margin-bottom:5px">How should your listings sound?</h3>
+        <p class="hint">These rules are retrieved into every draft we write for you. They are what separates your copy from generic marketplace filler.</p>
+      </div>
+      ${Fld('Brand name','Example Brand',{req:1})}
+      ${Fld('Website','example-brand.com',{ph:'example-brand.com'})}
+      <div class="fld">
+        <label class="lbl">Brand tone <span class="faint">pick all that apply</span></label>
+        <div class="tags">
+          <span style="cursor:pointer">${Chip('Premium','acc')}</span>
+          <span style="cursor:pointer">${Chip('Playful','acc')}</span>
+          <span style="cursor:pointer">${Chip('Professional')}</span>
+          <span style="cursor:pointer">${Chip('Minimal')}</span>
+          <span style="cursor:pointer">${Chip('Technical')}</span>
+          <span style="cursor:pointer">${Chip('Warm')}</span>
+          <span style="cursor:pointer">${Chip('+ custom','out')}</span>
+        </div>
+        <div class="hint" style="margin-top:7px">Discrete words, not a description, because these become the retrieval keys.</div>
+      </div>
+      <div class="grid2">
+        <div class="fld">
+          <label class="lbl">Glossary <span class="faint">terms you prefer</span></label>
+          <div class="inp ta" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="tags">${Chip('kurta set')}${Chip('handloom')}${Chip('palazzo')}</div>
+            <span class="hint">Type a term and press Enter</span>
+          </div>
+        </div>
+        <div class="fld">
+          <label class="lbl">Banned terms <span class="faint">never use</span></label>
+          <div class="inp ta" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="tags">${Chip('best','fail')}${Chip('cheap','fail')}${Chip('guaranteed','fail')}</div>
+            <span class="hint">Type a term and press Enter</span>
+          </div>
+        </div>
+      </div>
+      <div class="fld">
+        <label class="lbl">Current pain points ${Chip('internal only, never sent to the model','warn',1)}</label>
+        <div class="inp ta" data-ph="">What breaks in your listing process today?</div>
+        <div class="hint" style="margin-top:5px">Read by our team only. It is not embedded and never appears in a prompt.</div>
+      </div>
+      <div style="display:flex;gap:9px;align-items:center;margin-top:20px">
+        ${Btn('Continue',{k:'pri',go:'ob-4'})}
+        ${Btn('Skip for now',{k:'gh',go:'ob-4'})}
+        <span class="sp"></span>
+        <span class="hint">Back</span>
+      </div>
+    `)}
+    <div class="row" style="gap:8px;margin-top:14px;justify-content:center">
+      ${Chip('Saving re-chunks and re-embeds this context. Editable later in settings.','out')}
+    </div>
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   DASHBOARD
+   ------------------------------------------------------------------ */
+S.push({id:'dashboard',g:'Import',t:'Dashboard',url:'aisle.app/dashboard',
+lead:'Monitor surface. Answers one question on arrival: what needs me right now. Every tile is a filter, not a statistic.',
+notes:[
+ '<b>The tiles are states, not metrics.</b> Products, needs review, validated, published, blocked. Clicking one is the same operation as choosing a filter in the catalog, so the dashboard teaches the catalog.',
+ '<b>Blocked earns its own tile.</b> A row that failed three correction attempts is the one thing a human must act on. Buried inside "needs review" it sits unseen, and the whole point of bounded retries is that exhaustion reaches a person.',
+ '<b>The running job leads the page when there is one.</b> A bulk user came back to the tab to check it. Requiring a navigation to the import page to answer that is a small tax paid dozens of times a week.',
+ '<b>Recent activity is a trust surface.</b> It shows the pipeline actually ran, with timestamps and outcomes, which is what makes an asynchronous system feel real rather than stalled.',
+ '<b>Cost per listing sits on the dashboard, not in a billing page.</b> It is the honest relationship between what they pay and what we spend. Hiding it is how model routing quietly degrades.',
+ '<b>No charts.</b> A dashboard with three charts answers questions nobody asked on arrival. The operating surfaces are where the work happens.'
+],
+callout:'Order of priority on the page: what is running, what is stuck, what is waiting for a human. Everything else is below the fold.',
+goes:['catalog','review','import','job','analytics'],
+body:App('Dashboard','<b>Dashboard</b>',`
+  <div class="row wrap" style="margin-bottom:14px;gap:9px">
+    ${Btn('Import products',{k:'pri',go:'import'})}
+    ${Btn('Review 18 pending',{go:'review'})}
+    <span class="sp"></span>
+    ${Chip('Last 7 days')}
+  </div>
+
+  <div class="grid5" style="margin-bottom:15px">
+    ${Kpi('250','Products','',true)}
+    ${Kpi('18','Needs review',['oldest is 2 days','dn'])}
+    ${Kpi('42','Validated, ready to publish','')}
+    ${Kpi('190','Published','+34 this week','up')}
+    ${Kpi('3','Blocked',['needs a person','dn'])}
+  </div>
+
+  <div class="grid2" style="margin-bottom:15px">
+    ${Panel(`${Chip('Job 4821','pend',1)}<h4>Importing example_catalog_aug.xlsx</h4><span class="sp"></span><span class="hint">started 14:02</span>`,`
+      <div style="margin-bottom:11px">
+        <div style="height:5px;border-radius:3px;background:var(--surface-3);overflow:hidden">
+          <div style="width:68%;height:100%;background:var(--accent)"></div>
+        </div>
+        <div class="row" style="margin-top:7px;gap:8px"><span class="hint">1,198 of 1,240 rows mapped</span><span class="sp"></span><span class="hint mono">68%</span></div>
+      </div>
+      ${Counter([['generated','402'],['validated','361','ok'],['failed','12','fail']])}
+      <div style="margin-top:12px">${Btn('View job',{sm:1,go:'job'})}</div>
+    `,{act:''})}
+
+    ${Panel(`${Chip('Needs attention','warn',1)}<h4>Three rows are stuck</h4>`,`
+      <div class="stack sm" style="margin-bottom:12px">
+        <div class="row" style="gap:8px"><span class="mono" style="font-size:11.3px">EX-KR-SET-02</span><span class="hint">Title still over the limit after three attempts</span></div>
+        <div class="row" style="gap:8px"><span class="mono" style="font-size:11.3px">EX-TS-BLK-M</span><span class="hint">Main image background failed twice</span></div>
+        <div class="row" style="gap:8px"><span class="mono" style="font-size:11.3px">EX-BG-TAN</span><span class="hint">Missing mandatory attribute for the Amazon category</span></div>
+      </div>
+      <div class="row" style="gap:8px">${Btn('Open review queue',{sm:1,go:'review'})}<span class="hint">Blocked rows never resolve themselves.</span></div>
+    `)}
+  </div>
+
+  ${Panel('Recent activity','',{flush:1})}
+  <div style="margin:-13px">
+    ${Tbl(['When','Action','Item','Marketplace','Result'],[
+      ['<span class="hint">2 min ago</span>','<span class="strong">Published</span>','<span class="idn">EX-DR-BLK</span>',Mkt(['accepted','ok'],['accepted','ok']),Chip('live both sides','ok',1)],
+      ['<span class="hint">6 min ago</span>','<span class="strong">Validation failed</span>','<span class="idn">EX-TS-BLK-M</span>',Mkt(['—',''],['—','']),Chip('3 fields · retry 1 of 3','warn',1)],
+      ['<span class="hint">14 min ago</span>','<span class="strong">Generation blocked</span>','<span class="idn">EX-KR-SET-02</span>',Mkt(['—',''],['—','']),Chip('title after 3 attempts','fail',1)],
+      ['<span class="hint">22 min ago</span>','<span class="strong">Rejected by reviewer</span>','<span class="idn">EX-SC-NVY</span>',Mkt(['—',''],['—','']),Chip('tone is off · back to content agent','pend',1)],
+      ['<span class="hint">31 min ago</span>','<span class="strong">Validated</span>','<span class="idn">EX-HD-GRY</span>',Mkt(['—',''],['—','']),Chip('passed with 1 warning','ok',1)]
+    ])}
+  </div>
+`)});
+
+/* ------------------------------------------------------------------
+   CATALOG
+   ------------------------------------------------------------------ */
+S.push({id:'catalog',g:'Catalog',t:'Catalog',url:'aisle.app/catalog',
+lead:'Operate surface. A dense, filtered table of products with bulk actions across a selection. This is where an operator spends the day.',
+notes:[
+ '<b>Status filters mirror the pipeline exactly.</b> Draft, generating, needs review, validated, published, blocked. Every status a user can see maps to a real backend state, because an invented status is a bug report waiting to happen.',
+ '<b>One row per product, with a variant count.</b> A row per SKU is unusable: a hundred-SKU catalog becomes several hundred rows, and the detail that differs lives at the variant anyway.',
+ '<b>Both marketplaces stack into one cell, always.</b> The interesting case is accepted by Amazon and rejected by Flipkart on the same product. That has to be visible without opening the row, because it is the row you actually need to open.',
+ '<b>Bulk actions appear on selection and replace the filter help.</b> Generate, validate, review, publish, export: the same verbs as the pipeline, in the same order, so nobody learns a second vocabulary.',
+ '<b>The active filter view is signalled by a selected chip, not by a dropdown label.</b> Operators switch between "needs review" and "blocked" constantly, and one click beats three.',
+ '<b>Row actions are not hidden behind a hover.</b> Hover-only actions do not exist on touch devices, and reviewers are not always at a desk.'
+],
+callout:'The fifth row is the reason the marketplace column exists: one product, accepted by Amazon, rejected by Flipkart.',
+goes:['review','publish','import','map'],
+body:App('Catalog','<b>Catalog</b>',`
+  <div class="row wrap" style="margin-bottom:13px;gap:7px">
+    ${Chip('All 250')}${Chip('Draft 12')}${Chip('Generating 4')}${Chip('Needs review 18','acc')}${Chip('Validated 42')}${Chip('Published 190')}${Chip('Blocked 3','fail')}
+    <span class="sp"></span>
+    <span style="cursor:pointer">${Chip('Category: all','out')}</span>
+    <span style="cursor:pointer">${Chip('Marketplace: both','out')}</span>
+    <span class="inp" data-ph="Search SKU or product" style="width:190px;height:26px;font-size:11.5px">Search SKU or product</span>
+  </div>
+
+  <div class="banner" style="margin-bottom:13px">
+    ${Chip('3 selected','acc')}
+    ${Btn('Generate',{sm:1})}${Btn('Validate',{sm:1})}${Btn('Publish',{sm:1,k:'pri',go:'publish'})}${Btn('Export CSV',{sm:1})}
+    <span class="sp"></span>
+    <span class="hint">Publish is unavailable until every selected row has passed validation.</span>
+  </div>
+
+  <div style="border:1px solid var(--line);border-radius:var(--r3);overflow:hidden">
+    ${Tbl(['','SKU','Product','Category','Variants','Status','Amazon / Flipkart','Updated'],[
+      {sel:1,c:[Chip('✓','acc',1),'<span class="idn">EX-TS-NVY-L</span>','<span class="strong">Example cotton tee</span>','<span class="hint">Men &gt; T-Shirts</span>','6',Pill('Needs review','warn'),Mkt(['—',''],['—','']),'<span class="hint">2m</span>']},
+      {sel:1,c:[Chip('✓','acc',1),'<span class="idn">EX-KR-SET-02</span>','<span class="strong">Handloom kurta set</span>','<span class="hint">Women &gt; Kurta sets</span>','12',Pill('Blocked','fail'),Mkt(['—',''],['—','']),'<span class="hint">14m</span>']},
+      {sel:1,c:[Chip('✓','acc',1),'<span class="idn">EX-HD-GRY</span>','<span class="strong">Cotton hoodie</span>','<span class="hint">Unisex &gt; Hoodies</span>','4',Pill('Validated','ok'),Mkt(['ready','warn'],['ready','warn']),'<span class="hint">31m</span>']},
+      {c:['',`<span class="idn">EX-DR-BLK</span>`,'<span class="strong">Midi dress</span>','<span class="hint">Women &gt; Dresses</span>','3',Pill('Published','ok'),Mkt(['live','ok'],['live','ok']),'<span class="hint">1h</span>']},
+      {c:['',`<span class="idn">EX-SC-NVY</span>`,'<span class="strong">Scarf</span>','<span class="hint">Accessories &gt; Scarves</span>','2',Pill('Published','ok'),Mkt(['live','ok'],['rejected','fail']),'<span class="hint">3h</span>']},
+      {c:['',`<span class="idn">EX-BG-TAN</span>`,'<span class="strong">Tote bag</span>','<span class="hint">Accessories &gt; Bags</span>','1',Pill('Validating','live pend'),Mkt(['—',''],['—','']),'<span class="hint">now</span>']},
+      {c:['',`<span class="idn">EX-CS-OLV</span>`,'<span class="strong">Oversized shirt</span>','<span class="hint">Women &gt; Shirts</span>','8',Pill('Draft','pend'),Mkt(['—',''],['—','']),'<span class="hint">4h</span>']}
+    ])}
+  </div>
+
+  <div class="row" style="margin-top:12px;gap:15px">
+    <span class="hint">250 products · showing 7</span>
+    <span class="sp"></span>
+    <span class="hint">Rows are products. Variant-level failures surface inside the row.</span>
+  </div>
+`)});
+
+/* ------------------------------------------------------------------
+   REVIEW WORKSPACE
+   ------------------------------------------------------------------ */
+S.push({id:'review',g:'Catalog',t:'Review workspace',url:'aisle.app/review/EX-KR-SET-02',
+lead:'The screen the product lives or dies on. The generated draft on the left, the exact field-level findings on the right, marketplace scope made explicit. A reviewer fixes and verifies in one pass or the feature is worthless.',
+notes:[
+ '<b>Side by side is the entire design.</b> If the error lives on another page or inside a tooltip, the reviewer cannot fix and verify without leaving, and the round trip is the cost we claim to remove.',
+ '<b>Findings carry the same dotted field path the correction agent writes back to.</b> One addressing scheme across the UI and the graph, so bullets[2] means the same thing to the reviewer and to the agent.',
+ '<b>Marketplace tabs, never a merged rule set.</b> A banned term on Flipkart passes on Amazon. Merging them produces false failures, and two false failures destroy trust in the validator permanently.',
+ '<b>Variant is the unit of review, not the product.</b> The header names Medium / Indigo, because that is what fails and what gets published. A product-level screen would hide which size is broken.',
+ '<b>Approve is disabled while errors remain, and says why.</b> Warnings never block. The distinction is worth the extra line of copy, because a reviewer who cannot tell errors from warnings starts approving everything.',
+ '<b>Fix with AI is the primary action on a finding.</b> Hand-editing is present as a fallback. If the default were editing, the reviewer becomes the writer and the product reverts to what it replaced.',
+ '<b>Character counters are live and state-coloured.</b> 221 / 200 in red is the whole error in four characters, and it is visible before the reviewer reads any prose.',
+ '<b>The submitted value is always shown in the finding.</b> Without it, nobody can judge whether the suggested fix is right.'
+],
+callout:'Layout order reflects reading order: title, bullets, description, keywords on the left; findings, then images, on the right. Findings come before images because text errors are the common case.',
+goes:['reject','publish','catalog'],
+body:App('Review','Catalog <span class="sep">/</span> <span class="idn">EX-KR-SET-02</span> <span class="sep">/</span> <b>Medium · Indigo</b>',`
+  <div class="row wrap" style="margin-bottom:13px;gap:7px">
+    ${Chip('Variant: Medium · Indigo · EX-KR-SET-02','acc')}
+    <span style="cursor:pointer">${Chip('Small · Indigo')}</span>
+    <span style="cursor:pointer">${Chip('Large · Indigo')}</span>
+    <span style="cursor:pointer">${Chip('Medium · Rust')}</span>
+    <span class="sp"></span>
+    ${Chip('Amazon','acc')}
+    <span style="cursor:pointer">${Chip('Flipkart')}</span>
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    <div class="stack">
+      ${Panel('Title'+`<span class="sp"></span>${Chip('221 / 200 characters','fail',1)}`,`
+        <div style="font-size:15px;line-height:1.5;color:var(--ink);font-weight:500">Example Brand Women's Handloom Cotton Kurta Set with Straight Palazzo and Dupatta, Indigo, Medium, Regular Fit</div>
+        <div class="row" style="margin-top:11px;gap:8px">
+          ${Btn('Regenerate',{sm:1})}${Btn('Shorten automatically',{sm:1,k:'pri'})}
+          <span class="sp"></span><span class="hint">Amazon limit for this category: 200</span>
+        </div>
+      `)}
+      ${Panel('Bullets'+`<span class="sp"></span><span class="hint">4 of 5 used</span>`,`
+        <div class="stack sm">
+          ${[['Handloom cotton, woven in Bhagalpur','ok',''],
+             ['Kurta with straight-cut palazzo and a matching dupatta','ok',''],
+             ['Best quality fabric for daily wear','fail','bullets[2]'],
+             ['Machine washable, colour-fast on first wash','ok','']]
+            .map(([tx,st,path])=>`
+            <div class="row top" style="gap:9px;padding:7px 0;border-bottom:1px solid var(--line-2)">
+              <div class="sp">
+                <div style="font-size:12.5px;line-height:1.55;color:${st==='fail'?'var(--ink)':'var(--ink-2)'}">${tx}</div>
+                ${st==='fail'?`<div class="row" style="gap:7px;margin-top:5px">${Chip('bullets[2]','fail',1)}${Chip('BANNED_TERM','fail',1)}<span class="hint">restricted on Flipkart</span></div>`:''}
+              </div>
+              <div class="row" style="gap:5px">
+                ${st==='ok'?Chip('passed','ok',1):''}
+                ${Btn('Regenerate',{sm:1,k:'gh'})}
+              </div>
+            </div>`).join('')}
+        </div>
+      `)}
+      ${Panel('Description',`
+        <div style="font-size:12.5px;line-height:1.65;color:var(--ink-2)">
+          A handloom cotton kurta set that holds its shape through the wash. The kurta falls straight from the shoulder with a side slit for movement, and the palazzo is cut to match at the waist. Woven in Bhagalpur, the fabric softens with every wear without thinning at the seams. The dupatta is finished with a hand-rolled edge, so it drapes rather than flares.
+        </div>
+        <div class="row" style="margin-top:11px">${Btn('Regenerate',{sm:1})}</div>
+      `)}
+      ${Panel('Backend keywords'+`<span class="sp"></span>${Chip('3 required, 12 used','ok',1)}`,`
+        <div class="tags">
+          ${Chip('kurta set for women')}${Chip('handloom cotton kurta')}${Chip('indigo kurta palazzo')}${Chip('office wear kurta')}
+          ${Chip('daily wear ethnic set')}${Chip('+ 7 more')}${Chip('+ add','out')}
+        </div>
+        <div class="hint" style="margin-top:9px">Feeds the search score. Amazon requires three minimum for this category.</div>
+      `)}
+    </div>
+
+    <div class="stack">
+      ${Panel(`${Chip('2 errors','fail')}${Chip('1 warning','warn')}<span class="sp"></span>${Chip('scope: Amazon + Flipkart','out',1)}`,`
+        <div class="stack">
+          ${Finding({path:'title',code:'TITLE_TOO_LONG',src:'rules_engine',mkt:'amazon',
+            msg:'Title is 221 characters. The Amazon limit for this category is 200.',
+            fix:'Shorten to 200 characters or fewer. Move the fit and the dupatta detail into bullets.',
+            acts:Btn('Fix with AI',{sm:1,k:'pri'})+Btn('Edit manually',{sm:1})})}
+          ${Finding({path:'bullets[2]',code:'BANNED_TERM',src:'rules_engine',mkt:'flipkart',
+            msg:'Contains "best", which is restricted on Flipkart.',
+            fix:'Replace with a factual claim, for example "Premium quality fabric".',
+            acts:Btn('Fix with AI',{sm:1,k:'pri'})+Btn('Edit manually',{sm:1})})}
+          ${Finding({path:'main_image',code:'BACKGROUND_OFF',src:'vision_model',mkt:'amazon',
+            msg:'Background is RGB 248 250 249, not pure white.',
+            fix:'Replace with pure white, or run background removal.',
+            acts:Btn('Reprocess image',{sm:1})},1)}
+        </div>
+      `)}
+      ${Panel('Image compliance'+`<span class="sp"></span><span class="hint">6 of 7 slots</span>`,`
+        <div class="grid3">
+          ${ImgTile('Main','fail','800px, below the 1000px zoom floor')}
+          ${ImgTile('Alt 1','warn','text detected in corner')}
+          ${ImgTile('Alt 2','pass','pass')}
+          ${ImgTile('Alt 3','pass','pass')}
+          ${ImgTile('Alt 4','pass','pass')}
+          ${ImgTile('Alt 5','pass','pass')}
+        </div>
+        <div class="hint" style="margin-top:11px">Resolution, format and aspect ratio are checked as code. Background, product fill and text detection go to the vision model, because running a model on something PIL can answer wastes a call.</div>
+      `,{})}
+      ${Panel('Approval',`
+        <div class="row" style="gap:8px;margin-bottom:11px">
+          ${Chip('Reviewer: priya@example-brand.com','out',1)}
+          ${Chip('Generator: operator','out',1)}
+        </div>
+        <div class="hint" style="margin-bottom:12px">The reviewer and the generator must be different people. Maker-checker is enforced, not conventional.</div>
+        <div class="row wrap" style="gap:8px">
+          <span style="cursor:pointer">${Btn('Approve',{dis:1})}</span>
+          <span style="cursor:pointer">${Btn('Reject with reason',{go:'reject'})}</span>
+        </div>
+        <div class="hint" style="margin-top:9px">Approve unlocks when both errors clear. The warning does not block it.</div>
+      `)}
+    </div>
+  </div>
+`)});
+
+/* ------------------------------------------------------------------
+   REJECT MODAL
+   ------------------------------------------------------------------ */
+S.push({id:'reject',g:'Catalog',t:'Reject with reason',url:'aisle.app/review/EX-KR-SET-02 → modal',
+lead:'The feedback path into the graph. A rejection is not a dead end, it is a targeted regeneration instruction.',
+notes:[
+ '<b>Quick-reason chips exist because typing a reason every time kills throughput.</b> At review scale, the reason is usually one of five things, and the textarea covers the rest.',
+ '<b>Send back to the agent is the default action, not a checkbox.</b> Rejecting without routing to the agent means the reviewer fixes it by hand, which is exactly the workflow the product replaces.',
+ '<b>Chips are worded to be actionable prompt context.</b> "Tone is off" tells the agent something. "Wrong" does not, and an unusable reason produces a regeneration that fails the same way.',
+ '<b>The scope line names what will regenerate.</b> "bullet 3 only" is the promise that makes bounded retries cheap, and it is visible before the button is pressed.',
+ '<b>The rejection writes an audit row.</b> Maker-checker separation means the reviewer and the generator are different actors, and that has to be recorded for the trail to mean anything.',
+ '<b>Cancel is present but quiet.</b> A modal that only offers the destructive-looking path produces hesitation on every rejection.'
+],
+callout:'The reason text lands in the prompt for the failing field only. That is why the chips read as instructions rather than as categories.',
+goes:['review','catalog'],
+body:`
+<div class="scrim">
+  <div class="scrim-bg">
+    ${App('Review','Catalog <span class="sep">/</span> <span class="idn">EX-KR-SET-02</span>',`
+      <div class="row wrap" style="margin-bottom:13px;gap:7px">${Chip('Variant: Medium · Indigo','acc')}${Chip('Amazon','acc')}</div>
+      <div class="grid2" style="align-items:start">
+        <div class="stack">
+          ${Panel('Title',`<div style="font-size:15px;line-height:1.5;font-weight:500">Example Brand Women's Handloom Cotton Kurta Set with Straight Palazzo and Dupatta, Indigo, Medium</div>`)}
+          ${Panel('Bullets',`<div class="hint">4 bullets, one flagged</div>`)}
+        </div>
+        <div class="stack">${Panel('Validation findings',`<div class="hint">2 errors, 1 warning</div>`)}</div>
+      </div>
+    `)}
+  </div>
+  <div class="scrim-modal">
+    <div class="modal">
+      <div class="modal-h">
+        <h4 style="font-size:13.5px">Reject this draft</h4>
+        <span class="sp"></span>${Chip('EX-KR-SET-02 · Medium · Indigo','out',1)}
+      </div>
+      <div class="modal-b">
+        <div class="fld">
+          <label class="lbl">Reason <span class="faint">pick one, or write your own</span></label>
+          <div class="tags">
+            ${Chip('Tone is off','acc')}${Chip('Factually wrong')}${Chip('Too generic')}${Chip('Brand term violated')}${Chip('Missing attribute')}
+          </div>
+        </div>
+        <div class="fld">
+          <label class="lbl">Anything else the agent should know</label>
+          <div class="inp ta" data-ph="">The kurta is a co-ord, not a layered set. Lead with the weave, not the fit.</div>
+          <div class="hint" style="margin-top:5px">This becomes prompt context for the failing field only.</div>
+        </div>
+        <div class="banner" style="padding:9px 11px">
+          ${Chip('Sends back to the content agent','ok',1)}
+          <span class="hint">Regenerates <span class="mono">title</span> and <span class="mono">bullets[2]</span>. Description, keywords and attributes are untouched.</span>
+        </div>
+      </div>
+      <div class="modal-f">
+        <span style="cursor:pointer">${Btn('Reject and regenerate',{k:'pri',go:'review'})}</span>
+        <span style="cursor:pointer">${Btn('Cancel',{k:'gh',go:'review'})}</span>
+        <span class="sp"></span>
+        <span class="hint">Logged with your name against the variant.</span>
+      </div>
+    </div>
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   MAP COLUMNS
+   ------------------------------------------------------------------ */
+S.push({id:'map',g:'Import',t:'Column mapping',url:'aisle.app/import/4821/map',
+lead:'Bridges a messy spreadsheet to the canonical product model. This is the step that decides whether the two real agency files parse without hand-holding.',
+notes:[
+ '<b>Auto-mapped first, ask second.</b> Most columns resolve by header similarity and arrive already green. The manual mapping surface is the exception path, not the default experience.',
+ '<b>Confidence is shown as a percentage, not a colour alone.</b> Amber with "71%" tells the operator it is probably right. Amber alone tells them nothing and they re-check everything.',
+ '<b>Confidence chips are the triage interface.</b> Green is accepted, amber deserves a glance, red blocks the row. Three states, one glance.',
+ '<b>Required canonical fields are marked, and the failure names the row and the field.</b> Both are in the acceptance criteria, because a row-level failure without a row number is unactionable.',
+ '<b>Trailing whitespace is surfaced as its own note.</b> Real spreadsheets have it, it silently breaks mapping, and naming it saves a debugging session.',
+ '<b>Save the mapping for this file shape.</b> The same agency uploads the same workbook every month, and re-mapping it monthly is pure waste.'
+],
+callout:'Validate and import is the only primary action. Everything else on the screen supports the decision to press it.',
+goes:['job','import'],
+body:App('Import','Import <span class="sep">/</span> Job 4821 <span class="sep">/</span> <b>Map columns</b>',`
+  <div class="row wrap" style="margin-bottom:15px;gap:7px">
+    ${Chip('Upload','ok',1)}<span class="arrow">→</span>
+    ${Chip('Map','acc',1)}<span class="arrow">→</span>
+    ${Chip('Validate','pend',1)}<span class="arrow">→</span>
+    ${Chip('Import','pend',1)}
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    ${Panel('Your file'+`<span class="sp"></span><span class="hint mono">example_catalog_aug.xlsx · sheet "Master"</span>`,`
+      <div class="stack sm">
+        ${[['SKU Code','ok','~98%','→ seller_sku_id'],
+           ['Product Name','ok','~98%','→ product_title'],
+           ['Colour','ok','~96%','→ variants.color'],
+           ['Size','ok','~96%','→ variants.size'],
+           ['MRP','ok','~94%','→ variants.mrp'],
+           ['Sale Price','warn','~71%','maps to selling_price, confirm'],
+           ['Fabric ','warn','~68%','trailing space in the header'],
+           ['Unnamed: 12','fail','—','no match, and no canonical target']]
+          .map(([a,c,p,d])=>`
+            <div class="row" style="padding:5px 0;border-bottom:1px solid var(--line-2)">
+              <span style="width:104px;font-size:12.3px;color:var(--ink)">${a}</span>
+              ${Chip(p,c==='ok'?'ok':c==='warn'?'warn':'fail',1)}
+              <span class="hint">${d}</span>
+            </div>`).join('')}
+      </div>
+    `)}
+
+    ${Panel('Canonical model'+`<span class="sp"></span>${Chip('2 need attention','warn',1)}`,`
+      <div class="stack sm">
+        ${[['seller_sku_id','required','ok'],['product_title','required','ok'],['variants.color','','ok'],
+           ['variants.size','','ok'],['variants.mrp','','ok'],['variants.selling_price','','warn'],
+           ['variants.fabric','','warn'],['variants.weight_kg','','']]
+          .map(([a,r,s])=>`
+            <div class="row" style="padding:5px 0;border-bottom:1px solid var(--line-2)">
+              <span class="mono" style="font-size:11.3px;width:174px;color:${s==='ok'?'var(--ink)':'var(--ink-3)'}">${a}</span>
+              ${r?Chip(r,'fail',1):''}
+              <span class="sp"></span>
+              ${s==='ok'?Chip('mapped','ok',1):s==='warn'?Chip('confirm','warn',1):Chip('unmapped','out',1)}
+            </div>`).join('')}
+      </div>
+      <div class="rule"></div>
+      ${Banner(`${Chip('2 columns unresolved','warn',1)}<span class="hint">Rows missing a required field fail individually with the row number. The batch continues.</span>`,'warn')}
+    `)}
+  </div>
+
+  <div class="row wrap" style="margin-top:15px;gap:9px">
+    ${Btn('Validate and import',{k:'pri',go:'job'})}
+    ${Btn('Save mapping for this file shape')}
+    <span class="sp"></span>
+    <span style="cursor:pointer">${Btn('Cancel',{k:'gh',go:'import'})}</span>
+  </div>
+  <div class="hint" style="margin-top:11px">Saving the mapping means the next upload of this workbook shape skips this screen entirely.</div>
+`)});
+
+/* ------------------------------------------------------------------
+   IMPORT HUB
+   ------------------------------------------------------------------ */
+S.push({id:'import',g:'Import',t:'Import hub',url:'aisle.app/import',
+lead:'Three ways in. Upload and manual entry both work with zero marketplace connections. Sync is the only path that needs one.',
+notes:[
+ '<b>Sync is disabled with a reason, not hidden.</b> A missing option reads as a feature that does not exist. A disabled one that says why sends the user to connect an account, which is the outcome we want.',
+ '<b>Upload is the emphasised path.</b> It is the recommended route and it is the only one that needs no setup, no approval, and no marketplace account.',
+ '<b>CSV and Excel both accepted.</b> Both real agency files are Excel workbooks. A CSV-only uploader fails on day one with the actual customers.',
+ '<b>Manual entry is a real option, not an afterthought.</b> Its job is the first five minutes and the awkward one-off SKU that does not deserve a spreadsheet.',
+ '<b>Recent imports live here, not only on the dashboard.</b> A bulk operator lives on this page and should not have to navigate away to check whether a job finished.',
+ '<b>The file shape is remembered.</b> The same workbook arrives every month. Re-mapping fourteen columns monthly is the kind of waste that makes people stop using a tool.'
+],
+callout:'Three cards, one primary. The hierarchy answers "which do I pick" before the user reads anything.',
+goes:['map','job','catalog'],
+body:App('Import','<b>Import</b>',`
+  <div class="grid3" style="margin-bottom:15px">
+    ${Panel(Chip('Recommended','acc',1)+'<h4 style="margin-top:8px">Upload a spreadsheet</h4>',`
+      <p class="hint" style="margin-bottom:13px">CSV or Excel. Columns are auto-mapped to the product model and flagged where confidence is low.</p>
+      ${Btn('Upload CSV or Excel',{k:'pri',go:'map'})}
+      <div class="hint" style="margin-top:9px">1,240 rows took about four minutes last time.</div>
+    `,{})}
+    ${Panel(Chip('Single product','out',1)+'<h4 style="margin-top:8px">Add one product</h4>',`
+      <p class="hint" style="margin-bottom:13px">Type or paste the basics. Best for the first listing, or a one-off SKU that does not deserve a sheet.</p>
+      ${Btn('Add a product',{go:'catalog'})}
+      <div class="hint" style="margin-top:9px">Runs the identical pipeline.</div>
+    `,{})}
+    ${Panel(Chip('Needs a connection','warn',1)+'<h4 style="margin-top:8px">Sync from a marketplace</h4>',`
+      <p class="hint" style="margin-bottom:13px">Pull an existing catalog from Amazon or Flipkart and re-work the listings that need it.</p>
+      <span style="cursor:pointer">${Btn('Sync from marketplace',{dis:1})}</span>
+      <div class="hint" style="margin-top:9px">Both marketplaces need an authorised connection first.</div>
+    `,{})}
+  </div>
+
+  ${Banner(`${Chip('No marketplace connected?','out')}<span class="hint">Upload and manual entry both complete end to end, and produce a validated listing file you can download and push yourself. Only the direct publish step needs an account.</span>`)}
+
+  <div class="rule"></div>
+  ${Panel('Recent imports','',{flush:1})}
+  <div style="margin:-13px">
+    ${Tbl(['File','Rows','Passed','Failed','Started','Status'],[
+      ['<span class="strong">example_catalog_aug.xlsx</span>','1,240','1,198','12','<span class="hint">today 14:02</span>',Pill('Running','live pend')],
+      ['<span class="strong">flipkart_export.csv</span>','388','388','0','<span class="hint">yesterday</span>',Pill('Complete','ok')],
+      ['<span class="strong">amazon_macro.xlsm</span>','96','84','12','<span class="hint">yesterday</span>',Pill('Failed rows','fail')],
+      ['<span class="strong">new_arrivals_oct.xlsx</span>','204','204','0','<span class="hint">Monday</span>',Pill('Complete','ok')]
+    ])}
+  </div>
+`)});
+
+/* ------------------------------------------------------------------
+   JOB
+   ------------------------------------------------------------------ */
+S.push({id:'job',g:'Import',t:'Import job — running and finished',url:'aisle.app/import/4821',
+lead:'One screen for the batch while it runs and after it ends. Per-row outcome is the entire product for a bulk user.',
+notes:[
+ '<b>Stage counters, not a single spinner.</b> Parsed, mapped, generated, validated, failed. A spinner hides which stage is slow, and the slow stage is usually the one that needs attention.',
+ '<b>The screen states that a failing row never stops the batch.</b> The opposite is the assumption most users arrive with, and it is the reason people re-upload an entire catalog over twelve bad rows.',
+ '<b>Every row keeps its own error report, so retry needs nothing reconstructed.</b> Retry failed rows re-runs exactly those rows with identical input.',
+ '<b>Row-level reasons are specific and actionable.</b> "Missing required field: seller_sku_id" and "unparseable mrp ₹1,299" name the row, the field, and the value. A generic "12 rows failed" is not a report.',
+ '<b>Export the error report as CSV.</b> Bulk operators fix things in spreadsheets. Forcing them to read errors one row at a time in a UI is a workflow regression.',
+ '<b>The finished summary sits in the same place as the running one.</b> Same screen, no navigation, so the transition is not a context switch.'
+],
+callout:'Twelve failures out of 1,240 is a good batch. The screen should read that way, not as a partial failure.',
+goes:['catalog','review','import'],
+body:App('Import','Import <span class="sep">/</span> <b>Job 4821</b>',`
+  <div class="row wrap" style="margin-bottom:14px;gap:8px">
+    ${Chip('example_catalog_aug.xlsx','out',1)}
+    <span class="hint">started 14:02 · 1,240 rows · sheet "Master"</span>
+    <span class="sp"></span>
+    ${Pill('Running','live pend')}
+  </div>
+
+  ${Panel('',`
+    <div style="margin-bottom:14px">
+      <div style="height:5px;border-radius:3px;background:var(--surface-3);overflow:hidden">
+        <div style="width:72%;height:100%;background:var(--accent)"></div>
+      </div>
+      <div class="row" style="margin-top:7px"><span class="hint">Validating row 902 of 1,240</span><span class="sp"></span><span class="hint mono">72% · about 2 min left</span></div>
+    </div>
+    ${Counter([['parsed','1,240'],['mapped','1,198'],['generated','902'],['validated','861','ok'],['failed','12','fail']])}
+    <div class="rule"></div>
+    <div class="row wrap" style="gap:8px">
+      ${Btn('View imported products',{sm:1,go:'catalog'})}
+      ${Btn('Retry 12 failed rows',{sm:1})}
+      ${Btn('Download error report (CSV)',{sm:1})}
+      <span class="sp"></span>
+      <span class="hint">A failing row never stops the batch.</span>
+    </div>
+  `)}
+
+  <div class="rule"></div>
+  ${Panel('Per-row results','',{flush:1})}
+  <div style="margin:-13px">
+    ${Tbl(['Row','SKU','Stage','Status','Reason','Action'],[
+      ['3','<span class="idn">EX-TS-NVY-L</span>','Validated',Pill('Ready','ok'),'<span class="hint">passed with one warning</span>',`<span style="cursor:pointer">${Btn('Review',{sm:1,k:'gh',go:'review'})}</span>`],
+      ['4','<span class="idn">EX-TS-BLK-M</span>','Validated',Pill('Needs review','warn'),'<span class="hint">bullet 2 contains a restricted term on Flipkart</span>',`<span style="cursor:pointer">${Btn('Open',{sm:1,go:'review'})}</span>`],
+      ['7','<span class="idn">EX-KR-SET-02</span>','Generation',Pill('Blocked','fail'),'<span class="hint">title still over 200 characters after 3 attempts</span>',`<span style="cursor:pointer">${Btn('Open',{sm:1,go:'review'})}</span>`],
+      ['8','<span class="hint">—</span>','Map',Pill('Failed','fail'),'<span class="hint">missing required field: seller_sku_id</span>','<span class="hint">—</span>'],
+      ['12','<span class="hint">—</span>','Map',Pill('Failed','fail'),'<span class="hint">unparseable mrp "₹1,299"</span>','<span class="hint">—</span>'],
+      ['19','<span class="idn">EX-BG-TAN</span>','Validate',Pill('Failed','fail'),'<span class="hint">missing mandatory attribute: country_of_origin</span>',`<span style="cursor:pointer">${Btn('Open',{sm:1,go:'review'})}</span>`]
+    ])}
+  </div>
+
+  <div class="rule"></div>
+  ${Panel(`${Chip('Finished state','ok',1)}<h4>Batch summary</h4>`,`
+    ${Counter([['published','1,228','ok'],['failed','12','fail'],['blocked the batch','0']])}
+    <div class="hint" style="margin-top:12px">The trouble rows are isolated and re-runnable exactly as they were. Nothing needs to be re-uploaded.</div>
+    <div class="row" style="margin-top:12px;gap:8px">${Btn('Retry failed rows',{sm:1,k:'pri'})}${Btn('Review 18 pending',{sm:1,go:'review'})}</div>
+  `)}
+`)});
+
+/* ------------------------------------------------------------------
+   PUBLISH
+   ------------------------------------------------------------------ */
+S.push({id:'publish',g:'Publish',t:'Publish queue',url:'aisle.app/publish',
+lead:'Operate surface for selection and routing. Only validated items are selectable, and that is structural rather than a warning.',
+notes:[
+ '<b>Marketplace choice is per row, not global.</b> Publishing the same catalog to both is the common case, and the value is in the exceptions: one product only on Amazon because Flipkart requires a brand approval it does not have yet.',
+ '<b>Unvalidated rows are not selectable at all.</b> Nothing reaches an adapter without passing validation. The UI makes that structurally true instead of relying on a warning nobody reads.',
+ '<b>The primary action carries an exact count.</b> "Publish 3 listings" removes the ambiguity of "Publish selected", which is the sentence that makes people re-check their selection twice.',
+ '<b>Variant counts sit on the row.</b> Three products is not three listings. Nine variants means nine pushes per marketplace, and hiding that makes the rate-limit conversation impossible.',
+ '<b>Partial-success vocabulary belongs on the results screen.</b> This screen is selection only. Promising outcomes here that the marketplace has not agreed to is a small lie that costs trust later.'
+],
+callout:'The fourth row is present to show the disabled state: failed validation, no marketplace checkboxes, not selectable.',
+goes:['results','catalog','review'],
+body:App('Publishing','<b>Publish</b>',`
+  <div class="row wrap" style="margin-bottom:13px;gap:7px">
+    ${Chip('All ready 42','acc')}${Chip('Amazon only 9')}${Chip('Flipkart only 4')}${Chip('Updated since publish 6')}
+    <span class="sp"></span>
+    <span class="hint">Showing items that passed validation</span>
+  </div>
+
+  <div style="border:1px solid var(--line);border-radius:var(--r3);overflow:hidden">
+    ${Tbl(['','SKU','Product','Variants','Validation','Amazon','Flipkart'],[
+      {sel:1,c:[Chip('✓','acc',1),'<span class="idn">EX-HD-GRY</span>','<span class="strong">Cotton hoodie</span>','4',Chip('passed','ok',1),Chip('✓','acc',1),Chip('✓','acc',1)]},
+      {sel:1,c:[Chip('✓','acc',1),'<span class="idn">EX-TS-NVY-L</span>','<span class="strong">Example cotton tee</span>','6',Chip('passed, 1 warning','warn',1),Chip('✓','acc',1),'<span class="hint">—</span>']},
+      {sel:1,c:[Chip('✓','acc',1),'<span class="idn">EX-DR-BLK</span>','<span class="strong">Midi dress</span>','3',Chip('passed','ok',1),'<span class="hint">—</span>',Chip('✓','acc',1)]},
+      {c:['<span class="faint">—</span>','<span class="idn">EX-KR-SET-02</span>','<span class="strong">Handloom kurta set</span>','12',Chip('failed','fail',1),Chip('locked','pend',1),Chip('locked','pend',1)]}
+    ])}
+  </div>
+
+  <div class="row wrap" style="margin-top:14px;gap:10px">
+    ${Btn('Publish 3 listings',{k:'pri',go:'results'})}
+    <span class="hint">13 variant pushes across both marketplaces, throttled per endpoint by the adapters. Rows that failed validation cannot be selected, and there is no override in v1.</span>
+  </div>
+
+  <div class="rule"></div>
+  <div class="grid2">
+    ${Panel('Per-endpoint throttling',`
+      <div class="stack sm">
+        <div class="row">${Chip('Amazon','acc',1)}<span class="hint">listings_items · batching with per-second limits inside the adapter</span></div>
+        <div class="row">${Chip('Flipkart',1)}<span class="hint">brand and category mapping resolved before the push, not during it</span></div>
+      </div>
+      <div class="hint" style="margin-top:10px">Rate limits are per endpoint, not per account. A global throttle is either too slow to be useful or still trips.</div>
+    `)}
+    ${Panel('What publishing does not do',`
+      <ul style="margin:0;padding-left:16px;font-size:12.3px;color:var(--ink-2);line-height:1.6">
+        <li>It does not touch inventory or orders.</li>
+        <li>It does not edit images. It reports problems and suggests fixes.</li>
+        <li>It does not retry a listing that partially succeeded without being asked.</li>
+        <li>It does not run without an approval record against every item.</li>
+      </ul>
+    `)}
+  </div>
+`)});
+
+/* ------------------------------------------------------------------
+   RESULTS
+   ------------------------------------------------------------------ */
+S.push({id:'results',g:'Publish',t:'Publish results — per field',url:'aisle.app/publish/4822/results',
+lead:'Reports exactly what each marketplace accepted and rejected, at field level, with the raw error string preserved.',
+notes:[
+ '<b>Per field, never a boolean.</b> "Half published" is the normal outcome, and the only useful thing to report is which half. A success or failure flag would hide the exact case this screen exists for.',
+ '<b>The marketplace raw error string is shown beside the mapped code.</b> When our taxonomy is wrong, the raw string is the only evidence. Hiding it makes bugs undebuggable from the customer side.',
+ '<b>Retry is scoped to the failed fields only.</b> Re-pushing a listing that partially succeeded creates duplicates on the marketplace, so the button deliberately cannot do the wrong thing.',
+ '<b>SKU conflict is marked not retryable and offers a real decision.</b> An existing listing owns that SKU. Retrying forever is the failure mode, and the fix is a choice the user has to make.',
+ '<b>The screen states that retrying is idempotent.</b> Idempotency keys make a second press safe, and a user who does not know that will avoid pressing it.',
+ '<b>Counts lead the page.</b> Three listings, two clean, one partial, zero outright failures. Reading the summary before the detail is how anyone triages.'
+],
+callout:'Partial success is the designed-for case here, not an edge case. The layout gives it the same weight as a clean publish.',
+goes:['catalog','analytics','review'],
+body:App('Publishing','Publish <span class="sep">/</span> Job 4822 <span class="sep">/</span> <b>Results</b>',`
+  <div class="row wrap" style="margin-bottom:14px;gap:7px">
+    ${Chip('3 listings','acc',1)}${Chip('2 published clean','ok',1)}${Chip('1 partial','warn',1)}${Chip('0 outright failures','out',1)}
+    <span class="sp"></span>
+    <span class="hint">13 variant pushes · 12 accepted · 1 field rejected</span>
+  </div>
+
+  <div style="border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;margin-bottom:14px">
+    ${Tbl(['SKU','Marketplace','Status','Failed field','Marketplace error','Action'],[
+      ['<span class="idn">EX-HD-GRY</span>',Chip('Amazon','acc',1),Pill('Published','ok'),'<span class="hint">—</span>','<span class="hint">—</span>','<span class="hint">—</span>'],
+      ['<span class="idn">EX-HD-GRY</span>',Chip('Flipkart',1),Pill('Published','ok'),'<span class="hint">—</span>','<span class="hint">—</span>','<span class="hint">—</span>'],
+      ['<span class="idn">EX-TS-NVY-L</span>',Chip('Amazon','acc',1),Pill('Partial','warn'),'<span class="mono" style="font-size:11.3px">main_image</span>','<span class="mono" style="font-size:11px;color:var(--ink-3)">SP-API: IMAGE_NOT_COMPLIANT</span>',`<span style="cursor:pointer">${Btn('Retry failed fields',{sm:1,go:'review'})}</span>`],
+      ['<span class="idn">EX-DR-BLK</span>',Chip('Flipkart',1),Pill('Blocked','fail'),'<span class="mono" style="font-size:11.3px">seller_sku_id</span>','<span class="mono" style="font-size:11px;color:var(--ink-3)">Seller API: SKU already exists</span>',Chip('needs you','fail',1)]
+    ])}
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    ${Panel(`${Chip('Partial success','warn',1)}<h4>Amazon accepted the listing, rejected the main image</h4>`,`
+      <div class="stack sm">
+        <div class="row" style="gap:8px">${Chip('accepted','ok',1)}<span class="hint">title, bullets, description, keywords, all attributes</span></div>
+        <div class="row" style="gap:8px">${Chip('rejected','fail',1)}<span class="hint">main image, background not pure white</span></div>
+      </div>
+      <div class="rule"></div>
+      <p class="hint" style="line-height:1.6">Retrying re-pushes the image only. The fields that already succeeded are never sent again, because a second create on a listing that partly exists produces a duplicate on the marketplace side.</p>
+      <div class="row" style="margin-top:12px;gap:8px">${Btn('Retry the image',{sm:1,k:'pri'})}${Btn('Open in review',{sm:1,go:'review'})}</div>
+    `)}
+    ${Panel(`${Chip('Not retryable','fail',1)}<h4>SKU conflict on Flipkart</h4>`,`
+      <p class="hint" style="line-height:1.6">An existing Flipkart listing owns <span class="mono">EX-DR-BLK</span>. This is not a transient failure, so it is never retried automatically. Pick one of two paths:</p>
+      <div class="stack sm" style="margin-top:12px">
+        <div class="row" style="gap:8px">${Chip('1','acc',1)}<span class="hint">Change the SKU and publish as a new listing</span></div>
+        <div class="row" style="gap:8px">${Chip('2','acc',1)}<span class="hint">Update the existing listing instead of creating one</span></div>
+      </div>
+      <div class="row" style="margin-top:12px">${Btn('Resolve SKU',{sm:1})}</div>
+    `)}
+  </div>
+
+  <div class="rule"></div>
+  ${Banner(`${Chip('Safe to retry','ok',1)}<span class="hint">Every marketplace mutation carries an idempotency key, so pressing retry twice does the same thing as pressing it once.</span>`)}
+`)});
+
+/* ------------------------------------------------------------------
+   ANALYTICS
+   ------------------------------------------------------------------ */
+S.push({id:'analytics',g:'Admin',t:'Analytics',url:'aisle.app/analytics',
+lead:'Monitor surface for the two numbers that justify the product: first-pass acceptance and cost per listing. Deliberately not a sales dashboard.',
+notes:[
+ '<b>Rejections grouped by error code is the most valuable table in the product.</b> It tells us which rules are missing and which agent keeps failing. It is the roadmap, written by real data instead of by opinion.',
+ '<b>First-pass acceptance rate is the trust number.</b> If it is not climbing, the rules engine is not covering what marketplaces actually reject, and the human approval gate stops being optional for good.',
+ '<b>Cost per listing sits here, not in a billing page.</b> It is the honest relationship between the price and the inference spend. Hiding it is how model routing quietly degrades until margin is gone.',
+ '<b>Two controls only, a date range and a marketplace split.</b> Anything more turns this into a report builder, and nobody asked for one.',
+ '<b>Sales attribution, revenue, ranking and competitor signals are Phase 2 and are absent.</b> No empty chart frames, no greyed-out tabs. A placeholder for an unbuilt feature is dead UI, and it makes the shipped parts look unfinished too.',
+ '<b>The fixable column is the operational one.</b> A rejection the agent can correct is a tuning problem. One it cannot, like a SKU conflict, is a user-education problem. Separating them changes what you do next.'
+],
+callout:'Four KPI tiles, two panels, no charts. The table answers more than a time series would.',
+goes:['review','results','catalog'],
+body:App('Analytics','<b>Analytics</b>',`
+  <div class="row wrap" style="margin-bottom:14px;gap:7px">
+    ${Chip('Last 30 days','acc')}${Chip('Last 7 days')}${Chip('Last 90 days')}
+    <span class="sp"></span>
+    ${Chip('Amazon + Flipkart','out')}
+  </div>
+
+  <div class="grid4" style="margin-bottom:15px">
+    ${Kpi('190','Listings published',['+34 this month','up'])}
+    ${Kpi('87%','First-pass accepted',['+4 pts vs last month','up'])}
+    ${Kpi('1.4 min','Per listing',['was 22 min manually','up'])}
+    ${Kpi('₹2.40','Cost per listing',['₹1.70 generation, ₹0.70 images',''])}
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    ${Panel('Rejections by error code'+`<span class="sp"></span>${Chip('118 total','fail',1)}`,'',{flush:1})}
+    <div style="margin:-13px 0 0">
+      ${Tbl(['Code','Marketplace','Count','Fixable by the agent?'],[
+        ['<span class="mono" style="font-size:11.3px;color:var(--fail)">TITLE_TOO_LONG</span>','Amazon','41',Chip('yes, rule exists','ok',1)],
+        ['<span class="mono" style="font-size:11.3px;color:var(--fail)">BACKGROUND_OFF</span>','Both','28',Chip('yes, image pipeline','ok',1)],
+        ['<span class="mono" style="font-size:11.3px;color:var(--fail)">MISSING_ATTRIBUTE</span>','Flipkart','19',Chip('yes, attribute agent','ok',1)],
+        ['<span class="mono" style="font-size:11.3px;color:var(--fail)">CATEGORY_MISMATCH</span>','Flipkart','12',Chip('partly, needs taxonomy work','warn',1)],
+        ['<span class="mono" style="font-size:11.3px;color:var(--fail)">SKU_CONFLICT</span>','Both','7',Chip('no, needs the user','fail',1)],
+        ['<span class="mono" style="font-size:11.3px;color:var(--fail)">AUTH_EXPIRED</span>','Amazon','4',Chip('no, reconnect the account','fail',1)]
+      ])}
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:15px;align-items:start">
+    ${Panel('Throughput',`
+      <div class="stack sm">
+        ${[['SKUs processed per operator per day','128'],['Listings per operator per week','612'],['Median time in review per listing','38 seconds'],['Rows blocked after 3 attempts','3 of 1,240 (0.2%)']]
+          .map(([k,v])=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line-2)">
+            <span class="hint">${k}</span><span class="sp"></span><span class="mono" style="font-size:12px;color:var(--ink)">${v}</span></div>`).join('')}
+      </div>
+      <div class="hint" style="margin-top:11px">Measure the baseline before launch or these numbers mean nothing.</div>
+    `)}
+    ${Panel('Cost breakdown',`
+      <div class="stack sm">
+        ${[['Text generation','₹1.70'],['Image compliance checks','₹0.70'],['Embeddings and retrieval','₹0.04'],['Infrastructure, allocated per listing','₹1.10']]
+          .map(([k,v])=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line-2)">
+            <span class="hint">${k}</span><span class="sp"></span><span class="mono" style="font-size:12px;color:var(--ink)">${v}</span></div>`).join('')}
+      </div>
+      <div class="rule"></div>
+      <p class="hint" style="line-height:1.6">Logged per agent run: model, input tokens, output tokens, cost. That log is the cost observability, and it is also how we learn which prompts are worth their tokens.</p>
+    `)}
+  </div>
+
+  <div class="rule"></div>
+  ${Banner(`${Chip('Out of scope in v1','warn',1)}<span class="hint">Sales attribution, revenue, ranking position and competitor price signals are Phase 2 and later. Nothing here is a placeholder for them.</span>`,'warn')}
+`)});
+
+/* ------------------------------------------------------------------
+   ONBOARDING 1 — PROFILE TYPE
+   ------------------------------------------------------------------ */
+S.push({id:'ob-1',g:'Onboarding',t:'Onboarding 1 / 4 — Profile type',url:'aisle.app/onboarding/profile-type',
+lead:'One question decides the shape of everything after it: which detail fields appear, and what kind of workspace gets created.',
+notes:[
+ '<b>Two options, both given real weight.</b> A three-option list with a catch-all produces bad data, and this field branches the rest of onboarding and the workspace shape.',
+ '<b>Each option states what it means, not just who it is for.</b> "Managing one brand" versus "managing brands for clients" is the actual distinction, and it is the thing the user is unsure about.',
+ '<b>No skip on this step.</b> Everything downstream depends on it, so an escape hatch here just defers the decision to a worse moment.',
+ '<b>Selections are chips and cards, not radios.</b> The target is a 44px hit target on a laptop trackpad and a phone thumb, and a 14px radio does not clear that.',
+ '<b>Four steps in the progress bar, not five.</b> Counting account creation as a step makes onboarding feel longer without telling the user anything.'
+],
+callout:'Continue is disabled until a choice is made. It states why in adjacent text rather than by being merely grey.',
+goes:['ob-2'],
+body:`
+<div style="display:grid;place-items:center;padding:34px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:600px">
+    ${Steps(['Profile type','Details','Brand context','Connection'],0)}
+    ${Panel('',`
+      <div style="margin-bottom:20px">
+        <h3 style="font-family:var(--font-disp);font-size:19px;margin-bottom:5px">Who is this workspace for?</h3>
+        <p class="hint">It sets the questions we ask next, and how the workspace is organised.</p>
+      </div>
+      <div class="grid2" style="gap:12px">
+        <div class="panel" style="border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);cursor:pointer">
+          <div class="panel-b">
+            <div class="row" style="margin-bottom:9px">${Chip('A brand or individual','acc',1)}</div>
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:5px">I manage one brand</div>
+            <p class="hint">Our own catalog. One workspace, one brand voice, one team.</p>
+          </div>
+        </div>
+        <div class="panel" style="cursor:pointer">
+          <div class="panel-b">
+            <div class="row" style="margin-bottom:9px">${Chip('An agency or freelancer','out',1)}</div>
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:5px">I manage brands for clients</div>
+            <p class="hint">Multiple brands. One workspace per brand, kept isolated from each other.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:22px;gap:10px">
+        ${Btn('Continue',{k:'pri',go:'ob-2'})}
+        <span class="hint">Nothing is created until you finish the last step.</span>
+      </div>
+    `)}
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   ONBOARDING 2 — DETAILS (BRANCHES)
+   ------------------------------------------------------------------ */
+S.push({id:'ob-2',g:'Onboarding',t:'Onboarding 2 / 4 — Details, both branches',url:'aisle.app/onboarding/details',
+lead:'Same step, two field sets. Shown side by side because the branch is the entire reason profile type was asked first.',
+notes:[
+ '<b>The agency branch asks how many brands are managed.</b> It drives the workspace and seat assumptions, and it is the honest early read on whether this is a real customer.',
+ '<b>The individual branch asks niche and SKU volume.</b> Niche tunes generation, and SKU volume sets the batch size we plan for and tells us whether the ₹10,000 price is even the right conversation.',
+ '<b>"How did you hear about us" stays optional and unbolded.</b> Requiring it produces noise, and the field is for us, not for them.',
+ '<b>Nothing here is required except a display name.</b> Step two of four is a drop-off point, and every extra required field makes it a bigger one.',
+ '<b>One column, even on a wide screen.</b> The marker has to read this as a short form, not a data entry exercise.'
+],
+callout:'Only the display name is required. The rest of the screen exists to improve output quality, not to gate progress.',
+goes:['ob-3'],
+body:`
+<div style="display:grid;place-items:center;padding:30px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:660px">
+    ${Steps(['Profile type','Details','Brand context','Connection'],1)}
+    <div class="grid2" style="align-items:start;gap:14px">
+      ${Panel(`${Chip('Branch A','acc',1)}<h4>Brand or individual</h4>`,`
+        ${Fld('Display or company name','Example Brand',{req:1})}
+        ${Fld('Primary niche','Ethnic wear')}
+        ${Fld('Estimated monthly SKUs','250',{hint:'A round number is fine.'})}
+        ${Fld('How did you hear about us?','',{ph:'Optional'})}
+      `)}
+      ${Panel(`${Chip('Branch B','out',1)}<h4>Agency or freelancer</h4>`,`
+        ${Fld('Agency or display name','Studio Nine',{req:1})}
+        ${Fld('Brands managed','6')}
+        ${Fld('Primary industry focus','D2C fashion, home decor')}
+        ${Fld('How did you hear about us?','',{ph:'Optional'})}
+      `)}
+    </div>
+    <div class="row" style="margin-top:16px;gap:10px">
+      ${Btn('Continue',{k:'pri',go:'ob-3'})}
+      <span class="hint">Back</span>
+    </div>
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   ONBOARDING 4 — CONNECTION
+   ------------------------------------------------------------------ */
+S.push({id:'ob-4',g:'Onboarding',t:'Onboarding 4 / 4 — Marketplace connection',url:'aisle.app/onboarding/connections',
+lead:'OAuth hand-off to Amazon and Flipkart. Deliberately skippable, because the spreadsheet path is fully usable with zero connections and marketplace API approval is the schedule risk.',
+notes:[
+ '<b>Skip is visible, not buried.</b> It is the fastest path to real value. If connecting looks mandatory the CSV proposition dies on this screen, and the CSV path is what ships first anyway.',
+ '<b>One card per marketplace with its own state.</b> A combined "connect your accounts" button hides which one failed, and they fail independently.',
+ '<b>Four states designed, not two.</b> Not connected, connected, needs attention, in progress. Needs attention is the one that matters: the adapter refreshes once and escalates on the second failure, and that escalation has to land somewhere visible.',
+ '<b>The resolved seller identity is shown after connecting.</b> Multi-account sellers exist and need to confirm which account was authorised before they publish anything.',
+ '<b>Disconnecting never deletes published records.</b> Stated on the card, because it is the fear that stops people from connecting in the first place.'
+],
+callout:'Requiring a connection to finish onboarding would make the whole CSV-only path unreachable, which is the part of the product that works without anyone\'s API approval.',
+goes:['ob-5','import'],
+body:`
+<div style="display:grid;place-items:center;padding:30px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:660px">
+    ${Steps(['Profile type','Details','Brand context','Connection'],3)}
+    ${Panel('',`
+      <div style="margin-bottom:18px">
+        <h3 style="font-family:var(--font-disp);font-size:19px;margin-bottom:5px">Connect your marketplaces</h3>
+        <p class="hint">Optional. Connected accounts let us publish directly. Without them you can still import, generate, validate and download finished listing files.</p>
+      </div>
+
+      <div class="grid2" style="gap:12px;margin-bottom:16px">
+        <div class="panel"><div class="panel-b">
+          <div class="row" style="margin-bottom:11px">${Chip('Amazon','acc',1)}${Chip('Not connected','out',1)}</div>
+          <p class="hint" style="margin-bottom:12px">SP-API via the website authorization workflow. Tokens are encrypted at rest and refreshed automatically.</p>
+          ${Btn('Connect Amazon',{k:'pri'})}
+        </div></div>
+        <div class="panel"><div class="panel-b">
+          <div class="row" style="margin-bottom:11px">${Chip('Flipkart',1)}${Chip('Not connected','out',1)}</div>
+          <p class="hint" style="margin-bottom:12px">Seller API v3.0. Brand and category mapping is resolved before the first push, not during it.</p>
+          ${Btn('Connect Flipkart')}
+        </div></div>
+      </div>
+
+      <div class="eyebrow">Connected states, shown for reference</div>
+      <div class="grid3" style="gap:11px;margin-bottom:17px">
+        <div class="panel"><div class="panel-b">
+          ${Chip('Connected','ok',1)}
+          <div class="hint" style="margin-top:7px">Seller: Example Brand IN<br>Token valid, refreshes automatically</div>
+        </div></div>
+        <div class="panel"><div class="panel-b">
+          ${Chip('Needs attention','warn',1)}
+          <div class="hint" style="margin-top:7px">Refresh failed twice. Publishing will not run until this is reconnected.</div>
+          <div style="margin-top:9px">${Btn('Reconnect',{sm:1})}</div>
+        </div></div>
+        <div class="panel"><div class="panel-b">
+          ${Pill('Connecting','live pend')}
+          <div class="hint" style="margin-top:7px">Waiting for the marketplace to hand back an authorisation code.</div>
+        </div></div>
+      </div>
+
+      ${Banner(Chip('Skip, and use the spreadsheet path','out')+'<span class="hint">Upload a CSV or Excel file, run the same pipeline, and download a marketplace-ready listing file. You can connect an account at any time later.</span>')}
+
+      <div class="row" style="margin-top:20px;gap:10px">
+        ${Btn('Continue',{k:'pri',go:'ob-5'})}
+        ${Btn('Skip for now',{k:'gh',go:'ob-5'})}
+      </div>
+    `)}
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   ONBOARDING 5 — COMPLETE
+   ------------------------------------------------------------------ */
+S.push({id:'ob-5',g:'Onboarding',t:'Onboarding complete',url:'aisle.app/onboarding/done',
+lead:'Short hand-off into the product. Confirms what actually got configured, then offers one primary action.',
+notes:[
+ '<b>The checklist mirrors the four real steps.</b> A generic "you are all set" wastes the only moment where someone will genuinely read a summary of their own setup.',
+ '<b>Unconfigured items read as unfinished, not as failures.</b> Skipping brand voice or a connection is a valid state, and colouring it red would be a lie about whether it worked.',
+ '<b>One primary action, and it is the right one.</b> Create your first listing beats Go to dashboard, because the first session should end with one product through the pipeline rather than a tour of empty tables.',
+ '<b>Secondary is available but quiet.</b> Some people want to import bulk first, and that is a legitimate path, not a mistake to be discouraged.',
+ '<b>The download path is named here for anyone who skipped connecting.</b> It is the next step for that user, and it is not obvious from a dashboard built around publishing.'
+],
+callout:'One screen, one decision, and a summary that is specific enough to be worth reading.',
+goes:['dashboard','import'],
+body:`
+<div style="display:grid;place-items:center;padding:44px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:520px">
+    ${Panel('',`
+      <div class="row" style="gap:9px;margin-bottom:12px">${Chip('Setup complete','ok')}</div>
+      <h3 style="font-family:var(--font-disp);font-size:20px;margin-bottom:6px">You are ready to create listings</h3>
+      <p class="hint" style="margin-bottom:18px">Here is what we have to work with.</p>
+
+      <div class="stack sm" style="margin-bottom:20px">
+        ${[['Brand context','ok','Tone, glossary and 3 banned terms saved'],
+           ['Amazon','ok','Connected as Example Brand IN'],
+           ['Flipkart','pend','Not connected. Publishing to Flipkart is off until you do.'],
+           ['Products','pend','Nothing imported yet']]
+          .map(([n,k,d])=>`
+          <div class="row top" style="gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2)">
+            <span style="width:96px;font-size:12.5px;font-weight:500;color:var(--ink);flex:none">${n}</span>
+            ${Chip(k==='ok'?'Configured':'Incomplete',k==='ok'?'ok':'pend',1)}
+            <span class="hint">${d}</span>
+          </div>`).join('')}
+      </div>
+
+      <div class="row wrap" style="gap:9px">
+        ${Btn('Import products and create your first listing',{k:'pri',go:'import'})}
+        ${Btn('Go to dashboard',{k:'gh',go:'dashboard'})}
+      </div>
+      <div class="hint" style="margin-top:12px">No marketplace connected? Import a file, and the last step offers a downloadable listing file instead of a direct publish.</div>
+    `)}
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   CREATE ACCOUNT
+   ------------------------------------------------------------------ */
+S.push({id:'account',g:'Entry',t:'Create account from an invite',url:'aisle.app/invite?token=••••••••',
+lead:'Where the invite is consumed. The email is locked to the invited address, so a forwarded link cannot be redeemed under someone else\'s identity.',
+notes:[
+ '<b>The email field is read-only.</b> The token is bound to one address. An editable field turns a single-use invite into a free-for-all, which is the opposite of the access model.',
+ '<b>The token is a chip, not an input.</b> It is plumbing. Making it editable invites breakage and implies the user is supposed to manage it.',
+ '<b>Consuming the token and creating the user is one transaction.</b> A second POST on a consumed token must fail, and the error says "this invite has already been used", which is a different fact from "invalid token".',
+ '<b>No Google sign-in on this screen.</b> OAuth on top of a bound token means resolving which address the invite belongs to, which is a real problem with no payoff in v1.',
+ '<b>Password rules are stated inline, not in a toast after submitting.</b> Finding out about a requirement after being rejected is the cheapest way to make a form feel hostile.',
+ '<b>The expiry is shown.</b> A link with no stated lifetime generates an "is this still valid" email, and that email costs more than the line of copy did.'
+],
+callout:'The error state points at sign in, not at retry. Retrying a consumed invite can never work, and offering the button would be a lie.',
+goes:['ob-1','signup'],
+body:`
+<div style="display:grid;place-items:center;padding:40px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:430px">
+    <div class="row" style="gap:8px;margin-bottom:20px;justify-content:center">
+      <span class="app-mark">A</span><span class="app-word">Aisle</span>
+    </div>
+    ${Panel('',`
+      <h3 style="font-family:var(--font-disp);font-size:19px;margin-bottom:5px">Create your account</h3>
+      <p class="hint" style="margin-bottom:16px">You were invited to Example Brand. Set a password and you are in.</p>
+
+      <div class="row" style="gap:7px;margin-bottom:16px">
+        ${Chip('invite · single use','ok',1)}${Chip('expires in 7 days','out',1)}
+      </div>
+
+      <div class="fld">
+        <label class="lbl">Email</label>
+        <div class="inp lock" style="justify-content:space-between">priya@example-brand.com<span class="faint" style="font-size:11px">from the invite</span></div>
+      </div>
+      ${Fld('Password','••••••••••••',{hint:'At least 10 characters. A passphrase beats a symbol soup.'})}
+      ${Fld('Confirm password','••••••••••••')}
+
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+        ${Btn('Create account and continue',{k:'pri',go:'ob-1'})}
+        <span class="hint">Consuming this invite creates the account and opens the workspace. Already have one? Sign in.</span>
+      </div>
+    `)}
+
+    <div class="eyebrow" style="margin:24px 0 9px">Error state</div>
+    ${Panel('',`
+      <div class="row" style="gap:9px;margin-bottom:9px">${Chip('This invite has already been used','fail')}</div>
+      <p class="hint" style="line-height:1.6">Invites are single-use, and this one was redeemed on 12 September. If that was you, sign in instead. If not, ask whoever invited you for a new one.</p>
+      <div class="row" style="margin-top:12px;gap:8px">${Btn('Go to sign in',{sm:1,k:'pri'})}${Btn('Request a new invite',{sm:1,k:'gh'})}</div>
+      <div class="hint" style="margin-top:9px">No retry button, because retrying a consumed token cannot succeed.</div>
+    `)}
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   SIGN UP (PARKED)
+   ------------------------------------------------------------------ */
+S.push({id:'signup',g:'Entry',t:'Sign up, public (parked)',url:'aisle.app/signup',
+lead:'The parked public-signup screen. Designed now so the decision is a flag flip rather than a hole in the flow, and explicitly out of scope for v1.',
+notes:[
+ '<b>Parked, not removed.</b> Building it costs an afternoon. Retrofitting self-serve signup into an auth system that assumed every account came from an invite costs a week, because the workspace and team have no invite context to derive from.',
+ '<b>The Google button is the real cost, and it is not the button.</b> It is account resolution: linking a Google identity to an existing invite-bound account without creating a duplicate, and deciding what happens when the addresses do not match.',
+ '<b>If this ships, Request access does not disappear.</b> It becomes the path for anyone who wants a conversation, and signup becomes the path for anyone who does not. Two doors, different jobs.',
+ '<b>Minimum viable version is email and password only.</b> Google can wait for the first genuine request for it, and it usually does not come from the first ten users.',
+ '<b>Nothing else in the product changes.</b> Onboarding is identical, because onboarding never asks anything the invite flow established. That is the reason this is a flag and not a fork.'
+],
+callout:'This is the one screen in the set that is not shipping. It is here so the flow is complete on paper and the decision stays cheap.',
+goes:['ob-1','request-access'],
+body:`
+<div style="display:grid;place-items:center;padding:40px 18px;background:var(--paper)">
+  <div style="width:100%;max-width:430px">
+    <div class="banner warn" style="margin-bottom:16px">
+      ${Chip('Parked screen','warn')}
+      <span class="hint">Public signup is out of scope in v1. This exists so the later flag flip is a configuration change, not a redesign.</span>
+    </div>
+    ${Panel('',`
+      <h3 style="font-family:var(--font-disp);font-size:19px;margin-bottom:5px">Create your account</h3>
+      <p class="hint" style="margin-bottom:18px">Four steps and your first listing is running. No card required during the trial.</p>
+
+      ${Btn('Continue with Google')}
+      <div class="row" style="gap:10px;margin:14px 0">
+        <div class="sp"><div class="rule" style="margin:0"></div></div>
+        <span class="hint">or</span>
+        <div class="sp"><div class="rule" style="margin:0"></div></div>
+      </div>
+      ${Fld('Work email','',{ph:'you@brand.com'})}
+      ${Fld('Password','••••••••••••')}
+      <div style="margin-top:18px">${Btn('Create account',{k:'pri',go:'ob-1'})}</div>
+      <div class="hint" style="margin-top:11px">Already have an account? Sign in.</div>
+    `)}
+    <div class="hint" style="text-align:center;margin-top:14px">If this ever ships, Request access stays as the sales path.</div>
+  </div>
+</div>`});
+
+/* ------------------------------------------------------------------
+   DOWNLOAD LISTING FILE
+   ------------------------------------------------------------------ */
+S.push({id:'download',g:'Publish',t:'Download listing file',url:'aisle.app/catalog/EX-KR-SET-02/download',
+lead:'The end of the path for a seller with no marketplace connection. This is the screen the spreadsheet-only customer actually finishes on, and it was missing from the first pass of this flow.',
+notes:[
+ '<b>This screen closes the biggest gap in the flow.</b> The acceptance criteria promise a seller with no connection can complete the flow and download listing files, and nothing else in the wireframe set provides that. Without it, "CSV-only" is a promise with no product behind it.',
+ '<b>It is the same payload the adapter would send.</b> Not a prettier export, not a spreadsheet of the fields we generated. The marketplace file format, so the seller can upload it directly to Seller Central or the Flipkart dashboard. Anything less than that is not a deliverable, it is a report.',
+ '<b>One file per marketplace.</b> Amazon takes a category flat file, Flipkart takes its bulk template. Two different formats for the same product, which is the entire thesis of the product restated as a download button.',
+ '<b>Validation status travels with the file.</b> A row that failed is either excluded or explained in a sidecar. A file that silently contains invalid rows turns our rules engine into a liability the first time it is rejected.',
+ '<b>The screen says exactly what it does not guarantee.</b> Formatting is one thing, acceptance is another. Overclaiming here is how the first seller spends an afternoon on a rejected bulk upload and blames us.',
+ '<b>It sits beside the publish flow, not under settings.</b> Same stage, two destinations, and the choice between them is a routing decision the user makes once per item.'
+],
+callout:'This is the screen that makes the CSV-only path real rather than a talking point. It is also the fallback for anyone whose marketplace approval is still pending.',
+goes:['catalog','results','import'],
+body:App('Publishing','Catalog <span class="sep">/</span> <span class="idn">EX-KR-SET-02</span> <span class="sep">/</span> <b>Download listing file</b>',`
+  <div class="row wrap" style="margin-bottom:14px;gap:7px">
+    ${Chip('Variant: Medium · Indigo · EX-KR-SET-02','acc',1)}
+    <span class="sp"></span>
+    ${Chip('validated','ok',1)}${Chip('1 warning','warn',1)}
+  </div>
+
+  ${Banner(`${Chip('No marketplace connected','out')}<span class="hint">You can still take a finished file to Seller Central or the Flipkart dashboard yourself. The file is the same one our adapter would send.</span>`)}
+
+  <div class="grid2" style="margin-top:15px;align-items:start">
+    ${Panel(`${Chip('Amazon','acc',1)}<h4>Category flat file</h4>`,`
+      <div class="stack sm">
+        <div class="row"><span class="hint">Format</span><span class="sp"></span><span class="mono" style="font-size:11.5px">.xlsm template</span></div>
+        <div class="row"><span class="hint">Category resolved</span><span class="sp"></span><span class="mono" style="font-size:11.5px">Apparel &gt; Women &gt; Kurta sets</span></div>
+        <div class="row"><span class="hint">Rows</span><span class="sp"></span><span class="mono" style="font-size:11.5px">12 variants</span></div>
+        <div class="row"><span class="hint">Banned term cleared</span><span class="sp"></span>${Chip('yes, after correction','ok',1)}</div>
+      </div>
+      <div class="rule"></div>
+      <div class="stack sm">
+        <div class="row" style="gap:8px">${Chip('included','ok',1)}<span class="hint">title, bullets, description, keywords, all attributes</span></div>
+        <div class="row" style="gap:8px">${Chip('included','ok',1)}<span class="hint">SKU, price, stock, dimensions, weight, HSN</span></div>
+        <div class="row" style="gap:8px">${Chip('excluded','warn',1)}<span class="hint">the main image, which still fails the background check</span></div>
+      </div>
+      <div style="margin-top:14px">${Btn('Download Amazon file',{k:'pri'})}</div>
+    `)}
+
+    ${Panel(`${Chip('Flipkart',1)}<h4>Bulk listing template</h4>`,`
+      <div class="stack sm">
+        <div class="row"><span class="hint">Format</span><span class="sp"></span><span class="mono" style="font-size:11.5px">.xlsx bulk template</span></div>
+        <div class="row"><span class="hint">Category mapped</span><span class="sp"></span><span class="mono" style="font-size:11.5px">Ethnic wear &gt; Kurta sets</span></div>
+        <div class="row"><span class="hint">Rows</span><span class="sp"></span><span class="mono" style="font-size:11.5px">12 variants</span></div>
+        <div class="row"><span class="hint">Brand mapping</span><span class="sp"></span>${Chip('requires your approval on Flipkart','warn',1)}</div>
+      </div>
+      <div class="rule"></div>
+      <div class="stack sm">
+        <div class="row" style="gap:8px">${Chip('included','ok',1)}<span class="hint">the banned term is replaced, so this file passes the Flipkart rule set</span></div>
+        <div class="row" style="gap:8px">${Chip('excluded','warn',1)}<span class="hint">handling fee fields, which only you can set</span></div>
+      </div>
+      <div style="margin-top:14px">${Btn('Download Flipkart file')}</div>
+    `)}
+  </div>
+
+  <div class="rule"></div>
+  <div class="grid2" style="align-items:start">
+    ${Panel('What this guarantees',`
+      <ul style="margin:0;padding-left:16px;font-size:12.3px;color:var(--ink-2);line-height:1.65">
+        <li>Every field has passed the same deterministic rules engine that gates a direct publish.</li>
+        <li>The column layout matches the marketplace template for the category we resolved.</li>
+        <li>Character limits, banned terms and mandatory attributes are already satisfied.</li>
+      </ul>
+    `)}
+    ${Panel('What it does not guarantee',`
+      <ul style="margin:0;padding-left:16px;font-size:12.3px;color:var(--ink-2);line-height:1.65">
+        <li>That the marketplace accepts the file on first upload. Their review is not ours to promise.</li>
+        <li>Images. A file carries references, and the image checks are reported separately.</li>
+        <li>Fields only you can supply, like handling fees or a brand approval you have not obtained yet.</li>
+      </ul>
+    `)}
+  </div>
+
+  ${Panel('Files in this download job'+`<span class="sp"></span><span class="hint">regenerated on demand, never cached past the export</span>`,'',{flush:1})}
+  <div style="margin:-13px;margin-top:0">
+    ${Tbl(['File','Marketplace','Rows','Status','Downloaded'],[
+      ['<span class="idn">EX-KR-SET-02_amazon.xlsm</span>',Chip('Amazon','acc',1),'12',Chip('ready','ok',1),'<span class="hint">never</span>'],
+      ['<span class="idn">EX-KR-SET-02_flipkart.xlsx</span>',Chip('Flipkart',1),'12',Chip('ready','ok',1),'<span class="hint">never</span>'],
+      ['<span class="idn">EX-KR-SET-02_warnings.csv</span>','<span class="hint">sidecar</span>','1',Chip('1 warning','warn',1),'<span class="hint">never</span>']
+    ])}
+  </div>
+`)});
+
+/* ------------------------------------------------------------------
+   SETTINGS — CONNECTIONS
+   ------------------------------------------------------------------ */
+S.push({id:'settings',g:'Admin',t:'Settings — connections',url:'aisle.app/settings/connections',
+lead:'Connection health per marketplace. Where an expired token becomes a visible problem instead of a silent publish failure two days later.',
+notes:[
+ '<b>Token expiry is surfaced, not hidden.</b> The adapter refreshes once and escalates on the second failure. That escalation lands here, and the user needs to see it before a publish silently does not run.',
+ '<b>Reconnect is a full OAuth round trip, never a pasted credential.</b> Pasting keys is the thing that ends up in a screenshot, a support ticket, or a git history.',
+ '<b>Disconnect does not delete published records.</b> Stated plainly, because the fear of breaking live listings is the reason people leave broken connections in place.',
+ '<b>The resolved seller identity is shown per connection.</b> Sellers run multiple accounts, and confirming which one is wired up prevents a whole class of "why did it publish to the wrong account" conversations.',
+ '<b>The other settings tabs are shown without being built out here.</b> This screen is one surface with three jobs, not three near-identical screens that drift apart.'
+],
+callout:'Needs attention is a first-class state, not an error. It is recoverable, it blocks publishing, and it is the most common real-world problem in this product.',
+goes:['ob-4','dashboard','settings-brand'],
+body:App('Settings','Settings <span class="sep">/</span> <b>Connections</b>',`
+  <div class="row wrap" style="margin-bottom:15px;gap:7px">
+    ${Chip('Connections','acc')}${Chip('Brand context')}${Chip('Team and workspaces')}${Chip('Billing','out')}
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    ${Panel(`${Chip('Amazon','acc',1)}<h4>Connected</h4>`,`
+      <div class="stack sm">
+        <div class="row"><span class="hint">Seller account</span><span class="sp"></span><span class="mono" style="font-size:11.5px">Example Brand IN</span></div>
+        <div class="row"><span class="hint">Authorised on</span><span class="sp"></span><span class="mono" style="font-size:11.5px">4 September 2026</span></div>
+        <div class="row"><span class="hint">Token</span><span class="sp"></span>${Chip('valid, refreshes automatically','ok',1)}</div>
+        <div class="row"><span class="hint">Rate limiting</span><span class="sp"></span><span class="hint">per endpoint, inside the adapter</span></div>
+      </div>
+      <div class="row" style="margin-top:14px;gap:8px">${Btn('Reconnect',{sm:1})}${Btn('Disconnect',{sm:1,k:'gh'})}</div>
+      <div class="hint" style="margin-top:11px">Disconnecting does not delete any published listing record.</div>
+    `)}
+
+    ${Panel(`${Chip('Flipkart',1)}<h4>Needs attention</h4>`,`
+      <div class="stack sm">
+        <div class="row"><span class="hint">Seller account</span><span class="sp"></span><span class="mono" style="font-size:11.5px">Example Brand IN</span></div>
+        <div class="row"><span class="hint">Last successful refresh</span><span class="sp"></span><span class="mono" style="font-size:11.5px">11 September 2026</span></div>
+        <div class="row"><span class="hint">Token</span><span class="sp"></span>${Chip('refresh failed twice','warn',1)}</div>
+      </div>
+      <div class="rule"></div>
+      <p class="hint" style="line-height:1.6">The adapter tried a refresh, it failed, and it retried once before escalating here. Publishing to Flipkart will not run until this is reconnected, and the queue will say so rather than failing quietly.</p>
+      <div class="row" style="margin-top:12px">${Btn('Reconnect Flipkart',{k:'pri',go:'ob-4'})}</div>
+    `)}
+  </div>
+
+  <div class="rule"></div>
+  <div class="grid4">
+    ${[['Not connected','out','Nothing authorised yet. Only the download path is available.'],
+       ['Connected','ok','Tokens encrypted at rest, refreshed automatically.'],
+       ['Needs attention','warn','Refresh failed. Blocks publishing, not importing.'],
+       ['Connecting','pend','Waiting on the marketplace to return an authorisation code.']]
+      .map(([n,k,d])=>`<div class="panel"><div class="panel-b">
+        ${Chip(n,k,1)}<div class="hint" style="margin-top:7px">${d}</div></div></div>`).join('')}
+  </div>
+
+  <div class="rule"></div>
+  ${Panel('Security posture, stated on the screen',`
+    <div class="grid2">
+      <div class="stack sm">
+        <div class="row"><span class="hint">Token storage</span><span class="sp"></span><span class="hint mono">AES-256 at rest</span></div>
+        <div class="row"><span class="hint">Secret handling</span><span class="sp"></span><span class="hint mono">AWS Secrets Manager</span></div>
+        <div class="row"><span class="hint">Transport</span><span class="sp"></span><span class="hint mono">TLS everywhere</span></div>
+      </div>
+      <div class="stack sm">
+        <div class="row"><span class="hint">Tenant isolation</span><span class="sp"></span><span class="hint">enforced in the repository layer, not in callers</span></div>
+        <div class="row"><span class="hint">Approval integrity</span><span class="sp"></span><span class="hint">generator cannot approve its own listing</span></div>
+        <div class="row"><span class="hint">Audit trail</span><span class="sp"></span><span class="hint">every action, including rejections and their reasons</span></div>
+      </div>
+    </div>
+  `)}
+`)});
+
+/* ------------------------------------------------------------------
+   SETTINGS — BRAND CONTEXT
+   ------------------------------------------------------------------ */
+S.push({id:'settings-brand',g:'Admin',t:'Settings — brand context',url:'aisle.app/settings/brand',
+lead:'The brand voice editor. Same fields as onboarding, but this is the version that gets used, because voice rules change as a brand does.',
+notes:[
+ '<b>Saving re-chunks and re-embeds, and the screen says so.</b> The effect is not instant and the next generation reflects it. A silent save makes people re-save four times.',
+ '<b>Preview is the reason this screen exists.</b> Side by side generic output against brand-conditioned output, so a rule change can be judged without running a full listing through the pipeline.',
+ '<b>Banned terms here steer the agent, they do not fail validation.</b> The marketplace rules engine enforces its own list independently, and conflating the two would turn a brand preference into a hard block.',
+ '<b>Pain points stays internal and stays labelled.</b> People will look for it here to edit it, and an unlabelled field on a settings screen reads as a prompt input.',
+ '<b>Every change is versioned by the audit trail, not by a version history screen.</b> Version history is Phase 2. The audit log already records who changed what and when, which is all v1 needs.'
+],
+callout:'The separate note about the rules engine matters more than it looks. A brand preference and a marketplace restriction are two different mechanisms, and the copy has to keep them apart.',
+goes:['ob-3','review','settings'],
+body:App('Settings','Settings <span class="sep">/</span> <b>Brand context</b>',`
+  <div class="row wrap" style="margin-bottom:15px;gap:7px">
+    ${Chip('Connections')}${Chip('Brand context','acc')}${Chip('Team and workspaces')}${Chip('Billing','out')}
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    ${Panel('Rules',`
+      <div class="grid2">
+        ${Fld('Brand name','Example Brand')}
+        ${Fld('Website','example-brand.com')}
+      </div>
+      <div class="fld">
+        <label class="lbl">Tone</label>
+        <div class="tags">
+          ${Chip('Premium','acc')}${Chip('Playful','acc')}${Chip('Minimal')}${Chip('Professional')}${Chip('+ custom','out')}
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fld">
+          <label class="lbl">Glossary</label>
+          <div class="inp ta" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="tags">${Chip('kurta set')}${Chip('handloom')}${Chip('palazzo')}${Chip('+ add','out')}</div>
+          </div>
+        </div>
+        <div class="fld">
+          <label class="lbl">Banned terms</label>
+          <div class="inp ta" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="tags">${Chip('best','fail')}${Chip('cheap','fail')}${Chip('guaranteed','fail')}${Chip('+ add','out')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="fld">
+        <label class="lbl">Pain points ${Chip('internal only','warn',1)}</label>
+        <div class="inp ta">Marketplace rejections arrive with an error string that names a field and not a fix, so every rejection costs a round trip.</div>
+      </div>
+      <div class="row" style="margin-top:6px;gap:9px">
+        ${Btn('Save and re-embed',{k:'pri'})}
+        <span class="hint">Chunked per rule, embedded, retrieved top-k 8 into every generation prompt.</span>
+      </div>
+    `)}
+
+    <div class="stack">
+      ${Panel('Effect of these rules'+`<span class="sp"></span>${Chip('live preview','ok',1)}`,`
+        <div class="stack">
+          <div>
+            <div class="eyebrow">Without brand context</div>
+            <div class="panel" style="background:var(--surface-3);border-color:var(--line-2)"><div class="panel-b">
+              <div style="font-size:12.5px;line-height:1.6;color:var(--ink-2)">Premium quality women's outfit made from soft cotton fabric. Perfect for casual and party wear. Available in multiple sizes. Best choice for gifting.</div>
+              <div class="row" style="margin-top:9px;gap:7px">${Chip('banned term: best','fail',1)}${Chip('says "outfit", not "kurta set"','warn',1)}</div>
+            </div></div>
+          </div>
+          <div>
+            <div class="eyebrow">With brand context</div>
+            <div class="panel" style="border-color:var(--ok-line);background:var(--ok-tint)"><div class="panel-b">
+              <div style="font-size:12.5px;line-height:1.6;color:var(--ink)">Handloom cotton kurta set with a straight-cut palazzo and a matching dupatta. Woven in Bhagalpur, the fabric softens with wear without thinning at the seams.</div>
+              <div class="row" style="margin-top:9px;gap:7px">${Chip('passes the rule set','ok',1)}${Chip('uses kurta set, handloom','ok',1)}</div>
+            </div></div>
+          </div>
+        </div>
+        <div class="hint" style="margin-top:12px">The difference is the retrieved chunks: two tone rules, two glossary terms, one banned term above threshold for this product.</div>
+      `)}
+      ${Panel('Where this does and does not apply',`
+        <ul style="margin:0;padding-left:16px;font-size:12.3px;color:var(--ink-2);line-height:1.62">
+          <li>These rules condition what the agent writes. They never decide whether a listing passes.</li>
+          <li>Marketplace restrictions are enforced separately, by the rules engine, using the marketplace's own list.</li>
+          <li>A term banned here is a brand preference and only costs a regeneration. A term banned by Amazon fails validation.</li>
+          <li>Pain points is never embedded and never enters a prompt.</li>
+        </ul>
+        <div class="rule"></div>
+        <div class="row" style="gap:8px">${Btn('Open a listing to see it applied',{sm:1,go:'review'})}</div>
+      `)}
+    </div>
+  </div>
+`)});
+
+/* ============================================================
+   render engine
+   ============================================================ */
+const $=id=>document.getElementById(id);
+let cur='ds';
+function render(){
+  const s=S.find(x=>x.id===cur)||S[0];
+  $('ix').textContent=String(S.indexOf(s)+1).padStart(2,'0');
+  $('ttl').textContent=s.t;
+  $('rt').textContent=s.g;
+  $('url').textContent=s.url;
+  $('lead').textContent=s.lead;
+  $('stage').innerHTML=s.body;
+  $('notes').innerHTML=s.notes.map(n=>`<li>${n}</li>`).join('');
+  $('callout').innerHTML=s.callout?`<div class="callout ${s.info?'info':''}">${s.callout}</div>`:'';
+  $('goes').innerHTML=[...new Set(s.goes||[])].map(g=>{
+    const t=S.find(x=>x.id===g);
+    return t?`<span data-go="${g}" style="cursor:pointer">${Chip(t.t,'out')}</span>`:'';
+  }).join('');
+  $('nav').innerHTML=G.map(gr=>{
+    const items=S.filter(x=>x.g===gr);
+    if(!items.length)return '';
+    return `<h5>${gr}</h5>`+items.map(x=>{
+      const n=String(S.indexOf(x)+1).padStart(2,'0');
+      return `<div class="doc-nav-i" ${x.id===cur?'aria-current="true"':''} data-go="${x.id}"><span class="n">${n}</span><span>${x.t}</span></div>`;
+    }).join('');
+  }).join('');
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-go]');
+  if(t){ const id=t.dataset.go; if(S.some(x=>x.id===id)){ cur=id; render(); window.scrollTo({top:0,behavior:'instant'}); } }
+  const th=ev.target.closest('[data-theme-set]');
+  if(th){ setTheme(th.dataset.themeSet); }
+  const dn=ev.target.closest('[data-dens-set]');
+  if(dn){ document.documentElement.dataset.density=dn.dataset.densSet;
+    document.querySelectorAll('#densSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.densSet===dn.dataset.densSet)); }
+});
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t));
+}
+render();
+</script>
+</body>
+</html>

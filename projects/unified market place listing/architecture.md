@@ -132,7 +132,6 @@ The rules engine is the final arbiter. No LLM output ships without passing it.
 
 ## Data model
 
-
 ## Brand voice
 
 The brand's own rules are chunked, embedded, and retrieved at generation time so the output sounds like the brand rather than like a generic model.

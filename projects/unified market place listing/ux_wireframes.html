@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Listing Agent — UX Wireframes (low-fi)</title>
+<style>
+  :root{
+    --bg:#f4f4f2;
+    --panel:#ffffff;
+    --ink:#111111;
+    --ink-2:#5a5a5a;
+    --ink-3:#8e8e8e;
+    --line:#dcdcda;
+    --line-2:#eaeae8;
+    --fill:#e8e8e6;
+    --fill-2:#f1f1ef;
+    --fill-3:#d5d5d3;
+    --flag:#7a6a00;
+    --flag-bg:#fdf7dd;
+    --err:#8a2020;
+    --err-bg:#fdeeee;
+    --ok:#1f5c34;
+    --ok-bg:#eaf5ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font:13px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- page frame ---------- */
+  .top{
+    position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;padding:11px 18px;flex-wrap:wrap;
+  }
+  .top h1{font-size:13px;margin:0;font-weight:650;letter-spacing:-.01em}
+  .top .sub{color:var(--ink-3);font-size:11.5px}
+  .spacer{flex:1}
+  .badge{
+    font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--fill-2);
+  }
+  .badge.flag{color:var(--flag);background:var(--flag-bg);border-color:#ecdfa0}
+  .tog{
+    display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;cursor:pointer;user-select:none;
+  }
+  .tog .sw{width:26px;height:15px;border-radius:999px;background:var(--fill-3);position:relative;transition:.15s}
+  .tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:.15s}
+  .tog.on .sw{background:#3b3b3b}
+  .tog.on .sw::after{left:13px}
+
+  .wrap{display:grid;grid-template-columns:236px minmax(0,1fr) 320px;gap:16px;padding:16px;align-items:start}
+  @media (max-width:1180px){.wrap{grid-template-columns:210px minmax(0,1fr)}.notes{grid-column:1/-1}}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}.side{grid-column:1/-1}}
+
+  /* ---------- left nav ---------- */
+  .side{position:sticky;top:62px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:calc(100vh - 84px);overflow:auto}
+  .side h2{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin:12px 6px 6px}
+  .side h2:first-child{margin-top:4px}
+  .ni{
+    display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:5px;cursor:pointer;
+    font-size:12px;color:var(--ink-2);
+  }
+  .ni:hover{background:var(--fill-2)}
+  .ni.on{background:#eef0f5;color:var(--ink);font-weight:600}
+  .ni .n{font-size:10px;color:var(--ink-3);width:15px;text-align:right;flex:none}
+  .ni.on .n{color:var(--ink-2)}
+  .ni.dim{opacity:.5}
+
+  /* ---------- canvas ---------- */
+  .canvas{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-height:420px}
+  .canvas-h{display:flex;align-items:baseline;gap:10px;margin-bottom:3px;flex-wrap:wrap}
+  .canvas-h h3{margin:0;font-size:15px;letter-spacing:-.01em}
+  .canvas-h .idx{font-size:11px;color:var(--ink-3)}
+  .canvas-h .path{font-size:11px;color:var(--ink-3);margin-left:auto;font-family:ui-monospace,Menlo,monospace}
+  .canvas-p{color:var(--ink-2);font-size:12px;margin:0 0 14px;max-width:74ch}
+  .legend{font-size:11px;color:var(--ink-3);margin-top:14px;border-top:1px dashed var(--line);padding-top:9px}
+
+  /* ---------- notes ---------- */
+  .notes{position:sticky;top:62px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+  .notes h4{margin:0 0 8px;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3)}
+  .notes ul{margin:0 0 14px;padding-left:16px;color:var(--ink-2);font-size:12px}
+  .notes li{margin-bottom:6px}
+  .notes .k{color:var(--ink);font-weight:600}
+  .flagbox{background:var(--flag-bg);border:1px solid #ecdfa0;color:var(--flag);border-radius:6px;padding:9px 10px;font-size:11.5px;margin-bottom:12px}
+
+  /* ---------- wireframe primitives ---------- */
+  .wf{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+  .wf-chrome{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line-2);background:#fbfbfa}
+  .wf-chrome .d{width:8px;height:8px;border-radius:50%;background:var(--fill-3)}
+  .wf-chrome .u{margin-left:8px;font-size:10.5px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace}
+  .wf-body{padding:16px}
+
+  .t{height:8px;border-radius:4px;background:var(--fill);display:block}
+  .t.d{background:var(--fill-3)}
+  .t.l{background:var(--fill-2)}
+  .t.ink{background:#c4c4c2}
+  .stack{display:flex;flex-direction:column;gap:8px}
+  .stack.sm{gap:5px}
+  .stack.lg{gap:14px}
+  .row{display:flex;gap:10px;align-items:center}
+  .row.wrap{flex-wrap:wrap}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media (max-width:900px){.g3,.g4,.g5{grid-template-columns:repeat(2,1fr)}}
+  .grow{flex:1;min-width:0}
+
+  .box{border:1px dashed var(--line);border-radius:5px;padding:12px;background:#fdfdfc}
+  .box.solid{border-style:solid;background:#fff}
+  .box.fill{background:var(--fill-2);border-style:solid}
+  .ph{border-radius:4px;background:var(--fill-2);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:10.5px;min-height:56px}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid #c9c9c7;border-radius:5px;font-size:11.5px;color:var(--ink-2);background:#fff;white-space:nowrap}
+  .btn.pri{background:#33322f;border-color:#33322f;color:#fff}
+  .btn.sm{padding:4px 9px;font-size:10.5px}
+  .btn.dis{opacity:.45;text-decoration:line-through}
+  .btn.gh{background:transparent;border-style:dashed}
+
+  .fld{display:flex;flex-direction:column;gap:5px}
+  .lbl{font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+  .inp{border:1px solid var(--line);border-radius:5px;padding:8px 10px;min-height:34px;font-size:11.5px;color:var(--ink-3);background:#fff;display:flex;align-items:center}
+  .inp.ta{min-height:64px;align-items:flex-start}
+  .inp.lock{background:var(--fill-2);color:var(--ink-3)}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--fill-2);color:var(--ink-2);white-space:nowrap}
+  .chip.sel{background:#33322f;border-color:#33322f;color:#fff}
+  .chip.ok{background:var(--ok-bg);border-color:#cfe6d8;color:var(--ok)}
+  .chip.err{background:var(--err-bg);border-color:#f0cfcf;color:var(--err)}
+  .chip.warn{background:var(--flag-bg);border-color:#ecdfa0;color:var(--flag)}
+  .chip.gh{background:transparent;border-style:dashed;color:var(--ink-3)}
+
+  table.wt{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.wt th{
+    text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);
+    font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  table.wt td{padding:8px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:middle}
+  table.wt tr:last-child td{border-bottom:0}
+
+  /* app shell mock */
+  .shell{display:grid;grid-template-columns:150px minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+  .snav{background:#fbfbfa;border-right:1px solid var(--line-2);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+  .snav .logo{height:22px;border-radius:4px;background:var(--fill-3);margin:2px 4px 12px}
+  .snav-i{font-size:11px;color:var(--ink-3);padding:6px 8px;border-radius:4px}
+  .snav-i.on{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .smain{min-width:0}
+  .stop{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .stop .cr{font-size:11.5px;color:var(--ink-2)}
+  .stop .ava{width:20px;height:20px;border-radius:50%;background:var(--fill-3);margin-left:auto}
+  .sbody{padding:14px}
+  @media (max-width:760px){.shell{grid-template-columns:1fr}.snav{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line-2)}.snav .logo{display:none}}
+
+  /* hotspot */
+  [data-go]{cursor:pointer;position:relative;transition:.12s}
+  [data-go]:hover{outline:2px solid #b9c3e8;outline-offset:2px}
+  .hs{box-shadow:0 0 0 2px #dfe4f5 inset}
+
+  /* flow map */
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.5px;color:var(--ink-2)}
+  .fnode{border:1px solid var(--line);border-radius:5px;padding:7px 11px;background:#fff;cursor:pointer}
+  .fnode:hover{background:var(--fill-2)}
+  .fnode.gate{border-style:dashed}
+  .fnode.hi{background:#33322f;color:#fff;border-color:#33322f}
+  .farr{color:var(--ink-3);font-size:12px}
+  .col{display:flex;flex-direction:column;gap:8px}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}
+  .kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font-size:10.5px;color:var(--ink-2);background:#fff}
+  .hr{border-top:1px dashed var(--line);margin:14px 0}
+  .note-inline{font-size:10.5px;color:var(--ink-3);font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>AI Listing Agent — UX Wireframes</h1>
+  <span class="sub">low-fidelity · invite-only path (v1)</span>
+  <span class="spacer"></span>
+  <span class="badge" id="grpBadge">Entry</span>
+  <div class="tog" id="signupTog" title="Reveals the parked public-signup screens"><span class="sw"></span> public signup (flag off)</div>
+  <span class="badge flag">not built in v1</span>
+</div>
+
+<div class="wrap">
+  <aside class="side" id="side"></aside>
+  <main class="canvas">
+    <div class="canvas-h">
+      <span class="idx" id="idx"></span>
+      <h3 id="ctitle"></h3>
+      <span class="path" id="cpath"></span>
+    </div>
+    <p class="canvas-p" id="cpurpose"></p>
+    <div id="stage"></div>
+    <div class="legend">Grey bars are content, dashed boxes are regions, outlined pills are controls. Anything outlined in blue on hover is a click-through hotspot.</div>
+  </main>
+  <aside class="notes">
+    <h4>Notes</h4>
+    <div id="flagbox"></div>
+    <ul id="cnotes"></ul>
+    <h4>Goes to</h4>
+    <div id="cgoes" class="row wrap"></div>
+  </aside>
+</div>
+
+<script>
+/* ============================================================
+   primitives
+   ============================================================ */
+const T   = (w,c='')=>`<div class="t ${c}" style="width:${w}"></div>`;
+const BTN = (l,go,kind='')=>`<span class="btn ${kind}" ${go?`data-go="${go}"`:''}>${l}</span>`;
+const CH  = (l,kind='')=>`<span class="chip ${kind}">${l}</span>`;
+const GO  = (id,inner)=>`<span data-go="${id}">${inner}</span>`;
+const F   = (label,val='',cls='')=>`<div class="fld"><div class="lbl">${label}</div><div class="inp ${cls}">${val||'<span class="note-inline">—</span>'}</div></div>`;
+const BOX = (inner,cls='')=>`<div class="box ${cls}">${inner}</div>`;
+
+const WF = (url,body,label='')=>`
+<div class="wf">
+  <div class="wf-chrome"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">${url}</span></div>
+  <div class="wf-body">${label?`<div class="lbl" style="margin-bottom:10px">${label}</div>`:''}${body}</div>
+</div>`;
+
+const NAVITEMS=['Dashboard','Catalog','Import','Review','Publishing','Analytics','Settings'];
+const SHELL = (active,crumb,body)=>`
+<div class="shell">
+  <div class="snav">
+    <div class="logo"></div>
+    ${NAVITEMS.map(n=>`<div class="snav-i ${n===active?'on':''}">${n}</div>`).join('')}
+  </div>
+  <div class="smain">
+    <div class="stop"><span class="cr">${crumb}</span>${CH('Workspace: Example Brand')}<span class="ava"></span></div>
+    <div class="sbody">${body}</div>
+  </div>
+</div>`;
+
+const PROG = (step,labels)=>`
+<div class="row" style="margin-bottom:16px;gap:6px">
+  ${labels.map((l,i)=>`<div class="grow" style="display:flex;flex-direction:column;gap:5px">
+      <div style="height:3px;border-radius:2px;background:${i<step?'#33322f':'var(--fill-3)'}"></div>
+      <span style="font-size:10px;color:${i<step?'var(--ink-2)':'var(--ink-3)'}">${l}</span>
+  </div>`).join('')}
+</div>`;
+
+const TH=(a)=>`<tr>${a.map(x=>`<th>${x}</th>`).join('')}</tr>`;
+const TR=(a)=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+
+/* ============================================================
+   screens
+   ============================================================ */
+const S=[];
+
+/* ---------- ENTRY ---------- */
+S.push({id:'landing',g:'Entry',t:'Landing page',path:'/',parked:false,
+p:'Public marketing page. In v1 the only call to action is Request Access — there is no Sign Up button, because access is invite-only.',
+notes:[
+ '<span class="k">No signup button.</span> The hero CTA is Request Access. A visible Sign Up contradicts the invite-only model and invites unqualified traffic at a stage where onboarding is manual.',
+ 'The five-step strip on this page is the same pipeline the product runs. Marketing copy and product truth stay identical so the first session matches the promise.',
+ '<span class="k">Marketplace logos:</span> Amazon and Flipkart are live, everything else is Coming soon. Do not show a toggleable logo wall — it reads as vapour.',
+ 'Keep the bulk band. Bulk import is the feature the buyer actually pays for; single-listing polish is a rounding error next to it.'
+],
+goes:['request-access','ob-5'],
+body:WF('aisle.app/',`
+  <div class="row" style="margin-bottom:18px">
+    <div class="box solid" style="width:74px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3)">logo</div>
+    <div class="spacer" style="flex:1"></div>
+    <div class="row" style="gap:14px">${['How it works','Marketplaces','Bulk','Pricing'].map(x=>`<span style="font-size:11.5px;color:var(--ink-2)">${x}</span>`).join('')}</div>
+    ${GO('request-access',BTN('Request Access','','pri'))}
+  </div>
+
+  <div class="box fill" style="padding:22px;margin-bottom:16px">
+    <div class="stack lg">
+      ${T('64%','ink')}${T('52%','d')}${T('30%','l')}
+      <div class="row" style="margin-top:6px">${GO('request-access',BTN('Request Access','','pri'))}${BTN('See how it works')}</div>
+    </div>
+  </div>
+
+  <div class="lbl">The problem</div>
+  <div class="g5" style="margin:8px 0 18px">
+    ${[1,2,3,4,5].map(()=>BOX(`<div class="stack sm">${T('80%','d')}${T('100%','l')}${T('70%','l')}</div>`)).join('')}
+  </div>
+
+  <div class="lbl">One workflow</div>
+  <div class="row wrap" style="margin:8px 0 18px;gap:6px">
+    ${['Import','Generate','Validate','Approve','Publish'].map((x,i)=>`
+      <span class="chip">${x}</span>${i<4?'<span class="farr">→</span>':''}`).join('')}
+  </div>
+
+  <div class="lbl">How it works</div>
+  <div class="g5" style="margin:8px 0 18px">
+    ${['Connect','Import','Generate','Validate & review','Approve & publish'].map((x,i)=>BOX(`<div class="stack sm">${CH(String(i+1))}${T('90%','d')}${T('66%','l')}</div>`)).join('')}
+  </div>
+
+  <div class="lbl">Supported marketplaces</div>
+  <div class="g3" style="margin:8px 0 18px">
+    ${BOX(`<div class="stack sm">${T('40%','ink')}${T('80%','l')}${GO('request-access',CH('Connect your marketplace','gh'))}</div>`,'solid')}
+    ${BOX(`<div class="stack sm">${T('40%','ink')}${T('80%','l')}</div>`,'solid')}
+    ${BOX(`<div class="stack sm">${CH('Coming soon','warn')}${T('70%','l')}</div>`,'solid')}
+  </div>
+
+  <div class="box fill" style="margin-bottom:16px">
+    <div class="row wrap" style="gap:6px">
+      ${['AI generates','Rules validate','Human approves','Marketplace publishes'].map((x,i)=>`<span class="chip sel">${x}</span>${i<3?'<span class="farr">→</span>':''}`).join('')}
+    </div>
+  </div>
+
+  <div class="box" style="margin-bottom:16px"><div class="stack sm">${T('36%','d')}${T('88%','l')}${T('60%','l')}</div></div>
+
+  <div class="box fill" style="text-align:center;padding:20px">
+    <div class="stack" style="align-items:center">${T('34%','d')}${GO('request-access',BTN('Request Access','','pri'))}</div>
+  </div>
+`, 'Marketing shell — public, not authenticated')});
+
+S.push({id:'request-access',g:'Entry',t:'Request access',path:'/request-access',parked:false,
+p:'The single entry point in v1. Captures email plus the two facts that decide whether we invite them, then sets expectations that onboarding is batched and manual.',
+notes:[
+ 'Profile type and SKU volume are asked here, not in onboarding, because they are qualification signals. Asking later wastes an invite on someone out of scope.',
+ '<span class="k">Expectation setting matters.</span> "We are onboarding in batches" is honest. A success screen implying instant access creates a support thread within the hour.',
+ 'No password on this screen. Credentials are only created once an invite is issued, so there is no half-formed account sitting in the database.',
+ 'Success state replaces the form in place. Do not navigate away to a thank-you URL.'
+],
+goes:['invite-email'],
+body:WF('aisle.app/request-access',`
+  <div style="max-width:460px;margin:0 auto">
+    ${BOX(`<div class="stack lg">
+      <div class="stack sm">${T('46%','ink')}${T('88%','l')}${T('62%','l')}</div>
+      ${F('Work email','you@brand.com')}
+      <div class="fld"><div class="lbl">I am</div><div class="row" style="gap:8px">${CH('A brand / individual','sel')}${CH('An agency / freelancer')}</div></div>
+      ${F('Estimated monthly SKUs','e.g. 250')}
+      ${F('How did you hear about us?','optional')}
+      ${GO('invite-email',BTN('Request access','','pri'))}
+      <div class="note-inline">We onboard in small batches while the platform is in early access.</div>
+    </div>`)}
+
+    <div class="lbl" style="margin:16px 0 8px">Success state — replaces the form in place</div>
+    ${BOX(`<div class="stack sm">
+      ${CH('Request received','ok')}
+      <div class="stack sm">${T('70%','d')}${T('92%','l')}${T('54%','l')}</div>
+    </div>`,'fill')}
+  </div>
+`)});
+
+S.push({id:'invite-email',g:'Entry',t:'Invite email (reference)',path:'— email client —',parked:false,
+p:'Not an app screen. Included so the wiring between Request Access → account creation is explicit and nobody invents a different link format later.',
+notes:[
+ 'The token lives in the URL and is <span class="k">single-use</span>. Consuming it is what creates the user, so a forwarded email produces exactly one account.',
+ 'State the expiry. An invite link with no stated lifetime generates "is this still valid?" replies.',
+ 'Say what the recipient is walking into. One line naming the four onboarding steps removes the "how long is this going to take" hesitation.'
+],
+goes:['create-account'],
+body:WF('mail.example-brand.com/inbox',`
+  <div style="max-width:540px;margin:0 auto">
+    ${BOX(`<div class="stack sm">
+      <div class="row">${T('34%','d')}<div class="spacer" style="flex:1"></div>${T('18%','l')}</div>
+      <div class="hr" style="margin:10px 0"></div>
+      <div class="lbl">Subject</div>${T('72%','ink')}
+    </div>`)}
+
+    <div style="margin-top:14px">${BOX(`<div class="stack lg">
+      <div class="stack sm">${T('40%','d')}${T('96%','l')}${T('84%','l')}${T('58%','l')}</div>
+      <div class="box fill" style="text-align:center">
+        <div class="stack sm" style="align-items:center">
+          ${GO('create-account',BTN('Create your account','','pri'))}
+          <span class="mono">aisle.app/invite?token=••••••••••••</span>
+          ${T('46%','l')}
+        </div>
+      </div>
+      <div class="stack sm">${T('88%','l')}${T('64%','l')}</div>
+      <div class="note-inline">Expires in 7 days · single use · invites are issued one per brand</div>
+    </div>`)}</div>
+  </div>
+`)});
+
+S.push({id:'create-account',g:'Entry',t:'Create account (invite token)',path:'/invite?token=…',parked:false,
+p:'Where the invite is consumed. Email is locked to the invited address, so nobody can redeem a forwarded link with their own identity.',
+notes:[
+ '<span class="k">Email field is read-only.</span> The token is bound to one address. If it can be edited the invite becomes a free-for-all.',
+ 'The token is shown as a chip, not an input. It is plumbing — the user never types it, and making it editable invites breakage.',
+ 'Consuming the token and creating the user is one transaction. A second POST on the same token must fail, and the error should read as "this invite was already used", not "invalid token".',
+ '<span class="k">No Google sign-in on this screen.</span> OAuth on top of a bound token means resolving which address the invite belongs to — a real problem with no v1 payoff.'
+],
+goes:['ob-1','signup'],
+body:WF('aisle.app/invite?token=••••',`
+  <div style="max-width:420px;margin:0 auto">
+    ${BOX(`<div class="stack lg">
+      <div class="stack sm">${T('52%','ink')}${T('86%','l')}</div>
+      <div class="row">${CH('invite · single use','ok')}${CH('expires in 7 days','gh')}</div>
+      ${F('Email','priya@example-brand.com','lock')}
+      ${F('Password','••••••••••••')}
+      ${F('Confirm password','••••••••••••')}
+      ${GO('ob-1',BTN('Create account & continue','','pri'))}
+      <div class="note-inline">Already used this invite? <span class="mono">Sign in</span></div>
+    </div>`)}
+    <div class="flagbox" style="margin-top:14px">Error state: <span class="mono">INVITE_ALREADY_CONSUMED</span> — "This invite has already been used." Points to sign in, not to a retry.</div>
+  </div>
+`)});
+
+S.push({id:'signup',g:'Entry',t:'Sign up (public)',path:'/signup',parked:true,
+p:'The parked public-signup screen. Designed now so the decision is a flag flip rather than a hole in the flow, but it is explicitly out of scope for v1.',
+notes:[
+ '<span class="k">Parked, not removed.</span> Building it costs an afternoon; retrofitting it into an invite-shaped auth system costs a week. Hence design-now, build-later.',
+ '<span class="k">The Google button is the real cost.</span> It is not the button, it is the account-resolution logic — linking a Google identity to an existing invite-bound account without creating duplicates.',
+ 'If this ever ships, Request Access does not disappear. It becomes the path for anyone wanting a sales conversation, and signup becomes the self-serve path.',
+ 'Minimum viable version: email + password only, Google deferred to the first real request for it.'
+],
+goes:['ob-1'],
+body:WF('aisle.app/signup',`
+  <div style="max-width:420px;margin:0 auto">
+    <div class="flagbox">Not shipped in v1 · public signup is out of scope in the build brief. Screen exists for the later flag flip.</div>
+    ${BOX(`<div class="stack lg">
+      <div class="stack sm">${T('44%','ink')}${T('82%','l')}</div>
+      ${BTN('Continue with Google')}
+      <div class="row" style="gap:8px"><div class="grow" style="flex:1"><div class="hr" style="margin:0"></div></div><span class="note-inline">or</span><div class="grow" style="flex:1"><div class="hr" style="margin:0"></div></div></div>
+      ${F('Email','you@brand.com')}
+      ${F('Password','••••••••••••')}
+      ${GO('ob-1',BTN('Create account','','pri'))}
+      <div class="note-inline">Already have an account? <span class="mono">Sign in</span></div>
+    </div>`)}
+  </div>
+`)});
+
+/* ---------- ONBOARDING ---------- */
+const OBL=['Account','Profile','Details','Brand','Connection'];
+const OBP=()=>PROG(0,['Profile','Details','Brand context','Connection']);
+
+S.push({id:'ob-1',g:'Onboarding',t:'Onboarding 1 / 4 — Profile type',path:'/onboarding/profile-type',parked:false,
+p:'First question decides the shape of everything after it: which detail fields appear and what kind of workspace gets created.',
+notes:[
+ 'Two options, both given real weight. A three-option list where one is a catch-all produces bad data, and this field drives branching for the rest of onboarding.',
+ '<span class="k">Order is not cosmetic.</span> The build brief fixes the sequence as Profile type → Details → Brand context → Connection. Brand context before connection is deliberate: a seller with no marketplace account can still finish onboarding and use the CSV path.',
+ 'Progress indicator shows four steps, not five. Counting the account creation as a step makes onboarding feel longer than it is for no information gain.',
+ 'No skip on this step. Everything downstream depends on it.'
+],
+goes:['ob-1','ob-2','ob-3'],
+body:WF('aisle.app/onboarding/profile-type',`
+  <div style="max-width:560px;margin:0 auto">
+    ${OBP()}
+    <div class="stack lg">
+      <div class="stack sm">${T('48%','ink')}${T('84%','l')}</div>
+      <div class="g2">
+        ${BOX(`<div class="stack sm">${CH('Selected','sel')}${T('56%','d')}${T('92%','l')}${T('70%','l')}${T('44%','l')}</div>`,'solid')}
+        ${BOX(`<div class="stack sm">${CH(' ') }${T('56%','d')}${T('92%','l')}${T('70%','l')}${T('44%','l')}</div>`,'solid')}
+      </div>
+      <div class="row">${GO('ob-2',BTN('Continue','','pri'))}<span class="note-inline">Back</span></div>
+    </div>
+  </div>
+`)});
+
+S.push({id:'ob-2',g:'Onboarding',t:'Onboarding 2 / 4 — Details (branches)',path:'/onboarding/details',parked:false,
+p:'Same step, two field sets. Shown side by side here because the branch is the whole point of asking for profile type first.',
+notes:[
+ 'Agency branch asks how many brands are managed, which drives workspace and seat assumptions. Individual branch asks niche and SKU volume, which drives generation tuning.',
+ '<span class="k">SKU volume is not vanity data.</span> It sets expectations for batch limits and is the honest early read on whether they are a real customer.',
+ '"How did you hear about us" stays optional and unbolded. Forcing it produces noise.',
+ 'Nothing on this screen is required except a display name. Every extra required field on step 2 of 4 is a drop-off point.'
+],
+goes:['ob-3'],
+body:WF('aisle.app/onboarding/details',`
+  <div style="max-width:660px;margin:0 auto">
+    ${OBP()}
+    <div class="g2">
+      ${BOX(`<div class="stack lg">
+        <div class="lbl">Branch A — brand / individual</div>
+        ${F('Display or company name','Example Brand')}
+        ${F('Primary niche','Ethnic wear')}
+        ${F('Estimated monthly SKUs','250')}
+        ${F('How did you hear about us?','optional')}
+      </div>`,'solid')}
+      ${BOX(`<div class="stack lg">
+        <div class="lbl">Branch B — agency / freelancer</div>
+        ${F('Agency or display name','Studio Nine')}
+        ${F('Brands managed','6')}
+        ${F('Primary industry focus','D2C fashion, home decor')}
+        ${F('How did you hear about us?','optional')}
+      </div>`,'solid')}
+    </div>
+    <div class="row" style="margin-top:14px">${GO('ob-3',BTN('Continue','','pri'))}<span class="note-inline">Back</span></div>
+  </div>
+`)});
+
+S.push({id:'ob-3',g:'Onboarding',t:'Onboarding 3 / 4 — Brand context',path:'/onboarding/brand',parked:false,
+p:'The screen that decides whether generated copy sounds like the brand or like a model. These values are chunked, embedded, and retrieved into every generation prompt.',
+notes:[
+ '<span class="k">This is why onboarding is four steps and not two.</span> Tone, glossary, and banned terms are the material behind brand voice retrieval. Skip it and output is generic forever.',
+ 'Tone is chips, not a slider. Free text tone descriptions embed badly and retrieve worse — the retrieval query needs discrete, consistent vocabulary.',
+ 'Glossary and banned terms are tag inputs. They end up as discrete chunks, so a sentence-shaped answer is the wrong shape for the data.',
+ '<span class="k">Pain points is internal-only.</span> Label it as such on the screen. It must never reach a model prompt, and an unlabelled field invites users to write things they would not want generated into a listing.',
+ 'Skip is allowed but de-emphasised. A brand with no voice rules still gets compliant listings — just not distinctive ones.'
+],
+goes:['ob-4'],
+body:WF('aisle.app/onboarding/brand',`
+  <div style="max-width:640px;margin:0 auto">
+    ${OBP()}
+    <div class="stack lg">
+      <div class="g2">
+        ${F('Brand name','Example Brand')}
+        ${F('Website','example-brand.com')}
+      </div>
+      <div class="fld"><div class="lbl">Brand tone — pick all that apply</div>
+        <div class="row wrap" style="gap:6px">
+          ${['Professional','Friendly','Premium','Minimal','Technical','Playful'].map((x,i)=>CH(x,i<2?'sel':'')).join('')}
+          ${CH('+ custom','gh')}
+        </div>
+      </div>
+      <div class="g2">
+        <div class="fld"><div class="lbl">Glossary — terms you prefer</div>
+          <div class="inp ta" style="flex-direction:column;align-items:stretch;gap:7px">
+            <div class="row wrap" style="gap:6px">${CH('kurta set')}${CH('handloom')}</div>
+            <span class="note-inline">Type a term, press Enter</span>
+          </div>
+        </div>
+        <div class="fld"><div class="lbl">Banned terms — never use</div>
+          <div class="inp ta" style="flex-direction:column;align-items:stretch;gap:7px">
+            <div class="row wrap" style="gap:6px">${CH('best')}${CH('cheap')}</div>
+            <span class="note-inline">Type a term, press Enter</span>
+          </div>
+        </div>
+      </div>
+      <div class="fld"><div class="lbl">Current pain points <span class="chip warn">internal only — never sent to the model</span></div>
+        <div class="inp ta"><span class="note-inline">What breaks in your listing process today?</span></div>
+      </div>
+      <div class="row">${GO('ob-4',BTN('Continue','','pri'))}${BTN('Skip for now')}</div>
+    </div>
+  </div>
+`)});
+
+S.push({id:'ob-4',g:'Onboarding',t:'Onboarding 4 / 4 — Marketplace connection',path:'/onboarding/connections',parked:false,
+p:'OAuth hand-off to Amazon and Flipkart. Deliberately skippable — the CSV path is fully usable with zero connections.',
+notes:[
+ '<span class="k">Skip must be visible, not buried.</span> It is the fastest path to a demo, and marketplace API approvals are the schedule risk. If connection looks mandatory, the CSV-only value proposition dies on this screen.',
+ 'Each marketplace is an independent card with its own state. A combined "connect your accounts" button hides which one failed.',
+ 'After OAuth returns, the card flips to connected with the seller account name. Show the resolved account identity — people run multiple seller accounts and need to confirm which one they authorised.',
+ 'Failure state is explicit: connection exists but needs attention. Silent failure here shows up later as a publish error, which is far more expensive to debug.'
+],
+goes:['ob-5','dashboard','import-hub'],
+body:WF('aisle.app/onboarding/connections',`
+  <div style="max-width:640px;margin:0 auto">
+    ${OBP()}
+    <div class="stack lg">
+      <div class="stack sm">${T('52%','ink')}${T('86%','l')}</div>
+      <div class="g2">
+        ${BOX(`<div class="stack sm">
+          ${T('40%','d')}${T('78%','l')}
+          ${CH('Not connected','gh')}
+          ${BTN('Connect Amazon')}
+        </div>`,'solid')}
+        ${BOX(`<div class="stack sm">
+          ${T('40%','d')}${T('78%','l')}
+          ${CH('Not connected','gh')}
+          ${BTN('Connect Flipkart')}
+        </div>`,'solid')}
+      </div>
+      <div class="box fill">
+        <div class="stack sm">${CH('Skip — use the CSV path','gh')}${T('84%','l')}${T('62%','l')}</div>
+      </div>
+
+      <div class="lbl">States each card can take</div>
+      <div class="g3">
+        ${BOX(`<div class="stack sm">${CH('Connected','ok')}${T('66%','l')}<span class="note-inline">Seller: Example Brand IN</span></div>`,'solid')}
+        ${BOX(`<div class="stack sm">${CH('Needs attention','warn')}${T('70%','l')}${BTN('Reconnect','','sm')}</div>`,'solid')}
+        ${BOX(`<div class="stack sm">${CH('Connecting…','gh')}${T('58%','l')}<span class="note-inline">OAuth in progress</span></div>`,'solid')}
+      </div>
+
+      <div class="row">${GO('ob-5',BTN('Continue','','pri'))}</div>
+    </div>
+  </div>
+`)});
+
+S.push({id:'ob-5',g:'Onboarding',t:'Onboarding complete',path:'/onboarding/done',parked:false,
+p:'Short hand-off into the product. Confirms what got configured, then gives one primary action.',
+notes:[
+ 'Checklist mirrors the four real steps. A generic "you are all set" wastes the only moment where the user will actually read a summary.',
+ 'Unconfigured items show as unfinished with a link back, rather than as a failure. Skipping brand voice is a valid state, not an error.',
+ '<span class="k">One primary CTA.</span> "Create your first listing" beats "Go to dashboard" — the first session should end with one product pushed through the pipeline, not a tour of empty tables.',
+ 'Secondary "Go to dashboard" is for the minority who want to import bulk first. Both are legitimate; only one is emphasised.'
+],
+goes:['dashboard','import-hub','review'],
+body:WF('aisle.app/onboarding/done',`
+  <div style="max-width:520px;margin:0 auto">
+    ${BOX(`<div class="stack lg">
+      <div class="stack sm">${T('56%','ink')}${T('84%','l')}</div>
+      <div class="stack sm">
+        ${[['Brand context','ok','Configured'],['Marketplace connection','ok','Amazon connected'],['Flipkart','gh','Not connected'],['Products','gh','None imported yet']]
+          .map(([a,b,c])=>`<div class="row">${CH(c,b)}<span style="font-size:11.5px;color:var(--ink-2)">${a}</span></div>`).join('')}
+      </div>
+      <div class="row">${GO('import-hub',BTN('Create your first listing','','pri'))}${GO('dashboard',BTN('Go to dashboard'))}</div>
+    </div>`,'fill')}
+  </div>
+`)});
+
+/* ---------- DASHBOARD & IMPORT ---------- */
+S.push({id:'dashboard',g:'Import',t:'Dashboard',path:'/dashboard',parked:false,
+p:'Landing surface after onboarding. Answers one question — what needs my attention right now — and routes to the work.',
+notes:[
+ 'Tiles are states, not metrics. Products / Ready / Needs review / Published / Blocked. Each is a filter, so clicking a tile is the same operation as choosing a filter in the catalog.',
+ '<span class="k">Blocked deserves its own tile.</span> A job that failed three correction attempts is the one thing a human must act on, and burying it inside "Needs review" means it sits unseen.',
+ 'The job strip matters for bulk users: a running import is the reason they came back to the tab.',
+ 'Recent activity is a trust surface. It shows the pipeline actually ran, with timestamps, which is what makes an async system feel real.'
+],
+goes:['catalog','import-hub','review','publish-select'],
+body:SHELL('Dashboard','Dashboard',`
+  <div class="row" style="margin-bottom:12px">${GO('import-hub',BTN('Import products','','pri'))}${GO('review',BTN('Review 18 pending'))}</div>
+
+  <div class="g5" style="margin-bottom:14px">
+    ${[['Products','250',''],['Listings ready','42',''],['Needs review','18',''],['Published','190','ok'],['Blocked','3','err']]
+      .map(([a,b,c])=>GO('catalog',BOX(`<div class="stack sm">${CH(b,c)}${T('70%','l')}<span class="note-inline">${a}</span></div>`,'solid'))).join('')}
+  </div>
+
+  <div class="g2">
+    ${BOX(`<div class="stack sm">
+      ${CH('Job #4821 · running')}
+      ${T('92%','d')}${T('70%','l')}
+      <span class="note-inline">1,240 rows · 402 generated · 12 failed</span>
+      ${GO('import-hub',BTN('View job','','sm'))}
+    </div>`)}
+    ${BOX(`<div class="stack sm">
+      ${CH('Attention')}
+      ${T('86%','l')}${T('64%','l')}${T('76%','l')}
+      ${GO('review',BTN('Open review queue','','sm'))}
+    </div>`)}
+  </div>
+
+  <div class="lbl" style="margin-top:14px">Recent activity</div>
+  <table class="wt" style="margin-top:6px">
+    ${TH(['When','Action','Item','Result'])}
+    ${TR(['2m ago','Published','EX-TS-NVY-L','Both marketplaces → '+CH('ok','ok')])}
+    ${TR(['6m ago','Validation failed','EX-TS-BLK-M','3 fields → '+CH('retry 1/3','warn')])}
+    ${TR(['14m ago','Generation blocked','EX-HD-GRY','Title after 3 attempts → '+CH('needs you','err')])}
+    ${TR(['22m ago','Rejected by reviewer','EX-KR-SET-02','Reason → back to content agent'])}
+  </table>
+`)});
+
+S.push({id:'import-hub',g:'Import',t:'Import hub',path:'/import',parked:false,
+p:'Three ways in. The CSV path and the manual path both work with no marketplace connection; the sync path depends on one.',
+notes:[
+ '<span class="k">Sync is disabled, not hidden, when nothing is connected.</span> A missing option makes users think the feature does not exist; a disabled one with a reason makes them go connect.',
+ 'Manual entry is a single product, and that is fine. Its job is the first five minutes and the awkward one-off SKU, not bulk.',
+ 'Recent imports are here rather than only on the dashboard, because this is the page a bulk user lives on and they should not have to navigate away to check a job.',
+ 'Upload accepts CSV and Excel. Both real agency files are Excel workbooks, so CSV-only would fail on day one with the actual customers.'
+],
+goes:['import-map','catalog','import-job'],
+body:SHELL('Import','Import',`
+  <div class="g3" style="margin-bottom:14px">
+    ${GO('import-map',BOX(`<div class="stack sm">${CH('Recommended')}${T('52%','d')}${T('94%','l')}${T('72%','l')}${BTN('Upload CSV or Excel','','pri')}</div>`,'solid'))}
+    ${GO('catalog',BOX(`<div class="stack sm">${CH('Single product','gh')}${T('52%','d')}${T('94%','l')}${T('72%','l')}${BTN('Add a product')}</div>`,'solid'))}
+    ${BOX(`<div class="stack sm">${CH('Requires connection','warn')}${T('52%','d')}${T('94%','l')}${BTN('Sync from marketplace','','sm dis')}</div>`,'solid')}
+  </div>
+
+  <div class="box fill" style="margin-bottom:14px">
+    <div class="stack sm">${T('38%','d')}${T('88%','l')}
+    <span class="note-inline">Amazon and Flipkart both need an authorised connection before a catalog sync can run.</span></div>
+  </div>
+
+  <div class="lbl">Recent imports</div>
+  <table class="wt" style="margin-top:6px">
+    ${TH(['File','Rows','OK','Failed','Started','Status'])}
+    ${TR([GO('import-job','example_catalog_aug.xlsx'),'1,240','1,198','12','Today 14:02',CH('Running','gh')])}
+    ${TR(['flipkart_export.csv','388','388','0','Yesterday',CH('Complete','ok')])}
+    ${TR([GO('import-job','amazon_macro.xlsm'),'96','84','12','Yesterday',CH('Failed rows','err')])}
+  </table>
+`)});
+
+S.push({id:'import-map',g:'Import',t:'Column mapping',path:'/import/:jobId/map',parked:false,
+p:'Bridges a messy spreadsheet to the canonical product model. This is the step that decides whether the two real agency files parse without hand-holding.',
+notes:[
+ '<span class="k">Auto-map first, ask second.</span> Most columns resolve by header similarity. Manual mapping is the exception path, not the default experience.',
+ 'Confidence chips let the user triage. Green is accepted, amber needs a glance, red is unmapped and blocks the row.',
+ 'Required canonical fields are marked. The row-level failure for a missing one must carry the row number and the field name — the acceptance criteria demand both.',
+ 'Save the mapping per source file shape. The same agency uploads the same workbook every month, and re-mapping it is pure waste.'
+],
+goes:['import-job','import-hub'],
+body:SHELL('Import','Import / Job #4821 / Map columns',`
+  ${CH('Upload','ok')} <span class="farr">→</span> ${CH('Map','sel')} <span class="farr">→</span> ${CH('Validate','gh')} <span class="farr">→</span> ${CH('Import','gh')}
+
+  <div class="g2" style="margin-top:14px">
+    ${BOX(`<div class="stack sm">
+      <div class="lbl">Your file — example_catalog_aug.xlsx · sheet "Master"</div>
+      ${[['SKU Code','ok','→ seller_sku_id'],['Product Name','ok','→ product_title'],['Colour','ok','→ variants.color'],['Size','ok','→ variants.size'],
+         ['Sale Price','warn','→ review'],['MRP','ok','→ variants.mrp'],['Fabric ','warn','trailing space, low confidence'],['Unnamed: 12','err','no match']]
+        .map(([a,c,d])=>`<div class="row"><span style="font-size:11.5px;color:var(--ink-2);width:118px">${a}</span>${CH(c==='ok'?'~98%':c==='warn'?'~71%':'unmapped',c==='ok'?'ok':c==='warn'?'warn':'err')}<span class="note-inline">${d}</span></div>`).join('')}
+    </div>`,'solid')}
+
+    ${BOX(`<div class="stack sm">
+      <div class="lbl">Canonical fields</div>
+      ${[['seller_sku_id','required'],['product_title','required'],['variants.color',''],['variants.size',''],['variants.mrp',''],['variants.selling_price',''],['variants.fabric','']]
+        .map(([a,r])=>`<div class="row"><span style="font-size:11.5px;color:var(--ink-2);width:132px">${a}</span>${r?CH(r,'err'):''}${T('38%','l')}</div>`).join('')}
+      <div class="hr"></div>
+      ${CH('2 columns unmapped — those rows will fail individually','warn')}
+    </div>`,'solid')}
+  </div>
+
+  <div class="row" style="margin-top:14px">${GO('import-job',BTN('Validate and import','','pri'))}${BTN('Save mapping for this file shape')}${GO('import-hub',BTN('Cancel'))}</div>
+`)});
+
+S.push({id:'import-job',g:'Import',t:'Import job — progress & per-row results',path:'/import/:jobId',parked:false,
+p:'One screen for the running batch and its outcome. Per-row status is the whole product for a bulk user.',
+notes:[
+ 'A failing row never stops the batch. That is stated on the screen, not just in the code, because the alternative assumption is what makes people re-upload everything.',
+ '<span class="k">Each row keeps its own error report</span>, so retry needs identical input and nothing else. The retry button re-runs only failed rows.',
+ 'The counters are cumulative and honest: parsed, mapped, generated, validated, published, failed. A single spinner hides which stage is slow, and the slow stage is usually the one that needs attention.',
+ 'Export the error report as CSV. Bulk operators fix things in spreadsheets, not by reading a UI one row at a time.'
+],
+goes:['catalog','review','publish-select'],
+body:SHELL('Import','Import / Job #4821',`
+  <div class="row" style="margin-bottom:12px">
+    ${CH('Job #4821')}${CH('running','gh')}<span class="note-inline">started 14:02 · example_catalog_aug.xlsx</span>
+  </div>
+
+  <div class="box fill" style="margin-bottom:12px">
+    <div class="stack sm">
+      ${T('68%','d')}
+      <div class="row wrap" style="gap:6px">
+        ${CH('parsed 1,240')}${CH('mapped 1,198')}${CH('generated 402')}${CH('validated 361','ok')}${CH('failed 12','err')}
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom:10px">${GO('catalog',BTN('View imported products'))}${BTN('Retry 12 failed rows')}${BTN('Download error report (CSV)')}</div>
+
+  <table class="wt">
+    ${TH(['#','Row','SKU','Stage','Status','Reason','Action'])}
+    ${TR(['3','','EX-TS-NVY-L','Validated',CH('Ready','ok'),'—',GO('review',CH('Review','gh'))])}
+    ${TR(['4','','EX-TS-BLK-M','Validated',CH('Needs review','warn'),'Bullet 2 contains a banned term',GO('review',CH('Open','gh'))])}
+    ${TR(['7','','EX-KR-SET-02','Generation',CH('Blocked','err'),'TITLE_TOO_LONG after 3 attempts',GO('review',CH('Open','gh'))])}
+    ${TR(['8','','—','Map','Failed','Missing required field: seller_sku_id','—'])}
+    ${TR(['12','','EX-HD-GRY','Map','Failed','Row 12: unparseable mrp "₹1,299"','—'])}
+  </table>
+
+  <div class="box" style="margin-top:12px">
+    <div class="stack sm">${CH('Batch done — summary')}${T('74%','l')}${T('52%','l')}
+      <div class="row wrap" style="gap:6px">${CH('1,228 published','ok')}${CH('12 failed','err')}${CH('0 blocked the batch')}</div>
+      ${BTN('Retry failed rows')}
+    </div>
+  </div>
+`)});
+
+/* ---------- CATALOG & REVIEW ---------- */
+S.push({id:'catalog',g:'Catalog',t:'Catalog',path:'/catalog',parked:false,
+p:'The working surface. A filtered table of products with status, plus bulk actions across a selection.',
+notes:[
+ 'Status is the primary filter and mirrors the pipeline exactly: draft, generating, needs review, validated, published, blocked, failed. Any status the user can see must map to a real backend state.',
+ 'Bulk actions act on the selection. Generate, validate, review, publish, export — the same verbs as the pipeline, so nobody has to learn a second vocabulary.',
+ '<span class="k">Marketplace column shows both, per row.</span> The interesting case is published on one and rejected on the other, and that has to be visible without opening the row.',
+ 'One row per product, with a variant count. A row per SKU is unusable — a 100-SKU catalog becomes several hundred rows, and the variant is where the details live.'
+],
+goes:['review','publish-select','import-hub'],
+body:SHELL('Catalog','Catalog',`
+  <div class="row wrap" style="margin-bottom:12px;gap:6px">
+    ${['All 250','Draft 12','Generating 4','Needs review 18','Validated 42','Published 190','Blocked 3'].map((x,i)=>CH(x,i===3?'sel':'')).join('')}
+    <div class="spacer" style="flex:1"></div>
+    ${CH('Marketplace: both')}${CH('Category: all')}${CH('Search…','gh')}
+  </div>
+
+  <div class="box fill" style="margin-bottom:10px">
+    <div class="row wrap" style="gap:8px"><span class="note-inline">3 selected</span>${BTN('Generate','','sm')}${BTN('Validate','','sm')}${GO('publish-select',BTN('Publish','','sm pri'))}${BTN('Export CSV','','sm')}</div>
+  </div>
+
+  <table class="wt">
+    ${TH(['','SKU','Product','Variants','Category','Status','Amazon','Flipkart','Updated'])}
+    ${TR([CH('✓','sel'),'EX-TS-NVY-L','Example cotton tee',CH('6','gh'),'Apparel > Men > T-Shirts',CH('Needs review','warn'),CH('—','gh'),CH('—','gh'),'2m'])}
+    ${TR([CH('✓','sel'),'EX-KR-SET-02','Handloom kurta set',CH('12','gh'),'Apparel > Women > Kurta sets',CH('Blocked','err'),CH('—','gh'),CH('—','gh'),'14m'])}
+    ${TR([CH('✓','sel'),'EX-HD-GRY','Cotton hoodie',CH('4','gh'),'Apparel > Unisex > Hoodies',CH('Validated','ok'),CH('—','gh'),CH('—','gh'),'31m'])}
+    ${TR(['','EX-DR-BLK','Midi dress',CH('3','gh'),'Apparel > Women > Dresses',CH('Published','ok'),CH('live','ok'),CH('live','ok'),'1h'])}
+    ${TR(['','EX-SC-NVY','Scarf',CH('2','gh'),'Accessories > Scarves',CH('Published','ok'),CH('live','ok'),CH('rejected','err'),'3h'])}
+    ${TR(['','EX-BG-TAN','Tote bag',CH('1','gh'),'Accessories > Bags',CH('Generating','gh'),CH('—','gh'),CH('—','gh'),'now'])}
+  </table>
+
+  <div class="legend" style="border-top:1px dashed var(--line);padding-top:9px;margin-top:12px">
+    Row 5 is the case the marketplace column exists for: accepted by Amazon, rejected by Flipkart on the same product.
+  </div>
+`)});
+
+S.push({id:'review',g:'Catalog',t:'Review workspace',path:'/review/:variantId',parked:false,
+p:'The screen the product lives or dies on. Generated content on the left, per-field validation errors and image findings on the right, with marketplace scope made explicit.',
+notes:[
+ '<span class="k">Side by side is the entire design.</span> If the error is on another page or in a tooltip, the reviewer cannot fix and verify in one pass and the feature is worthless.',
+ 'Errors are field-scoped with a dotted path — <span class="mono">bullets[2]</span>, <span class="mono">title</span>. That same path is what the correction agent writes back to, so the UI and the graph share one addressing scheme.',
+ 'Marketplace tabs, not merged rules. A banned term on Flipkart is fine on Amazon. Merging them into one error list produces false failures and destroys trust in the validator.',
+ '<span class="k">Reviewer is at variant level.</span> The header names the variant (Large / Navy), because that is what fails and what gets published.',
+ 'Reject carries a reason and routes to the specific agent that produced the failing field — not a full regeneration. Regenerating everything to fix a bullet is expensive and nondeterministic.',
+ 'Approve is gated on validation passing. There is no override in v1, and the button says why when it is disabled.'
+],
+goes:['review-reject','publish-select','catalog'],
+body:SHELL('Review','Review / Example cotton tee / Large · Navy',`
+  <div class="row wrap" style="margin-bottom:12px;gap:8px">
+    ${CH('Variant: Large · Navy · EX-TS-NVY-L','sel')}${CH('Medium · Navy')}${CH('Large · Black')}
+    <div class="spacer" style="flex:1"></div>
+    ${CH('Amazon','sel')}${CH('Flipkart')}
+  </div>
+
+  <div class="g2">
+    <div class="stack">
+      ${BOX(`<div class="stack sm">
+        <div class="lbl">Title</div>
+        ${T('94%','d')}${T('58%','l')}
+        <div class="row">${CH('168 / 200 chars','ok')}${BTN('Regenerate field','','sm')}</div>
+      </div>`,'solid')}
+
+      ${BOX(`<div class="stack sm">
+        <div class="lbl">Bullets</div>
+        ${['100% combed cotton, pre-shrunk','Machine washable, holds shape','Best quality fabric for daily wear','Relaxed fit, true to size']
+          .map((b,i)=>`<div class="row"><span style="font-size:11.5px;color:var(--ink-2)">${b}</span><div class="spacer" style="flex:1"></div>${i===2?CH('BANNED_TERM','err'):CH('ok','ok')}</div>`).join('')}
+        ${BTN('Regenerate bullet 3','','sm')}
+      </div>`,'solid')}
+
+      ${BOX(`<div class="stack sm">
+        <div class="lbl">Description</div>${T('96%','l')}${T('90%','l')}${T('72%','l')}${T('40%','l')}
+      </div>`,'solid')}
+
+      ${BOX(`<div class="stack sm">
+        <div class="lbl">Backend keywords</div>
+        <div class="row wrap" style="gap:6px">${CH('cotton t-shirt men')}${CH('crew neck tee')}${CH('cotton tee')}${CH('+ 8 more','gh')}</div>
+      </div>`,'solid')}
+    </div>
+
+    <div class="stack">
+      ${BOX(`<div class="stack sm">
+        <div class="lbl">${CH('2 errors','err')} ${CH('1 warning','warn')} <span class="note-inline">· scope: Amazon + Flipkart</span></div>
+
+        <div class="box" style="border-style:solid;background:var(--err-bg);border-color:#f0cfcf">
+          <div class="stack sm">
+            <div class="row">${CH('bullets[2]','err')}<span class="mono">BANNED_TERM</span></div>
+            <span style="font-size:11.5px;color:var(--ink-2)">Contains "best", restricted on Flipkart.</span>
+            <span class="note-inline">Suggestion: replace with a factual claim, e.g. "Premium quality fabric".</span>
+            <div class="row">${BTN('Fix with AI','','sm pri')}${BTN('Edit manually','','sm')}</div>
+          </div>
+        </div>
+
+        <div class="box" style="border-style:solid;background:var(--err-bg);border-color:#f0cfcf">
+          <div class="stack sm">
+            <div class="row">${CH('title','err')}<span class="mono">TITLE_TOO_LONG</span></div>
+            <span style="font-size:11.5px;color:var(--ink-2)">221 characters, Amazon limit is 200. (shown in the Amazon tab only)</span>
+            <span class="note-inline">Suggestion: shorten and move detail into bullets.</span>
+          </div>
+        </div>
+
+        <div class="box" style="border-style:solid;background:var(--flag-bg);border-color:#ecdfa0">
+          <div class="stack sm">
+            <div class="row">${CH('main_image','warn')}<span class="mono">BACKGROUND_OFF</span></div>
+            <span style="font-size:11.5px;color:var(--ink-2)">Background is RGB 248 250 249, not pure white.</span>
+            <span class="note-inline">Suggestion: replace with pure white, or run background removal.</span>
+          </div>
+        </div>
+      </div>`,'solid')}
+
+      ${BOX(`<div class="stack sm">
+        <div class="lbl">Image compliance</div>
+        <div class="g2">
+          ${['Main','Alt 1','Alt 2','Alt 3','Alt 4','Alt 5'].map((s,i)=>`<div class="stack sm">${['Main','Alt 1'].includes(s)?`<div class="ph" style="min-height:44px">${s}</div>`:`<div class="ph" style="min-height:44px">${s}</div>`}
+            ${s==='Main'?CH('resolution 800px','err'):s==='Alt 1'?CH('text overlay','warn'):CH('pass','ok')}</div>`).join('')}
+        </div>
+        <span class="note-inline">Resolution, format and aspect ratio are checked as code. Background, fill and text go to the vision model.</span>
+      </div>`,'solid')}
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:13px">
+    ${GO('review-reject',BTN('Reject with reason'))}
+    ${BTN('Approve','')}
+    <span class="note-inline">Approve is disabled while errors remain. Warnings do not block; errors do.</span>
+    <div class="spacer" style="flex:1"></div>
+    ${GO('catalog',BTN('Back to catalog'))}
+  </div>
+`)});
+
+S.push({id:'review-reject',g:'Catalog',t:'Reject with reason',path:'/review/:variantId → modal',parked:false,
+p:'The feedback path into the graph. A rejection is not a dead end; it is a targeted regeneration instruction.',
+notes:[
+ 'Quick-reason chips exist because typing a reason every time kills throughput at review scale. The textarea is for the cases chips do not cover.',
+ '<span class="k">Send back to agent is the default.</span> Rejecting without routing to the agent means the reviewer fixes it by hand, which defeats the product.',
+ 'The reason becomes part of the prompt context for the specific failing field, so "tone is off" is actionable and "it is wrong" is not. Chips are worded to be actionable.',
+ 'Rejection writes an audit row. Maker-checker separation means the reviewer and the generator are different actors, and that is recorded.'
+],
+goes:['review','catalog'],
+body:WF('aisle.app/review/EX-TS-NVY-L',`
+  <div style="position:relative;min-height:330px">
+    <div class="shell" style="opacity:.35;pointer-events:none">
+      <div class="snav"><div class="logo"></div>${NAVITEMS.map(n=>`<div class="snav-i ${n==='Review'?'on':''}">${n}</div>`).join('')}</div>
+      <div class="smain"><div class="stop"><span class="cr">Review</span></div><div class="sbody">${T('60%','d')}${T('90%','l')}${T('70%','l')}</div></div>
+    </div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+      ${BOX(`<div class="stack lg" style="width:420px">
+        <div class="stack sm">${T('48%','d')}${T('84%','l')}</div>
+        <div class="fld"><div class="lbl">Reason</div>
+          <div class="row wrap" style="gap:6px">${['Tone is off','Factually wrong','Missing attribute','Brand term violated','Too generic'].map((x,i)=>CH(x,i===0?'sel':'')).join('')}</div>
+          <div class="inp ta"><span class="note-inline">Anything else the agent should know…</span></div>
+        </div>
+        <div class="row" style="gap:8px">${CH('Send back to the content agent','ok')}<span class="note-inline">regenerates bullet 3 only</span></div>
+        <div class="row">${GO('review',BTN('Reject and regenerate','','pri'))}${GO('review',BTN('Cancel'))}</div>
+      </div>`,'solid')}
+    </div>
+  </div>
+`)});
+
+/* ---------- PUBLISH ---------- */
+S.push({id:'publish-select',g:'Publish',t:'Publish queue',path:'/publish',parked:false,
+p:'Selects what to push and to where. Publish is gated per item: only validated items are selectable.',
+notes:[
+ 'Marketplace choice is per row, not global. Publishing the same catalog to Amazon and Flipkart is the common case, but the value is in the exceptions.',
+ '<span class="k">Unvalidated rows are not selectable, not just discouraged.</span> Nothing reaches an adapter without passing validation, and the UI should make that structurally true rather than rely on a warning.',
+ 'The count on the button is exact. "Publish 42 listings" removes the ambiguity of "Publish selected".',
+ 'Partial-success language belongs on the results screen, not here. This screen is selection only.'
+],
+goes:['publish-result','catalog'],
+body:SHELL('Publishing','Publish',`
+  <table class="wt">
+    ${TH(['','SKU','Product','Validation','Amazon','Flipkart',''])}
+    ${TR([CH('✓','sel'),'EX-HD-GRY','Cotton hoodie',CH('Passed','ok'),CH('✓','sel'),CH('✓','sel'),CH('4 variants','gh')])}
+    ${TR([CH('✓','sel'),'EX-TS-NVY-L','Example cotton tee',CH('Passed · warnings','warn'),CH('✓','sel'),CH(' ','gh'),CH('6 variants','gh')])}
+    ${TR([CH('✓','sel'),'EX-DR-BLK','Midi dress',CH('Passed','ok'),CH(' ','gh'),CH('✓','sel'),CH('3 variants','gh')])}
+    ${TR([CH('—'),'EX-KR-SET-02','Handloom kurta set',CH('Failed','err'),CH('—','gh'),CH('—','gh'),CH('not selectable','err')])}
+  </table>
+
+  <div class="row" style="margin-top:13px">
+    ${GO('publish-result',BTN('Publish 3 listings','','pri'))}
+    <span class="note-inline">Rows that failed validation cannot be selected. There is no override in v1.</span>
+  </div>
+`)});
+
+S.push({id:'publish-result',g:'Publish',t:'Publish results — per field',path:'/publish/:jobId/results',parked:false,
+p:'Reports exactly what the marketplace accepted and what it rejected, at field level, with the raw error string preserved.',
+notes:[
+ '<span class="k">Per-field, never a boolean.</span> "Half published" is the normal outcome and the only useful thing to report is which half.',
+ 'The marketplace raw error string is shown alongside the mapped code. When the mapped taxonomy is wrong, the raw string is the evidence, and hiding it makes bugs undebuggable.',
+ 'Retry pushes only the failed fields. Re-pushing a listing that partially succeeded creates duplicates on the marketplace side, so the button is deliberately scoped.',
+ 'SKU conflict is not retryable and says so. It surfaces as an action for the user — an existing listing owns that SKU — rather than retrying forever.',
+ '<span class="k">Everything here is idempotent.</span> The retry is safe to press twice, and the UI should not have to warn about that.'
+],
+goes:['catalog','analytics','review'],
+body:SHELL('Publishing','Publish / Job #4822 / Results',`
+  <div class="row wrap" style="margin-bottom:12px;gap:6px">
+    ${CH('3 listings')}${CH('2 fully published','ok')}${CH('1 partial','warn')}${CH('0 failed outright')}
+  </div>
+
+  <table class="wt">
+    ${TH(['SKU','Marketplace','Status','Failed fields','Marketplace error','Action'])}
+    ${TR(['EX-HD-GRY','Amazon',CH('Published','ok'),'—','—','—'])}
+    ${TR(['EX-HD-GRY','Flipkart',CH('Published','ok'),'—','—','—'])}
+    ${TR(['EX-TS-NVY-L','Amazon',CH('Partial','warn'),'main_image','SP-API: IMAGE_NOT_COMPLIANT',GO('review',BTN('Retry failed fields','','sm'))])}
+    ${TR(['EX-DR-BLK','Flipkart',CH('Blocked','err'),'seller_sku_id','Seller API: SKU already exists',CH('needs you','err')])}
+  </table>
+
+  <div class="g2" style="margin-top:14px">
+    ${BOX(`<div class="stack sm">${CH('Partial success detail')}${T('88%','l')}${T('66%','l')}
+      <span class="note-inline">Amazon accepted the listing and rejected the main image. Retrying re-pushes the image only — never the fields that already succeeded.</span></div>`)}
+    ${BOX(`<div class="stack sm">${CH('SKU conflict — not retryable')}${T('84%','l')}${T('58%','l')}
+      <span class="note-inline">An existing Flipkart listing owns this SKU. Choose a new SKU or update the existing listing.</span>${BTN('Resolve SKU','','sm')}</div>`)}
+  </div>
+
+  <div class="row" style="margin-top:13px">${GO('catalog',BTN('Back to catalog','','pri'))}${GO('analytics',BTN('View analytics'))}</div>
+`)});
+
+/* ---------- ADMIN ---------- */
+S.push({id:'analytics',g:'Admin',t:'Analytics',path:'/analytics',parked:false,
+p:'Combined performance across both marketplaces. Deliberately narrow in v1: acceptance and cost, not sales attribution.',
+notes:[
+ '<span class="k">Rejections grouped by error code is the most valuable table here.</span> It tells us which rules are missing and which agent keeps failing — it is the roadmap, written by real data.',
+ 'First-pass acceptance rate is the number that justifies the trust model. If it is not improving, the rules engine is not covering what marketplaces actually reject.',
+ 'Cost per listing belongs on this screen, not in a billing page. It is the honest relationship between price and inference spend, and hiding it is what lets routing quietly degrade.',
+ '<span class="k">Sales attribution, revenue and ranking signals are Phase 2 and are explicitly out of v1.</span> Do not leave empty chart frames for them — scaffold-free means no dead UI either.',
+ 'Date range and marketplace split are the only two controls. Anything more is a report builder, and nobody asked for one.'
+],
+goes:['catalog','review'],
+body:SHELL('Analytics','Analytics',`
+  <div class="row wrap" style="margin-bottom:12px;gap:6px">
+    ${CH('Last 30 days','sel')}${CH('Last 7 days')}${CH('Custom')}
+    <div class="spacer" style="flex:1"></div>
+    ${CH('Amazon + Flipkart')}
+  </div>
+
+  <div class="g4" style="margin-bottom:14px">
+    ${[['Published','190'],['First-pass accepted','87%'],['Minutes per listing','1.4 (was 22)'],['Cost per listing','₹3.10']]
+      .map(([a,b])=>BOX(`<div class="stack sm">${CH(b)}<span class="note-inline">${a}</span></div>`,'solid')).join('')}
+  </div>
+
+  <div class="g2">
+    ${BOX(`<div class="stack sm">
+      <div class="lbl">Rejections by error code</div>
+      <table class="wt">${TH(['Code','Marketplace','Count','Fixable by agent?'])}
+      ${TR([CH('TITLE_TOO_LONG','err'),'Amazon','41',CH('yes','ok')])}
+      ${TR([CH('BACKGROUND_OFF','err'),'Both','28',CH('yes','ok')])}
+      ${TR([CH('MISSING_ATTRIBUTE','err'),'Flipkart','19',CH('yes','ok')])}
+      ${TR([CH('SKU_CONFLICT','err'),'Both','7',CH('no — needs user','warn')])}</table>
+    </div>`,'solid')}
+
+    ${BOX(`<div class="stack sm">
+      <div class="lbl">Throughput &amp; cost</div>
+      <div class="ph">time series</div>
+      <div class="row wrap" style="gap:6px">${CH('SKUs per operator per day: 128')}${CH('generation ₹2.40')}${CH('image checks ₹0.70')}</div>
+      <span class="note-inline">Model route logged per agent run: model, input tokens, output tokens, cost.</span>
+    </div>`,'solid')}
+  </div>
+
+  <div class="box fill" style="margin-top:14px">
+    <div class="stack sm">${CH('Out of scope in v1','warn')}${T('80%','l')}
+    <span class="note-inline">Sales attribution, revenue analytics, competitor price and ranking signals are Phase 2+. No placeholder charts.</span></div>
+  </div>
+`)});
+
+S.push({id:'settings-connections',g:'Admin',t:'Settings — connections',path:'/settings/connections',parked:false,
+p:'Connection health per marketplace. This is where an expired token becomes a visible problem instead of a silent publish failure.',
+notes:[
+ '<span class="k">Token expiry is shown, not hidden.</span> The adapter refreshes once and escalates on the second failure. That escalation lands here, and the user needs to see it before a publish fails.',
+ 'Disconnect does not delete published records. Nothing about a listing already on the marketplace should change because a local token was revoked.',
+ 'Reconnect is a full OAuth round trip, not a token paste. Pasting credentials is the thing that gets leaked.',
+ 'Show the resolved seller identity per connection. Multi-account sellers exist and need to confirm which account is wired up.'
+],
+goes:['ob-4','dashboard'],
+body:SHELL('Settings','Settings / Connections',`
+  <div class="g2">
+    ${BOX(`<div class="stack sm">
+      ${CH('Amazon','ok')}${T('46%','d')}${T('82%','l')}
+      ${CH('Seller: Example Brand IN')}${CH('Token valid · refreshes automatically')}
+      <div class="row">${BTN('Reconnect')}${BTN('Disconnect')}</div>
+    </div>`,'solid')}
+
+    ${BOX(`<div class="stack sm">
+      ${CH('Flipkart','warn')}${T('46%','d')}${T('82%','l')}
+      ${CH('Needs attention — refresh failed twice','warn')}
+      <div class="row">${GO('ob-4',BTN('Reconnect','','pri'))}</div>
+    </div>`,'solid')}
+  </div>
+
+  <div class="box fill" style="margin-top:14px">
+    <div class="stack sm">${T('46%','d')}${T('88%','l')}${T('64%','l')}
+      <span class="note-inline">Tokens are AES-256 encrypted at rest. Disconnecting never deletes a published listing record.</span></div>
+  </div>
+
+  <div class="lbl" style="margin-top:14px">Connection states</div>
+  <div class="g4" style="margin-top:6px">
+    ${[['Not connected','gh'],['Connected','ok'],['Needs attention','warn'],['Connecting…','gh']]
+      .map(([a,b])=>BOX(`<div class="stack sm">${CH(a,b)}${T('60%','l')}</div>`)).join('')}
+  </div>
+`)});
+
+S.push({id:'settings-brand',g:'Admin',t:'Settings — brand context',path:'/settings/brand',parked:false,
+p:'The brand voice editor. Same fields as onboarding, but this is the version that gets used — voice rules change as the brand does.',
+notes:[
+ 'Saving re-chunks and re-embeds the brand context. The screen should say so, because the effect is not instant and the next generation reflects it.',
+ 'Banned terms here are advisory to the agent; the marketplace rules engine enforces its own list independently. Two different mechanisms, and conflating them means a banned term quietly becomes a hard validation failure.',
+ '<span class="k">Pain points stays internal.</span> Labelled as such again in settings, because users will look for it here to edit it.',
+ 'Preview is the point of this screen. Show a side-by-side of generic output vs. brand-conditioned output so the effect of a rule change is visible without running a full listing.'
+],
+goes:['review','settings-team'],
+body:SHELL('Settings','Settings / Brand context',`
+  <div class="g2">
+    ${BOX(`<div class="stack lg">
+      ${F('Brand name','Example Brand')}${F('Website','example-brand.com')}
+      <div class="fld"><div class="lbl">Tone</div><div class="row wrap" style="gap:6px">${CH('Premium','sel')}${CH('Playful','sel')}${CH('Minimal')}${CH('+ custom','gh')}</div></div>
+      <div class="g2">
+        <div class="fld"><div class="lbl">Glossary</div><div class="inp ta" style="flex-direction:column;align-items:stretch"><div class="row wrap" style="gap:6px">${CH('kurta set')}${CH('handloom')}</div></div></div>
+        <div class="fld"><div class="lbl">Banned terms</div><div class="inp ta" style="flex-direction:column;align-items:stretch"><div class="row wrap" style="gap:6px">${CH('best')}${CH('cheap')}</div></div></div>
+      </div>
+      <div class="fld"><div class="lbl">Pain points <span class="chip warn">internal only</span></div><div class="inp ta"></div></div>
+      <div class="row">${BTN('Save & re-embed brand context','','pri')}</div>
+      <span class="note-inline">Chunked per rule and embedded into pgvector. Retrieved top-k 8 into every generation prompt.</span>
+    </div>`,'solid')}
+
+    ${BOX(`<div class="stack sm">
+      <div class="lbl">Preview — effect of the rules</div>
+      <div class="box" style="background:var(--fill-2)"><div class="stack sm">${CH('Generic')}${T('88%','l')}${T('70%','l')}</div></div>
+      <div class="box solid"><div class="stack sm">${CH('With brand voice','ok')}${T('92%','l')}${T('58%','l')}</div></div>
+      <span class="note-inline">Marketplace banned-term rules are enforced separately by the rules engine. This list only steers the agent.</span>
+    </div>`,'solid')}
+  </div>
+`)});
+
+S.push({id:'settings-team',g:'Admin',t:'Settings — team & workspaces',path:'/settings/team',parked:false,
+p:'Seats, roles and tenant shape. Agency users manage multiple brands here; a single-brand seller sees the same screen with one row.',
+notes:[
+ 'Roles are owner, operator, reviewer, admin. Reviewer is the one that matters — maker-checker separation means the reviewer must be a different actor from the generator.',
+ '<span class="k">An agency is one workspace per brand, not one giant workspace.</span> Tenant scoping is per workspace, and a shared workspace across brands breaks the isolation the schema was designed around.',
+ 'Invites are issued here and reuse the same single-use token flow as the first onboarding invite. One mechanism, not two.',
+ 'Tenant scoping is enforced in the repository layer, so this screen is a view of it — it does not grant access, it configures who is already scoped in.'
+],
+goes:['settings-brand','dashboard'],
+body:SHELL('Settings','Settings / Team',`
+  <div class="row" style="margin-bottom:12px">
+    <span class="note-inline">Workspace: Example Brand</span>
+    <div class="spacer" style="flex:1"></div>
+    ${BTN('New workspace')}${BTN('Invite teammate','','pri')}
+  </div>
+
+  <table class="wt">
+    ${TH(['Member','Role','Workspaces','Status'])}
+    ${TR(['priya@example-brand.com',CH('Owner','sel'),'Example Brand',CH('active','ok')])}
+    ${TR(['op@example-brand.com',CH('Operator','gh'),'Example Brand',CH('active','ok')])}
+    ${TR(['review@example-brand.com',CH('Reviewer','gh'),'Example Brand',CH('active','ok')])}
+    ${TR(['newhire@example-brand.com',CH('Invited','warn'),'Example Brand',CH('invite pending','warn')])}
+  </table>
+
+  <div class="g2" style="margin-top:14px">
+    ${BOX(`<div class="stack sm">${CH('Maker-checker')}${T('86%','l')}${T('62%','l')}
+      <span class="note-inline">The actor who generates a listing cannot approve it. Enforced, not a convention.</span></div>`)}
+    ${BOX(`<div class="stack sm">${CH('Agency shape')}${T('86%','l')}${T('62%','l')}
+      <span class="note-inline">One workspace per brand. Tenant scoping is per workspace in the repository layer.</span></div>`)}
+  </div>
+`)});
+
+/* ---------- FLOW MAP ---------- */
+S.unshift({id:'flow',g:'Start here',t:'Flow map',path:'—',parked:false,
+p:'The whole platform as one picture. Grey nodes are app screens, dashed nodes are gates or states with no screen of their own.',
+notes:[
+ '<span class="k">Two joins worth noting.</span> Request Access and Create Account meet at onboarding because onboarding never asks anything the invite flow already established.',
+ 'The loop in the middle — Validate → Correction → Validate — is internal and bounded at 3 attempts. It never surfaces as a screen unless it exhausts.',
+ 'The CSV-only path exists because marketplace API approval is the schedule risk. It runs the identical pipeline with Publish replaced by Download listing file, which is why nothing before Publish depends on a connection.',
+ 'Anything past v1 is deliberately absent: no optimization agent, no auto-publish, no sales attribution.'
+],
+goes:['landing','request-access','create-account','ob-1','dashboard','import-hub','catalog','review','publish-select','analytics'],
+body:`
+  <div class="lbl">Entry — invite-only (v1)</div>
+  <div class="flow" style="margin:8px 0 16px">
+    <span class="fnode" data-go="landing">Landing</span><span class="farr">→</span>
+    <span class="fnode" data-go="request-access">Request access</span><span class="farr">→</span>
+    <span class="fnode gate" data-go="invite-email">Invite issued (batch)</span><span class="farr">→</span>
+    <span class="fnode" data-go="create-account">Create account</span><span class="farr">→</span>
+    <span class="fnode gate">Token consumed · single use</span>
+  </div>
+
+  <div class="lbl">Parked variant — flag off</div>
+  <div class="flow" style="margin:8px 0 16px">
+    <span class="fnode" data-go="landing">Landing</span><span class="farr">→</span>
+    <span class="fnode" data-go="signup">Sign up (email / Google)</span><span class="farr">→</span>
+    <span class="fnode" data-go="ob-1">Onboarding</span>
+  </div>
+
+  <div class="lbl">Onboarding — four steps, connection last</div>
+  <div class="flow" style="margin:8px 0 6px">
+    <span class="fnode" data-go="ob-1">1 Profile type</span><span class="farr">→</span>
+    <span class="fnode" data-go="ob-2">2 Details (branches)</span><span class="farr">→</span>
+    <span class="fnode" data-go="ob-3">3 Brand context</span><span class="farr">→</span>
+    <span class="fnode" data-go="ob-4">4 Connection</span><span class="farr">→</span>
+    <span class="fnode" data-go="ob-5">Complete</span><span class="farr">→</span>
+    <span class="fnode hi" data-go="dashboard">Dashboard</span>
+  </div>
+  <div class="note-inline" style="margin-bottom:16px">Connection is skippable — no marketplace account can still complete onboarding.</div>
+
+  <div class="lbl">Import</div>
+  <div class="flow" style="margin:8px 0 16px">
+    <span class="fnode" data-go="import-hub">Import hub</span><span class="farr">→</span>
+    <span class="fnode" data-go="import-map">Map columns</span><span class="farr">→</span>
+    <span class="fnode" data-go="import-job">Validate → batch job</span><span class="farr">→</span>
+    <span class="fnode" data-go="catalog">Catalog</span>
+    <div style="flex-basis:100%"></div>
+    <span class="fnode gate">Single product · manual</span><span class="farr">→</span>
+    <span class="fnode gate">Sync from marketplace — needs a connection</span>
+  </div>
+
+  <div class="lbl">Core pipeline — every screen here maps to a real backend stage</div>
+  <div class="flow" style="margin:8px 0 16px">
+    <span class="fnode" data-go="catalog">Catalog</span><span class="farr">→</span>
+    <span class="fnode gate">Generate (agents)</span><span class="farr">→</span>
+    <span class="fnode gate">Validate (rules engine + images)</span><span class="farr">→</span>
+    <span class="fnode" data-go="review">Review</span><span class="farr">→</span>
+    <span class="fnode" data-go="publish-select">Publish</span><span class="farr">→</span>
+    <span class="fnode" data-go="publish-result">Per-field results</span>
+    <div style="flex-basis:100%"></div>
+    <span class="fnode gate" data-go="review-reject">Reject with reason</span><span class="farr">↺</span>
+    <span class="fnode gate">Correction loop · max 3 · routes to the failing agent only</span>
+    <span class="farr">→</span>
+    <span class="fnode gate">Exhausted → job blocked, surfaced to the user</span>
+  </div>
+
+  <div class="lbl">Post-publish &amp; settings</div>
+  <div class="flow" style="margin:8px 0 4px">
+    <span class="fnode" data-go="analytics">Analytics</span>
+    <span class="fnode" data-go="settings-connections">Connections</span>
+    <span class="fnode" data-go="settings-brand">Brand context</span>
+    <span class="fnode" data-go="settings-team">Team</span>
+  </div>
+  <div class="note-inline">Analytics is acceptance and cost only in v1. Sales attribution, optimization agent and auto-publish are absent by design.</div>
+`});
+
+/* ============================================================
+   render
+   ============================================================ */
+const GROUPS=['Start here','Entry','Onboarding','Import','Catalog','Publish','Admin'];
+const PARKED=new Set(['signup']);
+let current='flow';
+let showParked=false;
+
+const $=id=>document.getElementById(id);
+
+function visible(){
+  return S.filter(s=>GROUPS.includes(s.g));
+}
+
+function nav(){
+  $('side').innerHTML=GROUPS.map(g=>{
+    const items=visible().filter(s=>s.g===g);
+    if(!items.length)return '';
+    return `<h2>${g}</h2>`+items.map(s=>{
+      const n=S.indexOf(s)+1;
+      const dim=(s.parked&&!showParked)?' dim':'';
+      return `<div class="ni${s.id===current?' on':''}${dim}" data-go="${s.id}"><span class="n">${n}</span><span>${s.t}</span></div>`;
+    }).join('');
+  }).join('');
+}
+
+function render(){
+  const s=S.find(x=>x.id===current)||S[0];
+  $('grpBadge').textContent=s.g;
+  $('idx').textContent=String(S.indexOf(s)+1).padStart(2,'0');
+  $('ctitle').textContent=s.t;
+  $('cpath').textContent=s.path;
+  $('cpurpose').textContent=s.p;
+  $('stage').innerHTML=s.body;
+  $('cnotes').innerHTML=s.notes.map(n=>`<li>${n}</li>`).join('');
+  const parkedNote=s.parked
+    ? `<div class="flagbox">Parked screen. Public signup is explicitly out of scope for v1 — this exists so the later flag flip is a config change, not a redesign.</div>`
+    : '';
+  const flagNote=(!showParked&&s.g==='Entry'&&s.id!=='signup')
+    ? `<div class="flagbox">Invite-only is the shipped path. Toggle "public signup" in the header to reveal the parked variant.</div>`
+    : '';
+  $('flagbox').innerHTML=parkedNote+flagNote;
+  $('cgoes').innerHTML=[...new Set(s.goes)].map(g=>{
+    const t=S.find(x=>x.id===g);
+    return t?`<span data-go="${g}">${CH(t.t,'gh')}</span>`:'';
+  }).join('');
+  nav();
+  $('stage').scrollIntoView({block:'nearest'});
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go]');
+  if(el&&el.dataset.go){
+    const id=el.dataset.go;
+    if(S.some(x=>x.id===id)&&GROUPS.includes(S.find(x=>x.id===id).g)){
+      current=id;render();
+    }
+  }
+});
+
+$('signupTog').addEventListener('click',()=>{
+  showParked=!showParked;
+  $('signupTog').classList.toggle('on',showParked);
+  nav();
+});
+
+render();
+</script>
+</body>
+</html>

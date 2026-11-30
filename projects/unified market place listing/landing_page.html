@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aisle · Amazon and Flipkart listings that pass the first time</title>
+<meta name="description" content="Aisle drafts Amazon and Flipkart listings for D2C brands, checks every field against a deterministic rules engine, and queues them for human approval before publishing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS  (lifted from the Aisle UI system: ux_hi_fidelity.html)
+   ============================================================ */
+:root{
+  --font-ui:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-disp:'IBM Plex Serif',ui-serif,Georgia,'Times New Roman',serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --paper:#f5f4f1; --surface:#ffffff; --surface-2:#fbfaf8; --surface-3:#efede8;
+  /* ink-4 is lifted from the product token value (#a6a299) so long-form copy clears AA */
+  --ink:#1a1917; --ink-2:#4e4c47; --ink-3:#6b675e; --ink-4:#736f66;
+  --line:#e3e0d8; --line-2:#eeece6; --line-strong:#cac6bc;
+
+  --accent:#2f4156; --accent-2:#22303f; --accent-ink:#ffffff; --accent-tint:#ebeff4;
+
+  --ok:#1c6a44;   --ok-tint:#e6f2ec;   --ok-line:#c4e0d1;
+  --warn:#8a6310; --warn-tint:#faf2da; --warn-line:#ebdda4;
+  --fail:#a12a2a; --fail-tint:#f8e9e9; --fail-line:#efcbcb;
+  --pend:#6c6962; --pend-tint:#efede8; --pend-line:#dcd8cf;
+
+  --sh-1:0 1px 2px rgba(26,25,23,.05);
+  --sh-2:0 14px 36px rgba(26,25,23,.10);
+
+  --r1:3px; --r2:4px; --r3:6px;
+  --wrap:1080px;
+}
+html[data-theme=ink]{
+  --paper:#131318; --surface:#1a1b20; --surface-2:#1f2026; --surface-3:#25262d;
+  --ink:#f1f0ec; --ink-2:#c0beb7; --ink-3:#9d9b94; --ink-4:#8f8d86;
+  --line:#2b2c32; --line-2:#24252a; --line-strong:#3b3c43;
+  --accent:#8ba7c9; --accent-2:#a2bbd8; --accent-ink:#12161c; --accent-tint:#1d2632;
+  --ok:#5fbd8d;   --ok-tint:#13251c;   --ok-line:#25402f;
+  --warn:#d6a84a; --warn-tint:#261e10; --warn-line:#433516;
+  --fail:#e08989; --fail-tint:#271616; --fail-line:#442424;
+  --pend:#8c8a84; --pend-tint:#22232a; --pend-line:#33343c;
+  --sh-1:0 1px 2px rgba(0,0,0,.35);
+  --sh-2:0 16px 40px rgba(0,0,0,.5);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.6 var(--font-ui);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3{margin:0;font-family:var(--font-disp);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+code{font-family:var(--font-mono);font-size:.9em}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r1)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.01em}
+.eyebrow{
+  font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--ink-4);margin-bottom:14px;
+}
+.lead{color:var(--ink-2);max-width:60ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{
+  position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--accent-ink);
+  padding:10px 14px;border-radius:var(--r2);transition:top .15s ease;
+}
+.skip:focus{top:12px}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:26px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.mark{
+  width:22px;height:22px;border-radius:var(--r1);background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-family:var(--font-disp);font-size:13px;font-weight:600;
+}
+.word{font-family:var(--font-disp);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--ink-2)}
+.nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease}
+.nav-links a:hover{color:var(--ink);border-color:var(--line-strong)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r2);overflow:hidden}
+.seg-b{
+  font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink-3);background:var(--surface);padding:0 11px;min-height:34px;
+  transition:background-color .15s ease,color .15s ease;
+}
+.seg-b+.seg-b{border-left:1px solid var(--line)}
+.seg-b:hover{color:var(--ink)}
+.seg-b[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.seg-b[aria-pressed=true]:hover{color:var(--accent-ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 18px;border-radius:var(--r2);
+  font-size:15px;font-weight:500;border:1px solid transparent;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface-3)}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .btn-sm{min-height:44px}
+  .seg-b{min-height:44px}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:84px 24px 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:start}
+.hero h1{font-size:clamp(2.15rem,5.1vw,3.5rem);max-width:15ch}
+.hero .lead{margin-top:20px;font-size:17px;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.hero-note{margin-top:18px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-4)}
+@media (max-width:900px){
+  .hero{padding-top:52px}
+  .hero-in{grid-template-columns:1fr;gap:38px}
+}
+@media (max-width:560px){
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+}
+
+/* listing pane (hero visual) */
+.pane{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);
+  box-shadow:var(--sh-1);overflow:hidden;margin-top:4px;
+}
+.pane-top{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--surface-2);
+  border-bottom:1px solid var(--line);
+}
+.pane-top .t{font-size:13px;font-weight:600}
+.pane-top .m{margin-left:auto;color:var(--ink-3)}
+.pane-body{padding:4px 14px 0}
+.row{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line-2);align-items:start}
+.row:last-of-type{border-bottom:0}
+.row .lbl{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-4);padding-top:3px}
+.row .lbl .cnt{display:block;margin-top:7px;font-size:11px;letter-spacing:0;text-transform:none;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.row[data-state=fail] .lbl .cnt{color:var(--fail)}
+.row .val{font-size:13.5px;line-height:1.5;color:var(--ink-2);transition:color .3s ease}
+.row[data-state=fail] .val{color:var(--fail)}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row ul.bullets li{font-size:13.5px;line-height:1.5;color:var(--ink-2);display:grid;grid-template-columns:11px minmax(0,1fr);gap:0 7px}
+.row ul.bullets li+li{margin-top:4px}
+.row ul.bullets li::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--line-strong);margin-top:8px;justify-self:start}
+.pane-foot{
+  display:flex;align-items:center;gap:11px;padding:11px 14px;border-top:1px solid var(--line);
+  background:var(--surface-2);
+}
+.pane-foot .stg{color:var(--ink-3)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pend);flex:none}
+.dot[data-state=ok]{background:var(--ok)}
+.dot[data-state=warn]{background:var(--warn)}
+.dot[data-state=fail]{background:var(--fail)}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.07em;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--pend-line);background:var(--pend-tint);color:var(--pend);
+}
+.pill[data-state=ok]{border-color:var(--ok-line);background:var(--ok-tint);color:var(--ok)}
+.pill[data-state=warn]{border-color:var(--warn-line);background:var(--warn-tint);color:var(--warn)}
+.pill[data-state=fail]{border-color:var(--fail-line);background:var(--fail-tint);color:var(--fail)}
+.dot.live{animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* the failing-field slip, animates open/closed */
+.slip{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.75,.3,1)}
+.slip[data-open=true]{grid-template-rows:1fr}
+.slip>div{overflow:hidden}
+.slip-in{
+  margin:0 14px 13px;background:var(--fail-tint);border:1px solid var(--fail-line);
+  border-radius:var(--r2);padding:9px 11px;
+}
+.slip[data-open=false] .slip-in{opacity:0;transition:opacity .2s ease}
+.slip[data-open=true] .slip-in{opacity:1;transition:opacity .3s ease .1s}
+.slip-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fail);margin-bottom:5px}
+.slip-b{font-size:12.5px;color:var(--fail);line-height:1.45}
+.slip-s{font-family:var(--font-mono);font-size:11px;color:var(--fail);opacity:.8;margin-top:5px}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{padding:96px 24px 0}
+.sec-head{max-width:62ch}
+.section h2{font-size:clamp(1.5rem,3.1vw,2.05rem);max-width:22ch}
+.section .lead{margin-top:14px;font-size:16.5px}
+
+/* numbered list rows, typographic (no cards, no rails) */
+.rows{margin-top:38px;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rows .n{font-family:var(--font-mono);font-size:11px;color:var(--ink-4);padding-top:4px}
+.rows p{color:var(--ink-2);max-width:70ch}
+.rows b{color:var(--ink);font-weight:600}
+.rows .sub{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-4);margin-top:7px;letter-spacing:.03em}
+
+/* two column split used by control + images */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:48px;align-items:start}
+@media (max-width:940px){ .split{grid-template-columns:1fr;gap:34px} }
+
+/* ============================================================
+   PIPELINE STEPPER
+   ============================================================ */
+.steps{margin-top:38px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{
+  position:relative;display:flex;align-items:baseline;gap:9px;padding:11px 13px 13px;min-height:44px;
+  color:var(--ink-3);font-size:14px;border-bottom:2px solid transparent;
+  transition:color .18s ease,border-color .18s ease;
+}
+.tab .i{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-4);transition:color .18s ease}
+.tab:hover{color:var(--ink-2)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
+.tab[aria-selected=true] .i{color:var(--accent)}
+.tab .fill{
+  position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);opacity:.32;
+}
+.steps[data-auto=true] .tab[aria-selected=true] .fill{animation:fill var(--step-ms,3600ms) linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+.steps[data-paused=true] .tab .fill{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){ .tab .fill{display:none} }
+
+.panel{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:36px;
+  padding:30px 0 0;align-items:start;
+}
+.panel h3{font-size:1.28rem;margin-bottom:11px}
+.panel .d{color:var(--ink-2);max-width:52ch}
+.panel .meta{
+  border-left:1px solid var(--line);padding-left:22px;
+}
+.panel .meta dl{margin:0}
+.panel .meta .kv{padding:9px 0;border-bottom:1px solid var(--line-2)}
+.panel .meta .kv:last-child{border-bottom:0}
+.panel .meta dt{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-4);margin-bottom:3px}
+.panel .meta dd{margin:0;font-size:13px;color:var(--ink-2)}
+.panel[data-anim=on] .anim{animation:rise .38s cubic-bezier(.2,.75,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (max-width:820px){ .panel{grid-template-columns:1fr;gap:20px} .panel .meta{border-left:0;border-top:1px solid var(--line);padding:14px 0 0} }
+
+.trust{
+  margin-top:34px;display:flex;gap:14px;align-items:flex-start;
+  background:var(--accent-tint);border:1px solid var(--line-strong);border-radius:var(--r3);padding:16px 18px;
+}
+html[data-theme=ink] .trust{border-color:var(--line)}
+.trust p{font-size:15px;color:var(--ink);max-width:74ch}
+.trust .k{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);display:block;margin-bottom:5px}
+
+/* ============================================================
+   ERROR ENVELOPE (control section visual)
+   ============================================================ */
+.env{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--sh-1);overflow:hidden}
+.env-top{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.env-top .m{margin-left:auto;color:var(--ink-3)}
+.env-kv{padding:12px 14px;border-bottom:1px solid var(--line-2)}
+.env-kv .l{display:flex;gap:12px;font-family:var(--font-mono);font-size:11.5px;line-height:1.7}
+.env-kv .k{color:var(--ink-4);min-width:96px}
+.env-kv .v{color:var(--ink-2)}
+.env-errs{padding:4px 14px 14px}
+.env-errs li{display:grid;grid-template-columns:7px 118px max-content;gap:7px 9px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.env-errs li:last-child{border-bottom:0}
+.env-errs code{background:var(--surface-3);border-radius:var(--r1);padding:2px 6px;font-size:11px;color:var(--ink-2);white-space:nowrap}
+.env-errs code.c{background:transparent;padding:2px 0;color:var(--ink-4)}
+.env-errs p{font-size:12.5px;color:var(--ink-2);grid-column:1/-1}
+
+/* chips (brand voice) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.03em;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+}
+
+/* image checks as a spec table, so this section does not repeat the numbered-row pattern */
+.spec{margin-top:36px;border-top:1px solid var(--line)}
+.spec-h,.spec-r{display:grid;grid-template-columns:158px minmax(0,1.15fr) minmax(0,.95fr);gap:24px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec-h{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4)}
+.spec-r .k{font-family:var(--font-mono);font-size:11.5px;color:var(--ink)}
+.spec-r .rule{font-size:14.5px;color:var(--ink-2)}
+.spec-r .how{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-4)}
+@media (max-width:780px){
+  .spec-h{display:none}
+  .spec-r{grid-template-columns:1fr;gap:5px;padding:15px 0}
+}
+
+/* ============================================================
+   PRICING + ACCESS
+   ============================================================ */
+.price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:30px;align-items:start}
+.price{font-family:var(--font-disp);font-size:clamp(2.4rem,6vw,3.4rem);font-weight:600;letter-spacing:-.02em;line-height:1}
+.price .per{font-family:var(--font-ui);font-size:16px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+.price-sub{color:var(--ink-2);margin-top:14px;font-size:15.5px}
+.includes{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.includes li{display:flex;gap:11px;font-size:14px;color:var(--ink-2);padding:7px 0}
+.includes .dot{margin-top:8px}
+.plain li{display:flex;gap:11px;font-size:14px;color:var(--ink-2);padding:7px 0}
+.plain .dot{margin-top:8px}
+@media (max-width:860px){ .price-grid{grid-template-columns:1fr;gap:26px;align-items:start} }
+
+.access{
+  margin-top:88px;border-top:1px solid var(--line);background:var(--accent-tint);
+  padding:64px 24px 72px;
+}
+.access-in{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+.access h2{font-size:clamp(1.4rem,3vw,1.85rem);max-width:24ch}
+.access .lead{margin-top:12px;max-width:52ch}
+.access .act{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.access .note{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.foot{padding:34px 24px 46px;border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.foot .scope{color:var(--ink-4);font-size:12.5px;max-width:64ch}
+.foot .links{margin-left:auto;display:flex;gap:20px;font-size:13px;color:var(--ink-3)}
+.foot .links a:hover{color:var(--ink)}
+
+/* ============================================================
+   MOTION: scroll reveal
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(11px);transition:opacity .58s cubic-bezier(.2,.75,.3,1),transform .58s cubic-bezier(.2,.75,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Aisle, home">
+      <span class="mark" aria-hidden="true">A</span><span class="word">Aisle</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#pipeline">How it works</a>
+      <a href="#checks">What it checks</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="seg" role="group" aria-label="Theme">
+        <button class="seg-b" id="th-paper" aria-pressed="true">Paper</button>
+        <button class="seg-b" id="th-ink" aria-pressed="false">Ink</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#access">Request access</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow reveal">Amazon and Flipkart, one pipeline</p>
+        <h1 class="reveal" style="--d:.06s">Listings that pass the first time.</h1>
+        <p class="lead reveal" style="--d:.12s">
+          Aisle drafts your listing, checks every field against that marketplace's rules, and puts it in a
+          review queue. You approve. It publishes.
+        </p>
+        <div class="hero-cta reveal" style="--d:.18s">
+          <a class="btn btn-primary" href="#access">Request access</a>
+          <a class="btn btn-ghost" href="#pipeline">See the pipeline</a>
+        </div>
+        <p class="hero-note reveal" style="--d:.24s">Invite only · CSV import works with no marketplace connected</p>
+      </div>
+
+      <div class="pane reveal" style="--d:.2s">
+        <p class="sr">An illustration of one listing moving from drafted, to failed validation, to corrected and passed.</p>
+        <div aria-hidden="true">
+          <div class="pane-top">
+            <span class="t">Review queue</span>
+            <span class="m mono">1 listing · 6 variants</span>
+          </div>
+          <div class="pane-body">
+            <div class="row" id="h-row-title" data-state="none">
+              <span class="lbl">title<span class="cnt" id="h-count">0</span></span>
+              <span class="val clamp2" id="h-title"></span>
+            </div>
+            <div class="row" id="h-row-bullets">
+              <span class="lbl">bullets</span>
+              <ul class="bullets" id="h-bullets">
+                <li>Breathable rayon, built for summer heat</li>
+                <li>Palazzo included, six colourways</li>
+                <li>Machine washable, colour safe</li>
+              </ul>
+            </div>
+            <div class="row" id="h-row-desc">
+              <span class="lbl">desc</span>
+              <span class="val" id="h-desc">A sleeveless kurta set in soft rayon, cut for everyday summer wear…</span>
+            </div>
+          </div>
+          <div class="slip" id="h-slip" data-open="false">
+            <div>
+              <div class="slip-in">
+                <div class="slip-h">Rules engine · amazon · title</div>
+                <p class="slip-b">Title is <b id="h-len">0</b> characters. Amazon's limit is 200.</p>
+                <p class="slip-s">Shorten it and move detail to the bullets.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pane-foot">
+            <span class="dot" id="h-dot"></span>
+            <span class="pill" id="h-pill" data-state="pend">Drafting</span>
+            <span class="stg mono" id="h-stage">content agent · text and vision</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROBLEM ================= -->
+  <section class="section" id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow reveal">The problem</p>
+        <h2 class="reveal" style="--d:.06s">The work nobody measures</h2>
+        <p class="lead reveal" style="--d:.12s">
+          Listing one product on two marketplaces is manual work with a cost nobody tracks.
+        </p>
+      </div>
+      <ul class="rows">
+        <li class="reveal">
+          <span class="n">01</span>
+          <div>
+            <p>Amazon wants browse nodes, item type keywords and roughly two hundred attributes per category. Flipkart wants its own category tree and brand approvals. The two do not resemble each other.</p>
+            <p class="sub">two schemas · zero overlap</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.06s">
+          <span class="n">02</span>
+          <div>
+            <p>A shirt is not one listing. Sizes and colours multiply into SKUs, each one needing a price, stock, dimensions and weight.</p>
+            <p class="sub">one product · six variants · six rows to get right</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.12s">
+          <span class="n">03</span>
+          <div>
+            <p>A rejection arrives days later with an unhelpful error string. You fix one field, resubmit and wait again.</p>
+            <p class="sub">feedback loop measured in days</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.18s">
+          <span class="n">04</span>
+          <div>
+            <p>Nothing runs before submission, so the first-pass rejection rate stays exactly where it is.</p>
+            <p class="sub">no check · no catch</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PIPELINE ================= -->
+  <section class="section" id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow reveal">How it works</p>
+        <h2 class="reveal" style="--d:.06s">One pipeline, from upload to live</h2>
+        <p class="lead reveal" style="--d:.12s">
+          The same six steps run whether you brought one product or a ten thousand row spreadsheet.
+        </p>
+      </div>
+
+      <div class="steps reveal" id="steps" style="--d:.16s">
+        <div class="tabs" role="tablist" aria-label="Pipeline steps" id="tabs">
+          <button class="tab" role="tab" id="tab-0" aria-controls="step-panel" aria-selected="true"><span class="i">01</span>Connect<span class="fill"></span></button>
+          <button class="tab" role="tab" id="tab-1" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="i">02</span>Import<span class="fill"></span></button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="i">03</span>Generate<span class="fill"></span></button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="i">04</span>Validate<span class="fill"></span></button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="i">05</span>Approve<span class="fill"></span></button>
+          <button class="tab" role="tab" id="tab-5" aria-controls="step-panel" aria-selected="false" tabindex="-1"><span class="i">06</span>Publish<span class="fill"></span></button>
+        </div>
+
+        <div class="panel" id="step-panel" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+          <div class="anim" id="p-main">
+            <h3 id="p-title">Connect</h3>
+            <p class="d" id="p-desc"></p>
+          </div>
+          <div class="meta anim" id="p-meta-wrap">
+            <dl id="p-meta"></dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust reveal" style="--d:.2s">
+        <div>
+          <span class="k">The trust model</span>
+          <p>Generation is probabilistic. Validation is not. Nothing an LLM writes reaches a marketplace without passing the rules engine first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTROL ================= -->
+  <section class="section" id="checks">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal">Control</p>
+          <h2 class="reveal" style="--d:.06s">Nothing ships unchecked</h2>
+          <ul class="rows" style="margin-top:30px">
+            <li class="reveal" style="--d:.1s">
+              <span class="n">01</span>
+              <div>
+                <p><b>Failures come back as fields, not prose.</b> Every one carries a dotted path such as <code>bullets[2]</code> or <code>main_image</code>, plus the marketplace's own error string.</p>
+                <p class="sub">the correction agent rewrites that field only</p>
+              </div>
+            </li>
+            <li class="reveal" style="--d:.14s">
+              <span class="n">02</span>
+              <div>
+                <p><b>Retries are bounded.</b> Three attempts, then the job stops and surfaces the exact reason instead of looping.</p>
+                <p class="sub">max attempts · 3</p>
+              </div>
+            </li>
+            <li class="reveal" style="--d:.18s">
+              <span class="n">03</span>
+              <div>
+                <p><b>An approval record is required.</b> There is no auto-publish path, and the person who generated a listing cannot approve it.</p>
+                <p class="sub">maker checker · no bypass flag</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="env reveal" style="--d:.12s">
+          <div class="env-top">
+            <span class="dot" data-state="fail"></span>
+            <span class="mono" style="color:var(--ink-3)">validation run</span>
+            <span class="m pill" data-state="fail">failed</span>
+          </div>
+          <div class="env-kv">
+            <div class="l"><span class="k">error_code</span><span class="v">VALIDATION_FAILED</span></div>
+            <div class="l"><span class="k">retryable</span><span class="v">true</span></div>
+            <div class="l"><span class="k">attempts</span><span class="v">1 of 3</span></div>
+          </div>
+          <ul class="env-errs">
+            <li>
+              <span class="dot" data-state="fail"></span>
+              <code>title</code>
+              <code class="c">TITLE_TOO_LONG</code>
+              <p>Title is <span id="env-len">0</span> characters. Amazon's limit is 200.</p>
+            </li>
+            <li>
+              <span class="dot" data-state="fail"></span>
+              <code>bullets[2]</code>
+              <code class="c">BANNED_TERM</code>
+              <p>Contains "best", which Flipkart restricts.</p>
+            </li>
+            <li>
+              <span class="dot" data-state="warn"></span>
+              <code>main_image</code>
+              <code class="c">BACKGROUND_OFF</code>
+              <p>Background reads RGB(248,250,249), not pure white.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IMAGES ================= -->
+  <section class="section" id="images">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow reveal">Images</p>
+        <h2 class="reveal" style="--d:.06s">Images get rejected quietly. Not here</h2>
+      </div>
+      <div class="spec reveal" style="--d:.1s">
+        <div class="spec-h" aria-hidden="true"><span>check</span><span>the rule</span><span>how it is decided</span></div>
+        <div class="spec-r">
+          <span class="k">background</span>
+          <span class="rule">Pure white on Amazon's main image</span>
+          <span class="how">pixel analysis, vision confirms</span>
+        </div>
+        <div class="spec-r">
+          <span class="k">resolution</span>
+          <span class="rule">1000 by 1000 minimum for zoom</span>
+          <span class="how">read from the file itself</span>
+        </div>
+        <div class="spec-r">
+          <span class="k">aspect ratio</span>
+          <span class="rule">1:1 main image on Amazon, 1:1 and 3:4 on Flipkart</span>
+          <span class="how">read from the file itself</span>
+        </div>
+        <div class="spec-r">
+          <span class="k">overlays</span>
+          <span class="rule">No text or watermark on the main image</span>
+          <span class="how">vision model</span>
+        </div>
+        <div class="spec-r">
+          <span class="k">product fill</span>
+          <span class="rule">At least 85% of the frame, on Amazon</span>
+          <span class="how">vision model</span>
+        </div>
+      </div>
+      <p class="lead reveal" style="--d:.18s;margin-top:24px;font-family:var(--font-mono);font-size:12.5px">
+        Aisle flags and suggests. It does not retouch your pixels.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= VOICE ================= -->
+  <section class="section" id="voice">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal">Brand context</p>
+          <h2 class="reveal" style="--d:.06s">It sounds like your brand, not a model</h2>
+          <p class="lead reveal" style="--d:.12s">
+            Your tone rules, preferred terms and banned claims are captured once during onboarding,
+            then retrieved and injected into every generation prompt.
+          </p>
+          <div class="chips reveal" style="--d:.18s">
+            <span class="chip">tone rules</span>
+            <span class="chip">glossary</span>
+            <span class="chip">banned claims</span>
+            <span class="chip">past approved listings</span>
+          </div>
+        </div>
+        <div class="reveal" style="--d:.14s">
+          <ul class="plain">
+            <li><span class="dot"></span><span>"Say kurta set, not outfit."</span></li>
+            <li><span class="dot"></span><span>"Never use exclamation marks."</span></li>
+            <li><span class="dot" data-state="fail"></span><span>"Never claim organic without certification."</span></li>
+          </ul>
+          <p class="sub mono" style="color:var(--ink-4);margin-top:16px;letter-spacing:.03em">retrieved at generation time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow reveal">Pricing</p>
+      <div class="price-grid">
+        <div>
+          <h2 class="reveal" style="--d:.05s">One plan, no tiers</h2>
+          <p class="lead reveal" style="--d:.1s;margin-top:14px">
+            Start on a free trial. When it ends, the price does not change based on how many listings you push.
+          </p>
+        </div>
+        <div class="reveal" style="--d:.12s">
+          <p class="price">₹10,000 <span class="per">per month</span></p>
+          <p class="price-sub">Free trial first. No freemium tier.</p>
+          <ul class="includes">
+            <li><span class="dot"></span><span>Amazon and Flipkart adapters</span></li>
+            <li><span class="dot"></span><span>CSV import and single product entry</span></li>
+            <li><span class="dot"></span><span>Drafting, the rules engine, image checks</span></li>
+            <li><span class="dot"></span><span>Review queue, approval records, publish</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACCESS ================= -->
+  <section class="access" id="access">
+    <div class="wrap access-in">
+      <div>
+        <p class="eyebrow">Request access</p>
+        <h2>Access is invite only</h2>
+        <p class="lead">
+          Tell us your brand and where you sell. We send an invite token, you create the account and move straight
+          into onboarding.
+        </p>
+      </div>
+      <div class="act">
+        <!-- Placeholder CTA: wire this to the real invite request endpoint. -->
+        <a class="btn btn-primary" href="mailto:?subject=Aisle%20access%20request" id="cta">Request access</a>
+        <span class="note">invites go out by hand. There is no public signup</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="brand"><span class="mark" aria-hidden="true">A</span><span class="word">Aisle</span></span>
+    <p class="scope">
+      Not a field by field editor, not inventory or order sync, not an image retoucher.
+      The rules engine is code, and it stays that way.
+    </p>
+    <nav class="links" aria-label="Footer">
+      <a href="#pipeline">How it works</a>
+      <a href="#checks">What it checks</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#access">Access</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* ---------- theme ---------- */
+  var segPaper = document.getElementById('th-paper');
+  var segInk = document.getElementById('th-ink');
+  var saved = null;
+  try { saved = localStorage.getItem('aisle-theme'); } catch(e){}
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    segPaper.setAttribute('aria-pressed', String(t === 'paper'));
+    segInk.setAttribute('aria-pressed', String(t === 'ink'));
+  }
+  function setTheme(t){
+    applyTheme(t);
+    try { localStorage.setItem('aisle-theme', t); } catch(e){}
+  }
+  applyTheme(saved === 'ink' ? 'ink' : 'paper');
+  segPaper.addEventListener('click', function(){ setTheme('paper'); });
+  segInk.addEventListener('click', function(){ setTheme('ink'); });
+
+  /* ---------- scroll reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.12 });
+    reveals.forEach(function(el){ ro.observe(el); });
+  }
+
+  /* ---------- hero: one listing, four states ---------- */
+  var LONG  = "Aurelia Women's Sleeveless Rayon Kurta Set with Palazzo Pants, Breathable Summer Ethnic Wear, Best Selling Premium Pick, 6 Colours, Free Size, Casual and Festive Occasions, Machine Washable, Available in Plus Size";
+  var SHORT = "Aurelia Women's Sleeveless Rayon Kurta Set with Palazzo Pants, Breathable Summer Ethnic Wear, 6 Colours";
+
+  var el = {
+    title:  document.getElementById('h-title'),
+    count:  document.getElementById('h-count'),
+    rowT:   document.getElementById('h-row-title'),
+    rowB:   document.getElementById('h-row-bullets'),
+    rowD:   document.getElementById('h-row-desc'),
+    slip:   document.getElementById('h-slip'),
+    len:    document.getElementById('h-len'),
+    envLen: document.getElementById('env-len'),
+    dot:    document.getElementById('h-dot'),
+    pill:   document.getElementById('h-pill'),
+    stage:  document.getElementById('h-stage'),
+    pane:   document.querySelector('.pane')
+  };
+
+  var startTime = null;
+  el.title.textContent = LONG;
+  el.len.textContent = LONG.length;
+  if (el.envLen) el.envLen.textContent = LONG.length;
+
+  function pill(state, text){
+    el.pill.dataset.state = state;
+    el.pill.textContent = text;
+    el.dot.dataset.state = (state === 'pend' ? '' : state);
+    el.dot.classList.toggle('live', state === 'pend');
+  }
+  function countTo(from, to, dur){
+    if (reduce) { el.count.textContent = to; return; }
+    var t0 = null;
+    function tick(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.count.textContent = Math.round(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // phases: [duration ms, paint(state)]
+  var phases = [
+    [1600, function(){
+      pill('pend','Drafting');
+      el.stage.textContent = 'content agent · text and vision';
+      el.rowT.dataset.state = 'none';
+      el.slip.dataset.open = 'false';
+      el.title.textContent = LONG;
+      el.len.textContent = LONG.length;
+      el.count.textContent = LONG.length;
+      el.pane.classList.remove('is-fail');
+    }],
+    [1500, function(){
+      pill('pend','Validating');
+      el.stage.textContent = 'rules engine · deterministic · 0 model calls';
+      el.rowT.dataset.state = 'none';
+    }],
+    [2800, function(){
+      pill('fail','Failed');
+      el.stage.textContent = 'amazon · title';
+      el.rowT.dataset.state = 'fail';
+      el.slip.dataset.open = 'true';
+    }],
+    [2000, function(){
+      pill('pend','Correcting');
+      el.stage.textContent = 'content agent · retry 1 of 3';
+      el.slip.dataset.open = 'false';
+      el.rowT.dataset.state = 'none';
+      countTo(LONG.length, SHORT.length, 700);
+      el.title.textContent = SHORT;
+    }],
+    [2600, function(){
+      pill('ok','Passed');
+      el.stage.textContent = 'queued for review';
+      el.rowT.dataset.state = 'ok';
+    }]
+  ];
+
+  function paint(i){
+    phases[i][1]();
+  }
+
+  function final(){
+    el.title.textContent = SHORT;
+    el.count.textContent = SHORT.length;
+    el.rowT.dataset.state = 'ok';
+    el.slip.dataset.open = 'false';
+    pill('ok','Passed');
+    el.stage.textContent = 'queued for review';
+  }
+
+  var idx = 0, timer = null, visible = true, paused = false;
+
+  function step(){
+    timer = window.setTimeout(function(){
+      if (paused || document.hidden || !visible) { step(); return; }
+      idx = (idx + 1) % phases.length;
+      paint(idx);
+      step();
+    }, phases[idx][0]);
+  }
+
+  if (reduce) {
+    final();
+  } else {
+    paint(0);
+    step();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+      }, { threshold:0.01 }).observe(el.pane);
+    } else {
+      document.addEventListener('visibilitychange', function(){ visible = !document.hidden; });
+    }
+  }
+
+  /* ---------- pipeline stepper ---------- */
+  var stepsData = [
+    {
+      title:'Connect',
+      desc:'Authorize Amazon and Flipkart once. Tokens are encrypted at rest and refreshed in the background, so a listing does not fail because a session expired.',
+      meta:[['Marketplaces','Amazon, Flipkart'],['Scope','optional to start'],['Behind it','OAuth, AES-256 at rest']]
+    },
+    {
+      title:'Import',
+      desc:'Upload your catalog as a CSV, or enter a single product by hand. Rows are parsed into one canonical product model, and a row that will not parse fails alone with its row number.',
+      meta:[['Input','UTF-8 CSV, manual entry'],['Shape','one product, N variants'],['Failure','per row, never the batch']]
+    },
+    {
+      title:'Generate',
+      desc:'Agents draft the title, bullets, description, keywords and attributes, and read your product images. Your brand context is retrieved and injected before anything is written.',
+      meta:[['Agents','content, keyword, attribute, image'],['Model','GPT-5.4 mini'],['Context','brand voice, top 8 chunks']]
+    },
+    {
+      title:'Validate',
+      desc:'A deterministic rules engine, plus image checks, return either a pass or a structured failure carrying the exact field path and the reason.',
+      meta:[['Engine','code, never an LLM'],['Output','field level errors'],['Rules','per marketplace, per category']]
+    },
+    {
+      title:'Approve',
+      desc:'You review the generated content beside its per-field errors. Rejecting a field sends that reason back to the agent that wrote it, which regenerates only that field.',
+      meta:[['Gate','human, always'],['Rejections','carry a reason'],['Retries','bounded at 3']]
+    },
+    {
+      title:'Publish',
+      desc:'The adapter maps the canonical model into the marketplace payload and pushes it, then reports the result per field. A retry never re-pushes a field that already succeeded.',
+      meta:[['Results','per field'],['Rate limits','handled in the adapter'],['Partial success','isolated']]
+    }
+  ];
+  var stepMs = 4200;
+
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var stepsWrap = document.getElementById('steps');
+  var pTitle = document.getElementById('p-title');
+  var pDesc = document.getElementById('p-desc');
+  var pMeta = document.getElementById('p-meta');
+  var panel = document.getElementById('step-panel');
+  var pMain = document.getElementById('p-main');
+  var pMetaWrap = document.getElementById('p-meta-wrap');
+  var autoTimer = null, pausedSteps = false, cur = 0;
+
+  stepsWrap.style.setProperty('--step-ms', stepMs + 'ms');
+
+  function render(i){
+    cur = i;
+    var d = stepsData[i];
+    tabs.forEach(function(t, n){
+      t.setAttribute('aria-selected', String(n === i));
+      t.tabIndex = (n === i) ? 0 : -1;
+    });
+    pTitle.textContent = d.title;
+    pDesc.textContent = d.desc;
+    pMeta.innerHTML = d.meta.map(function(kv){
+      return '<div class="kv"><dt>' + kv[0] + '</dt><dd>' + kv[1] + '</dd></div>';
+    }).join('');
+    panel.setAttribute('aria-labelledby', 'tab-' + i);
+    if (!reduce) {
+      pMain.classList.remove('anim'); pMetaWrap.classList.remove('anim');
+      void pMain.offsetWidth;
+      pMain.classList.add('anim'); pMetaWrap.classList.add('anim');
+    }
+    // restart the progress hairline on the active tab
+    var fill = tabs[i].querySelector('.fill');
+    if (fill && !reduce) {
+      fill.style.animation = 'none';
+      void fill.offsetWidth;
+      fill.style.animation = '';
+    }
+  }
+
+  function schedule(){
+    if (reduce || pausedSteps) return;
+    autoTimer = window.setTimeout(function(){
+      if (!pausedSteps && !document.hidden) render((cur + 1) % tabs.length);
+      schedule();
+    }, stepMs);
+  }
+  function stopAuto(){ window.clearTimeout(autoTimer); autoTimer = null; }
+
+  function stopForever(){
+    stopAuto();
+    stepsWrap.dataset.auto = 'false';
+    pausedSteps = true;
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ stopForever(); render(i); });
+    t.addEventListener('keydown', function(ev){
+      var next = null;
+      if (ev.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        ev.preventDefault();
+        stopForever();
+        render(next);
+        tabs[next].focus();
+      }
+    });
+  });
+
+  render(0);
+  if (!reduce) {
+    stepsWrap.dataset.auto = 'true';
+    schedule();
+    stepsWrap.addEventListener('pointerenter', function(){ pausedSteps = true; stepsWrap.dataset.paused = 'true'; });
+    stepsWrap.addEventListener('pointerleave', function(){ if (stepsWrap.dataset.auto === 'true') { pausedSteps = false; stepsWrap.dataset.paused = 'false'; schedule(); } });
+    stepsWrap.addEventListener('focusin', function(){ pausedSteps = true; stepsWrap.dataset.paused = 'true'; });
+    stepsWrap.addEventListener('focusout', function(){ if (stepsWrap.dataset.auto === 'true') { pausedSteps = false; stepsWrap.dataset.paused = 'false'; schedule(); } });
+  }
+})();
+</script>
+</body>
+</html>
