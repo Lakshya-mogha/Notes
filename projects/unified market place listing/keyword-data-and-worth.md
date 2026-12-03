@@ -165,6 +165,25 @@ So the dataset half of the idea does not exist in the form we hoped. Nothing pub
 
 GA4 needs a second OAuth from the seller and read access to their Google account, which for a D2C brand is often held by their agency. That is a real consent surface for a signal that describes their website rather than the marketplace.
 
+## What GA4 actually provides, field by field
+
+GA4 is event level analytics on the seller's own website or app. It has nothing to do with a marketplace, and it is keyed to a Google Analytics property that the seller owns.
+
+The dimensions that matter to keyword work, with what each one really holds:
+
+- `searchTerm`, the term typed into the site's own search box. Google's own description says it is populated by the `search_term` event parameter and is automatically populated when Enhanced Measurement is on. If the store has no working site search, this dimension is empty.
+- `sessionGoogleAdsQuery`, `firstUserGoogleAdsQuery` and `firstUserGoogleAdsKeyword`, the Google Ads query and keyword that produced a session. Paid traffic only.
+- `sessionSource`, `sessionMedium`, `pagePath` and `landingPage`, what brought the session and which page it landed on. Traffic from Amazon arrives as a plain referral. Amazon does not pass the search query in the outbound link, so no GA4 field can tell us which Amazon keyword produced a visit.
+- Key events, so we can see which landing pages actually convert.
+
+There is no organic query dimension. The only organic search data in GA4 is `organicGoogleSearchClicks` and `organicGoogleSearchImpressions`, two metrics that require the property to be linked to Search Console. Google stopped passing query strings for organic search years ago, so no setting brings them back.
+
+Mechanically, we call the Data API `runReport` with a bearer token from the seller's OAuth grant. Quotas per property are 200,000 core tokens a day, 40,000 an hour, 14,000 per project per property per hour, and 10 concurrent requests. Thresholding, where Google withholds rows to protect small groups, applies to `userAgeBracket`, `userGender`, `brandingInterest`, `audienceId` and `audienceName`, and not to `searchTerm`.
+
+History is short. Event and user data retention is 2 or 14 months on a standard property, and property size L and XL are capped at 2 months. Aggregated reports survive longer, but anything row level beyond the retention window is gone unless the seller exports to BigQuery, which exports raw events unsampled into their own project at their own cost.
+
+If we are going to ask a seller for a Google connection, the better first ask is Search Console, not Analytics. The Search Console API returns actual query strings, one row per query with clicks, impressions, click through rate and average position, paginated. That answers "what do people type and what do they click" for their website. GA4 answers "what do they do once they arrive".
+
 ## The one place a real volume number is available to us
 
 Google Ads has an official keyword planning API, and I checked the message definition rather than the marketing pages. `KeywordPlanIdeaService` has two calls we would use: `GenerateKeywordIdeas`, which takes seeds and returns related keywords, and `GenerateKeywordHistoricalMetrics`, which takes a list of keywords we already have and returns metrics for each.
@@ -185,6 +204,36 @@ What it does not tell us: whether anyone searches this on Amazon, whether it con
 Getting access is an application, not a purchase. A Google Ads developer token with Basic access, an OAuth client, a manager account and an Ads account, all of which we can hold ourselves. No spend is required to read keyword planning data.
 
 That changes stage B. Where we have a Google Ads account, use `GenerateKeywordHistoricalMetrics` on the candidate list and rank by `avg_monthly_searches`, with the twelve month series for slope. Where we do not, fall back to Trends with the anchor term. Label either one as Google search volume for India, never as Amazon volume.
+
+## Trending keywords with no extra connection from the seller
+
+This is the shape that works when the only things the seller grants are the marketplace connections they already have to make the listing at all.
+
+The split is between the trend, which needs nothing from the user, and the fit, which comes from the marketplace they are listing on.
+
+The trend comes from our own Google Ads account. `GenerateKeywordHistoricalMetrics` accepts up to 10,000 keywords in a single request, with a geo target and a language. India is geo target 2356. Each keyword comes back with an average monthly volume and twelve monthly values, which means the slope exists on the first call. We do not have to wait two weeks for a second snapshot to know whether a term is rising. That is the whole reason this fits the listing flow: a brand new user with no history and no analytics connection still gets a trend.
+
+Access is Basic level, 15,000 operations a day against production accounts, granted by application. One call covers a category's entire candidate list, so the quota is not the constraint.
+
+The fit comes from the marketplace connection the seller already gives us:
+
+- Amazon. The product type definitions give the legal attribute values, the catalog search tells us whether a phrase is in use and what the shelf costs. If the seller also has Brand Analytics, the Search Terms report replaces our Google numbers with Amazon's own ranking, and that requires no new connection, only account status.
+- Flipkart. The category schema gives attribute names and allowed values. There is no keyword field and no query data, so the output is a title plus filled attributes.
+- Myntra and Nykaa. Attribute-only catalogue uploads. Same treatment as Flipkart.
+
+So the keyword set is shared and the rendering is not, which is the platform asymmetry we already knew about. Amazon takes title phrases plus a 249 byte backend field. Flipkart, Myntra and Nykaa take title phrases plus attribute values, and there is nowhere to hide a term.
+
+One honest line to keep in the product. The slope is Google demand for India, so it is the same number on every marketplace. Per marketplace demand only exists on Amazon, and only for brand representatives. Do not draw a trend per marketplace, because two of the three would be invented.
+
+## How to make it fast enough to sit in the listing flow
+
+Do not call Google per listing.
+
+Build a category trend index on a schedule. For each marketplace category we support, take the category name and its attribute vocabulary as seeds, expand them through Google autosuggest, send the whole candidate list to Google Ads in one request, and store the volume and the twelve monthly values. Refresh weekly. That table is what the listing flow reads.
+
+At listing time the work is a lookup and a ranking, not a fetch. Take the product row, resolve the category, pull the candidate terms for that category from our table, gate them on attribute fit against the marketplace schema, check Amazon presence and price band where the marketplace is Amazon, order by slope and volume, then render.
+
+Two fallbacks matter. If a term the model proposes is not in our index, call Google once and cache it. If Google is unavailable, fall back to the last stored index and mark the block as computed from a stored snapshot rather than a fresh one. Never block a publish on a trend fetch.
 
 ## The flow I would build, in stages, with labels on each
 
@@ -254,5 +303,8 @@ Do not treat a Google Trends slope as a listing decision on its own. It is an in
 - Amazon Shopping Queries dataset, queries with ESCI relevance labels, no India: https://github.com/amazon-science/esci-data
 - Google Ads API keyword metrics message, for the exact field names: https://raw.githubusercontent.com/googleads/google-ads-python/main/google/ads/googleads/v26/common/types/keyword_plan_common.py
 - Google Ads geo target list, India is criteria ID 2356: https://developers.google.com/google-ads/api/data/geotargets
+- GA4 Data API quotas, for the token and concurrency limits: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- GA4 data retention, 2 or 14 months, L and XL properties capped at 2: https://support.google.com/analytics/answer/7667196
+- Search Console Search Analytics query reference, the endpoint that returns query strings: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
 
 Related: [[keyword-mvp]], [[keyword-research-methods]], [[v2-competitor-research]]
