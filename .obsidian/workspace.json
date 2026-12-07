@@ -11,24 +11,14 @@
             "id": "2bb6cfe7378e8959",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "split-diff-view",
               "state": {
-                "file": "projects/unified market place listing/keyword-data-and-worth.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
+                "aFile": "notes/daily notes/2026-12-07.md",
+                "bFile": "notes/daily notes/2026-12-07.md",
+                "aRef": ""
               },
-              "icon": "lucide-file",
-              "title": "keyword-data-and-worth"
+              "icon": "diff",
+              "title": "Diff: 2026-12-07  (Working Tree)"
             }
           },
           {
@@ -37,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/unified market place listing/keyword-data-and-worth.md",
+                "file": "projects/automations.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,7 +42,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "keyword-data-and-worth"
+              "title": "automations"
             }
           },
           {
@@ -69,8 +59,7 @@
               "title": "Report Type Values"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -259,13 +248,16 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "80b4c8707215d635",
+  "active": "2bb6cfe7378e8959",
   "lastOpenFiles": [
+    "projects/unified market place listing/keyword-data-and-worth.md",
+    "projects/automations.md",
+    "projects/unified market place listing/v2-week1-kanban-lakshya.md",
+    "projects/unified market place listing/v2-week1-lakshya-brief.md",
     "notes/daily notes/2026-11-30.md",
     "projects/unified market place listing/v2-competitor-research.md",
     "projects/unified market place listing/v2-monitoring-research.md",
     "Untitled.md",
-    "projects/unified market place listing/keyword-data-and-worth.md",
     "projects/unified market place listing/keyword-research-methods.md",
     "Pasted image 20260903182022.png",
     "notes/daily notes/2026-06-16.md",
@@ -287,17 +279,14 @@
     "Module Roadmap.md",
     "projects/unified market place listing/AI Listing Agent — Pricing & MCP Planning.md",
     "projects/unified market place listing/AI Listing Agent — High-Level Design.md",
-    "projects/automations.md",
     "projects/unified market place listing",
     "projects/how to start/project milestones.md",
     "education/Machine Learning/4. Linear regression.md",
     "notes/daily notes/2026-07-14.md",
     "templates/daily.md",
-    "education/Study notes/machine learning/Linear regression.md",
     "education/Study notes/machine learning",
     "Untitled",
     "education/Study notes",
-    "notes/daily notes/2026-07-13.md",
     "time table.png",
     "Untitled.canvas",
     "topic3_hse_instruction 1.png",
