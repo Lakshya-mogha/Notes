@@ -1,167 +1,317 @@
 # Deep learning, last minute
 
-Plain text on purpose, so it reads on a phone with no maths rendering. Nothing important from modules 1 to 12 is left out.
+Every formula from modules 1 to 12 with symbols named. LaTeX, so it renders in Obsidian.
 
 ## If you only have twenty minutes
 
-Read in this order: module 4, module 6 arithmetic, module 5 optimisers, module 10 gates, module 9 vanishing gradients, module 8 architecture table. That covers the numerical section and most of the multiple-correct surface.
+Module 4, then module 6 arithmetic, then module 5 optimisers, then module 10 gates. Those four are the numerical section plus most of the multiple-correct surface.
 
 ## Module 1: introduction
 
-Deep learning learns its own features. Classical machine learning needs hand made features first. That single sentence is most of the module.
+Deep learning learns its own features. Classical machine learning needs hand made features first. That sentence is most of the module.
 
-Feature extraction methods mentioned: LBP, LTP, HOG, SIFT, GLCM and Haralick features. LBP thresholds a local neighbourhood against the centre pixel and encodes the comparison as bits. LTP does the same with a tolerance band, giving an upper and a lower pattern.
+Extractors named in the deck: LBP, LTP, HOG, SIFT, GLCM. Local binary pattern, with centre pixel $g_c$ and $f$ equal to 1 when a neighbour is at least the centre:
 
-Metrics. Accuracy = (TP+TN)/(TP+TN+FP+FN). Precision = TP/(TP+FP). Recall or sensitivity = TP/(TP+FN). Specificity = TN/(TN+FP). F1 = 2PR/(P+R).
+$$LBP=\sum_{p=1}^{P}2^{p-1}f\left(g_p-g_c\right)$$
 
-MAE averages absolute errors. MSE averages squared errors, so it punishes outliers harder. RMSE is the square root of MSE, so it carries the same units as the target.
+LTP does the same with a tolerance band $t$, giving an upper and a lower pattern.
+
+Classification measures from $TP$, $TN$, $FP$, $FN$:
+
+$$Accuracy=\frac{TP+TN}{TP+TN+FP+FN}\qquad Precision=\frac{TP}{TP+FP}$$
+
+$$Recall=\frac{TP}{TP+FN}\qquad Specificity=\frac{TN}{TN+FP}\qquad F_1=\frac{2PR}{P+R}$$
+
+Regression errors, with predictions $P_i$ and actuals $A_i$:
+
+$$MSE=\frac{1}{n}\sum\left(P_i-A_i\right)^2\quad MAE=\frac{1}{n}\sum\left|P_i-A_i\right|\quad RMSE=\sqrt{MSE}$$
+
+MSE punishes outliers harder. RMSE carries target units. MAE does not weight large errors specially.
 
 ## Module 2: MP neuron and perceptron
 
-McCulloch-Pitts neuron. Binary inputs, no weights, a fixed threshold. It fires when no inhibitory input is one and the excitatory sum is at least theta. For AND with n inputs, theta is n. For OR, theta is 1.
+MP neuron, binary inputs, fixed threshold, no learnable weights:
 
-Perceptron. Real valued inputs, learnable weights and bias. It fires when the weighted sum is at least zero, with the bias folded in as a weight on a constant input of one.
+$$g(x)=\sum_{i=1}^{n}x_i\ge\theta$$
 
-Learning rule. w changes by eta times (target minus output) times input. It only changes when the prediction is wrong.
+For AND over $n$ inputs set $\theta=n$. For OR set $\theta=1$. There is also an inhibitory condition, that no inhibitory input is 1.
 
-A single perceptron cannot do XOR, because one straight line cannot separate the classes. A network of perceptrons can.
+Perceptron, with the bias folded in as $w_0=-\theta$ on a constant input $x_0=1$:
 
-Sigmoid neuron. Smooth, differentiable, output between 0 and 1. Guesswork fails because there are millions of parameters, so we need a method, not search.
+$$y=1\text{ if }\sum_{i=0}^{n}w_ix_i\ge 0$$
+
+Learning rule, which changes a weight only when the prediction is wrong:
+
+$$w_i\leftarrow w_i+\eta\left(t-y\right)x_i$$
+
+A single perceptron cannot do XOR, because one hyperplane cannot separate the classes. A network can.
+
+Sigmoid neuron, and its loss:
+
+$$y=\frac{1}{1+e^{-w^{T}x}}\qquad L(w,b)=\frac{1}{N}\sum_{i=1}^{N}\left(y_i-f\left(x_i\right)\right)^2$$
+
+Guesswork fails because the parameter count runs to millions.
 
 ## Module 3: gradient descent and feed forward networks
 
-The update. w_new = w - eta times the gradient. Minus because the gradient points uphill and we want downhill.
+The update, with the minus because the gradient points uphill:
 
-Learning rate. Too small and it crawls. Too large and it overshoots or diverges.
+$$w_{t+1}=w_t-\eta\nabla_w\qquad b_{t+1}=b_t-\eta\nabla_b$$
 
-A feed forward network is layers of weighted sums and activations. Each layer: a = W times h plus b, then h = activation of a.
+Sigmoid derivative, obtained by the quotient rule and written in terms of the output:
 
-Loss choices. Regression uses a linear output with squared error. Multi class classification uses softmax with cross entropy. Cross entropy with a one hot target reduces to minus log of the probability given to the correct class.
+$$\frac{\partial}{\partial w}\frac{1}{1+e^{-(wx+b)}}=f(x)\left(1-f(x)\right)x$$
 
-Gradient of softmax plus cross entropy is simply prediction minus target. It is worth memorising because it collapses so cleanly.
+Gradient for one example, then averaged over $N$:
+
+$$\nabla_w=2\left(f(x)-y\right)f(x)\left(1-f(x)\right)x$$
+
+$$\nabla_w=\frac{2}{N}\sum_{i=1}^{N}\left(f(x_i)-y_i\right)f(x_i)\left(1-f(x_i)\right)x_i$$
+
+A feed forward network layer by layer, with weight matrix $W_i$, bias $b_i$, activation $g$:
+
+$$a_i=W_ih_{i-1}+b_i\qquad h_i=g\left(a_i\right)\qquad f(x)=h_L=O\left(a_L\right)$$
+
+Softmax and cross entropy, where $l$ is the true class:
+
+$$\hat{y}_j=\frac{e^{a_{L,j}}}{\sum_{i=1}^{k}e^{a_{L,i}}}\qquad L(\theta)=-\sum_{c=1}^{k}y_c\log\hat{y}_c=-\log\hat{y}_l$$
+
+With a one hot target the sum collapses to minus the log of the probability given to the true class.
 
 ## Module 4: backpropagation
 
-The four lines that matter.
+Sigmoid slope, maximum 0.25 at $a=0.5$:
 
-Sigmoid slope is a(1-a), where a is the output. Its maximum is 0.25 at a equal to 0.5.
+$$\frac{\partial a}{\partial z}=a\left(1-a\right)$$
 
-Output delta is minus the residual times the slope: delta = -(target - out) times out times (1 - out).
+Forward pass at one unit:
 
-Weight gradient is the delta times the activation on the other side of the wire.
+$$net_{h1}=w_1i_1+w_3i_2+b_1\qquad out_{h1}=\sigma\left(net_{h1}\right)$$
 
-Hidden delta is the sum over every path to the loss of the next delta times the weight on that path, all times the hidden unit's own slope.
+Total error, with target $t$ and output $o$:
 
-Update is w minus eta times the gradient.
+$$E_{total}=\frac{1}{2}\sum_{k}\left(t_k-o_k\right)^2$$
 
-No weight changes until every gradient is computed, because all gradients must come from the same set of weights.
+Output delta, minus residual times slope:
 
-Worked numbers worth knowing cold. net_h1 0.3775, out_h1 0.5933. net_h2 0.3975, out_h2 0.5981. net_o1 1.1364, out_o1 0.7570. net_o2 1.1959, out_o2 0.7678. Total error 0.3037. Output delta 0.1374. Gradient for w5 0.0815. w5 goes 0.40 to 0.3593. Hidden delta 0.00895, gradient for w1 0.00045, w1 goes 0.15 to 0.1498.
+$$\delta_o=\frac{\partial E}{\partial net_o}=-\left(t_o-o_o\right)o_o\left(1-o_o\right)$$
+
+Output weight gradient, the last factor being the activation feeding that weight:
+
+$$\frac{\partial E}{\partial w}=\delta_o\cdot out_{below}$$
+
+Hidden delta, summing every path to the loss:
+
+$$\frac{\partial E}{\partial out_h}=\sum_k\delta_kw_k\qquad \delta_h=\left(\sum_k\delta_kw_k\right)o_h\left(1-o_h\right)$$
+
+Hidden weight gradient, and the update, which waits until every gradient exists:
+
+$$\frac{\partial E}{\partial w}=\delta_h\cdot input_{below}\qquad w_{new}=w-\eta\frac{\partial E}{\partial w}$$
+
+Softmax with cross entropy collapses to prediction minus target:
+
+$$\frac{\partial L}{\partial a_L}=\hat{y}-y$$
+
+Layer form, with $\odot$ elementwise:
+
+$$\nabla_{W_k}L=\nabla_{a_k}L\cdot h_{k-1}^{T}\qquad \nabla_{b_k}L=\nabla_{a_k}L\qquad \nabla_{a_i}L=\nabla_{h_i}L\odot\left[g'\left(a_{ik}\right)\right]$$
+
+Worked numbers, learning rate 0.5. $net_{h1}=0.3775$, $out_{h1}=0.5933$. $net_{h2}=0.3975$, $out_{h2}=0.5981$. $net_{o1}=1.1364$, $out_{o1}=0.7570$. $net_{o2}=1.1959$, $out_{o2}=0.7678$. $E_{total}=0.3037$. $\delta_{o1}=0.1374$. $w_5$ gradient $0.0815$, so $0.40\to0.3593$. Hidden delta $0.00895$, $w_1$ gradient $0.00045$, so $0.15\to0.1498$.
 
 ## Module 5: optimisation and regularisation
 
-Batch gradient descent does one update per epoch. SGD does one per example, so the gradient is an approximation and the path is noisy. Mini batch sits between them.
+Descent, then momentum where $u$ is the accumulated update:
 
-Momentum accumulates past updates, so it crosses shallow regions and can overshoot. Nesterov evaluates the gradient at the lookahead position.
+$$w_{t+1}=w_t-\eta\nabla L\left(w_t\right)\qquad u_t=\gamma u_{t-1}+\eta\nabla L\left(w_t\right)\qquad w_{t+1}=w_t-u_t$$
 
-Adagrad divides by the square root of the sum of all past squared gradients, so the rate decays monotonically. RMSProp replaces that sum with a moving average, which fixes the decay. Adam combines a momentum of gradients with a momentum of squared gradients, plus bias correction.
+Nesterov evaluates the gradient at the lookahead point, $w_t-\gamma u_{t-1}$.
 
-Bias is the average gap from the truth. Variance is the spread. High bias underfits, high variance overfits.
+Adagrad, which sums every squared gradient so the rate decays monotonically:
 
-L2 adds lambda times the squared norm and shrinks weights smoothly. The deck covers L2 only.
+$$\eta_t'=\frac{\eta}{\sqrt{\alpha_t+\epsilon}}\qquad \alpha_t=\sum_{i=1}^{t}g_i^2$$
 
-Dropout is active in training only. It reduces co-adaptation. Inference runs the full network.
+RMSProp, moving average instead of a sum, which fixes that decay:
 
-Activation derivatives. Sigmoid a(1-a). Tanh 1 minus a squared. ReLU 1 above zero, 0 below, and undefined at exactly zero so a subgradient is used.
+$$v_t=\beta v_{t-1}+\left(1-\beta\right)g_t^2\qquad w_{t+1}=w_t-\frac{\eta}{\sqrt{v_t+\epsilon}}g_t$$
+
+Adam, with bias correction. The deck prints $\beta_2$ in the first denominator, which is a slide slip, since the first moment uses $\beta_1$:
+
+$$m_t=\beta_1m_{t-1}+\left(1-\beta_1\right)g_t\qquad v_t=\beta_2v_{t-1}+\left(1-\beta_2\right)g_t^2$$
+
+$$\hat{m}_t=\frac{m_t}{1-\beta_1^{t}}\qquad \hat{v}_t=\frac{v_t}{1-\beta_2^{t}}\qquad w_{t+1}=w_t-\alpha\frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}$$
+
+Batch descent does one update per epoch. SGD one per example, so the gradient is an approximation and the path is noisy. Mini batch sits between.
+
+$$Bias=E\left[\hat{f}(x)\right]-f(x)\qquad Var=E\left[\left(\hat{f}(x)-E\left[\hat{f}(x)\right]\right)^2\right]$$
+
+High bias underfits. High variance overfits.
+
+L2 with no half in front in this deck, so the gradient term carries a factor of two:
+
+$$\hat{L}(w)=L(w)+\lambda\lVert w\rVert^2$$
+
+Activations, with $z$ the pre-activation and $a$ the output:
+
+| Activation | Form | Range | Derivative |
+|---|---|---|---|
+| Sigmoid | $\frac{1}{1+e^{-z}}$ | 0 to 1 | $a(1-a)$, max 0.25 |
+| Tanh | $\frac{e^{z}-e^{-z}}{e^{z}+e^{-z}}$ | -1 to 1 | $1-a^2$ |
+| ReLU | $\max(0,z)$ | 0 upward | 1 above, 0 below, undefined at 0 |
+| Leaky ReLU | $\max(\alpha z,z)$ | all | 1 above, $\alpha$ below |
+
+Dropout is active in training only, keeps a unit with probability $p$, and scales survivors by $1/p$ so the expected activation is unchanged. At inference nothing is dropped and nothing is scaled.
 
 ## Module 6: convolution
 
-Why convolutions exist. A dense layer on a 256 by 256 colour image gives about 196 million weights for 1000 units, and it loses the fact that neighbouring pixels belong together.
+Why. A dense layer on $256\times256\times3$ into 1000 units is $196608\times1000=196{,}608{,}000$ weights, and it loses spatial structure.
 
-Convolution slides a small filter over the image, multiplying and adding at each position. The same filter is reused everywhere, which is both cheaper and sensible.
+Output size, where $N$ input, $K$ filter, $P$ padding, $S$ stride. Floor before adding one:
 
-Output size = (input - filter + 2 times padding) / stride + 1, rounded down. Do the floor before adding one.
+$$out=\left\lfloor\frac{N-K+2P}{S}\right\rfloor+1$$
 
-Padding to keep size the same at stride 1 is (filter - 1)/2.
+Same padding at stride 1:
 
-Parameters of a convolution layer = (filter squared times input channels + 1) times number of filters.
+$$P=\frac{K-1}{2}$$
 
-FLOPs = output height times output width times output channels times twice kernel height times kernel width times input channels.
+Parameters, where $D_1$ is input channels and $F$ filters. The bracket is one filter plus its one bias:
 
-Receptive field R = previous R + (kernel - 1) times previous jump, and jump multiplies by stride. A dilation of d makes the effective kernel d times (kernel - 1) plus 1.
+$$params=\left(K^2D_1+1\right)F$$
+
+FLOPs, two taps per multiply and accumulate:
+
+$$\mathrm{FLOPs}=H_{out}W_{out}C_{out}\left[2k_hk_wC_{in}\right]$$
+
+Receptive field and jump, with $k_{eff}=d\left(K-1\right)+1$ for dilation $d$:
+
+$$R_l=R_{l-1}+\left(K_l-1\right)j_{l-1}\qquad j_l=j_{l-1}S_l$$
+
+Worked. $32\times32$ in, $5\times5$ filter, stride 1, no padding gives 28. Three $3\times3$ layers at stride 1 give fields 3, 5, 7. At stride 2 they give 3, 7, 15, 31.
 
 Pooling has no learnable parameters and never changes the channel count.
 
-Types of convolution: normal, dilated, depthwise, depthwise separable, transpose, deformable. Depthwise separable splits spatial and channel work and is far cheaper: on the slide's own numbers, 70 parameters against 280.
+Batch normalisation with learned $\gamma$ and $\beta$:
 
-Normalisation. Batch norm uses batch statistics in training and running averages at inference. It has learned scale and shift.
+$$\hat{x}=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}\qquad y=\gamma\hat{x}+\beta$$
+
+Training uses batch statistics, inference uses running averages. Layer norm works across channels and space within one example. Instance norm per example per channel. Group norm across a fixed group of channels, which is why it survives small batches.
+
+Depthwise separable splits spatial and channel work, and on the deck's own numbers costs 70 parameters against 280.
 
 ## Module 7: CNN backpropagation and cost
 
-The forward pass is convolution, activation, pooling, repeated.
+The filter gradient is the input convolved with the loss gradient, not the filter with itself:
 
-The backward pass. The filter gradient is the input convolved with the loss gradient, not the filter convolved with itself. That is the single most asked line.
+$$\frac{\partial L}{\partial F}=X*\frac{\partial L}{\partial O}\qquad \frac{\partial L}{\partial F_{ij}}=\sum_{k}\frac{\partial L}{\partial O_k}X_{i+d_k,\,j+d_w}$$
 
-Parameters are dominated by the fully connected layers. Compute is dominated by the convolution layers. Do not swap those two.
+Parameters and compute diverge. Parameters sit in the dense layers, about 2.1 million of 2.12 million on the deck's network. Compute sits in the convolution layers.
+
+$$\mathrm{params}_{conv}=\left(k_hk_wC_{in}+1\right)C_{out}\quad \mathrm{FLOPs}_{conv}=H_{out}W_{out}C_{out}\left[2k_hk_wC_{in}\right]$$
+
+$$\mathrm{FLOPs}_{fc}=2N_{in}N_{out}\qquad MACs=\frac{\mathrm{FLOPs}}{2}$$
 
 ## Module 8: architectures
 
-LeNet-5. 1990s. 32 by 32 grayscale in, 6 then 16 filters, then 120, 84, 10. Convolution plus average pooling for character recognition.
+| Architecture | Year | Key idea | Numbers |
+|---|---|---|---|
+| LeNet-5 | 1990s | Convolution plus average pooling for characters | $32\times32$ in, 6 then 16 filters, 120, 84, 10 |
+| AlexNet | 2012 | ReLU, dropout, two GPUs | 5 conv plus 3 fully connected, about 60M parameters |
+| VGGNet | 2014 | Many stacked $3\times3$ filters | 16 to 19 layers, about 138M parameters |
+| GoogLeNet | 2014 | Inception with parallel $1\times1$, $3\times3$, $5\times5$ | about 22 layers, about 5M parameters |
+| ResNet | 2015 | Identity shortcut | 152 layers, 3.57 percent ensemble error |
+| MobileNet | 2017 | Depthwise separable convolution | built for mobile and embedded |
+| DenseNet | not given | Concatenation and feature reuse | transition layers between blocks |
+| SegNet | not given | Encoder decoder with stored pooling indices | 134M to 14.7M, no fully connected layers |
 
-AlexNet. 2012. ReLU, dropout, two GPUs, 5 convolution plus 3 fully connected layers, about 60 million parameters.
-
-VGGNet. 2014. Many stacked 3 by 3 filters, 16 to 19 layers, about 138 million parameters.
-
-GoogLeNet. 2014. Inception modules with parallel 1 by 1, 3 by 3 and 5 by 5 paths. About 22 layers but only about 5 million parameters, because the 1 by 1 convolutions cut channels.
-
-ResNet. 2015. Identity shortcut connections. 152 layers, 3.57 percent ensemble error, ILSVRC 2015 winner.
-
-MobileNet. 2017. Depthwise separable convolution, built for mobile and embedded devices.
-
-DenseNet. Concatenates feature maps rather than summing them, with transition layers between dense blocks.
-
-SegNet. Encoder decoder for segmentation that unpool using stored pooling indices. No fully connected layers, which is why 134 million drops to 14.7 million.
+The $1\times1$ convolutions in GoogLeNet cut channel count, which is why 22 layers carry fewer parameters than VGG's 16.
 
 ## Module 9: recurrent networks
 
-The state update. s = sigmoid(U times x + W times previous s + b). The recurrence is in W, not in V.
+State and output, with $U$ input to state, $W$ state forward, $V$ state to output:
 
-Output. y = O(V times s + c). The same U, V and W are reused at every time step.
+$$s_i=\sigma\left(Ux_i+Ws_{i-1}+b\right)\qquad y_i=O\left(Vs_i+c\right)$$
 
-BPTT sums the gradient over every time path. The chain rule makes the gradient a product of Jacobians.
+Loss over time, with $y_{tc}$ the probability of the true symbol:
 
-Vanishing and exploding. The bound is (gamma times lambda) to the power of the gap. Gamma is at most 0.25 for sigmoid and at most 1 for tanh. Below one the gradient vanishes, above one it can explode.
+$$L(\theta)=\sum_{t=1}^{T}L_t(\theta)\qquad L_t(\theta)=-\log\left(y_{tc}\right)$$
 
-Truncated BPTT limits how far back you look.
+BPTT accumulates over every path, and the chain becomes a product of Jacobians:
 
-Limitations of plain RNN. Long range information is diluted, training is sequential and slow, and the fixed size state is a bottleneck.
+$$\frac{\partial L}{\partial W}=\sum_{t=1}^{T}\frac{\partial L_t}{\partial W}\qquad \frac{\partial s_t}{\partial s_k}=\prod_{j=k}^{t-1}\mathrm{diag}\left(\sigma'\left(a_j\right)\right)W$$
+
+The bound that decides vanishing against exploding, where $\gamma$ is at most 0.25 for sigmoid and at most 1 for tanh:
+
+$$\left\lVert\frac{\partial s_t}{\partial s_k}\right\rVert\le\left(\gamma\lambda\right)^{t-k}$$
+
+Below one, vanish. Above one, explode, and clipping is the fix. Truncation limits how far back you look.
+
+Limits of a plain RNN: long range information dilutes, training is sequential, and the fixed size state is a bottleneck.
 
 ## Module 10: LSTM, GRU, attention
 
 The problem. An RNN overwrites one state each step, so early content becomes unreadable.
 
-LSTM. Three gates. Forget gate decides how much of the old cell state survives. Input gate decides how much of the candidate is written. Output gate decides how much of the state is exposed.
+LSTM, with $f$ forget, $i$ input, $o$ output, $\tilde{s}$ candidate, $s$ cell state, $h$ hidden state:
 
-The cell state is added, not multiplied. f times old s plus i times candidate. That addition is why the gradient survives long gaps.
+$$f_t=\sigma\left(W_fh_{t-1}+U_fx_t+b_f\right)\qquad i_t=\sigma\left(W_ih_{t-1}+U_ix_t+b_i\right)$$
 
-GRU. Two gates. No separate cell state. The forget gate is replaced by one minus the update gate.
+$$o_t=\sigma\left(W_oh_{t-1}+U_ox_t+b_o\right)\qquad \tilde{s}_t=\sigma\left(Wh_{t-1}+Ux_t+b\right)$$
 
-Attention. The decoder scores every encoder position, softmaxes the scores, and takes a weighted sum of the encoder states. The weights sum to one. It removes the fixed size bottleneck, and scores can be computed in parallel across positions.
+$$s_t=f_t\odot s_{t-1}+i_t\odot\tilde{s}_t\qquad h_t=o_t\odot\tanh\left(s_t\right)$$
+
+The cell state is added, not multiplied. That sum is why the gradient survives long gaps, and it is the sentence to write if asked why LSTM beats RNN. The deck prints $f_t$ where the diagram needs $o_t$.
+
+GRU, two gates, no separate cell state, forget tied to one minus update:
+
+$$o_t=\sigma\left(W_os_{t-1}+U_ox_t+b_o\right)\qquad i_t=\sigma\left(W_is_{t-1}+U_ix_t+b_i\right)$$
+
+$$\tilde{s}_t=\sigma\left(W\left(o_t\odot s_{t-1}\right)+Ux_t+b\right)\qquad s_t=\left(1-i_t\right)\odot s_{t-1}+i_t\odot\tilde{s}_t$$
+
+Attention, with encoder states $h$ and decoder state $s_{t-1}$:
+
+$$e_{jt}=f_{ATTN}\left(s_{t-1},h_j\right)\qquad \alpha_{jt}=\frac{\exp\left(e_{jt}\right)}{\sum_{j'}\exp\left(e_{j't}\right)}\qquad c_t=\sum_{i}\alpha_{ti}h_i$$
+
+$$e_{jt}=V_{att}^{T}\tanh\left(U_{attn}s_{t-1}+W_{attn}h_j\right)$$
+
+The weights sum to one because they are a softmax. Scores compute in parallel across positions, encoder states cannot.
 
 ## Module 11: generative models
 
-Autoencoder. Compress to a code, reconstruct. Loss is mean squared reconstruction error. The code is a point, not a distribution, so a random code decodes to noise.
+Autoencoder, compress to a code then reconstruct:
 
-VAE. The encoder predicts a mean and a variance, so the code is a distribution. The objective is reconstruction plus a KL term that pulls the code towards the prior. The reparameterisation trick makes sampling differentiable.
+$$h=g\left(Wx_i+b\right)\qquad \hat{x}_i=f\left(W^{*}h+c\right)\qquad \min\frac{1}{m}\sum_{i=1}^{m}\left\lVert\hat{x}_i-x_i\right\rVert^2$$
 
-GAN. Generator makes samples, discriminator judges them. The generator wants the discriminator to output high for fakes. Mode collapse is when the generator finds one output that fools the discriminator and stops exploring.
+The code is a point, not a distribution, so a random code decodes to noise.
+
+VAE objective, maximised over encoder $\theta$ and decoder $\phi$:
+
+$$\max_{\theta,\phi}\ \mathbb{E}_{z\sim Q_\theta\left(z\mid X\right)}\left[\log P_\phi\left(X\mid z\right)\right]-\mathrm{KL}\left[Q_\theta\left(z\mid X\right)\parallel P_\phi\left(z\right)\right]$$
+
+KL closed form with latent dimension $k$:
+
+$$\mathrm{KL}=\frac{1}{2}\left[\mathrm{tr}\,\Sigma+\mu^{T}\mu-k-\log\det\Sigma\right]$$
+
+Reparameterisation, which makes sampling differentiable. The deck writes $\Sigma$ where the standard deviation belongs:
+
+$$z=\mu+\sigma\odot\varepsilon\qquad \varepsilon\sim\mathcal{N}\left(0,I\right)$$
+
+GAN minimax. $D$ outputs the probability of real:
+
+$$\min_G\max_D\ \mathbb{E}_{x\sim p_{data}}\log D(x)+\mathbb{E}_{z\sim p\left(z\right)}\log\left[1-D\left(G\left(z\right)\right)\right]$$
+
+The generator wants $D$ high for fakes. Mode collapse is when $G$ maps many $z$ to one output. CycleGAN adds a cycle term:
+
+$$\arg\min_{G,F}\max_{D_X,D_Y}\ L_{GAN}\left(G,D_Y,X,Y\right)+L_{GAN}\left(F,D_X,Y,X\right)+\lambda L_{cyc}\left(G,F\right)$$
 
 ## Module 12: applications
 
-Emotion classification, deepfake detection, medical image analysis, segmentation, multi weather restoration, underwater enhancement.
+Emotion classification, deepfake detection, medical image analysis, moving object segmentation, multi weather restoration, underwater enhancement.
 
-PSNR measures pixel level fidelity, higher is better. SSIM measures structure and tracks human judgement better. NIQE and BRISQUE are better when lower.
+$$PSNR=10\log_{10}\frac{MAX_I^2}{MSE}$$
 
-## The six numbers to check before you walk in
+$$SSIM=\frac{\left(2\mu_x\mu_y+C_1\right)\left(2\sigma_{xy}+C_2\right)}{\left(\mu_x^2+\mu_y^2+C_1\right)\left(\sigma_x^2+\sigma_y^2+C_2\right)}$$
 
-Output size formula with the floor. Parameter count with the plus one bias. FLOPs with the factor of two. Receptive field with the jump. Sigmoid slope a(1-a) with its 0.25 peak. The module 4 chain from net to delta to gradient to update.
+PSNR is pixel level, higher better. SSIM is structural and tracks human judgement better. NIQE and BRISQUE are better when lower. PSNR can be high while the image looks wrong, because blur spreads error thinly.
+
+## The eight things to check before you walk in
+
+Output size with the floor. Parameters with the plus one bias. FLOPs with the factor two. Receptive field with the jump. Sigmoid slope $a(1-a)$ peaking at 0.25. The module 4 chain from net to delta to gradient to update. The vanishing bound $\left(\gamma\lambda\right)^{t-k}$. The LSTM cell state being additive.
