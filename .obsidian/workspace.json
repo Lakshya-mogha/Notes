@@ -37,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
+                "file": "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,7 +52,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "04-convolution"
+              "title": "06-sequences"
             }
           }
         ],
@@ -246,10 +246,17 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "a1ecdf3d4d02e424",
+  "active": "5480a69894d27bd7",
   "lastOpenFiles": [
+    "education/college notes/deep learning essentials/exam prep/from-zero/05-architectures.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/03-backpropagation.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
+    "education/college notes/last-minute/cloud-computing.md",
+    "education/college notes/last-minute/last-minute-revision.pdf",
+    "education/college notes/last-minute/deep-learning.md",
+    "education/college notes/last-minute/page-1.png",
+    "education/college notes/last-minute/last-minute-revision.html",
+    "education/college notes/last-minute",
     "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
     "education/college notes/deep learning essentials/exam prep/videos.md",
@@ -260,7 +267,6 @@
     "notes/daily notes/2026-12-12.md",
     "education/college notes/from-zero-plan.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/07-generative.md",
-    "education/college notes/deep learning essentials/exam prep/from-zero/05-architectures.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
     "education/college notes/cloud computing/exam prep/from-zero/03-architecture-edge-security.md",
     "education/college notes/cloud computing/exam prep/from-zero/02-distributed-and-virtualization.md",
@@ -276,24 +282,17 @@
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/searchvideos_ZmMo.js",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files",
     "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera.html",
-    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera_files/searchvideos_ngLi.js",
-    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera_files",
-    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera.html",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_003_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
     "education/college notes/deep learning essentials/exam prep/sheets/module-02-foundations.md",
     "projects/automations.md",
-    "education/college notes/deep learning essentials/exam prep/sheets/module-01-introduction.md",
-    "education/college notes/exam-plan-sunday.md",
-    "education/college notes/cloud computing/exam prep/01-study-plan.md",
     "Pasted image 20260903182022.png",
     "time table.png",
     "Untitled.canvas",
     "topic3_hse_instruction 1.png",
     "education/Machine Learning/images/topic3_hse_instruction.png",
     "education/Machine Learning/images/585257b4a3d001fff62659255bb3f04f9a8be55f4f312a32b0cb0050e51a58b9.png",
-    "Dsa/prime/images/Pasted image 20250102143417.png",
-    "Dsa/prime/images/Pasted image 20250102152208.png"
+    "Dsa/prime/images/Pasted image 20250102143417.png"
   ]
 }

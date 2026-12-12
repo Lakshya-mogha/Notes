@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Last minute revision</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 11.4pt; line-height: 1.5;
+         color: #101215; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 4pt; letter-spacing: -.01em; }
+  h1 + p { margin-top: 2pt; }
+  h2 { font-size: 12.6pt; margin: 15pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #c8ccd2;
+       page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  strong { font-weight: 650; }
+  .doc + .doc { page-break-before: always; }
+  .band { border-left: 3pt solid #1f6feb; padding: 6pt 0 2pt 9pt; margin: 10pt 0 14pt;
+          background: #f4f7fc; }
+  .band p { margin: 0; }
+</style></head><body>
+<div class="doc"><h1>Deep learning, last minute</h1>
+<p>Plain text on purpose, so it reads on a phone with no maths rendering. Nothing important from modules 1 to 12 is left out.</p>
+<h2>If you only have twenty minutes</h2>
+<p>Read in this order: module 4, module 6 arithmetic, module 5 optimisers, module 10 gates, module 9 vanishing gradients, module 8 architecture table. That covers the numerical section and most of the multiple-correct surface.</p>
+<h2>Module 1: introduction</h2>
+<p>Deep learning learns its own features. Classical machine learning needs hand made features first. That single sentence is most of the module.</p>
+<p>Feature extraction methods mentioned: LBP, LTP, HOG, SIFT, GLCM and Haralick features. LBP thresholds a local neighbourhood against the centre pixel and encodes the comparison as bits. LTP does the same with a tolerance band, giving an upper and a lower pattern.</p>
+<p>Metrics. Accuracy = (TP+TN)/(TP+TN+FP+FN). Precision = TP/(TP+FP). Recall or sensitivity = TP/(TP+FN). Specificity = TN/(TN+FP). F1 = 2PR/(P+R).</p>
+<p>MAE averages absolute errors. MSE averages squared errors, so it punishes outliers harder. RMSE is the square root of MSE, so it carries the same units as the target.</p>
+<h2>Module 2: MP neuron and perceptron</h2>
+<p>McCulloch-Pitts neuron. Binary inputs, no weights, a fixed threshold. It fires when no inhibitory input is one and the excitatory sum is at least theta. For AND with n inputs, theta is n. For OR, theta is 1.</p>
+<p>Perceptron. Real valued inputs, learnable weights and bias. It fires when the weighted sum is at least zero, with the bias folded in as a weight on a constant input of one.</p>
+<p>Learning rule. w changes by eta times (target minus output) times input. It only changes when the prediction is wrong.</p>
+<p>A single perceptron cannot do XOR, because one straight line cannot separate the classes. A network of perceptrons can.</p>
+<p>Sigmoid neuron. Smooth, differentiable, output between 0 and 1. Guesswork fails because there are millions of parameters, so we need a method, not search.</p>
+<h2>Module 3: gradient descent and feed forward networks</h2>
+<p>The update. w_new = w - eta times the gradient. Minus because the gradient points uphill and we want downhill.</p>
+<p>Learning rate. Too small and it crawls. Too large and it overshoots or diverges.</p>
+<p>A feed forward network is layers of weighted sums and activations. Each layer: a = W times h plus b, then h = activation of a.</p>
+<p>Loss choices. Regression uses a linear output with squared error. Multi class classification uses softmax with cross entropy. Cross entropy with a one hot target reduces to minus log of the probability given to the correct class.</p>
+<p>Gradient of softmax plus cross entropy is simply prediction minus target. It is worth memorising because it collapses so cleanly.</p>
+<h2>Module 4: backpropagation</h2>
+<p>The four lines that matter.</p>
+<p>Sigmoid slope is a(1-a), where a is the output. Its maximum is 0.25 at a equal to 0.5.</p>
+<p>Output delta is minus the residual times the slope: delta = -(target - out) times out times (1 - out).</p>
+<p>Weight gradient is the delta times the activation on the other side of the wire.</p>
+<p>Hidden delta is the sum over every path to the loss of the next delta times the weight on that path, all times the hidden unit's own slope.</p>
+<p>Update is w minus eta times the gradient.</p>
+<p>No weight changes until every gradient is computed, because all gradients must come from the same set of weights.</p>
+<p>Worked numbers worth knowing cold. net_h1 0.3775, out_h1 0.5933. net_h2 0.3975, out_h2 0.5981. net_o1 1.1364, out_o1 0.7570. net_o2 1.1959, out_o2 0.7678. Total error 0.3037. Output delta 0.1374. Gradient for w5 0.0815. w5 goes 0.40 to 0.3593. Hidden delta 0.00895, gradient for w1 0.00045, w1 goes 0.15 to 0.1498.</p>
+<h2>Module 5: optimisation and regularisation</h2>
+<p>Batch gradient descent does one update per epoch. SGD does one per example, so the gradient is an approximation and the path is noisy. Mini batch sits between them.</p>
+<p>Momentum accumulates past updates, so it crosses shallow regions and can overshoot. Nesterov evaluates the gradient at the lookahead position.</p>
+<p>Adagrad divides by the square root of the sum of all past squared gradients, so the rate decays monotonically. RMSProp replaces that sum with a moving average, which fixes the decay. Adam combines a momentum of gradients with a momentum of squared gradients, plus bias correction.</p>
+<p>Bias is the average gap from the truth. Variance is the spread. High bias underfits, high variance overfits.</p>
+<p>L2 adds lambda times the squared norm and shrinks weights smoothly. The deck covers L2 only.</p>
+<p>Dropout is active in training only. It reduces co-adaptation. Inference runs the full network.</p>
+<p>Activation derivatives. Sigmoid a(1-a). Tanh 1 minus a squared. ReLU 1 above zero, 0 below, and undefined at exactly zero so a subgradient is used.</p>
+<h2>Module 6: convolution</h2>
+<p>Why convolutions exist. A dense layer on a 256 by 256 colour image gives about 196 million weights for 1000 units, and it loses the fact that neighbouring pixels belong together.</p>
+<p>Convolution slides a small filter over the image, multiplying and adding at each position. The same filter is reused everywhere, which is both cheaper and sensible.</p>
+<p>Output size = (input - filter + 2 times padding) / stride + 1, rounded down. Do the floor before adding one.</p>
+<p>Padding to keep size the same at stride 1 is (filter - 1)/2.</p>
+<p>Parameters of a convolution layer = (filter squared times input channels + 1) times number of filters.</p>
+<p>FLOPs = output height times output width times output channels times twice kernel height times kernel width times input channels.</p>
+<p>Receptive field R = previous R + (kernel - 1) times previous jump, and jump multiplies by stride. A dilation of d makes the effective kernel d times (kernel - 1) plus 1.</p>
+<p>Pooling has no learnable parameters and never changes the channel count.</p>
+<p>Types of convolution: normal, dilated, depthwise, depthwise separable, transpose, deformable. Depthwise separable splits spatial and channel work and is far cheaper: on the slide's own numbers, 70 parameters against 280.</p>
+<p>Normalisation. Batch norm uses batch statistics in training and running averages at inference. It has learned scale and shift.</p>
+<h2>Module 7: CNN backpropagation and cost</h2>
+<p>The forward pass is convolution, activation, pooling, repeated.</p>
+<p>The backward pass. The filter gradient is the input convolved with the loss gradient, not the filter convolved with itself. That is the single most asked line.</p>
+<p>Parameters are dominated by the fully connected layers. Compute is dominated by the convolution layers. Do not swap those two.</p>
+<h2>Module 8: architectures</h2>
+<p>LeNet-5. 1990s. 32 by 32 grayscale in, 6 then 16 filters, then 120, 84, 10. Convolution plus average pooling for character recognition.</p>
+<p>AlexNet. 2012. ReLU, dropout, two GPUs, 5 convolution plus 3 fully connected layers, about 60 million parameters.</p>
+<p>VGGNet. 2014. Many stacked 3 by 3 filters, 16 to 19 layers, about 138 million parameters.</p>
+<p>GoogLeNet. 2014. Inception modules with parallel 1 by 1, 3 by 3 and 5 by 5 paths. About 22 layers but only about 5 million parameters, because the 1 by 1 convolutions cut channels.</p>
+<p>ResNet. 2015. Identity shortcut connections. 152 layers, 3.57 percent ensemble error, ILSVRC 2015 winner.</p>
+<p>MobileNet. 2017. Depthwise separable convolution, built for mobile and embedded devices.</p>
+<p>DenseNet. Concatenates feature maps rather than summing them, with transition layers between dense blocks.</p>
+<p>SegNet. Encoder decoder for segmentation that unpool using stored pooling indices. No fully connected layers, which is why 134 million drops to 14.7 million.</p>
+<h2>Module 9: recurrent networks</h2>
+<p>The state update. s = sigmoid(U times x + W times previous s + b). The recurrence is in W, not in V.</p>
+<p>Output. y = O(V times s + c). The same U, V and W are reused at every time step.</p>
+<p>BPTT sums the gradient over every time path. The chain rule makes the gradient a product of Jacobians.</p>
+<p>Vanishing and exploding. The bound is (gamma times lambda) to the power of the gap. Gamma is at most 0.25 for sigmoid and at most 1 for tanh. Below one the gradient vanishes, above one it can explode.</p>
+<p>Truncated BPTT limits how far back you look.</p>
+<p>Limitations of plain RNN. Long range information is diluted, training is sequential and slow, and the fixed size state is a bottleneck.</p>
+<h2>Module 10: LSTM, GRU, attention</h2>
+<p>The problem. An RNN overwrites one state each step, so early content becomes unreadable.</p>
+<p>LSTM. Three gates. Forget gate decides how much of the old cell state survives. Input gate decides how much of the candidate is written. Output gate decides how much of the state is exposed.</p>
+<p>The cell state is added, not multiplied. f times old s plus i times candidate. That addition is why the gradient survives long gaps.</p>
+<p>GRU. Two gates. No separate cell state. The forget gate is replaced by one minus the update gate.</p>
+<p>Attention. The decoder scores every encoder position, softmaxes the scores, and takes a weighted sum of the encoder states. The weights sum to one. It removes the fixed size bottleneck, and scores can be computed in parallel across positions.</p>
+<h2>Module 11: generative models</h2>
+<p>Autoencoder. Compress to a code, reconstruct. Loss is mean squared reconstruction error. The code is a point, not a distribution, so a random code decodes to noise.</p>
+<p>VAE. The encoder predicts a mean and a variance, so the code is a distribution. The objective is reconstruction plus a KL term that pulls the code towards the prior. The reparameterisation trick makes sampling differentiable.</p>
+<p>GAN. Generator makes samples, discriminator judges them. The generator wants the discriminator to output high for fakes. Mode collapse is when the generator finds one output that fools the discriminator and stops exploring.</p>
+<h2>Module 12: applications</h2>
+<p>Emotion classification, deepfake detection, medical image analysis, segmentation, multi weather restoration, underwater enhancement.</p>
+<p>PSNR measures pixel level fidelity, higher is better. SSIM measures structure and tracks human judgement better. NIQE and BRISQUE are better when lower.</p>
+<h2>The six numbers to check before you walk in</h2>
+<p>Output size formula with the floor. Parameter count with the plus one bias. FLOPs with the factor of two. Receptive field with the jump. Sigmoid slope a(1-a) with its 0.25 peak. The module 4 chain from net to delta to gradient to update.</p></div>
+<div class="doc"><h1>Cloud computing, last minute</h1>
+<p>Plain text on purpose, so it reads on a phone with no maths rendering. Covers weeks 1 to 12.</p>
+<h2>If you only have twenty minutes</h2>
+<p>Read in this order: the service model split, the deployment models, virtualization and hypervisor types, containers against virtual machines, edge against fog, and the security triangle. Those six are where most single-correct and multiple-correct marks sit.</p>
+<h2>Week 1: networks and the internet</h2>
+<p>Components of data communication: a message or data, a sender, a receiver, a transmission medium, and a set of rules, which are protocols.</p>
+<p>Circuit switching sets up a dedicated path and guarantees bandwidth. Packet switching splits data into packets that route independently, which is what the internet does. Virtual circuit switching is in between, with a fixed route agreed in advance but no dedicated line.</p>
+<p>Bandwidth is the capacity of the link. Throughput is what actually gets delivered. Latency is the delay. Bandwidth can be high while throughput is low, and that is the usual exam trap.</p>
+<p>Layers, from top: application, transport, network, data link, physical. Each data unit is named: data, then segment, then packet, then frame, then bits. Encapsulation means each layer wraps what it received in its own header.</p>
+<p>OSI is named in the deck but its seven layers are never listed there. Do not recite them from another course.</p>
+<p>The Internet is the network of networks. The Web is one way of accessing information over it. They are not the same thing.</p>
+<h2>Week 2 and 3: what cloud computing is</h2>
+<p>The five characteristics on the slides: on demand self service, broad network access, resource pooling, rapid elasticity, and measured service. The deck words the last one as a pay per use pricing model. Either wording scores.</p>
+<p>Service models and who manages what.
+IaaS gives you virtual machines, storage and networking, and you manage the operating system, middleware, runtime, data and application.
+PaaS gives you a runtime and middleware, and you manage the data and the application only.
+SaaS gives you the finished application, and you manage nothing but your data and your users.</p>
+<p>The higher you go, the less you control and the less you manage.</p>
+<p>Deployment models. Public is shared and open to anyone. Private is for one organisation. Community is shared by several organisations with a common concern. Hybrid mixes two or more.
+The slides rate private cloud as highest security and highest cost, public as least. Private is often described as the most reliable in the same table.</p>
+<p>Trap. The introduction deck lists Azure and AWS as private cloud examples in one place while listing them as public elsewhere. Answer the slide if the question quotes the slide.</p>
+<h2>Week 3: distributed computing</h2>
+<p>A distributed system is several computers that appear to the user as one coherent system. The word transparency is often used for that property but the deck never prints it.</p>
+<p>Middleware is the software in between that handles communication and coordination.</p>
+<p>Client server, peer to peer, cluster. A cluster is a logical group of interconnected computers acting as one system, and it is defined in the architecture deck, not here.</p>
+<p>Service oriented architecture builds small capabilities and calls them over the network. Web services are how they are exposed.
+WSDL describes what a service offers. UDDI is the directory where descriptions are published and found. SOAP and REST are the ways to call it.
+Quirk. WSDL is expanded two different ways on two slides, Web Service Definition Language and Web Services Description Language. Either is accepted.</p>
+<h2>Week 5 and 6: virtualization</h2>
+<p>Virtualization represents physical resources in software, so one machine can host several isolated guests. Three parts: the host, the guest, and the virtualization layer.</p>
+<p>The hypervisor, also called the virtual machine monitor, manages the virtual hardware.</p>
+<p>Type 1 runs directly on hardware, is faster, harder to install, and is what data centres use. Examples ESXi, Hyper-V, KVM.
+Type 2 runs on a host operating system, is slower, easier to install, and is what desktops use. Examples VirtualBox, VMware Workstation.</p>
+<p>Three hardware level techniques.
+Full virtualization emulates hardware, runs an unmodified guest that does not know it is virtual, and traps privileged instructions so the hypervisor can translate them in software.
+Paravirtualization runs a modified guest that knows it is virtual and uses hypercalls instead of sensitive instructions. No emulation, less overhead, but the guest needs changes.
+Hardware assisted virtualization uses CPU features such as Intel VT or AMD-V, with root and non root modes, so the guest can run privileged instructions directly.</p>
+<p>Rings. The kernel normally runs at ring 0, applications at ring 3. In full virtualization the guest kernel runs at ring 1 and traps when it tries ring 0.</p>
+<p>OS level virtualization has no hypervisor. One kernel creates isolated user space instances called containers. Also called containerization.</p>
+<p>Virtual machine against container. A virtual machine carries a full guest OS and is strongly isolated, slow to start. A container shares the host kernel, starts almost instantly, and has weaker isolation, so a breach can affect sibling containers.</p>
+<p>Two other kinds worth naming. Programming language level, for example the JVM. Application level, for example Wine, which emulates only partial libraries and file systems rather than a machine.</p>
+<p>Hardware assisted virtualization is a technique, not a hypervisor type. Paravirtualization is the only one of the three that needs a modified guest.</p>
+<p>The deck has nothing on snapshots, live migration mechanics, overcommit or consolidation ratios. Do not invent them.</p>
+<h2>Week 7 and 8: architecture and economics</h2>
+<p>The reference architecture is layered: services, resources, and the physical layer, with management on top. The NIST reference architecture has actors: consumer, provider, auditor, broker, carrier.</p>
+<p>Multi tenancy means one copy of the software serves many customers with their data separated. It is an efficiency argument, not a security one.</p>
+<p>Datacentre is the physical facility. Cluster is the logical group of computers inside it.</p>
+<p>Capital expense is buying. Operational expense is renting. Cloud turns the first into the second, and elasticity means you stop paying for the peak.</p>
+<p>The deck's three pricing models are tiered, per unit and subscription. Tiered falls in unit price as volume rises. Per unit charges for each thing used. Subscription is a flat recurring charge. Most other courses call these on demand, reserved and spot.</p>
+<p>Architectural challenges the deck names include availability, security, and managing a distributed environment.</p>
+<h2>Week 9 and 10: applications, IoT, edge and fog</h2>
+<p>Cloud applications in the deck include storage, backup, and high performance computing. Clusters and supercomputers are the ones built for HPC.</p>
+<p>IoT, the view that survives in the slide text is three layers: device, connectivity and cloud. The four and five layer diagrams are pictures and their names are not in the text.</p>
+<p>Edge computing puts computation near the device so results do not travel to a distant data centre. Fog computing sits between the edge and the cloud, adding a layer of local nodes with more capability than a device but closer than the cloud.</p>
+<p>Cloud, fog, edge: highest latency to lowest, most centralised to most distributed.</p>
+<p>The jet engine example, 10 GB per second and 500 TB per day, is the course's argument for why the data cannot all be shipped to the cloud.</p>
+<h2>Week 11 and 12: security</h2>
+<p>Three properties. Confidentiality means only authorised parties read the data. Integrity means it is not altered. Availability means it is there when needed. The deck adds authentication, authorisation, non repudiation and audit to that list.</p>
+<p>Threat is what might happen. Vulnerability is the weakness that lets it happen. Risk is the combination of the two with likelihood and impact.</p>
+<p>Threats the deck names: malware in six types, social engineering, man in the middle, denial of service, and advanced persistent threats. The slide 38 list is split into internal and external, and that split is the thing most likely to be asked.</p>
+<p>Symmetric encryption uses one shared key and is fast. Asymmetric uses a public and a private key and solves key distribution. A hash checks integrity. A digital signature combines a hash with asymmetric encryption to prove origin. PKI is the system of certificates that binds a public key to an identity.</p>
+<p>AAA is authentication, authorisation and accounting. Authorisation is only defined inside AAA in this deck, never on its own.</p>
+<p>The security layers follow the service models. In IaaS the customer secures the operating system upward. In PaaS the provider secures the platform. In SaaS the provider secures nearly everything and the customer secures their users and their data.</p>
+<p>Tenancy isolation is what stops one customer reading another's data.</p>
+<p>NIST cyber security framework: identify, protect, detect, respond and recover.</p>
+<h2>The ten lines to check before you walk in</h2>
+<p>The five characteristics. Who manages what across IaaS, PaaS and SaaS. The four deployment models. Type 1 against type 2. Full against para against hardware assisted. Virtual machine against container. Edge against fog. The three security properties. Threat against vulnerability against risk. The user's responsibility at each service level.</p></div>
+</body></html>
