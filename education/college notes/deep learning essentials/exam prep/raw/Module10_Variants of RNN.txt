@@ -1,0 +1,3351 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                              Module 10
+
+                          Variants of RNN
+Learning objective of Module 10
+
+
+
+➢ Understand the different Variants of Recurrent Neural Networks
+  (RNN’s) and encoder decoder models with attention for various
+  applications.
+
+
+
+
+                                                               2
+Parts
+➢ Selective Write, Selective Read and Selective Forget
+
+➢ Long Short Term Memory (LSTM)
+
+➢ Gated Recurrent Unit (GRU)
+
+➢ Encoder-Decoder Models
+
+➢ Attention Mechanism
+
+➢ Applications of Encoder-Decoder Models
+
+
+
+
+                                                         3
+4
+                      Part - I
+Selective Write, Selective Read and Selective Forget
+
+
+
+
+                                                       5
+Selective Write, Selective Read, Selective Forget
+
+➢ Let’s understand selective write, selective read and selective forget with an example
+
+➢ Say we are interested in deriving an expression on a whiteboard which of a fixed size. After
+  periodic intervals of time we keep writing something on the board.
+
+➢ Effectively after each interval/time step we morph the information recorded till that time stamp
+  since the board is of a fixed size and we have limited space to write we write on the content
+  written.
+
+➢ After many timesteps it would be impossible to distinguish the steps in the derivation.
+
+➢ Is there a solution to this?
+
+
+
+                                                                                                     6
+Selective Write, Selective Read, Selective Forget
+
+➢ Yes! We can do the following,
+
+➢ Select the most relevant steps of the derivation and write only that on the board – Selective
+  Write.
+
+➢ Make a note of the content already written on the board – Selective Read.
+
+➢ Erase the content which has been taken note of – Selective Forget.
+
+
+
+➢ Let us look at each of them in detail with an example.
+
+
+
+                                                                                                  7
+Selective Write
+
+                  𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+                     𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+
+
+
+                                                   8
+Selective Write
+
+➢ There may be many steps in the derivation       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  but we may just skip a few. In other words we
+                                                     𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  select what to write.
+
+
+
+
+                                                                                   9
+Selective Write
+
+➢ There may be many steps in the derivation           𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  but we may just skip a few. In other words we
+                                                          𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  select what to write.
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+
+
+
+
+                                                                                                   10
+Selective Write
+
+➢ There may be many steps in the derivation           𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  but we may just skip a few. In other words we
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  select what to write.
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+                                                       1.   𝑎𝑐
+                                                       2.   𝑏𝑑
+                                                       3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                        𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+
+
+
+                                                                                                   11
+Selective Write
+
+➢ There may be many steps in the derivation           𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  but we may just skip a few. In other words we
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  select what to write.
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+                                                       1.   𝑎𝑐
+                                                       2.   𝑏𝑑
+                                                       3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                        𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝒂𝒄 = 𝟓
+                                                                                        𝒃𝒅 = 𝟑𝟑
+
+
+
+                                                                                                   12
+Selective Read
+
+➢ While writing one step we typically read some       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  of the previous steps we have already written
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  and then decide what to write next.
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+                                                       1.   𝑎𝑐
+                                                       2.   𝑏𝑑
+                                                       3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                        𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+                                                                                        𝑏𝑑 = 33
+
+
+
+                                                                                                   13
+Selective Read
+
+➢ While writing one step we typically read some       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  of the previous steps we have already written
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  and then decide what to write next.
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+➢ For example at Step 3, information from Step
+  2 is important. In other words we select what        1.   𝑎𝑐
+  to read.                                             2.   𝑏𝑑
+                                                       3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                        𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+                                                                                        𝑏𝑑 = 33
+
+
+
+                                                                                                   14
+Selective Read
+
+➢ While writing one step we typically read some       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  of the previous steps we have already written
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  and then decide what to write next.
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+➢ For example at Step 3, information from Step
+  2 is important. In other words we select what        1.   𝑎𝑐
+  to read.                                             2.   𝑏𝑑
+                                                       3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                        𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+                                                                                        𝑏𝑑 = 33
+                                                                                       𝒃𝒅 + 𝒂 = 𝟑𝟑
+
+
+                                                                                                     15
+Selective Forget
+
+➢ Once the board is full, we need to delete       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  some obsolete information.
+                                                        𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+                                              𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                 𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+                                                   1.   𝑎𝑐
+                                                   2.   𝑏𝑑
+                                                   3.   𝑏𝑑 + 𝑎
+                                                   4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                     𝐵𝑜𝑎𝑟𝑑
+                                                   5.   𝑎𝑑
+                                                   6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+                                                                                    𝑏𝑑 = 33
+                                                                                   𝑏𝑑 + 𝑎 = 33
+                                                                                   𝐵𝑜𝑎𝑟𝑑 𝑖𝑠 𝑓𝑢𝑙𝑙
+                                                                                                   16
+Selective Forget
+
+➢ Once the board is full, we need to delete           𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  some obsolete information.
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+➢ But how do we decide what to delete? We
+  will typically delete the least useful               1.   𝑎𝑐
+  information. In other words we select what to        2.   𝑏𝑑
+  forget.                                              3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                         𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+                                                                                        𝒃𝒅 = 𝟑𝟑
+                                                                                       𝑏𝑑 + 𝑎 = 33
+                                                                                       𝐵𝑜𝑎𝑟𝑑 𝑖𝑠 𝑓𝑢𝑙𝑙
+                                                                                                       17
+Selective Forget
+
+➢ Once the board is full, we need to delete           𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+  some obsolete information.
+                                                            𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+                                                  𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                                     𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+➢ But how do we decide what to delete? We
+  will typically delete the least useful               1.   𝑎𝑐
+  information. In other words we select what to        2.   𝑏𝑑
+  forget.                                              3.   𝑏𝑑 + 𝑎
+                                                       4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                        𝐵𝑜𝑎𝑟𝑑
+                                                       5.   𝑎𝑑
+                                                       6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+
+                                                                                       𝑏𝑑 + 𝑎 = 34
+
+
+                                                                                                     18
+Selective write, read and forget
+
+➢ Selective read, write and forget       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+                                               𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+                                     𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                        𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+                                          1.   𝑎𝑐
+                                          2.   𝑏𝑑
+                                          3.   𝑏𝑑 + 𝑎
+                                          4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                            𝐵𝑜𝑎𝑟𝑑
+                                          5.   𝑎𝑑
+                                          6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑              𝑎𝑐 = 5
+                                                                        𝒂𝒄(𝒃𝒅 + 𝒂) = 𝟏𝟕𝟎
+                                                                          𝑏𝑑 + 𝑎 = 34
+                                                                          𝐵𝑜𝑎𝑟𝑑 𝑖𝑠 𝑓𝑢𝑙𝑙
+                                                                                          19
+Selective write, read and forget
+
+➢ Selective read, write and forget       𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+                                               𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+                                     𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+                                        𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+
+                                          1.   𝑎𝑐
+                                          2.   𝑏𝑑
+                                          3.   𝑏𝑑 + 𝑎
+                                          4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                            𝐵𝑜𝑎𝑟𝑑
+                                          5.   𝑎𝑑
+                                          6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑     𝒂𝒅 + 𝒂𝒄(𝒃𝒅 + 𝒂) = 𝟏𝟖𝟏
+                                                                      𝑎𝑐(𝑏𝑑 + 𝑎) = 170
+                                                                         𝑎𝑑 = 11
+                                                                          𝐵𝑜𝑎𝑟𝑑 𝑖𝑠 𝑓𝑢𝑙𝑙
+                                                                                          20
+Selective write, read and forget
+
+➢ Selective read, write and forget                 𝑮𝒊𝒗𝒆𝒏 𝑎 = 1 𝑏 = 3 𝑐 = 5 𝑑 = 11
+                                                         𝑪𝒐𝒎𝒑𝒖𝒕𝒆 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+➢ There are various other scenarios where we   𝑆𝑎𝑦 𝑡ℎ𝑒 𝑏𝑜𝑎𝑟𝑑 𝑐𝑎𝑛 ℎ𝑎𝑣𝑒 𝑜𝑛𝑙𝑦 3 𝑠𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑎𝑡 𝑎 𝑡𝑖𝑚𝑒
+  can motivate the need for selective write,      𝑆𝑡𝑒𝑝𝑠 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑
+  read and forget.
+                                                    1.   𝑎𝑐
+                                                    2.   𝑏𝑑
+                                                    3.   𝑏𝑑 + 𝑎
+                                                    4.   𝑎𝑐(𝑏𝑑 + 𝑎)
+                                                                                     𝐵𝑜𝑎𝑟𝑑
+                                                    5.   𝑎𝑑
+                                                    6.   𝑎𝑐 𝑏𝑑 + 𝑎 + 𝑎𝑑     𝒂𝒅 + 𝒂𝒄(𝒃𝒅 + 𝒂) = 𝟏𝟖𝟏
+                                                                                𝑎𝑐(𝑏𝑑 + 𝑎) = 170
+                                                                                   𝑎𝑑 = 11
+
+
+                                                                                                21
+Selective write, read and forget
+
+➢ There are various other scenarios where we can motivate the need for selective write, read
+  and forget.
+
+➢ Can we give a concrete example where RNNs also need to selectively read, write and forget ?
+
+➢ How do we convert this intuition into mathematical equations ?
+
+
+
+
+                                                                                               22
+23
+          Part - II
+Long Short Tern Memory (LSTM)
+
+
+
+
+                                24
+Selective write, read and forget
+
+➢ Consider the task of predicting the sentiment
+  (positive / negative) of a review.                                                                    +/−
+
+
+
+
+➢ RNN reads the document from left to right and
+  after every word updates the state.
+
+
+
+
+                                                      𝑇ℎ𝑒      𝑚𝑜𝑣𝑖𝑒                    𝑝𝑒𝑟𝑓𝑜𝑟𝑚𝑎𝑛𝑐𝑒
+
+                                                  Review: The first half of the movie was dry but the
+                                                  second half really picked up pace. The lead actor
+                                                  delivered an amazing performance
+                                                                                                          25
+Selective write, read and forget
+
+➢ Ideally we want to selectively write, selectively read and selectively forget to
+  ensure that this finite sized state vector is used effectively.                                              +/−
+
+
+   ❑ forget
+
+
+   ❑ selectively read
+
+
+
+   ❑ selectively write
+
+
+                                                             𝑇ℎ𝑒      𝑚𝑜𝑣𝑖𝑒                    𝑝𝑒𝑟𝑓𝑜𝑟𝑚𝑎𝑛𝑐𝑒
+
+                                                         Review: The first half of the movie was dry but the
+                                                         second half really picked up pace. The lead actor
+                                                         delivered an amazing performance
+                                                                                                                 26
+Selective write, read and forget
+
+➢ Ideally we want to selectively write, selectively read and selectively forget to
+  ensure that this finite sized state vector is used effectively.                                              +/−
+
+
+   ❑ forget the information added by stop words (a,
+     the, etc.).
+   ❑ selectively read the information added by
+     previous sentiment bearing words (awesome,
+     amazing, etc.).
+   ❑ selectively write new information from the
+     current word to the state.
+
+                                                             𝑇ℎ𝑒      𝑚𝑜𝑣𝑖𝑒                    𝑝𝑒𝑟𝑓𝑜𝑟𝑚𝑎𝑛𝑐𝑒
+
+                                                         Review: The first half of the movie was dry but the
+                                                         second half really picked up pace. The lead actor
+                                                         delivered an amazing performance
+                                                                                                                 27
+Selective write, read and forget
+
+➢ We have computed a state 𝑠𝑡−1 at
+                                              −1.4                      −1.4
+  timestep 𝑡 − 1 and now we want to                                     −0.4
+                                              −0.4
+  overload it with new information (𝑥𝑡)         1    Selective read       1
+  and compute a new state (𝑠𝑡).                 ⋮    Selective write
+                                                     Selective forget
+                                                                          ⋮
+                                               −2                        −2
+                                              𝑠𝑡−1                       𝑠𝑡
+
+➢ While doing so we want to make sure                     0.7
+  that we use selective write, selective                  −0.2
+  read and selective forget so that only                  1.1
+  important information is retained in 𝑠𝑡 .                ⋮
+                                                          −0.3
+                                                            𝑥𝑡
+
+
+
+                                                                               28
+Selective write, read and forget
+
+➢ Recall that in RNNs we use 𝑠𝑡−1 to
+                                                −1.4                −1.4
+  compute 𝑠𝑡                                                        −0.4
+                                                −0.4
+     𝑠𝑡 = 𝜎 𝑊𝑠𝑡−1 + 𝑈𝑥𝑡   (𝑖𝑔𝑛𝑜𝑟𝑖𝑛𝑔 𝑡ℎ𝑒 𝑏𝑖𝑎𝑠)     1    𝑊              1
+                                                  ⋮         𝜎         ⋮
+                                                 −2                  −2
+                                                𝑠𝑡−1            𝑈    𝑠𝑡
+
+                                                           0.7
+                                                           −0.2
+                                                           1.1
+                                                            ⋮
+                                                           −0.3
+                                                           𝑥𝑡
+
+
+
+                                                                           29
+Selective write
+
+➢ Recall that in RNNs we use 𝑠𝑡−1 to
+                                                −1.4                −1.4
+  compute 𝑠𝑡                                                        −0.4
+                                                −0.4
+     𝑠𝑡 = 𝜎 𝑊𝑠𝑡−1 + 𝑈𝑥𝑡   (𝑖𝑔𝑛𝑜𝑟𝑖𝑛𝑔 𝑡ℎ𝑒 𝑏𝑖𝑎𝑠)     1    𝑊              1
+                                                  ⋮         𝜎         ⋮
+➢ But now instead of passing 𝑠𝑡−1 as it is       −2                  −2
+  to 𝑠𝑡, we want to pass (write) only some      𝑠𝑡−1            𝑈    𝑠𝑡
+  portions of it to the next state.
+                                                           0.7
+                                                           −0.2
+                                                           1.1
+                                                            ⋮
+                                                           −0.3
+                                                           𝑥𝑡
+
+
+
+                                                                           30
+Selective write
+
+➢ Recall that in RNNs we use 𝑠𝑡−1 to
+                                                 −1.4                −1.4
+  compute 𝑠𝑡                                                         −0.4
+                                                  0
+      𝑠𝑡 = 𝜎 𝑊𝑠𝑡−1 + 𝑈𝑥𝑡   (𝑖𝑔𝑛𝑜𝑟𝑖𝑛𝑔 𝑡ℎ𝑒 𝑏𝑖𝑎𝑠)    1     𝑊              1
+                                                  ⋮          𝜎         ⋮
+➢ But now instead of passing 𝑠𝑡−1 as it is        0                   −2
+  to 𝑠𝑡, we want to pass (write) only some       𝑠𝑡−1            𝑈    𝑠𝑡
+  portions of it to the next state.
+                                                            0.7
+➢ In the strictest case our decisions could                 −0.2
+  be binary (for example, retain 1st and 3rd                1.1
+  entries and delete the rest of the entries)                ⋮
+                                                            −0.3
+                                                            𝑥𝑡
+
+
+
+                                                                            31
+Selective write
+
+➢ Recall that in RNNs we use 𝑠𝑡−1 to
+                                                  −1.4                    −1.4
+  compute 𝑠𝑡                                                              −0.4
+                                                   0
+      𝑠𝑡 = 𝜎 𝑊𝑠𝑡−1 + 𝑈𝑥𝑡   (𝑖𝑔𝑛𝑜𝑟𝑖𝑛𝑔 𝑡ℎ𝑒 𝑏𝑖𝑎𝑠)     1         𝑊              1
+                                                   ⋮              𝜎         ⋮
+➢ But now instead of passing 𝑠𝑡−1 as it is         0                       −2
+  to 𝑠𝑡, we want to pass (write) only some         𝑠𝑡−1               𝑈    𝑠𝑡
+  portions of it to the next state.
+                                                                 0.7
+➢ In the strictest case our decisions could                      −0.2
+  be binary (for example, retain 1st and 3rd                     1.1
+  entries and delete the rest of the entries)                     ⋮
+                                                                 −0.3
+➢ But a more sensible way of doing this would be to assign       𝑥𝑡
+  a value between 0 and 1 which determines what fraction
+  of the current state to pass on to the next state.
+                                                                                 32
+Selective write
+
+➢ We introduce a vector 𝑜𝑡−1 which
+                                          −1.4  0.2   0.5               −1.4
+  decides what fraction of each element         0.34  0.36              −0.4
+                                          −0.4
+  of 𝑠𝑡−1 should be passed to the next      1 ⊙ 0.9 = 0.9                 1
+  state.                                    ⋮     ⋮     ⋮                 ⋮
+                                           −2   0.29  0.6                −2
+                                          𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1           𝑠𝑡
+
+                                                                 0.7
+                                             𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒     −0.2
+                                                                 1.1
+                                                                  ⋮
+                                                                 −0.3
+                                                                  𝑥𝑡
+
+
+
+                                                                               33
+Selective write
+
+➢ We introduce a vector 𝑜𝑡−1 which
+                                           −1.4  0.2   0.5               −1.4
+  decides what fraction of each element          0.34  0.36              −0.4
+                                           −0.4
+  of 𝑠𝑡−1 should be passed to the next       1 ⊙ 0.9 = 0.9                 1
+  state.                                     ⋮     ⋮     ⋮                 ⋮
+                                            −2   0.29  0.6                −2
+                                           𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1           𝑠𝑡
+➢ But how do we compute 𝑜𝑡−1 ? How
+  does the RNN know what fraction of the                          0.7
+  state to pass on?                           𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒     −0.2
+                                                                  1.1
+                                                                   ⋮
+                                                                  −0.3
+                                                                   𝑥𝑡
+
+
+
+                                                                                34
+Selective write
+
+➢ We introduce a vector 𝑜𝑡−1 which
+                                           −1.4  0.2   0.5               −1.4
+  decides what fraction of each element          0.34  0.36              −0.4
+                                           −0.4
+  of 𝑠𝑡−1 should be passed to the next       1 ⊙ 0.9 = 0.9                 1
+  state.                                     ⋮     ⋮     ⋮                 ⋮
+                                            −2   0.29  0.6                −2
+                                           𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1           𝑠𝑡
+➢ But how do we compute 𝑜𝑡−1 ? How
+  does the RNN know what fraction of the                          0.7
+  state to pass on?                           𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒     −0.2
+                                                                  1.1
+                                                                   ⋮
+➢ Well the RNN has to learn 𝑜𝑡−1 along
+                                                                  −0.3
+  with the other parameters (𝑊; 𝑈; 𝑉 )
+                                                                   𝑥𝑡
+
+
+
+                                                                                35
+Selective write
+
+➢ To compute ot-1 and ht-1,
+                                        −1.4  0.2   0.5               −1.4
+                                        −0.4  0.34  0.36              −0.4
+      𝑜𝑡−1 = 𝜎 𝑊𝑜 ℎ𝑡−2 + 𝑈0 𝑥𝑡−1 + 𝑏𝑜     1 ⊙ 0.9 = 0.9                 1
+                                          ⋮     ⋮     ⋮                 ⋮
+      ℎ𝑡−1 = 𝑜𝑡−1 ⊙ 𝜎 𝑠𝑡−1
+                                         −2   0.29  0.6                −2
+                                        𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1           𝑠𝑡
+
+                                                               0.7
+                                           𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒     −0.2
+                                                               1.1
+                                                                ⋮
+                                                               −0.3
+                                                                𝑥𝑡
+
+
+
+                                                                             36
+Selective write
+
+➢ To compute ot-1 and ht-1,
+                                           −1.4  0.2   0.5               −1.4
+                                           −0.4  0.34  0.36              −0.4
+      𝑜𝑡−1 = 𝜎 𝑊𝑜 ℎ𝑡−2 + 𝑈0 𝑥𝑡−1 + 𝑏𝑜        1 ⊙ 0.9 = 0.9                 1
+                                             ⋮     ⋮     ⋮                 ⋮
+      ℎ𝑡−1 = 𝑜𝑡−1 ⊙ 𝜎 𝑠𝑡−1
+                                            −2   0.29  0.6                −2
+                                           𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1           𝑠𝑡
+➢ The parameters 𝑊𝑜 , 𝑈𝑜 , 𝑏𝑜 need to be
+  learned along with the existing                                 0.7
+  parameters 𝑊, 𝑈, 𝑉.                         𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒     −0.2
+                                                                  1.1
+                                                                   ⋮
+                                                                  −0.3
+                                                                   𝑥𝑡
+
+
+
+                                                                                37
+Selective write
+
+➢ To compute ot-1 and ht-1,
+                                               −1.4  0.2   0.5               −1.4
+                                               −0.4  0.34  0.36              −0.4
+      𝑜𝑡−1 = 𝜎 𝑊𝑜 ℎ𝑡−2 + 𝑈0 𝑥𝑡−1 + 𝑏𝑜            1 ⊙ 0.9 = 0.9                 1
+                                                 ⋮     ⋮     ⋮                 ⋮
+      ℎ𝑡−1 = 𝑜𝑡−1 ⊙ 𝜎 𝑠𝑡−1
+                                                −2   0.29  0.6                −2
+                                               𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1           𝑠𝑡
+➢ The parameters 𝑊𝑜 , 𝑈𝑜 , 𝑏𝑜 need to be
+  learned along with the existing                                     0.7
+  parameters 𝑊, 𝑈, 𝑉.                             𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒     −0.2
+                                                                      1.1
+➢ 𝑜𝑡 is called the output gate as it decides                           ⋮
+                                                                      −0.3
+  how much to pass (write) to the next
+  time step.                                                           𝑥𝑡
+
+
+
+                                                                                    38
+Selective read
+
+➢ We will now use ℎ𝑡−1 to compute the
+                                      −1.4  0.2   0.5                     0.4   −1.4
+  new state at the next time step.          0.34  0.36                          −0.4
+                                      −0.4                                0.6
+                                        1 ⊙ 0.9 = 0.9        𝑊            0.1    1
+                                        ⋮     ⋮     ⋮             𝜎        ⋮     ⋮
+                                       −2   0.29  0.6                     0.2   −2
+                                      𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡    𝑠𝑡
+
+                                                                  0.7
+                                         𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2
+                                                                  1.1
+                                                                   ⋮
+                                                                 −0.3
+                                                                  𝑥𝑡
+
+
+
+
+                                                                                  39
+Selective read
+
+➢ We will now use ℎ𝑡−1 to compute the
+                                      −1.4  0.2   0.5                     0.4   −1.4
+  new state at the next time step.          0.34  0.36                          −0.4
+                                      −0.4                                0.6
+                                        1 ⊙ 0.9 = 0.9        𝑊            0.1    1
+➢ We will also use 𝑥𝑡 which is the      ⋮     ⋮     ⋮             𝜎        ⋮     ⋮
+  new input at time step 𝑡:            −2   0.29  0.6                     0.2   −2
+                                      𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡    𝑠𝑡
+       𝑠෥𝑡 = 𝜎 𝑊ℎ𝑡−1 + 𝑈𝑥𝑡 + 𝑏
+
+                                                                  0.7
+                                         𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2
+                                                                  1.1
+                                                                   ⋮
+                                                                 −0.3
+                                                                  𝑥𝑡
+
+
+
+
+                                                                                  40
+Selective read
+
+➢ We will now use ℎ𝑡−1 to compute the
+                                      −1.4        0.2   0.5                     0.4   0.8        −1.4
+  new state at the next time step.                0.34  0.36                                     −0.4
+                                            −0.4                                0.6  0.66
+                                              1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1         1
+➢ We will also use 𝑥𝑡 which is the            ⋮     ⋮     ⋮             𝜎        ⋮     ⋮          ⋮
+  new input at time step 𝑡:                  −2   0.29  0.6                     0.2  0.71        −2
+                                            𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡      𝑖𝑡       𝑠𝑡
+        𝑠෥𝑡 = 𝜎 𝑊ℎ𝑡−1 + 𝑈𝑥𝑡 + 𝑏
+
+➢ 𝑠෥𝑡 thus captures all the information                                 0.7
+                                               𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+  from the previous state (ℎ𝑡−1 ) and the                               1.1
+  current input 𝑥𝑡 .                                                     ⋮
+                                                                       −0.3
+                                                                        𝑥𝑡
+
+
+
+
+                                                                                                   41
+Selective read
+
+➢ We will now use ℎ𝑡−1 to compute the
+                                      −1.4        0.2   0.5                     0.4   0.8        −1.4
+  new state at the next time step.                0.34  0.36                                     −0.4
+                                            −0.4                                0.6  0.66
+                                              1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1         1
+➢ We will also use 𝑥𝑡 which is the            ⋮     ⋮     ⋮             𝜎        ⋮     ⋮          ⋮
+  new input at time step 𝑡                   −2   0.29  0.6                     0.2  0.71        −2
+                                            𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡      𝑖𝑡       𝑠𝑡
+        𝑠෥𝑡 = 𝜎 𝑊ℎ𝑡−1 + 𝑈𝑥𝑡 + 𝑏
+
+➢ 𝑠෥𝑡 thus captures all the information                                 0.7
+                                               𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+  from the previous state (ℎ𝑡−1 ) and the                               1.1
+  current input 𝑥𝑡 .                                                     ⋮
+                                                                       −0.3
+➢ However, we may not want to use all                                   𝑥𝑡
+  this new information and only
+  selectively read from it before
+  constructing the new cell state 𝑠𝑡 .
+                                                                                                   42
+Selective read
+
+➢ To do this, we introduce another
+                                                   −1.4  0.2   0.5                     0.4   0.8        −1.4
+  gate called the input gate.                            0.34  0.36                                     −0.4
+                                                   −0.4                                0.6  0.66
+                                                     1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1         1
+      𝑖𝑡 = 𝜎 𝑊𝑖 ℎ𝑡−1 + 𝑈𝑖 𝑥𝑡 + 𝑏𝑖                          ⋮     ⋮             𝜎                         ⋮
+                                                     ⋮                                  ⋮     ⋮
+                                                    −2   0.29  0.6                     0.2  0.71        −2
+𝑖𝑡 ⊙ 𝑠෥𝑡 as the selective read state information          𝑜𝑡−1     ℎ𝑡−1            𝑈                     𝑠𝑡
+                                                   𝑠𝑡−1                                𝑠෥𝑡      𝑖𝑡
+
+                                                                               0.7
+                                                      𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+                                                                               1.1
+                                                                                ⋮
+                                                                              −0.3
+                                                                               𝑥𝑡
+
+
+
+
+                                                                                                          43
+Selective write and read
+So far we have seen,
+➢ Previous state                      −1.4  0.2   0.5                     0.4   0.8        −1.4
+     𝑠𝑡−1                             −0.4  0.34  0.36                    0.6  0.66        −0.4
+                                        1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1         1
+➢ Output gate                           ⋮     ⋮     ⋮             𝜎        ⋮     ⋮          ⋮
+    𝑜𝑡−1 = 𝜎 𝑊𝑜 ℎ𝑡−2 + 𝑈0 𝑥𝑡−1 + 𝑏𝑜    −2   0.29  0.6                     0.2  0.71        −2
+                                      𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡      𝑖𝑡       𝑠𝑡
+➢ Selective write
+    ℎ𝑡−1 = 𝑜𝑡−1 ⊙ 𝜎 𝑠𝑡−1
+                                                                  0.7
+➢ Current state                          𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+                                                                  1.1
+    𝑠෥𝑡 = 𝜎 𝑊ℎ𝑡−1 + 𝑈𝑥𝑡 + 𝑏                                        ⋮
+                                                                 −0.3
+➢ Input gate
+                                                                  𝑥𝑡
+    𝑖𝑡 = 𝜎 𝑊𝑖 ℎ𝑡−1 + 𝑈𝑖 𝑥𝑡 + 𝑏𝑖
+➢ Selective Read
+    𝑖𝑡 ⊙ 𝑠෥𝑡
+                                                                                             44
+Selective forget
+
+➢ How do we combine 𝑠𝑡−1 and
+                               −1.4  0.2   0.5                     0.4   0.8  −1.4   −1.4
+  𝑠෥𝑡 to get the new state?         0.34   0.36                                      −0.4
+                               −0.4                                0.6  0.66  −0.4
+                                 1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1 + 1   =   1
+                                 ⋮    ⋮      ⋮             𝜎        ⋮     ⋮     ⋮      ⋮
+                                −2  0.29   0.6                     0.2  0.71   −2     −2
+                               𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡      𝑖𝑡      𝑠𝑡−1   𝑠𝑡
+
+                                                           0.7
+                                  𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+                                                           1.1
+                                                            ⋮
+                                                          −0.3
+                                                           𝑥𝑡
+
+
+
+                                                                                           45
+Selective forget
+
+➢ How do we combine 𝑠𝑡−1 and
+                                  −1.4  0.2   0.5                     0.4   0.8  −1.4   −0.9
+  𝑠෥𝑡 to get the new state?            0.34   0.36                                       0.2
+                                  −0.4                                0.6  0.66  −0.4
+                                    1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1 + 1   =   1
+➢ Here is one simple (but           ⋮    ⋮      ⋮             𝜎        ⋮     ⋮     ⋮      ⋮
+  effective) way of doing this:    −2  0.29   0.6                     0.2  0.71   −2    −1.9
+        𝑠𝑡 = 𝑠𝑡−1 + 𝑖𝑡 ⊙ 𝑠෥𝑡      𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡      𝑖𝑡      𝑠𝑡−1   𝑠𝑡
+
+                                                              0.7
+                                     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+                                                              1.1
+                                                               ⋮
+                                                             −0.3
+                                                              𝑥𝑡
+
+
+
+                                                                                              46
+Selective forget
+
+➢ How do we combine 𝑠𝑡−1 and
+                                  −1.4  0.2   0.5                     0.4   0.8  −1.4   −0.9
+  𝑠෥𝑡 to get the new state?            0.34   0.36                                       0.2
+                                  −0.4                                0.6  0.66  −0.4
+                                    1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1 + 1   =   1
+➢ Here is one simple (but           ⋮    ⋮      ⋮             𝜎        ⋮     ⋮     ⋮      ⋮
+  effective) way of doing this:    −2  0.29   0.6                     0.2  0.71   −2    −1.9
+        𝑠𝑡 = 𝑠𝑡−1 + 𝑖𝑡 ⊙ 𝑠෥𝑡      𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡      𝑖𝑡      𝑠𝑡−1   𝑠𝑡
+
+➢ But we may not want to use
+                                                              0.7
+  the whole of 𝑠𝑡−1 but forget                               −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑
+                                     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒
+  some parts of it.                                           1.1
+                                                               ⋮
+                                                             −0.3
+                                                              𝑥𝑡
+
+
+
+                                                                                              47
+Selective forget
+
+➢ To do this, we introduce
+                                 −1.4  0.2   0.5                     0.4   0.8  −1.4 0.9           −0.9
+  the forget gate:                    0.34   0.36                                                   0.2
+                                 −0.4                                0.6  0.66  −0.4 0.7
+                                   1 ⊙ 0.9 = 0.9        𝑊            0.1 ⊙ 0.1 + 1 ⊙ 0.9          = 1
+   𝑓𝑡 = 𝜎 𝑊𝑓 ℎ𝑡−1 + 𝑈𝑓 𝑥𝑡 + 𝑏𝑓                               𝜎
+                                   ⋮    ⋮      ⋮                      ⋮     ⋮     ⋮   ⋮              ⋮
+   𝑠𝑡 = 𝑓𝑡 ⊙ 𝑠𝑡−1 + 𝑖𝑡 ⊙ 𝑠෥𝑡      −2  0.29   0.6                     0.2  0.71   −2  0.8           −1.9
+                                 𝑠𝑡−1   𝑜𝑡−1     ℎ𝑡−1            𝑈   𝑠෥𝑡     𝑖𝑡     𝑠𝑡−1    𝑓𝑡         𝑠𝑡
+
+                                                            0.7
+                                    𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒         −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑 𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑓𝑜𝑟𝑔𝑒𝑡
+                                                            1.1
+                                                             ⋮
+                                                            −0.3
+                                                             𝑥𝑡
+
+
+
+                                                                                                        48
+Selective forget
+➢ We now have the full set of equations for selective write, read and forget i.e. LSTMs
+ Gates: 𝑜𝑡−1 = 𝜎 𝑊𝑜 ℎ𝑡−2 + 𝑈0𝑥𝑡−1 + 𝑏𝑜                      States: 𝑠෥𝑡 = 𝜎 𝑊ℎ𝑡−1 + 𝑈𝑥𝑡 + 𝑏
+             𝑓𝑡 = 𝜎 𝑊𝑓 ℎ𝑡−1 + 𝑈𝑓 𝑥𝑡 + 𝑏𝑓                              𝑠𝑡 = 𝑓𝑡 ⊙ 𝑠𝑡−1 + 𝑖𝑡 ⊙ 𝑠෥𝑡
+             𝑖𝑡 = 𝜎 𝑊𝑖 ℎ𝑡−1 + 𝑈𝑖 𝑥𝑡 + 𝑏𝑖                              ℎ𝑡 = 𝑓𝑡 ⊙ 𝜎(𝑠𝑡 ) 𝑎𝑛𝑑 𝑅𝑁𝑁𝑜𝑢𝑡 = ℎ𝑡
+
+      −1.4  0.2   0.5                        0.4   0.8  −1.4 0.9           −1.5 0.19  0.4
+      −0.4 0.34   0.36                       0.6  0.66  −0.4 0.7            0.2 0.34  0.34
+        1 ⊙ 0.9 = 0.9           𝑊            0.1 ⊙ 0.1 + 1 ⊙ 0.9          = 1 ⊙ 0.9 = 0.8
+        ⋮    ⋮      ⋮                𝜎        ⋮     ⋮     ⋮   ⋮              ⋮    ⋮     ⋮
+       −2  0.29   0.6                        0.2  0.71   −2  0.8           −1.9 0.32  0.12
+      𝑠𝑡−1     𝑜𝑡−1      ℎ𝑡−1            𝑈   𝑠෥𝑡     𝑖𝑡     𝑠𝑡−1    𝑓𝑡         𝑠𝑡        𝑜𝑡       ℎ𝑡
+
+                                    0.7
+          𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒           −0.2     𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑟𝑒𝑎𝑑 𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑓𝑜𝑟𝑔𝑒𝑡        𝑠𝑒𝑙𝑒𝑐𝑡𝑖𝑣𝑒 𝑤𝑟𝑖𝑡𝑒
+                                    1.1
+                                     ⋮
+                                    −0.3
+                                                                                                         49
+                                      𝑥𝑡
+50
+        Part - III
+Gate Recurrent Unit (GRU)
+
+
+
+
+                            51
+Long Short Term Memory (LSTM)
+
+➢ Traditional RNNs had difficulty remembering information over long sequences due to the
+  vanishing gradient problem during backpropagation through time (BPTT).
+
+➢ The LSTM’s were introduced to address the problem of learning long-term dependencies.
+
+➢ An LSTM is a type of recurrent neural network (RNN) architecture designed to selectively
+  store, update, and retrieve information over time.
+
+➢ It uses gates to control when to read, write, and forget information from its internal memory,
+  enabling it to learn long-term dependencies in sequential data.
+
+➢ LSTM has many variants which include different number of gates and also different
+  arrangement of gates. The one which we just saw is one of the most popular variants of LSTM.
+
+➢ Another equally popular variant of LSTM is Gated Recurrent Unit (GRU).
+
+                                                                                                   52
+Gated Recurrent Unit (GRU)
+➢ We now have the full set of equations for selective write, read and forget i.e. LSTMs
+ Gates: 𝑜𝑡 = 𝜎 𝑊𝑜 𝑠𝑡−1 + 𝑈0 𝑥𝑡 + 𝑏𝑜                          States: 𝑠෥𝑡 = 𝜎 𝑊(𝑜𝑡 ⊙ 𝑠𝑡−1 ) + 𝑈𝑥𝑡 + 𝑏
+          𝑖𝑡 = 𝜎 𝑊𝑖 𝑠𝑡−1 + 𝑈𝑖 𝑥𝑡 + 𝑏𝑖                                𝑠𝑡 = (1 − 𝑖𝑡 ) ⊙ 𝑠𝑡−1 +𝑖𝑡 ⊙ 𝑠෥𝑡
+               𝑁𝑜 𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡 𝑓𝑜𝑟𝑔𝑒𝑡 𝑔𝑎𝑡𝑒 (𝑡ℎ𝑒 𝑓𝑜𝑟𝑔𝑒𝑡 𝑔𝑎𝑡𝑒 𝑎𝑛𝑑 𝑖𝑛𝑝𝑢𝑡 𝑔𝑎𝑡𝑒𝑠 𝑎𝑟𝑒 𝑡𝑖𝑒𝑑)
+
+            −1.4 0.2                        0.4   0.8  −1.4 0.9                −1.5
+            −0.4 0.34                       0.6  0.66  −0.4 0.7                 0.2
+             1 ⊙ 0.9         𝑊              0.1 ⊙ 0.1 + 1 ⊙ 0.9               = 1
+             ⋮     ⋮               𝜎         ⋮     ⋮     ⋮   ⋮                   ⋮
+            −2   0.29                       0.2  0.71   −2  0.8                −1.9
+             𝑠𝑡−1    𝑜𝑡                𝑈     𝑠෥𝑡      𝑖𝑡     𝑠𝑡−1    1 − 𝑖𝑡      𝑠𝑡
+
+                                 0.7
+                                 −0.2
+                                 1.1
+                                  ⋮
+                                 −0.3
+                                                                                                       53
+                                   𝑥𝑡
+54
+      Part - IV
+Encoder-Decoder Models
+
+
+
+
+                         55
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+
+➢ Let us see how we model this equation using
+  RNN
+➢ We are interested in
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                         56
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.                                 𝐼
+                                                                   𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                               𝑉
+➢ Let us see how we model this equation using
+  RNN                                               𝑠0
+
+
+➢ We are interested in                                         𝑈
+
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                         < 𝐺𝑂 >
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                                                       57
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.                                 𝐼           𝑎𝑚
+                                                                                𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                               𝑉            𝑉
+➢ Let us see how we model this equation using
+                                                                   𝑊
+  RNN                                               𝑠0
+
+
+➢ We are interested in                                         𝑈            𝑈
+
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                         < 𝐺𝑂 >         𝐼
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                                                                    58
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.                                 𝐼           𝑎𝑚           𝑎𝑡
+                                                                                             𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                               𝑉            𝑉            𝑉
+➢ Let us see how we model this equation using
+                                                                   𝑊            𝑊
+  RNN                                               𝑠0
+
+
+➢ We are interested in                                         𝑈            𝑈            𝑈
+
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                         < 𝐺𝑂 >         𝐼           𝑎𝑚
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                                                                                 59
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.                                 𝐼           𝑎𝑚           𝑎𝑡           ℎ𝑜𝑚𝑒
+                                                                                                           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                               𝑉            𝑉            𝑉             𝑉
+➢ Let us see how we model this equation using
+                                                                   𝑊            𝑊            𝑊
+  RNN                                               𝑠0
+
+
+➢ We are interested in                                         𝑈            𝑈            𝑈             𝑈
+
+
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                         < 𝐺𝑂 >         𝐼           𝑎𝑚            𝑎𝑡
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                                                                                               60
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.                                 𝐼           𝑎𝑚           𝑎𝑡           ℎ𝑜𝑚𝑒          𝑡𝑜𝑑𝑎𝑦
+                                                                                                                       𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                               𝑉            𝑉            𝑉             𝑉          𝑉
+➢ Let us see how we model this equation using
+                                                                   𝑊            𝑊            𝑊             𝑊
+  RNN                                               𝑠0
+
+
+➢ We are interested in                                         𝑈            𝑈            𝑈             𝑈          𝑈
+
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                         < 𝐺𝑂 >         𝐼           𝑎𝑚            𝑎𝑡           ℎ𝑜𝑚𝑒
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                                                                                                           61
+Encoder-Decoder Models
+
+➢ We will start by revisiting the problem of language
+  modeling.
+➢ Informally, given ‘𝑡 − 𝑖’ words we are interested in
+  predicting the 𝑡𝑡ℎ word.                                 𝐼           𝑎𝑚           𝑎𝑡           ℎ𝑜𝑚𝑒          𝑡𝑜𝑑𝑎𝑦   < 𝑠𝑡𝑜𝑝 >
+                                                                                                                       𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+          𝑦 ∗ = 𝑎𝑟𝑔𝑚𝑎𝑥 𝑃(𝑦𝑡 |𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                               𝑉            𝑉            𝑉             𝑉          𝑉            𝑉
+➢ Let us see how we model this equation using
+                                                                   𝑊            𝑊            𝑊             𝑊           𝑊
+  RNN                                               𝑠0                                                                             𝑠𝑇
+
+
+➢ We are interested in                                         𝑈            𝑈            𝑈             𝑈          𝑈            𝑈
+                                                                                                                                     𝑥𝑇
+          𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+                                                         < 𝐺𝑂 >         𝐼           𝑎𝑚            𝑎𝑡           ℎ𝑜𝑚𝑒         𝑡𝑜𝑑𝑎𝑦
+
+       where, j ∈ V and V is the set of all
+       vocabulary words
+
+                                                                                                                                               62
+Encoder-Decoder Models
+
+➢ We are interested in
+         𝑃(𝑦𝑡 = 𝑗|𝑦1 , 𝑦2 , … , 𝑦𝑡−1 )
+
+     where, j ∈ V and V is the set of all
+                                                        𝐼           𝑎𝑚           𝑎𝑡            ℎ𝑜𝑚𝑒          𝑡𝑜𝑑𝑎𝑦   < 𝑠𝑡𝑜𝑝 >
+     vocabulary words
+                                                                                                                     𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+                                                            𝑉            𝑉            𝑉              𝑉          𝑉            𝑉
+➢ Using an RNN we compute this as
+                                                                𝑊            𝑊             𝑊             𝑊           𝑊
+                                                 𝑠0                                       𝑠3                                     𝑠𝑇
+                   𝑡−1
+        𝑃(𝑦𝑡 |𝑦1         ) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥 (𝑉𝑠𝑡 + 𝑐)
+                                                            𝑈            𝑈            𝑈              𝑈          𝑈            𝑈
+                                                                                                                                   𝑥𝑇
+➢ Notice that the recurrent connections ensure
+                                                      < 𝐺𝑂 >         𝐼           𝑎𝑚             𝑎𝑡           ℎ𝑜𝑚𝑒         𝑡𝑜𝑑𝑎𝑦
+  that 𝑠𝑡 has information about 𝑦1 𝑡−1
+
+
+
+                                                                                                                                             63
+Encoder-Decoder Models
+
+Typical Supervised Learning Setup
+
+➢ Data :
+                                           𝐼           𝑎𝑚           𝑎𝑡            ℎ𝑜𝑚𝑒          𝑡𝑜𝑑𝑎𝑦   < 𝑠𝑡𝑜𝑝 >
+                                                                                                        𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+➢ Model :
+                                               𝑉            𝑉            𝑉              𝑉          𝑉            𝑉
+                                                   𝑊            𝑊             𝑊             𝑊           𝑊
+                                    𝑠0                                       𝑠3                                     𝑠𝑇
+
+
+➢ Parameters :                                 𝑈            𝑈            𝑈              𝑈          𝑈            𝑈
+                                                                                                                      𝑥𝑇
+
+➢ Loss Function :                        < 𝐺𝑂 >         𝐼           𝑎𝑚             𝑎𝑡           ℎ𝑜𝑚𝑒         𝑡𝑜𝑑𝑎𝑦
+
+
+
+
+➢ Learning Algorithm :                                                                                                          64
+Encoder-Decoder Models
+
+Typical Supervised Learning Setup
+
+➢ Data : All sentences from any large corpus (e.g. Wikipedia)
+                                                                    𝐼           𝑎𝑚           𝑎𝑡            ℎ𝑜𝑚𝑒          𝑡𝑜𝑑𝑎𝑦   < 𝑠𝑡𝑜𝑝 >
+                                                                                                                                 𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+➢ Model : 𝑠𝑡 = 𝜎 𝑊ℎ𝑡−1 + 𝑈𝑥𝑡 + 𝑏
+         𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 ) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥 (𝑉𝑠𝑡 + 𝑐)𝑗                         𝑉            𝑉            𝑉              𝑉          𝑉            𝑉
+                                                                            𝑊            𝑊             𝑊             𝑊           𝑊
+                                                             𝑠0                                       𝑠3                                     𝑠𝑇
+
+
+➢ Parameters : 𝑈, 𝑉, 𝑊, 𝑏, 𝑐                                            𝑈            𝑈            𝑈              𝑈          𝑈            𝑈
+                                   𝑇                                                                                                           𝑥𝑇
+
+➢ Loss Function : 𝐿 𝜃 = ෍ 𝐿𝑡 (𝜃)                                  < 𝐺𝑂 >         𝐼           𝑎𝑚             𝑎𝑡           ℎ𝑜𝑚𝑒         𝑡𝑜𝑑𝑎𝑦
+                                  𝑡=1
+                 𝐿𝑡 𝜃 = − log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 )
+                  𝑤ℎ𝑒𝑟𝑒 𝑙𝑡 𝑖𝑠 𝑡ℎ𝑒 𝑡𝑟𝑢𝑒 𝑤𝑜𝑟𝑑 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑠𝑡𝑒𝑝 𝑡
+
+➢ Learning Algorithm : Backpropagation through time                                                                                                      65
+Encoder-Decoder Models
+
+➢ What is the input at each time step?               𝑜/𝑝   𝐼           𝑎𝑚           𝑎𝑡            ℎ𝑜𝑚𝑒       𝑡𝑜𝑑𝑎𝑦    < 𝑠𝑡𝑜𝑝 >
+
+    It is simply the word that we predicted at the
+    previous time step.
+➢ In general,                                                                                                        𝑦𝑇        𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+         𝑠𝑡 = 𝑅𝑁𝑁 (𝑠𝑡−1 + 𝑥𝑡 )
+                                                               𝑉            𝑉            𝑉           𝑉          𝑉          𝑉
+➢ Let, 𝑗 be the index of the word which has                        𝑊            𝑊             𝑊          𝑊           𝑊
+                                                     𝑠0                                      𝑠3                                𝑠𝑇
+  been assigned the max probability at time
+  step 𝑡 − 1:                                                  𝑈            𝑈            𝑈           𝑈          𝑈          𝑈
+                𝑥𝑡 = 𝑒 (𝑣𝑗 )                                                                                                    𝑥𝑇
+
+    𝑥𝑡 is essentially a one-hot vector (𝑒 (𝑣𝑗 ))           0
+
+
+                                                           0
+
+    representing the 𝑗𝑡ℎ word in the vocabulary.           0
+
+
+                                                           0
+
+
+➢ In practice, instead of one hot representation, we       0
+
+
+
+
+  use a pre-trained word embedding of the 𝑗𝑡ℎ word. < 𝐺𝑂 >
+                                                                                                                                          66
+Encoder-Decoder Models
+
+➢ So far we have seen how to model the    𝑜/𝑝    𝐼            𝑎𝑚           𝑎𝑡            ℎ𝑜𝑚𝑒       𝑡𝑜𝑑𝑎𝑦    < 𝑠𝑡𝑜𝑝 >
+  conditional probability distribution.
+➢ More informally, we have seen how to
+  generate a sentence given previous
+  words.                                                                                                    𝑦𝑇        𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+                                                      𝑉            𝑉            𝑉           𝑉          𝑉          𝑉
+                                                          𝑊            𝑊             𝑊          𝑊           𝑊
+                                          𝑠0                                        𝑠3                                𝑠𝑇
+
+
+                                                      𝑈            𝑈            𝑈           𝑈          𝑈          𝑈
+                                                                                                                       𝑥𝑇
+
+                                                  0
+
+
+                                                  0
+
+
+                                                  0
+
+
+                                                  0
+
+
+                                                  0
+
+
+
+                                                < 𝐺𝑂 >
+
+                                                                                                                                 67
+Encoder-Decoder Models
+
+➢ So far we have seen how to model the
+  conditional probability distribution
+➢ More informally, we have seen how to
+  generate a sentence given previous       𝑜/𝑝    𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟   𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                < 𝑠𝑡𝑜𝑝 >
+
+  words                                                                                        …     𝑦𝑇        𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+➢ What if we want to generate a sentence              𝑉        𝑉             𝑉         𝑉         𝑉         𝑉
+  given an image?                                         𝑊         𝑊             𝑊
+                                                                                 𝑠3
+                                                                                           𝑊         𝑊
+                                            𝑠0                                                                 𝑠𝑇
+                                                                                               …
+➢ Now we are interested in:
+                                                      𝑈        𝑈             𝑈         𝑈         𝑈         𝑈
+             𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝐼)                                                                 …                 𝑥𝑇
+
+➢ Notice that it is again a conditional          < 𝐺𝑂 >
+  distribution
+                                                                        𝐴 𝑡𝑒𝑎𝑐ℎ𝑒𝑟 𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠 𝑖𝑛 𝑎 𝑐𝑙𝑎𝑠𝑠
+
+
+
+                                                                                                                          68
+Encoder-Decoder Models
+
+➢ Earlier we modelled 𝑃(𝑦𝑡 |𝑦1 𝑡−1 ) as
+
+      𝑃 𝑦𝑡 𝑦1 𝑡−1 = 𝑃 𝑦𝑡 = 𝑗 𝑠𝑡
+
+Where 𝑠𝑡 was a state capturing all                                    𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                 < 𝑠𝑡𝑜𝑝 >
+                                                                𝑜/𝑝
+the previous words                                                                                                      …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+                                                                          𝑉           𝑉            𝑉            𝑉       𝑉            𝑉
+➢ We could now model                                           𝑠0
+                                                                              𝑊           𝑊             𝑊
+                                                                                                       𝑠3
+                                                                                                                    𝑊       𝑊
+                                                                                                                                         𝑠𝑇
+                                                𝑠𝑜 = 𝑓𝑐7 (𝐼)                                                            …
+           𝑡−1
+ 𝑃 𝑦𝑡 𝑦1         , 𝐼 as 𝑃 𝑦𝑡 = 𝑗 𝑠𝑡 , 𝑓𝑐7 (𝐼)                             𝑈           𝑈            𝑈            𝑈       𝑈           𝑈
+                                                                                                                        …                 𝑥𝑇
+
+Where 𝑓𝑐7 (𝐼) is the                                                < 𝐺𝑂 >        𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟       𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+representation obtained from the                  CNN
+𝑓𝑐7 layer of an image                                                                         𝐴 𝑡𝑒𝑎𝑐ℎ𝑒𝑟 𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠 𝑖𝑛 𝑎 𝑐𝑙𝑎𝑠𝑠
+
+
+
+                                                                                                                                                    69
+Encoder-Decoder Models
+
+➢ There are many ways of making
+  𝑃 𝑦𝑡 = 𝑗 conditional on 𝑓𝑐7 (𝐼)
+
+                                                          𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                 < 𝑠𝑡𝑜𝑝 >
+                                                    𝑜/𝑝
+                                                                                                            …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+                                                              𝑉           𝑉            𝑉            𝑉       𝑉            𝑉
+                                                                  𝑊           𝑊             𝑊           𝑊       𝑊
+                                                   𝑠0                                      𝑠3                                𝑠𝑇
+                                    𝑠𝑜 = 𝑓𝑐7 (𝐼)                                                            …
+                                                              𝑈           𝑈            𝑈            𝑈       𝑈           𝑈
+                                                                                                            …                 𝑥𝑇
+
+                                                        < 𝐺𝑂 >        𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟       𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+                                      CNN
+                                                                                  𝐴 𝑡𝑒𝑎𝑐ℎ𝑒𝑟 𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠 𝑖𝑛 𝑎 𝑐𝑙𝑎𝑠𝑠
+
+
+
+                                                                                                                                        70
+Encoder-Decoder Models
+
+➢ There are many ways of making
+  𝑃 𝑦𝑡 = 𝑗 conditional on 𝑓𝑐7 (𝐼)
+
+
+➢ Option 1:                                          𝑜/𝑝
+                                                           𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                 < 𝑠𝑡𝑜𝑝 >
+                                                                                                             …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+▪   Set 𝑠0 = 𝑓𝑐7 𝐼                                             𝑉           𝑉            𝑉            𝑉       𝑉            𝑉
+▪   Now 𝑠0 and hence all                                           𝑊           𝑊             𝑊           𝑊       𝑊
+                                                                                            𝑠3                                𝑠𝑇
+    subsequent 𝑠𝑡 ’s depend on        𝑠𝑜 = 𝑓𝑐7 (𝐼)                                                           …
+    𝑓𝑐7 𝐼                                                      𝑈           𝑈            𝑈            𝑈       𝑈           𝑈
+▪   We can thus say that 𝑃 𝑦𝑡 = 𝑗                                                                            …                 𝑥𝑇
+    depends on 𝑓𝑐7 𝐼
+                                                       < 𝐺𝑂 >          𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟       𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+▪   In other words, we are              CNN
+    computing 𝑃 𝑦𝑡 = 𝑗 𝑠𝑡 , 𝑓𝑐7 (𝐼)                                                𝐴 𝑡𝑒𝑎𝑐ℎ𝑒𝑟 𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠 𝑖𝑛 𝑎 𝑐𝑙𝑎𝑠𝑠
+
+
+
+                                                                                                                                         71
+Encoder-Decoder Models
+
+➢ There are many ways of making
+  𝑃 𝑦𝑡 = 𝑗 conditional on 𝑓𝑐7 (𝐼)
+
+
+➢ Option 2:                                           𝑜/𝑝
+                                                            𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                 < 𝑠𝑡𝑜𝑝 >
+                                                                                                              …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+▪   Another more explicit way of                                𝑉           𝑉            𝑉            𝑉       𝑉            𝑉
+    doing this is to compute                                        𝑊           𝑊             𝑊           𝑊       𝑊
+                                                                                             𝑠3                                𝑠𝑇
+    𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [𝑥𝑡 , 𝑓𝑐7 (𝐼)])    𝑠𝑜 = 𝑓𝑐7 (𝐼)                                                           …
+                                                                𝑈           𝑈            𝑈            𝑈       𝑈           𝑈
+▪   In other words we are explicitly                                                                          …                 𝑥𝑇
+    using 𝑓𝑐7 𝐼 to compute 𝑠𝑡 and
+                                                        < 𝐺𝑂 >          𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟       𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+    hence 𝑃 𝑦𝑡 = 𝑗 .                     CNN
+                                                                                    𝐴 𝑡𝑒𝑎𝑐ℎ𝑒𝑟 𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠 𝑖𝑛 𝑎 𝑐𝑙𝑎𝑠𝑠
+▪   You could think of other ways of
+    conditioning 𝑃 𝑦𝑡 = 𝑗 on 𝑓𝑐7 (𝐼)
+                                                                                                                                          72
+Encoder-Decoder Models
+
+➢ Let us look at the full architecture.
+ ❑ A CNN is first used to encode the
+   image.                                                        Decoder
+ ❑ A RNN is then used to decode                                      𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                 < 𝑠𝑡𝑜𝑝 >
+                                                               𝑜/𝑝
+   (generate) a sentence from the                                                                                      …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+
+   encoding.                                                             𝑉           𝑉            𝑉            𝑉       𝑉            𝑉
+ ❑ This is a typical encoder decoder                                         𝑊           𝑊             𝑊           𝑊       𝑊
+                                                                                                      𝑠3                                𝑠𝑇
+   architecture                                 𝑠𝑜 = 𝑓𝑐7 (𝐼)                                                           …
+
+
+                                          Encoder
+                                                                         𝑈           𝑈            𝑈            𝑈       𝑈           𝑈
+                                                                                                                       …                 𝑥𝑇
+
+                                                                 < 𝐺𝑂 >          𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟       𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+                                                    CNN
+                                                                                             𝐴 𝑡𝑒𝑎𝑐ℎ𝑒𝑟 𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠 𝑖𝑛 𝑎 𝑐𝑙𝑎𝑠𝑠
+
+
+
+                                                                                                                                                   73
+Encoder-Decoder Models
+
+Applications of Encoder-Decoder Models
+
+➢ For any Applications of Encoder Decoder models, we need to answer following questions.
+    ❑ What kind of a network can we use to encode the input(s)?
+
+    ❑ What kind of a network can we use to decode the output?
+
+    ❑ What are the parameters of the model ?
+
+    ❑ What is an appropriate loss function ?
+
+➢ Let’s see a few applications of Encoder-Decoder models
+
+
+
+                                                                                           74
+75
+     Part – V
+Attention Mechanism
+
+
+
+
+                      76
+Attention Mechanism
+
+➢ Encoder decoder models can be made even more expressive by adding an “attention”
+  mechanism.
+
+
+
+
+                                                                                     77
+                                          𝑜/𝑝   𝐼         𝑎𝑚      𝑔𝑜𝑖𝑛𝑔    ℎ𝑜𝑚𝑒       𝑠𝑡𝑜𝑝
+
+
+Attention Mechanism
+
+➢ Let us motivate the task of attention
+  with the help of Machine Translation.
+
+
+
+
+                                                                                             78
+                                                𝑖/𝑝 𝑚𝑎𝑖    𝑔ℎ𝑎𝑟     𝑗𝑎    𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                          𝑜/𝑝   𝐼         𝑎𝑚      𝑔𝑜𝑖𝑛𝑔    ℎ𝑜𝑚𝑒       𝑠𝑡𝑜𝑝
+
+
+Attention Mechanism
+
+➢ Let us motivate the task of attention
+  with the help of Machine Translation.
+➢ The encoder reads the sentences
+  only once and encodes it.
+
+
+
+
+                                                                                  ℎ𝑖
+
+
+
+
+                                                    𝑥1      𝑥2      𝑥3     𝑥4   𝑥5           79
+                                                𝑖/𝑝 𝑚𝑎𝑖    𝑔ℎ𝑎𝑟     𝑗𝑎    𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                              𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒             𝑠𝑡𝑜𝑝
+
+
+
+
+                                          Decoder
+Attention Mechanism
+
+➢ Let us motivate the task of attention
+  with the help of Machine Translation.
+                                                         𝑉           𝑉             𝑉             𝑉                𝑉
+➢ The encoder reads the sentences
+                                                             𝑊           𝑊              𝑊            𝑊
+  only once and encodes it.                                                            𝑠3                           𝑠𝑡
+
+➢ At each timestep the decoder uses
+                                                         𝑈           𝑈             𝑈             𝑈                𝑈
+  this embedding to produce a new
+  word.                                       < 𝐺𝑂 > 1       𝐼   0
+                                                                 0
+                                                                            𝑎𝑚 0
+                                                                               0
+                                                                                       𝑔𝑜𝑖𝑛𝑔 1
+                                                                                             0
+                                                                                                     ℎ𝑜𝑚𝑒 0
+                                                                                                              1
+                                                     0
+                                                     0           1             0             0                0
+                                                     0           0             1             0                0
+                                                     0           0             0             0                0
+
+
+
+
+                                                                                                         𝑐
+
+
+                                                                                                         ℎ𝑖
+
+
+
+
+                                                        𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                        80
+                                                    𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+Attention Mechanism
+
+➢ Humans try to produce each word in the output
+  by focusing only on certain words in the input.
+
+➢ Essentially at each time step, we come up with    𝑖/𝑝   𝑚𝑒𝑖𝑛       𝑔ℎ𝑎𝑟        𝑗𝑎       𝑟𝑎ℎ𝑎      ℎ𝑜𝑜𝑛
+
+  a distribution on the input words.
+
+
+
+
+                                                          𝑜/𝑝    𝐼          𝑎𝑚        𝑔𝑜𝑖𝑛𝑔      ℎ𝑜𝑚𝑒
+
+
+
+
+                                                                                                           81
+Attention Mechanism
+
+➢ Humans try to produce each word in the output
+  by focusing only on certain words in the input.
+
+➢ Essentially at each time step, we come up with    𝑖/𝑝   𝑚𝑒𝑖𝑛       𝑔ℎ𝑎𝑟        𝑗𝑎       𝑟𝑎ℎ𝑎       ℎ𝑜𝑜𝑛
+
+  a distribution on the input words.                𝑡1 : [ 1         0           0            0          0]
+
+
+
+
+                                                          𝑜/𝑝    𝐼          𝑎𝑚        𝑔𝑜𝑖𝑛𝑔       ℎ𝑜𝑚𝑒
+
+
+
+
+                                                                                                              82
+Attention Mechanism
+
+➢ Humans try to produce each word in the output
+  by focusing only on certain words in the input.
+
+➢ Essentially at each time step, we come up with    𝑖/𝑝   𝑚𝑒𝑖𝑛       𝑔ℎ𝑎𝑟        𝑗𝑎       𝑟𝑎ℎ𝑎       ℎ𝑜𝑜𝑛
+
+  a distribution on the input words.                𝑡1 : [ 1         0           0            0          0]
+                                                    𝑡2 : [ 0         0           0            0          1]
+
+
+
+
+                                                          𝑜/𝑝    𝐼          𝑎𝑚        𝑔𝑜𝑖𝑛𝑔       ℎ𝑜𝑚𝑒
+
+
+
+
+                                                                                                              83
+Attention Mechanism
+
+➢ Humans try to produce each word in the output
+  by focusing only on certain words in the input.
+
+➢ Essentially at each time step, we come up with    𝑖/𝑝   𝑚𝑒𝑖𝑛       𝑔ℎ𝑎𝑟         𝑗𝑎       𝑟𝑎ℎ𝑎       ℎ𝑜𝑜𝑛
+
+  a distribution on the input words.                𝑡1 : [ 1         0            0            0          0]
+                                                    𝑡2 : [ 1         0            0            0          1]
+                                                    𝑡3 : [ 0         0           0.5       0.5            0]
+
+
+                                                          𝑜/𝑝    𝐼          𝑎𝑚         𝑔𝑜𝑖𝑛𝑔       ℎ𝑜𝑚𝑒
+
+
+
+
+                                                                                                               84
+Attention Mechanism
+
+➢ Humans try to produce each word in the output
+  by focusing only on certain words in the input.
+
+➢ Essentially at each time step, we come up with     𝑖/𝑝   𝑚𝑒𝑖𝑛       𝑔ℎ𝑎𝑟         𝑗𝑎       𝑟𝑎ℎ𝑎       ℎ𝑜𝑜𝑛
+
+  a distribution on the input words.                 𝑡1 : [ 1         0            0            0          0]
+                                                     𝑡2 : [ 1         0            0            0          1]
+➢ This distribution tells us how much attention to   𝑡3 : [ 0         0           0.5       0.5            0]
+  pay to each input words at each time step.
+                                                     𝑡4 : [ 0         1           0         0              0]
+
+                                                           𝑜/𝑝    𝐼          𝑎𝑚         𝑔𝑜𝑖𝑛𝑔       ℎ𝑜𝑚𝑒
+
+
+
+
+                                                                                                                85
+Attention Mechanism
+
+➢ Humans try to produce each word in the output
+  by focusing only on certain words in the input.
+
+➢ Essentially at each time step, we come up with     𝑖/𝑝   𝑚𝑒𝑖𝑛       𝑔ℎ𝑎𝑟         𝑗𝑎       𝑟𝑎ℎ𝑎       ℎ𝑜𝑜𝑛
+
+  a distribution on the input words.                 𝑡1 : [ 1         0            0            0          0]
+                                                     𝑡2 : [ 1         0            0            0          1]
+➢ This distribution tells us how much attention to   𝑡3 : [ 0         0           0.5       0.5            0]
+  pay to each input words at each time step.
+                                                     𝑡4 : [ 0         1           0         0              0]
+➢ Ideally, at each time-step we should feed only           𝑜/𝑝    𝐼          𝑎𝑚         𝑔𝑜𝑖𝑛𝑔       ℎ𝑜𝑚𝑒
+  this relevant information (i.e. encodings of
+  relevant words) to the decoder.
+
+
+
+
+                                                                                                                86
+                                            𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒             𝑠𝑡𝑜𝑝
+
+
+
+
+                                        Decoder
+Attention Mechanism
+
+➢ Let us revisit the decoder that we
+  have seen so far.
+                                                       𝑉           𝑉             𝑉             𝑉                𝑉
+➢ We either feed in the encoder
+                                                           𝑊           𝑊              𝑊            𝑊
+  information only once (at 𝑠0) or we                                                𝑠3                           𝑠𝑡
+
+  feed the same encoder information
+  at each time step.                                   𝑈           𝑈             𝑈             𝑈                𝑈
+
+                                            < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                   0           0             0             0                1
+                                                   0           1             0             0                0
+                                                   0           0             1             0                0
+                                                   0           0             0             0                0
+
+
+
+
+                                                                                                       𝑐
+
+
+                                                                                                       ℎ𝑖
+
+
+
+
+                                                      𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                        87
+                                                  𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                            𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                        Decoder
+Attention Mechanism
+
+➢ Let us revisit the decoder that we
+  have seen so far.
+                                                       𝑉           𝑉             𝑉             𝑉                𝑉
+➢ We either feed in the encoder
+                                                           𝑊           𝑊              𝑊            𝑊
+  information only once (at 𝑠0) or we                                                𝑠3                         𝑠𝑡
+
+  feed the same encoder information
+  at each time step.                                   𝑈           𝑈             𝑈             𝑈                𝑈
+
+➢ Can you think of a smarter way of         < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                   0           0             0             0                1
+  feeding information to the decoder?              0           1             0             0                0
+                                                   0           0             1             0                0
+                                                   0           0             0             0                0
+
+➢ We could just take a weighted
+  average of the corresponding word
+  representations and feed it to the
+  decoder.                                                                                             ℎ𝑖
+
+
+
+
+                                                      𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                      88
+                                                  𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                            𝑜/𝑝    𝐼           𝑎𝑚           𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                        Decoder
+Attention Mechanism
+
+➢ Let us revisit the decoder that we
+  have seen so far.
+                                                       𝑉           𝑉              𝑉             𝑉                𝑉
+➢ We either feed in the encoder
+                                                           𝑊           𝑊               𝑊            𝑊
+  information only once (at 𝑠0) or we                                                 𝑠3                         𝑠𝑡
+
+  feed the same encoder information
+  at each time step.                                   𝑈           𝑈              𝑈             𝑈                𝑈
+
+➢ Can you think of a smarter way of         < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0        𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                   0           0              0             0                1
+  feeding information to the decoder?              0           1              0             0                0
+                                                   0           0              1             0                0
+                                                   0           0              0             0                0
+
+➢ We could just take a weighted
+  average of the corresponding word                            +       𝑐2
+                                                       𝛼1,2
+  representations and feed it to the
+  decoder.                                                                                              ℎ𝑖
+
+
+
+
+                                                      𝑥1            𝑥2        𝑥3         𝑥4   𝑥5                      89
+                                                  𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟       𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                            𝑜/𝑝    𝐼             𝑎𝑚           𝑔𝑜𝑖𝑛𝑔           ℎ𝑜𝑚𝑒          𝑠𝑡𝑜𝑝
+
+
+
+
+                                        Decoder
+Attention Mechanism
+
+➢ For example at timestep 3, we can
+  just take a weighted average of the
+                                                       𝑉              𝑉             𝑉               𝑉                𝑉
+  representations.
+                                                           𝑊              𝑊              𝑊              𝑊
+➢ Intuitively this should work better                                                   𝑠3                           𝑠𝑡
+
+  because we are not overloading the
+  decoder with irrelevant information                  𝑈              𝑈             𝑈               𝑈                𝑈
+
+  (about words that do not matter at        < 𝐺𝑂 > 1       𝐼      0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1         ℎ𝑜𝑚𝑒 0
+                                                                                                0
+  this time step).                                 0
+                                                   0
+                                                                  0
+                                                                  1
+                                                                                0
+                                                                                0               0
+                                                                                                                 1
+                                                                                                                 0
+                                                   0              0             1               0                0
+                                                   0              0             0               0                0
+
+
+                                                                                +       𝑐3
+                                                               𝛼1,3                      𝛼4,3 𝛼5,3
+
+                                                                                                            ℎ𝑖
+
+
+
+
+                                                      𝑥1               𝑥2       𝑥3            𝑥4   𝑥5                     90
+                                                  𝑖/𝑝 𝑚𝑎𝑖             𝑔ℎ𝑎𝑟      𝑗𝑎           𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                            𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                        Decoder
+Attention Mechanism
+
+➢ For example at timestep 3, we can
+  just take a weighted average of the
+                                                       𝑉           𝑉             𝑉             𝑉                𝑉
+  representations.
+                                                           𝑊           𝑊              𝑊            𝑊
+➢ Intuitively this should work better                                                𝑠3                         𝑠𝑡
+
+  because we are not overloading the
+  decoder with irrelevant information                  𝑈           𝑈             𝑈             𝑈                𝑈
+
+  (about words that do not matter at        < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                                                           0
+  this time step).                                 0
+                                                   0
+                                                               0
+                                                               1
+                                                                             0
+                                                                             0             0
+                                                                                                            1
+                                                                                                            0
+                                                   0           0             1             0                0
+➢ How do we convert this intuition                 0           0             0             0                0
+
+
+  into a model ?                                                                                            +       𝑐5
+
+
+
+                                                                                                       ℎ𝑖
+
+
+
+
+                                                      𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          91
+                                                  𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                                     𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                                 Decoder
+Attention Mechanism
+
+➢ The machine will have to learn this
+  from the data.
+                                                                𝑉           𝑉             𝑉             𝑉                𝑉
+➢ To enable this we define a function
+                                                                    𝑊           𝑊              𝑊            𝑊
+           𝑒𝑗𝑡 = 𝑓𝐴𝑇𝑇𝑁 (𝑠𝑡−1 , 𝑐𝑗 )                                                           𝑠3                         𝑠𝑡
+
+
+   This quantity captures the importance                        𝑈           𝑈             𝑈             𝑈                𝑈
+   of the 𝑗𝑡ℎ input word for decoding the
+                                                     < 𝐺𝑂 > 1       𝐼              𝑎𝑚 0
+   𝑡𝑡ℎ output word.                                         0
+                                                                        0
+                                                                        0             0
+                                                                                              𝑔𝑜𝑖𝑛𝑔 1
+                                                                                                    0
+                                                                                                            ℎ𝑜𝑚𝑒 0
+                                                                                                                     1
+                                                            0           1             0             0                0
+                                                            0           0             1             0                0
+➢ We can normalize these weights by                         0           0             0             0                0
+
+
+  using the SoftMax function:                                                                                        +       𝑐5
+                       exp(𝑒𝑗𝑡 )
+             𝛼𝑗𝑡 =
+                     σ𝑀
+                      𝑗=1 exp(𝑒𝑗𝑡 )
+                                                                                                                ℎ𝑖
+     𝛼𝑗𝑡 - denotes the probability of focusing
+     on the 𝑗𝑡ℎ input word to produce the 𝑡𝑡ℎ
+     output word.                                              𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          92
+                                                           𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                             𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                         Decoder
+Attention Mechanism
+
+➢ We are not trying to learn the 𝛼 ′ 𝑠
+  instead of learning an oracle
+                                                        𝑉           𝑉             𝑉             𝑉                𝑉
+  informing us about the 𝛼 ′ 𝑠.
+                                                            𝑊           𝑊              𝑊            𝑊
+➢ Learning would always involve                                                       𝑠3                         𝑠𝑡
+
+  some parameters.
+                                                        𝑈           𝑈             𝑈             𝑈                𝑈
+
+                                             < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                    0           0             0             0                1
+                                                    0           1             0             0                0
+                                                    0           0             1             0                0
+                                                    0           0             0             0                0
+
+
+                                                                                                             +       𝑐5
+
+
+
+                                                                                                        ℎ𝑖
+
+
+
+
+                                                       𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          93
+                                                   𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                                     𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                                 Decoder
+Attention Mechanism
+
+➢ From now on we will refer to the
+  decoder RNN’s state at the 𝑡𝑡ℎ time
+                                                                𝑉           𝑉             𝑉             𝑉                𝑉
+  step as 𝑠𝑡 and the encoder RNN’s
+  state at the 𝑗𝑡ℎ time step as 𝑐𝑗 .                                𝑊           𝑊              𝑊
+                                                                                              𝑠3
+                                                                                                            𝑊
+                                                                                                                         𝑠𝑡
+
+➢ Given these new notations, one
+  (among many) possible choice for                              𝑈           𝑈             𝑈             𝑈                𝑈
+
+  𝑓𝐴𝑇𝑇𝑁 is:                                          < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                            0           0             0             0                1
+               𝑇
+      𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )              0           1             0             0                0
+                                                            0           0             1             0                0
+                                                            0           0             0             0                0
+
+  𝑉𝑎𝑡𝑡 ∈ ℝ𝑑 , 𝑈𝑎𝑡𝑡 ∈ ℝ𝑑x𝑑 , 𝑊𝑎𝑡𝑡 ∈ ℝ𝑑x𝑑 are
+  the additional parameters of the model.                                                                            +       𝑐5
+
+
+
+➢ These parameters will be learned                                                                              ℎ𝑖
+  along with the other parameters of the
+  encoder and decoder.
+                                                               𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          94
+                                                           𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                                         𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                                     Decoder
+Attention Mechanism
+
+➢ This model would make a lot of
+  sense if we were given the true 𝛼 ′ 𝑠
+                                                                    𝑉           𝑉             𝑉             𝑉                𝑉
+  at the training time
+                                                                                    𝑊
+        𝛼𝑡𝑗 𝑡𝑟𝑢𝑒 = [0 , 0 , 0.5 , 0.5 , 0]                              𝑊                          𝑊
+                                                                                                  𝑠3
+                                                                                                                𝑊
+                                                                                                                             𝑠𝑡
+
+        𝛼𝑡𝑗 𝑝𝑟𝑒𝑑 = [0.1 , 0.1 , 0.35 , 0.35 , 0.1]
+                                                                    𝑈           𝑈             𝑈             𝑈                𝑈
+
+➢ We could then minimize                                 < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                                            0             0             0                1
+  𝐿 𝛼 𝑡𝑟𝑢𝑒 , 𝛼 𝑝𝑟𝑒𝑑 in addition to 𝐿(𝜃)                         0
+                                                                0           1             0             0                0
+                                                                0           0             1             0                0
+  as defined earlier.                                           0           0             0             0                0
+
+
+
+➢ But in practice it is very hard to get                                                                                 +       𝑐5
+
+  𝛼 𝑡𝑟𝑢𝑒
+                                                                                                                    ℎ𝑖
+
+
+
+
+                                                                   𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          95
+                                                               𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                              𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                          Decoder
+Attention Mechanism
+
+➢ For example in the machine
+  translation example, we would want
+                                                         𝑉           𝑉             𝑉             𝑉                𝑉
+  someone to manually annotate the
+  source words which contribute to                           𝑊           𝑊              𝑊
+                                                                                       𝑠3
+                                                                                                     𝑊
+                                                                                                                  𝑠𝑡
+  every target word
+➢ It is hard to get such annotated data                  𝑈           𝑈             𝑈             𝑈                𝑈
+
+                                              < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+➢ Then how would this model work in                  0
+                                                     0
+                                                                 0
+                                                                 1
+                                                                               0
+                                                                               0
+                                                                                             0
+                                                                                             0
+                                                                                                              1
+                                                                                                              0
+                                                                 0             1             0                0
+  the absence of such data?                          0
+                                                     0           0             0             0                0
+
+
+                                                                                                              +       𝑐5
+
+
+       A Better Modelling Choice
+                                                                                                         ℎ𝑖
+
+
+
+
+                                                        𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          96
+                                                    𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+                                                𝑜/𝑝    𝐼           𝑎𝑚          𝑔𝑜𝑖𝑛𝑔          ℎ𝑜𝑚𝑒         𝑠𝑡𝑜𝑝
+
+
+
+
+                                            Decoder
+Attention Mechanism
+
+Attention over images
+                                                                                     𝑉             𝑉
+➢ How do we model an attention                             𝑉           𝑉                                            𝑉
+
+  mechanism for images?                                        𝑊           𝑊              𝑊            𝑊
+                                                                                         𝑠3                         𝑠𝑡
+➢ In the case of text, we have a
+  representation for every location (time                  𝑈           𝑈             𝑈             𝑈                𝑈
+  step) of the input sequence
+                                                < 𝐺𝑂 > 1       𝐼   0          𝑎𝑚 0       𝑔𝑜𝑖𝑛𝑔 1       ℎ𝑜𝑚𝑒 0
+                                                       0           0             0             0                1
+                                                       0           1             0             0                0
+                                                       0           0             1             0                0
+                                                       0           0             0             0                0
+
+
+                                                                                                                +       𝑐5
+
+
+
+                                                                                                           ℎ𝑖
+
+
+
+
+                                                          𝑥1            𝑥2       𝑥3         𝑥4   𝑥5                          97
+                                                      𝑖/𝑝 𝑚𝑎𝑖          𝑔ℎ𝑎𝑟      𝑗𝑎        𝑟𝑎ℎ𝑎 ℎ𝑜𝑜𝑛
+Attention Mechanism
+
+Attention over images
+
+➢ How do we model an attention                    𝑠𝑜 = 𝑓𝑐7 (𝐼)
+  mechanism for images?
+➢ In the case of text, we have a            Encoder
+  representation for every location (time
+                                                      CNN
+  step) of the input sequence.
+➢ But for images we typically use
+  representation from one of the fully
+  connected layers. This representation
+  does not contain any location
+  information.
+➢ So then what is the input to the
+  attention mechanism?
+
+                                                                 98
+Attention Mechanism
+
+Attention over images
+
+➢ Well, instead of the 𝑓𝑐7 representation we use the output of one of the convolution layers which
+  has spatial information.
+➢ For example the output of the 5th convolutional layer of VGGNet is a 14 × 14 × 512 size
+  feature map.
+
+
+
+
+                                                                                                 99
+Attention Mechanism
+
+Sequence to Sequence
+                                                                              Decoder RNN
+                                                           𝑜/𝑝 𝑚𝑒𝑖𝑛         𝑔ℎ𝑎𝑟         𝑗𝑎          𝑟𝑎ℎ𝑎   ℎ𝑜𝑜𝑛
+                    Encoder RNN
+
+
+
+  ℎ0           ℎ1        ℎ2           ℎ3          ℎ4   𝑠0 = ℎ5        𝑠1            𝑠2          𝑠3
+
+
+
+
+                              𝑔𝑜𝑖𝑛𝑔                                          𝑚𝑒𝑖𝑛        𝑔ℎ𝑎𝑟          𝑗𝑎   𝑟𝑎ℎ𝑎
+  𝑖/𝑝   𝐼           𝑎𝑚                     ℎ𝑜𝑚𝑒
+
+            ℎ𝑖 : 𝐻𝑖𝑑𝑑𝑒𝑛 𝑆𝑡𝑎𝑡𝑒𝑠 𝑜𝑓 𝑒𝑛𝑐𝑜𝑑𝑒𝑟                                  𝑠𝑖 : 𝐻𝑖𝑑𝑑𝑒𝑛 𝑆𝑡𝑎𝑡𝑒𝑠 𝑜𝑓 𝑒𝑛𝑐𝑜𝑑𝑒𝑟
+➢ The final state ℎ5 is called a concept               ➢ However, it doesn't care about the alignment of
+  vector, thought vector or annotation.                  words between source sentence and target
+                                                         sentence. Attention mechanism resolves this.
+                                                                                                                   100
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+
+
+
+                                                               𝑐𝑡 = σ𝑛𝑖=1 𝛼𝑡𝑖 ℎ𝑖 ; 𝐶𝑜𝑛𝑡𝑒𝑥𝑡 𝑣𝑒𝑐𝑡𝑜𝑟 𝑓𝑜𝑟 𝑜𝑢𝑡𝑝𝑢𝑡 𝑦𝑖
+                         𝑐1    ෍.
+
+                                                                𝑛 ∶ 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑤𝑜𝑟𝑑𝑠
+
+
+
+
+ Encoder RNN
+                                    𝛼11   𝛼12   𝛼13     𝛼14    t ∶ time step for decoder
+
+                                ℎ1        ℎ2    ℎ3       ℎ4
+
+                         𝑖/𝑝        𝐼     𝑎𝑚    𝑔𝑜𝑖𝑛𝑔   ℎ𝑜𝑚𝑒                                              101
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1
+
+
+                                                               𝑐𝑡 = σ𝑛𝑖=1 𝛼𝑡𝑖 ℎ𝑖 ; 𝐶𝑜𝑛𝑡𝑒𝑥𝑡 𝑣𝑒𝑐𝑡𝑜𝑟 𝑓𝑜𝑟 𝑜𝑢𝑡𝑝𝑢𝑡 𝑦𝑖
+                         𝑐1    ෍.
+
+                                                                𝑛 ∶ 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑤𝑜𝑟𝑑𝑠
+
+
+
+
+ Encoder RNN
+                                    𝛼11   𝛼12   𝛼13     𝛼14    t ∶ time step for decoder
+                                                                                   𝛼11
+                                ℎ1        ℎ2    ℎ3       ℎ4     |    |    |    |   𝛼12
+                                                               ℎ1   ℎ2   ℎ3   ℎ4   𝛼13
+                                                                |    |    |    |   𝛼14
+                         𝑖/𝑝        𝐼     𝑎𝑚    𝑔𝑜𝑖𝑛𝑔   ℎ𝑜𝑚𝑒                                              102
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛           𝑔ℎ𝑎𝑟
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1           𝑠2
+
+
+                                                                       𝑐𝑡 = σ𝑛𝑖=1 𝛼𝑡𝑖 ℎ𝑖 ; 𝐶𝑜𝑛𝑡𝑒𝑥𝑡 𝑣𝑒𝑐𝑡𝑜𝑟 𝑓𝑜𝑟 𝑜𝑢𝑡𝑝𝑢𝑡 𝑦𝑖
+                                      𝑐2    ෍.
+
+                                                                         𝑛 ∶ 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑤𝑜𝑟𝑑𝑠
+
+
+
+
+ Encoder RNN
+                                                  𝛼22   𝛼23     𝛼24    t ∶ time step for decoder
+                                    𝛼21                                                     𝛼21
+                                                                        |     |   |    |
+                                             ℎ2         ℎ3                                  𝛼22
+                               ℎ1                               ℎ4     ℎ1 ℎ2 ℎ3 ℎ4          𝛼23
+                                                                        |     |   |    |    𝛼24
+                         𝑖/𝑝    𝐼            𝑎𝑚         𝑔𝑜𝑖𝑛𝑔   ℎ𝑜𝑚𝑒                                              103
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5
+
+
+                                                                               𝑐𝑡 = σ𝑛𝑖=1 𝛼𝑡𝑖 ℎ𝑖 ; 𝐶𝑜𝑛𝑡𝑒𝑥𝑡 𝑣𝑒𝑐𝑡𝑜𝑟 𝑓𝑜𝑟 𝑜𝑢𝑡𝑝𝑢𝑡 𝑦𝑖
+                                                                     ෍.
+                                                                          𝑐5
+                                                                                 𝑛 ∶ 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑤𝑜𝑟𝑑𝑠
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54                 t ∶ time step for decoder
+                                            52   𝛼53
+                                                                                                    𝛼51
+                                                                                |     |   |    |
+                                        ℎ2        ℎ3                                                𝛼52
+                               ℎ1                            ℎ4                ℎ1 ℎ2 ℎ3 ℎ4          𝛼53
+                                                                                |     |   |    |    𝛼54
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                          104
+Attention Mechanism
+                                                                               𝐴𝑙𝑖𝑔𝑛𝑚𝑒𝑛𝑡 𝑜𝑓 𝑤𝑜𝑟𝑑𝑠
+
+                                                                                            𝐼       𝑎𝑚    𝑔𝑜𝑖𝑛𝑔   ℎ𝑜𝑚𝑒
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛            𝑚𝑒𝑖𝑛    𝛼11
+
+               < 𝐺𝑂 >                                                             𝑔ℎ𝑎𝑟                            𝛼24
+
+
+
+
+ Decoder RNN
+                                                                                   𝑗𝑎
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5           𝑟𝑎ℎ𝑎
+
+
+                                                                                   ℎ𝑜𝑜𝑛             𝛼52
+
+
+                                                                     ෍.
+                                                                          𝑐5
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54
+                                            52   𝛼53
+                                                                                 𝛼𝑡𝑖 = align(𝑠𝑡−1 , ℎ𝑖 )
+                               ℎ1       ℎ2        ℎ3         ℎ4                               exp(𝑠𝑐𝑜𝑟𝑒 𝑠𝑡−1 , ℎ𝑖 )
+                                                                                 𝛼𝑡𝑖 =
+                                                                                          σ𝑛𝑖′=1 exp(𝑠𝑐𝑜𝑟𝑒 𝑠𝑡−1 , ℎ𝑖′ )
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                          105
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5        Can 𝛼​𝑡𝑖 be computed in parallel for all 𝑖 at time
+                                                                               step 𝑡 ?
+
+
+                                                                     ෍.
+                                                                          𝑐5
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54
+                                            52   𝛼53
+
+                               ℎ1       ℎ2        ℎ3         ℎ4
+
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                              106
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5        Can 𝛼​𝑡𝑖 be computed in parallel for all 𝑖 at time
+                                                                               step 𝑡 ?
+
+                                                                                   ❑ Yes. ℎ𝑖 is available for all 𝑖 and 𝑠𝑡−1 is
+                                                                                     also available at time step t.
+                                                                     ෍.
+                                                                          𝑐5
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54
+                                            52   𝛼53
+
+                               ℎ1       ℎ2        ℎ3         ℎ4
+
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                              107
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5        Can 𝛼​𝑡𝑖 be computed in parallel for all 𝑖 at time
+                                                                               step 𝑡 ?
+
+                                                                                   ❑ Yes. ℎ𝑖 is available for all 𝑖 and 𝑠𝑡−1 is
+                                                                                     also available at time step t.
+                                                                     ෍.
+                                                                          𝑐5
+                                                                                   ❑ Attention can be parallelized!!
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54
+                                            52   𝛼53
+
+                               ℎ1       ℎ2        ℎ3         ℎ4
+
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                              108
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5        Can 𝛼​𝑡𝑖 be computed in parallel for all 𝑖 at time
+                                                                               step 𝑡 ?
+
+                                                                                   ❑ Yes. ℎ𝑖 is available for all 𝑖 and 𝑠𝑡−1 is
+                                                                                     also available at time step t.
+                                                                     ෍.
+                                                                          𝑐5
+                                                                                   ❑ Attention can be parallelized!!
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54
+                                            52   𝛼53
+                                                                               Can ℎ𝑖 be computed in parallel for all 𝑖 at time
+                                        ℎ2        ℎ3                           step 𝑡 ?
+                               ℎ1                            ℎ4
+
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                              109
+Attention Mechanism
+
+Sequence to Sequence
+                        𝑜/𝑝 𝑚𝑒𝑖𝑛      𝑔ℎ𝑎𝑟       𝑗𝑎       𝑟𝑎ℎ𝑎     ℎ𝑜𝑜𝑛
+
+               < 𝐺𝑂 >
+
+
+
+
+ Decoder RNN
+                𝑠0
+                               𝑠1      𝑠2         𝑠3        𝑠4       𝑠5        Can 𝛼​𝑡𝑖 be computed in parallel for all 𝑖 at time
+                                                                               step 𝑡 ?
+
+                                                                                   ❑ Yes. ℎ𝑖 is available for all 𝑖 and 𝑠𝑡−1 is
+                                                                                     also available at time step t.
+                                                                     ෍.
+                                                                          𝑐5
+                                                                                   ❑ Attention can be parallelized!!
+
+
+
+
+ Encoder RNN
+                                    𝛼51 𝛼                  𝛼54
+                                            52   𝛼53
+                                                                               Can ℎ𝑖 be computed in parallel for all 𝑖 at time
+                                        ℎ2        ℎ3                           step 𝑡 ?
+                               ℎ1                            ℎ4
+                                                                                    ❑ No!!
+                         𝑖/𝑝    𝐼       𝑎𝑚        𝑔𝑜𝑖𝑛𝑔     ℎ𝑜𝑚𝑒                                                              110
+111
+              Part - VI
+Applications of Encoder-Decoder Models
+
+
+
+
+                                         112
+Encoder-Decoder Applications
+
+Applications of Encoder-Decoder Models
+
+➢ For any Applications of Encoder Decoder models, we need to answer following questions.
+    ❑ What kind of a network can we use to encode the input(s)?
+
+    ❑ What kind of a network can we use to decode the output?
+
+    ❑ What are the parameters of the model ?
+
+    ❑ What is an appropriate loss function ?
+
+➢ Let’s see a few applications of Encoder-Decoder models
+
+
+
+                                                                                           113
+                                                       𝑜/𝑝   𝑚𝑒𝑖𝑛              𝑔ℎ𝑎𝑟         𝑗𝑎            𝑟𝑎ℎ𝑎         ℎ𝑜𝑜𝑛
+
+
+
+
+                                                   Decoder
+Encoder-Decoder Applications
+
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1                                  𝑉            𝑉            𝑉             𝑉                𝑉
+
+➢ Model (Option 1):                                                        𝑊            𝑊             𝑊
+                                                                                                     𝑠3
+                                                                                                                   𝑊
+                                                                                                                                𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                        𝑈            𝑈            𝑈             𝑈                𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , 𝑒(𝑦ො𝑡−1 ))             < 𝐺𝑂 > 1            𝑚𝑒𝑖𝑛 0       𝑔ℎ𝑎𝑟 0        𝑗𝑎 1         𝑟𝑎ℎ𝑎 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                      0
+                                                                   0
+                                                                                0
+                                                                                1
+                                                                                             0
+                                                                                             0
+                                                                                                           0
+                                                                                                           0
+                                                                                                                            1
+                                                                                                                            0
+                                                                   0            0            1             0                0
+                                                                                                           0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                    0            0            0                              0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+
+                                                             Encoder
+                                                                                                                       ℎ𝑇
+              𝑖=1           𝑡=1
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                        𝑥1                𝑥2            𝑥3            𝑥4                  114
+                                                               𝑖/𝑝 𝐼                𝑎𝑚           𝑔𝑜𝑖𝑛𝑔         ℎ𝑜𝑚𝑒
+                                                        𝑜/𝑝   𝑚𝑒𝑖𝑛              𝑔ℎ𝑎𝑟         𝑗𝑎            𝑟𝑎ℎ𝑎         ℎ𝑜𝑜𝑛
+
+
+
+
+                                                    Decoder
+Encoder-Decoder Applications
+
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1                                   𝑉            𝑉            𝑉             𝑉                𝑉
+
+➢ Model (Option 2):                                                         𝑊            𝑊             𝑊
+                                                                                                      𝑠3
+                                                                                                                    𝑊
+                                                                                                                                 𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                         𝑈            𝑈            𝑈             𝑈                𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 ])       < 𝐺𝑂 > 1            𝑚𝑒𝑖𝑛 0       𝑔ℎ𝑎𝑟 0        𝑗𝑎 1         𝑟𝑎ℎ𝑎 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                       0
+                                                                    0
+                                                                                 0
+                                                                                 1
+                                                                                              0
+                                                                                              0
+                                                                                                            0
+                                                                                                            0
+                                                                                                                             1
+                                                                                                                             0
+                                                                    0            0            1             0                0
+                                                                                                            0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                     0            0            0                              0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+
+                                                              Encoder
+                                                                                                                        ℎ𝑇
+              𝑖=1           𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                              𝑥1                𝑥2            𝑥3            𝑥4                  115
+                                                                𝑖/𝑝 𝐼                𝑎𝑚           𝑔𝑜𝑖𝑛𝑔         ℎ𝑜𝑚𝑒
+                                                              𝑜/𝑝   𝑚𝑒𝑖𝑛          𝑔ℎ𝑎𝑟         𝑗𝑎            𝑟𝑎ℎ𝑎         ℎ𝑜𝑜𝑛
+
+
+
+
+                                                          Decoder
+Encoder-Decoder Applications
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+➢ Model :                                                                 𝑉            𝑉            𝑉             𝑉                𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                              𝑊            𝑊             𝑊            𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                                𝑠3                         𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                            𝑇                             𝑈            𝑈            𝑈             𝑈                𝑈
+             𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )       𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗                                                     𝑗𝑎 1
+                                                              < 𝐺𝑂 > 1        𝑚𝑒𝑖𝑛 0       𝑔ℎ𝑎𝑟 0                     𝑟𝑎ℎ𝑎 0
+                                           𝑗=1                       0             0            0             0                1
+                                                                     0             1            0             0                0
+        𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                       0             0            1             0                0
+                                                                     0             0            0             0                0
+        𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                        𝑐1
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛       +
+➢ Loss Function :
+                     𝑇             𝑇
+
+           𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                  ℎ𝑖
+                    𝑖=1            𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                                  𝑥1              𝑥2            𝑥3            𝑥4                  116
+                                                                    𝑖/𝑝 𝐼              𝑎𝑚           𝑔𝑜𝑖𝑛𝑔         ℎ𝑜𝑚𝑒
+                                                              𝑜/𝑝   𝑚𝑒𝑖𝑛         𝑔ℎ𝑎𝑟         𝑗𝑎            𝑟𝑎ℎ𝑎         ℎ𝑜𝑜𝑛
+
+
+
+
+                                                          Decoder
+Encoder-Decoder Applications
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+➢ Model :                                                                𝑉            𝑉            𝑉             𝑉                𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                             𝑊            𝑊             𝑊            𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                               𝑠3                         𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                           𝑇                             𝑈            𝑈            𝑈             𝑈                𝑈
+              𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 ) 𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗
+                                                              < 𝐺𝑂 > 1       𝑚𝑒𝑖𝑛 0       𝑔ℎ𝑎𝑟 0        𝑗𝑎 1         𝑟𝑎ℎ𝑎 0
+                                          𝑗=1                        0            0            0             0                1
+                                                                                  1            0             0                0
+        𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                       0
+                                                                     0            0            1             0                0
+                                                                     0            0            0             0                0
+        𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                                    𝑐2
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛                   +
+➢ Loss Function :                                                                              𝛼4,2
+                     𝑇             𝑇                                             𝛼2,2
+
+           𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                 ℎ𝑖
+                    𝑖=1           𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                                  𝑥1               𝑥2          𝑥3            𝑥4                  117
+                                                                    𝑖/𝑝 𝐼               𝑎𝑚         𝑔𝑜𝑖𝑛𝑔         ℎ𝑜𝑚𝑒
+                                                              𝑜/𝑝   𝑚𝑒𝑖𝑛         𝑔ℎ𝑎𝑟            𝑗𝑎            𝑟𝑎ℎ𝑎           ℎ𝑜𝑜𝑛
+
+
+
+
+                                                          Decoder
+Encoder-Decoder Applications
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+➢ Model :                                                                𝑉            𝑉               𝑉               𝑉                𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                             𝑊            𝑊                𝑊              𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                                  𝑠3                           𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                            𝑇                            𝑈            𝑈               𝑈               𝑈                𝑈
+             𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )       𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗                         𝑚𝑒𝑖𝑛 0                        𝑗𝑎 1
+                                                              < 𝐺𝑂 > 1                    𝑔ℎ𝑎𝑟 0                          𝑟𝑎ℎ𝑎 0
+                                           𝑗=1                       0            0               0               0                1
+                                                                     0            1               0               0                0
+        𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                       0            0               1               0                0
+                                                                     0            0               0               0                0
+        𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                                                    𝑐3
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛                                   +
+➢ Loss Function :                                                                         𝛼2,3             𝛼4,3
+                     𝑇             𝑇
+
+           𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                      ℎ𝑖
+                    𝑖=1            𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                                  𝑥1             𝑥2               𝑥3              𝑥4                  118
+                                                                    𝑖/𝑝 𝐼             𝑎𝑚              𝑔𝑜𝑖𝑛𝑔           ℎ𝑜𝑚𝑒
+                                                              𝑜/𝑝   𝑚𝑒𝑖𝑛         𝑔ℎ𝑎𝑟         𝑗𝑎            𝑟𝑎ℎ𝑎              ℎ𝑜𝑜𝑛
+
+
+
+
+                                                          Decoder
+Encoder-Decoder Applications
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+➢ Model :                                                                𝑉            𝑉            𝑉               𝑉                   𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                             𝑊            𝑊             𝑊              𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                               𝑠3                              𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                              𝑇                          𝑈            𝑈            𝑈               𝑈                   𝑈
+             𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )         𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗
+                                                              < 𝐺𝑂 > 1       𝑚𝑒𝑖𝑛 0       𝑔ℎ𝑎𝑟 0          𝑗𝑎 1         𝑟𝑎ℎ𝑎 0
+                                             𝑗=1                     0            0            0              0                    1
+                                                                                  1            0              0                    0
+        𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                       0
+                                                                     0            0            1              0                    0
+                                                                     0            0            0              0                    0
+        𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                                                                𝑐4
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛
+                                                                                                             +
+➢ Loss Function :
+                     𝑇             𝑇                                                               𝛼2,4     𝛼3,4       𝛼4,4
+
+           𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                      ℎ𝑖
+                    𝑖=1            𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                                  𝑥1             𝑥2            𝑥3              𝑥4                     119
+                                                                    𝑖/𝑝 𝐼             𝑎𝑚           𝑔𝑜𝑖𝑛𝑔           ℎ𝑜𝑚𝑒
+                                                              𝑜/𝑝   𝑚𝑒𝑖𝑛         𝑔ℎ𝑎𝑟         𝑗𝑎            𝑟𝑎ℎ𝑎         ℎ𝑜𝑜𝑛
+
+
+
+
+                                                          Decoder
+Encoder-Decoder Applications
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+➢ Model :                                                                𝑉            𝑉            𝑉             𝑉                 𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                             𝑊            𝑊             𝑊            𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                               𝑠3                          𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                             𝑇                           𝑈            𝑈            𝑈             𝑈                 𝑈
+              𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )       𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗
+                                                              < 𝐺𝑂 > 1       𝑚𝑒𝑖𝑛 0       𝑔ℎ𝑎𝑟 0        𝑗𝑎 1         𝑟𝑎ℎ𝑎 0
+                                            𝑗=1                      0            0            0             0                1
+                                                                                  1            0             0                0
+        𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                       0
+                                                                     0            0            1             0                0
+                                                                     0            0            0             0                0
+        𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                                                                                 𝑐5
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛                                                                +
+➢ Loss Function :
+                     𝑇              𝑇
+
+           𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                 ℎ𝑖
+                    𝑖=1             𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                                  𝑥1             𝑥2            𝑥3            𝑥4                   120
+                                                                    𝑖/𝑝 𝐼             𝑎𝑚           𝑔𝑜𝑖𝑛𝑔         ℎ𝑜𝑚𝑒
+Encoder-Decoder Applications
+➢ Task : Machine Translation
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁 𝑖=1
+➢ Model :
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )       Contextual representation of words
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+          𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )
+                   𝑇
+
+            𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗                Weighted Combination of inputs
+                 𝑗=1
+            𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])
+            𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                    Previously predicted word
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛
+➢ Loss Function :
+                   𝑇                𝑇
+
+          𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+                  𝑖=1              𝑡=1
+➢ Learning Algorithm : Gradient descent with BPTT                                121
+Encoder-Decoder Applications
+
+➢ Task : Image Captioning
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+                                                                                                                                             Decoder
+➢ Model (Option 1):                                                   𝑜/𝑝
+                                                                            𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                < 𝑠𝑡𝑜𝑝 >
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟        𝑠0 = 𝐶𝑁𝑁(𝑥𝑖 )
+                                                                                                                             …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟        𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , 𝑒(𝑦ො𝑡−1 ))
+                                                                                𝑉           𝑉           𝑉            𝑉       𝑉            𝑉
+            𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)            Encoder
+                                                                                    𝑊           𝑊            𝑊           𝑊       𝑊
+                                                                                                            𝑠3                                𝑠𝑇
+                                                             ℎ0                                                              …
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑊𝑐𝑜𝑛𝑣 , 𝑏                                       𝑈           𝑈           𝑈            𝑈       𝑈           𝑈
+                                                                                                                             …                 𝑥𝑇
+➢ Loss Function :
+        𝑇               𝑇                                              < 𝐺𝑂 >           𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟      𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1           𝑡−1
+                                                     , 𝑥)    CNN
+       𝑖=1             𝑡=1
+➢ Learning Algorithm : Gradient
+  descent with BPTT                                                                                                                                    122
+Encoder-Decoder Applications
+
+➢ Task : Image Captioning
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+                                                                                                                                   Decoder
+➢ Model (Option 2):                                         𝑜/𝑝
+                                                                  𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                < 𝑠𝑡𝑜𝑝 >
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟     𝑠0 = 𝐶𝑁𝑁(𝑥𝑖 )
+                                                                                                                   …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)
+                                                                      𝑉           𝑉           𝑉            𝑉       𝑉            𝑉
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 ]) Encoder
+                                                                          𝑊           𝑊            𝑊           𝑊       𝑊
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)      ℎ0
+                                                                                                  𝑠3
+                                                                                                                   …
+                                                                                                                                    𝑠𝑇
+
+
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑊𝑐𝑜𝑛𝑣 , 𝑏                             𝑈           𝑈           𝑈            𝑈       𝑈           𝑈
+                                                                                                                   …                 𝑥𝑇
+➢ Loss Function :
+        𝑇            𝑇                                       < 𝐺𝑂 >           𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟      𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔             < 𝑠𝑡𝑜𝑝 >
+ 𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1   𝑡−1
+                                              , 𝑥)   CNN
+       𝑖=1          𝑡=1
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                                                                                                  123
+Encoder-Decoder Applications
+➢ Task : Image Captioning
+➢ Data : 𝑥𝑖 = 𝑠𝑜𝑢𝑟𝑐𝑒, 𝑦𝑖 = 𝑡𝑎𝑟𝑔𝑒𝑡 𝑁
+                                  𝑖=1
+➢ Model (Attention):
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑠0 = 𝐶𝑁𝑁(𝑥𝑖 )                                                                                                                     Decoder
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                          𝑜/𝑝
+                                                                        𝐴       𝑡𝑒𝑎𝑐ℎ𝑒𝑟     𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔 𝑠𝑡𝑢𝑑𝑒𝑛𝑡𝑠                   < 𝑠𝑡𝑜𝑝 >
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )                                                                          …   𝑦𝑇           𝑃(𝑦𝑡 = 𝑗|𝑦1 𝑡−1 )
+                                               𝑇
+
+               𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 ) 𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗                            𝑉           𝑉           𝑉               𝑉       𝑉            𝑉
+                                                        Encoder
+                                              𝑗=1                               𝑊           𝑊             𝑊             𝑊       𝑊
+                                                                                                         𝑠3                                  𝑠𝑇
+               𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])    ℎ0                                                                 …
+               𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)
+                                                                            𝑈           𝑈           𝑈               𝑈       𝑈           𝑈
+➢ Parameters:                                                                                                               …                 𝑥𝑇
+  𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛
+➢ Loss Function :                                                  < 𝐺𝑂 >           𝐴           𝑡𝑒𝑎𝑐ℎ𝑒𝑟       𝑡𝑒𝑎𝑐ℎ𝑖𝑛𝑔               < 𝑠𝑡𝑜𝑝 >
+          𝑇                𝑇                             CNN
+ 𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                 𝑐4
+                                                                                                     ⋮
+         𝑖=1              𝑡=1                                                                                  +
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                                                                                                           124
+                                                       𝑜/𝑝     𝑇ℎ𝑒             𝑔𝑟𝑜𝑢𝑛𝑑          𝑖𝑠             𝑤𝑒𝑡        < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                   Decoder
+Encoder-Decoder Applications
+
+➢ Task : Text Entailment
+➢ Data : 𝑥𝑖 = 𝑝𝑟𝑒𝑚𝑖𝑠𝑒, 𝑦𝑖 = ℎ𝑦𝑝𝑜𝑡ℎ𝑒𝑠𝑖𝑠 𝑁
+                                       𝑖=1                             𝑉             𝑉              𝑉               𝑉                𝑉
+
+➢ Model (Option 1):                                                        𝑊             𝑊               𝑊
+                                                                                                        𝑠3
+                                                                                                                        𝑊
+                                                                                                                                     𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑖𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                        𝑈             𝑈              𝑈               𝑈                𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , 𝑒(𝑦ො𝑡−1 ))             < 𝐺𝑂 > 1            𝑚𝑒𝑖𝑛 0         𝑔ℎ𝑎𝑟 0             𝑗𝑎 1       𝑟𝑎ℎ𝑎 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                      0
+                                                                   0
+                                                                                 0
+                                                                                 1
+                                                                                                0
+                                                                                                0
+                                                                                                                0
+                                                                                                                0
+                                                                                                                                 1
+                                                                                                                                 0
+                                                                   0             0              1               0                0
+                                                                                                                0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                    0             0              0                                0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+
+                                                             Encoder
+                                                                                                                            ℎ𝑇
+              𝑖=1           𝑡=1
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                        𝑥1                     𝑥2            𝑥3            𝑥4                  125
+                                                               𝑖/𝑝 𝐼𝑡                    𝑖𝑠         𝑟𝑎𝑖𝑛𝑖𝑛𝑔         𝑜𝑢𝑡𝑠𝑖𝑑𝑒
+                                                        𝑜/𝑝     𝑇ℎ𝑒             𝑔𝑟𝑜𝑢𝑛𝑑          𝑖𝑠             𝑤𝑒𝑡        < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                    Decoder
+Encoder-Decoder Applications
+
+➢ Task : Text Entailment
+➢ Data : 𝑥𝑖 = 𝑝𝑟𝑒𝑚𝑖𝑠𝑒, 𝑦𝑖 = ℎ𝑦𝑝𝑜𝑡ℎ𝑒𝑠𝑖𝑠 𝑁
+                                       𝑖=1                              𝑉             𝑉              𝑉               𝑉                𝑉
+
+➢ Model (Option 2):                                                         𝑊             𝑊               𝑊
+                                                                                                         𝑠3
+                                                                                                                         𝑊
+                                                                                                                                      𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                         𝑈             𝑈              𝑈               𝑈                𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 ])       < 𝐺𝑂 > 1            𝑚𝑒𝑖𝑛 0         𝑔ℎ𝑎𝑟 0             𝑗𝑎 1       𝑟𝑎ℎ𝑎 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                       0
+                                                                    0
+                                                                                  0
+                                                                                  1
+                                                                                                 0
+                                                                                                 0
+                                                                                                                 0
+                                                                                                                 0
+                                                                                                                                  1
+                                                                                                                                  0
+                                                                    0             0              1               0                0
+                                                                                                                 0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                     0             0              0                                0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+
+                                                              Encoder
+                                                                                                                             ℎ𝑇
+              𝑖=1           𝑡=1
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                         𝑥1                     𝑥2            𝑥3            𝑥4                  126
+                                                                𝑖/𝑝 𝐼𝑡                    𝑖𝑠         𝑟𝑎𝑖𝑛𝑖𝑛𝑔         𝑜𝑢𝑡𝑠𝑖𝑑𝑒
+                                                            𝑜/𝑝   𝑇ℎ𝑒          𝑔𝑟𝑜𝑢𝑛𝑑          𝑖𝑠             𝑤𝑒𝑡        < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                        Decoder
+Encoder-Decoder Applications
+➢ Task : Text Entailment
+➢ Data : 𝑥𝑖 = 𝑝𝑟𝑒𝑚𝑖𝑠𝑒, 𝑦𝑖 = ℎ𝑦𝑝𝑜𝑡ℎ𝑒𝑠𝑖𝑠 𝑁
+                                       𝑖=1
+➢ Model (Attention):                                                   𝑉             𝑉              𝑉               𝑉                𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                           𝑊             𝑊               𝑊              𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                                𝑠3                           𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                             𝑇                         𝑈             𝑈              𝑈               𝑈                𝑈
+            𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )         𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗
+                                                            < 𝐺𝑂 > 1       𝑚𝑒𝑖𝑛 0         𝑔ℎ𝑎𝑟 0             𝑗𝑎 1       𝑟𝑎ℎ𝑎 0
+                                            𝑗=1                    0             0              0               0                1
+                                                                                                                0
+            𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                 0             1
+                                                                                 0
+                                                                                                0
+                                                                                                1               0
+                                                                                                                                 0
+                                                                                                                                 0
+                                                                   0
+                                                                                 0              0               0                0
+            𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                  0
+
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛                                                                   +       𝑐5
+➢ Loss Function :
+                   𝑇                𝑇
+
+          𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                     ℎ𝑖
+                  𝑖=1              𝑡=1
+➢ Learning Algorithm : Gradient descent with
+  BPTT                                                                𝑥1                  𝑥2            𝑥3            𝑥4                      127
+                                                                  𝑖/𝑝 𝐼𝑡                 𝑖𝑠         𝑟𝑎𝑖𝑛𝑖𝑛𝑔         𝑜𝑢𝑡𝑠𝑖𝑑𝑒
+                                                            𝑜/𝑝   इ                 ं             ड              िं              य               आ
+
+
+
+
+                                                        Decoder
+Encoder-Decoder Applications
+
+➢ Task : Transliteration
+➢ Data : 𝑥𝑖 = 𝑠𝑟𝑐𝑤𝑜𝑟𝑑, 𝑦𝑖 = 𝑡𝑔𝑡𝑤𝑜𝑟𝑑 𝑁
+                                    𝑖=1                                𝑉                𝑉              𝑉              𝑉                 𝑉             𝑉
+
+➢ Model (Option 1):                                                        𝑊                𝑊               𝑊
+                                                                                                           𝑠3
+                                                                                                                          𝑊                 𝑊
+                                                                                                                                                      𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                        𝑈                𝑈              𝑈              𝑈                 𝑈             𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , 𝑒 𝑦ො𝑡−1 )                                       इ                ं 0            ड 1                             य 0
+                                                            < 𝐺𝑂 > 1                0                                          िं 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                      0
+                                                                   0
+                                                                                    0
+                                                                                    1
+                                                                                                   0
+                                                                                                   0
+                                                                                                                  0
+                                                                                                                  0
+                                                                                                                                    1
+                                                                                                                                    0
+                                                                                                                                                  1
+                                                                                                                                                  0
+                                                                   0                0              1              0                 0             0
+                                                                                                                  0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                    0                0              0                                0             0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+                                                                                                                               ℎ𝑇
+              𝑖=1           𝑡=1
+
+                                                  Encoder
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                𝑥1              𝑥2               𝑥3             𝑥4             𝑥5                               128
+                                                       𝑖/𝑝 𝐼               𝑁                𝐷              𝐼              𝐴
+                                                              𝑜/𝑝   इ                 ं             ड              िं              य               आ
+
+
+
+
+                                                          Decoder
+Encoder-Decoder Applications
+
+➢ Task : Transliteration
+➢ Data : 𝑥𝑖 = 𝑠𝑟𝑐𝑤𝑜𝑟𝑑, 𝑦𝑖 = 𝑡𝑔𝑡𝑤𝑜𝑟𝑑 𝑁
+                                    𝑖=1                                  𝑉                𝑉              𝑉              𝑉                 𝑉             𝑉
+
+➢ Model (Option 2):                                                          𝑊                𝑊               𝑊
+                                                                                                             𝑠3
+                                                                                                                            𝑊                 𝑊
+                                                                                                                                                        𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                          𝑈                𝑈              𝑈              𝑈                 𝑈             𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 ])                                 इ                ं 0            ड 1                             य 0
+                                                              < 𝐺𝑂 > 1                0                                          िं 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                        0
+                                                                     0
+                                                                                      0
+                                                                                      1
+                                                                                                     0
+                                                                                                     0
+                                                                                                                    0
+                                                                                                                    0
+                                                                                                                                      1
+                                                                                                                                      0
+                                                                                                                                                    1
+                                                                                                                                                    0
+                                                                     0                0              1              0                 0             0
+                                                                                                                    0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                      0                0              0                                0             0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+                                                                                                                                 ℎ𝑇
+              𝑖=1           𝑡=1
+
+                                                    Encoder
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                  𝑥1              𝑥2               𝑥3             𝑥4             𝑥5                               129
+                                                         𝑖/𝑝 𝐼               𝑁                𝐷              𝐼              𝐴
+                                                               𝑜/𝑝   इ                 ं             ड              िं              य                आ
+
+
+
+
+                                                           Decoder
+Encoder-Decoder Applications
+➢ Task : Transliteration
+➢ Data : 𝑥𝑖 = 𝑠𝑟𝑐𝑤𝑜𝑟𝑑, 𝑦𝑖 = 𝑡𝑔𝑡𝑤𝑜𝑟𝑑 𝑁
+                                    𝑖=1
+➢ Model (Attention):                                                      𝑉                𝑉              𝑉              𝑉                 𝑉              𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                              𝑊                𝑊               𝑊             𝑊                 𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                                      𝑠3                                          𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                            𝑇                             𝑈                𝑈              𝑈              𝑈                 𝑈              𝑈
+            𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )      𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗
+                                                               < 𝐺𝑂 > 1            इ   0            ं 0            ड 1            िं 0              य 0
+                                           𝑗=1                        0                0              0              0                 1              1
+            𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                    0                1
+                                                                                       0
+                                                                                                      0
+                                                                                                      1
+                                                                                                                     0
+                                                                                                                     0
+                                                                                                                                       0
+                                                                                                                                       0
+                                                                                                                                                      0
+                                                                                                                                                      0
+                                                                      0
+                                                                                       0              0              0                 0              0
+            𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                                     0
+
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛
+                                                                                                                                       +       𝑐5
+➢ Loss Function :
+            𝑇              𝑇
+
+   𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                                  ℎ𝑇
+
+
+                                                     Encoder
+           𝑖=1            𝑡=1
+➢ Learning Algorithm : Gradient descent
+  with BPTT                                                   𝑥1              𝑥2               𝑥3             𝑥4             𝑥5                                130
+                                                          𝑖/𝑝 𝐼               𝑁                𝐷              𝐼              𝐴
+                                                       𝑜/𝑝   𝐼𝑛𝑑𝑖𝑎             𝑤𝑜𝑛           𝑡ℎ𝑒            𝑤𝑜𝑟𝑙𝑑            𝑐𝑢𝑝          < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                   Decoder
+Encoder-Decoder Applications
+
+➢ Task : Document Summarization
+➢ Data : 𝑥𝑖 = 𝑑𝑜𝑐𝑢𝑚𝑒𝑛𝑡𝑖 , 𝑦𝑖 = 𝑠𝑢𝑚𝑚𝑎𝑟𝑦𝑖 𝑁
+                                        𝑖=1                            𝑉             𝑉             𝑉              𝑉                  𝑉             𝑉
+
+➢ Model (Option 1):                                                        𝑊             𝑊              𝑊
+                                                                                                       𝑠3
+                                                                                                                      𝑊                  𝑊
+                                                                                                                                                   𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑖𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                        𝑈             𝑈             𝑈              𝑈                  𝑈             𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , 𝑒(𝑦ො𝑡−1 ))             < 𝐺𝑂 > 1            𝐼𝑛𝑑𝑖𝑎 0       𝑤𝑜𝑛 0          𝑡ℎ𝑒 1         𝑤𝑜𝑟𝑙𝑑 0             𝑐𝑢𝑝 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                      0
+                                                                   0
+                                                                                 0
+                                                                                 1
+                                                                                              0
+                                                                                              0
+                                                                                                              0
+                                                                                                              0
+                                                                                                                                 1
+                                                                                                                                 0
+                                                                                                                                               1
+                                                                                                                                               0
+                                                                   0             0            1               0                  0             0
+                                                                                                              0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                    0             0            0                                  0             0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                                     𝑖𝑛𝑝𝑢𝑡: 𝐼𝑛𝑑𝑖𝑎 𝑏𝑒𝑎𝑡𝑠 𝑆𝑟𝑖𝑙𝑎𝑛𝑘𝑎
+
+
+                                                             Encoder
+              𝑖=1           𝑡=1                                                                        ⋯                    ℎ𝑇
+                                                                                                                                            𝑡𝑜 𝑤𝑖𝑛 𝐼𝐶𝐶 𝑊𝐶 2011.
+                                                                                                                                            𝐷ℎ𝑜𝑛𝑖 𝑎𝑛𝑑 𝐺ℎ𝑎𝑚𝑏𝑖𝑟 ′ 𝑠
+➢ Learning Algorithm : Gradient descent                                                                                                  ℎ𝑎𝑙𝑓 𝑐𝑒𝑛𝑡𝑢𝑟𝑖𝑒𝑠 ℎ𝑒𝑙𝑝 𝑏𝑒𝑎𝑡 𝑆𝐿.
+  with BPTT                                                        𝑥1                 𝑥2               ⋯               𝑥𝑇                                       131
+                                                               𝑖/𝑝 𝐼𝑛𝑑𝑖𝑎             𝑏𝑒𝑎𝑡𝑠                            𝑆𝐿
+                                                        𝑜/𝑝   𝐼𝑛𝑑𝑖𝑎             𝑤𝑜𝑛           𝑡ℎ𝑒            𝑤𝑜𝑟𝑙𝑑            𝑐𝑢𝑝          < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                    Decoder
+Encoder-Decoder Applications
+
+➢ Task : Document Summarization
+➢ Data : 𝑥𝑖 = 𝑑𝑜𝑐𝑢𝑚𝑒𝑛𝑡𝑖 , 𝑦𝑖 = 𝑠𝑢𝑚𝑚𝑎𝑟𝑦𝑖 𝑁
+                                        𝑖=1                             𝑉             𝑉             𝑉              𝑉                  𝑉             𝑉
+
+➢ Model (Option 2):                                                         𝑊             𝑊              𝑊
+                                                                                                        𝑠3
+                                                                                                                       𝑊                  𝑊
+                                                                                                                                                    𝑠𝑡
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑖𝑡 )
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                         𝑈             𝑈             𝑈              𝑈                  𝑈             𝑈
+
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 ])       < 𝐺𝑂 > 1            𝐼𝑛𝑑𝑖𝑎 0       𝑤𝑜𝑛 0          𝑡ℎ𝑒 1         𝑤𝑜𝑟𝑙𝑑 0             𝑐𝑢𝑝 0
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)                       0
+                                                                    0
+                                                                                  0
+                                                                                  1
+                                                                                               0
+                                                                                               0
+                                                                                                               0
+                                                                                                               0
+                                                                                                                                  1
+                                                                                                                                  0
+                                                                                                                                                1
+                                                                                                                                                0
+                                                                    0             0            1               0                  0             0
+                                                                                                               0
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏                     0             0            0                                  0             0
+
+
+
+➢ Loss Function :
+               𝑇             𝑇
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                                      𝑖𝑛𝑝𝑢𝑡: 𝐼𝑛𝑑𝑖𝑎 𝑏𝑒𝑎𝑡𝑠 𝑆𝑟𝑖𝑙𝑎𝑛𝑘𝑎
+
+
+                                                              Encoder
+              𝑖=1           𝑡=1                                                                         ⋯                    ℎ𝑇
+                                                                                                                                             𝑡𝑜 𝑤𝑖𝑛 𝐼𝐶𝐶 𝑊𝐶 2011.
+                                                                                                                                             𝐷ℎ𝑜𝑛𝑖 𝑎𝑛𝑑 𝐺ℎ𝑎𝑚𝑏𝑖𝑟 ′ 𝑠
+➢ Learning Algorithm : Gradient                                                                                                           ℎ𝑎𝑙𝑓 𝑐𝑒𝑛𝑡𝑢𝑟𝑖𝑒𝑠 ℎ𝑒𝑙𝑝 𝑏𝑒𝑎𝑡 𝑆𝐿.
+  descent with BPTT                                                 𝑥1                 𝑥2               ⋯               𝑥𝑇                                       132
+                                                                𝑖/𝑝 𝐼𝑛𝑑𝑖𝑎             𝑏𝑒𝑎𝑡𝑠                            𝑆𝐿
+                                                          𝑜/𝑝   𝐼𝑛𝑑𝑖𝑎             𝑤𝑜𝑛           𝑡ℎ𝑒            𝑤𝑜𝑟𝑙𝑑            𝑐𝑢𝑝          < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                      Decoder
+Encoder-Decoder Applications
+➢ Task : Document Summarization
+➢ Data : 𝑥𝑖 = 𝑑𝑜𝑐𝑢𝑚𝑒𝑛𝑡𝑖 , 𝑦𝑖 = 𝑠𝑢𝑚𝑚𝑎𝑟𝑦𝑖 𝑁
+                                        𝑖=1
+➢ Model (Attention):                                                      𝑉             𝑉             𝑉              𝑉                  𝑉             𝑉
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝑥𝑡 )
+                                                                              𝑊             𝑊              𝑊             𝑊                  𝑊
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)                                                                  𝑠3                                          𝑠𝑡
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                           𝑇                              𝑈             𝑈             𝑈              𝑈                  𝑈             𝑈
+
+            𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 ) 𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗             < 𝐺𝑂 > 1            𝐼𝑛𝑑𝑖𝑎 0       𝑤𝑜𝑛 0          𝑡ℎ𝑒 1         𝑤𝑜𝑟𝑙𝑑 0             𝑐𝑢𝑝 0
+                                          𝑗=1                         0             0            0               0                  1             1
+                                                                                    1            0               0                  0             0
+            𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])                    0
+                                                                      0             0            1               0                  0             0
+                                                                      0             0            0               0                  0             0
+            𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛 , 𝑊𝑎𝑡𝑡𝑛                                                              +       𝑐5
+➢ Loss Function :
+            𝑇              𝑇
+
+   𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)                                                                                            𝑖𝑛𝑝𝑢𝑡: 𝐼𝑛𝑑𝑖𝑎 𝑏𝑒𝑎𝑡𝑠 𝑆𝑟𝑖𝑙𝑎𝑛𝑘𝑎
+
+
+                                                                Encoder
+                                                                                                          ⋯                    ℎ𝑇
+                                                                                                                                               𝑡𝑜 𝑤𝑖𝑛 𝐼𝐶𝐶 𝑊𝐶 2011.
+           𝑖=1            𝑡=1                                                                                                                  𝐷ℎ𝑜𝑛𝑖 𝑎𝑛𝑑 𝐺ℎ𝑎𝑚𝑏𝑖𝑟 ′ 𝑠
+➢ Learning Algorithm : Gradient descent with                                                                                                ℎ𝑎𝑙𝑓 𝑐𝑒𝑛𝑡𝑢𝑟𝑖𝑒𝑠 ℎ𝑒𝑙𝑝 𝑏𝑒𝑎𝑡 𝑆𝐿.
+
+  BPTT                                                                𝑥1                 𝑥2               ⋯               𝑥𝑇                                       133
+                                                                  𝑖/𝑝 𝐼𝑛𝑑𝑖𝑎             𝑏𝑒𝑎𝑡𝑠                            𝑆𝐿
+                                                       𝑜/𝑝 𝐶𝑜𝑜𝑘𝑖𝑛𝑔              𝑎            𝐹𝑟𝑒𝑛𝑐ℎ       𝑜𝑚𝑒𝑙𝑒𝑡𝑡𝑒 < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                   Decoder
+Encoder-Decoder Applications                                           𝑉            𝑉            𝑉             𝑉             𝑉
+
+                                                                                        𝑊
+➢ Task : Video Captioning                                                  𝑊                           𝑊
+                                                                                                      𝑠3
+                                                                                                                   𝑊
+                                                                                                                                 𝑠𝑡
+
+➢ Data : 𝑥𝑖 = 𝑣𝑖𝑑𝑒𝑜𝑖 , 𝑦𝑖 = 𝑑𝑒𝑠𝑐𝑟𝑖𝑝𝑡𝑖𝑜𝑛𝑖 𝑁
+                                         𝑖=1
+                                                                       𝑈            𝑈            𝑈            𝑈              𝑈
+➢ Model (Option 1):
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝐶𝑁𝑁(𝑥𝑖𝑡 ))
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)
+                                                                                                      ⋯                 ℎ𝑇
+
+
+                                                             Encoder
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , 𝑒(𝑦ො𝑡−1 ))
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)
+
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑐𝑜𝑛𝑣 , 𝑏                           𝑥1           𝑥2            ⋯            𝑥𝑇
+
+
+➢ Loss Function :
+               𝑇            𝑇                                          CNN          CNN                        CNN
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+              𝑖=1          𝑡=1
+                                                                                                      ⋯
+➢ Learning Algorithm : Gradient descent                      𝑖/𝑝
+
+  with BPTT                                                                                                                           134
+                                                        𝑜/𝑝 𝐶𝑜𝑜𝑘𝑖𝑛𝑔              𝑎            𝐹𝑟𝑒𝑛𝑐ℎ       𝑜𝑚𝑒𝑙𝑒𝑡𝑡𝑒 < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+                                                    Decoder
+Encoder-Decoder Applications                                            𝑉            𝑉            𝑉             𝑉             𝑉
+
+                                                                                         𝑊
+➢ Task : Video Captioning                                                   𝑊                           𝑊
+                                                                                                       𝑠3
+                                                                                                                    𝑊
+                                                                                                                                  𝑠𝑡
+
+➢ Data : 𝑥𝑖 = 𝑣𝑖𝑑𝑒𝑜𝑖 , 𝑦𝑖 = 𝑑𝑒𝑠𝑐𝑟𝑖𝑝𝑡𝑖𝑜𝑛𝑖 𝑁
+                                         𝑖=1
+                                                                        𝑈            𝑈            𝑈            𝑈              𝑈
+➢ Model (Option 2):
+   𝐸𝑛𝑐𝑜𝑑𝑒𝑟      ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝐶𝑁𝑁(𝑥𝑖𝑡 ))
+   𝐷𝑒𝑐𝑜𝑑𝑒𝑟      𝑠0 = ℎ 𝑇 (𝑇 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)
+                                                                                                       ⋯                 ℎ𝑇
+
+
+                                                              Encoder
+                𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 ])
+         𝑃(𝑦𝑡 |𝑦1 𝑡−1 , 𝑥) = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)
+
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑐𝑜𝑛𝑣 , 𝑏                            𝑥1           𝑥2            ⋯            𝑥𝑇
+
+
+➢ Loss Function :
+               𝑇             𝑇                                          CNN          CNN                        CNN
+
+       𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+              𝑖=1           𝑡=1
+                                                                                                       ⋯
+➢ Learning Algorithm : Gradient descent                       𝑖/𝑝
+
+  with BPTT                                                                                                                            135
+                                                                𝑜/𝑝 𝐶𝑜𝑜𝑘𝑖𝑛𝑔              𝑎            𝐹𝑟𝑒𝑛𝑐ℎ       𝑜𝑚𝑒𝑙𝑒𝑡𝑡𝑒 < 𝑠𝑡𝑜𝑝 >
+Encoder-Decoder Applications
+                                                            Decoder
+                                                                                𝑉            𝑉            𝑉             𝑉             𝑉
+➢ Task : Video Captioning
+➢ Data : 𝑥𝑖 = 𝑣𝑖𝑑𝑒𝑜𝑖 , 𝑦𝑖 = 𝑑𝑒𝑠𝑐𝑟𝑖𝑝𝑡𝑖𝑜𝑛𝑖 𝑁
+                                         𝑖=1
+                                                                                    𝑊            𝑊              𝑊
+                                                                                                               𝑠3
+                                                                                                                            𝑊
+                                                                                                                                          𝑠𝑡
+➢ Model (Attention):
+  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 ℎ𝑡 = 𝑅𝑁𝑁(ℎ𝑡−1 , 𝐶𝑁𝑁(𝑥𝑖𝑡 ))                                            𝑈            𝑈            𝑈            𝑈              𝑈
+          𝑠0 = ℎ𝑖 (𝑖 𝑖𝑠 𝑙𝑒𝑛𝑔𝑡ℎ 𝑜𝑓 𝑖𝑛𝑝𝑢𝑡)
+                    𝑇
+  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑒𝑗𝑡 = 𝑉𝑎𝑡𝑡 𝑡𝑎𝑛ℎ (𝑈𝑎𝑡𝑡𝑛 𝑠𝑡−1 + 𝑊𝑎𝑡𝑡𝑛 𝑐𝑗 )
+                                             𝑇                                                                                        +        𝑐5
+                                                                                                                        ⋯
+            𝛼𝑗𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑒𝑗𝑡 )       𝑐𝑡 = ෍ 𝛼𝑗𝑡 ℎ𝑗
+                                                                                                               ⋯                 ℎ𝑇
+
+
+                                                                      Encoder
+                                            𝑗=1
+            𝑠𝑡 = 𝑅𝑁𝑁(𝑠𝑡−1 , [ℎ 𝑇 , 𝑒 𝑦ො𝑡−1 , 𝑐𝑡 ])
+            𝑙𝑡 = 𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑉𝑠𝑡 + 𝑏)
+➢ Parameters : 𝑈𝑑𝑒𝑐 , 𝑊𝑑𝑒𝑐 , 𝑉, 𝑈𝑒𝑛𝑐 , 𝑊𝑒𝑛𝑐 , 𝑏, 𝑈𝑎𝑡𝑡𝑛 , 𝑉𝑎𝑡𝑡𝑛                      𝑥1           𝑥2            ⋯            𝑥𝑇
+
+➢ Loss Function :
+            𝑇              𝑇
+                                                                                CNN          CNN                        CNN
+   𝐿 𝜃 = ෍ 𝐿𝑖 𝜃 = − ෍ log 𝑃(𝑦𝑡 = 𝑙𝑡 |𝑦1 𝑡−1 , 𝑥)
+           𝑖=1            𝑡=1
+➢ Learning Algorithm : Gradient descent                               𝑖/𝑝
+                                                                                                               ⋯
+  with BPTT                                                                                                                                         136
+137
+Summary
+➢ This chapter introduces various RNN variants such as LSTM and GRU, along with the attention
+  technique used to enhance sequence learning.
+➢ Some of the important points are as follows:
+    ❑ LSTMs manage temporal information using selective read, write, and forget, enabling long-
+      sequence handling.
+    ❑ GRUs simplify LSTMs by merging forget and input gates into a single update gate.
+    ❑ Encoder–decoder models generate outputs by conditioning each prediction on prior
+      outputs and encoder states.
+    ❑ Attention refines encoder–decoder models by computing weighted averages of input
+      representations, avoiding irrelevant overload.
+    ❑ Applications include video captioning, document summarization, transliteration, text
+      entailment, image captioning, and machine translation.
+
+                                                                                             138
+

@@ -1,0 +1,2 @@
+(window.webpackJsonp=window.webpackJsonp||[]).push([[145],{UAd1:function(module,n,e){"use strict";e.r(n);var a=e("wd/R"),o=e.n(a),t=e("zXDh");n.default=function(){o.a.locale(Object(t.getMomentLanguage)())}}}]);
+//# sourceMappingURL=145.308fbde090bb044ea21d.js.map

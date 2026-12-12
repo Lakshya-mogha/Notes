@@ -1,0 +1,1279 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 8
+
+               CNN State-of-the-art Architectures
+Learning objective of Module 8
+
+
+
+➢ Understand the evolution of state-of-the-art CNN architectures and
+  understand how innovations in depth, connectivity, and efficiency
+  advanced image classification and segmentation.
+
+
+
+
+                                                                   2
+Parts
+➢ LeNet-5
+
+➢ AlexNet
+
+➢ VGGNet
+
+➢ GoogLeNet
+
+➢ ResNet
+
+➢ MobileNet
+
+➢ DenseNet
+
+➢ SegNet
+              3
+4
+Part - I
+LeNet-5
+
+
+
+
+           5
+LeNet-5
+
+➢ In the 1990s, Yann LeCun, Leon Bottou, Yosuha Bengio, and Patrick Haffner proposed the
+  LeNet-5 neural network design for character recognition in both handwriting and machine
+  printing.
+
+
+
+
+                                                                                Paper Link   6
+LeNet-5
+
+➢ First Layer: A 32x32 grayscale image serves as the input for LeNet-5 and is processed by the
+  first convolutional layer comprising six feature maps or filters with a stride of one. From
+  32x32x1 to 28x28x6, the image’s dimensions shift.
+
+
+
+
+                                                                                 Paper Link   7
+LeNet-5
+
+➢ First Layer: A 32x32 grayscale image serves as the input for LeNet-5 and is processed by the
+  first convolutional layer comprising six feature maps or filters with a stride of one. From
+  32x32x1 to 28x28x6, the image’s dimensions shift.
+
+
+
+
+                                                                                 Paper Link   8
+LeNet-5
+
+➢ Second Layer: Then, using a filter size of 2x2 and a stride of 2, the LeNet-5 adds an average
+  pooling layer or sub-sampling layer. 14x14x6 will be the final image’s reduced size.
+
+
+
+
+                                                                                   Paper Link     9
+LeNet-5
+
+➢ Third Layer: Only 10 of the 16 feature maps in this layer are linked to the six feature maps in
+  the layer below, as can be seen in the illustration below.
+
+
+
+
+➢ The primary goal is to disrupt the network’s symmetry while maintaining a manageable
+  number of connections.
+
+                                                                                     Paper Link     10
+LeNet-5
+
+➢ Third Layer: Only 10 of the 16 feature maps in this layer are linked to the six feature maps in
+  the layer below, as can be seen in the illustration below.
+
+
+
+
+                                                                                     Paper Link     11
+LeNet-5
+
+➢ Third Layer: Only 10 of the 16 feature maps in this layer are linked to the six feature maps in
+  the layer below, as can be seen in the illustration below.
+
+
+
+
+                                                                                     Paper Link     12
+LeNet-5
+
+➢ Fourth Layer: With a filter size of 2x2 and a stride of 2, the fourth layer (S4) is once more an
+  average pooling layer. The output will be decreased to 5x5x16 because this layer is identical
+  to the second layer (S2) but has 16 feature maps.
+
+
+
+
+                                                                                      Paper Link     13
+LeNet-5
+
+➢ Fourth Layer: With a filter size of 2x2 and a stride of 2, the fourth layer (S4) is once more an
+  average pooling layer. The output will be decreased to 5x5x16 because this layer is identical
+  to the second layer (S2) but has 16 feature maps.
+
+
+
+
+                                                                                      Paper Link     14
+LeNet-5
+
+➢ Fifth Layer: With 120 feature maps, each measuring 1 x 1, the fifth layer (C5) is a fully
+  connected convolutional layer. All 400 nodes (5x5x16) in layer four, S4, are connected to each
+  of the 120 units in C5’s 120 units.
+
+
+
+
+                                                                                   Paper Link   15
+LeNet-5
+
+➢ Fifth Layer: With 120 feature maps, each measuring 1 x 1, the fifth layer (C5) is a fully
+  connected convolutional layer. All 400 nodes (5x5x16) in layer four, S4, are connected to each
+  of the 120 units in C5’s 120 units.
+
+
+
+
+                                                                                   Paper Link   16
+LeNet-5
+
+➢ Sixth Layer: A fully connected layer (F6) with 84 units makes up the sixth layer.
+
+
+
+
+                                                                                      Paper Link   17
+LeNet-5
+
+➢ Sixth Layer: A fully connected layer (F6) with 84 units makes up the sixth layer.
+
+
+
+
+                                                                                      Paper Link   18
+LeNet-5
+
+➢ Output Layer: The SoftMax output layer, which has 10 potential values and corresponds to
+  the digits 0 to 9, is the last layer.
+
+
+
+
+                                                                                Paper Link   19
+LeNet-5
+
+➢ Detailed Architecture
+
+
+                        Layer             Feature    Size     Kernel   Stride   Activation
+                                           Map                 Size
+               Input            Image        1      32 X 32     -        -          -
+
+                 1          Convolution      6      28 x 28    5x5       1        Tanh
+
+                 2              Average     16      14 x 14    2x2       2        Tanh
+                                Pooling
+
+                 3          Convolution     16      10 x 10    5x5       1        Tanh
+
+                 4              Average     16       5x5       2x2       2        Tanh
+                                Pooling
+
+                 5          Convolution     120      1x1       5x5       1        Tanh
+
+                 6                FC         -        84        -        -        Tanh
+
+               Output             FC         -        10        -        -       SoftMax
+
+
+
+
+                                                                                             Paper Link   20
+LeNet-5
+
+Limitations
+➢ Dataset scalability – Early benchmarks (e.g., MNIST, CIFAR, Caltech) were small and
+  lacked variability; advent of large-scale datasets like ImageNet enabled training deep
+  networks to generalize across thousands of object categories.
+➢ Model capacity – Real-world object recognition required high-capacity models that could
+  capture complex, nonlinear patterns.
+➢ Overfitting mitigation at scale – High-capacity networks risk severe overfitting even with
+  large datasets.
+➢ Computational feasibility → GPU parallelism– Training large CNNs on high-resolution
+  images was previously infeasible.
+
+
+
+                                                                                   Paper Link   21
+22
+Part - II
+Alex-Net
+
+
+
+
+            23
+Alex-Net (2012)
+
+Motivation
+➢ Dataset scalability – trained directly on the full ImageNet dataset (1.2M images, 1000
+  classes), leveraging its scale to learn rich hierarchical features.
+
+➢ Model capacity – introduced an 8-layer CNN (5 conv + 3 FC), significantly deeper and
+  wider than previous CNNs, with ReLU activations.
+
+➢ Overfitting mitigation at scale – introduced dropout in FC layers, aggressive data
+  augmentation, and overlapping pooling to improve generalization.
+
+➢ Computational feasibility (GPU parallelism) – leveraged modern GPUs with a highly
+  optimized convolution implementation, distributing computation across two GPUs.
+
+
+                                                                                  Paper Link   24
+Alex-Net (2012)
+
+Architecture
+➢ AlexNet consists of
+        ❑ 5 convolution layers
+        ❑ 3 max-pooling layers
+        ❑ 2 normalized layers
+        ❑ 2 fully connected layers
+        ❑ 1 SoftMax layer
+
+➢ Each convolution layer consists of a convolution filter and a non-linear activation function
+  called “ReLU”.
+
+➢ Won the Imagenet large-scale visual recognition challenge in 2012.
+
+                                                                                      Paper Link   25
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+
+
+
+
+                                                                                    Paper Link    26
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+
+
+
+
+                                                                                    Paper Link    27
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+
+
+
+
+                                                                                    Paper Link    28
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+
+
+
+
+                                                                                    Paper Link    29
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+
+
+
+
+                                                                                    Paper Link    30
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+           Layer       # Filters/   Filter Size   Stride   Pooling     Size of       Activation
+                       neurons                                       Feature Map     Function
+            Input          -             -          -         -      227 x 227 x 3       -
+
+           Conv 1         96          11 x 11       4         -       55 x 55 x 96     ReLU
+
+          Max Pool 1       -           3x3          2         -       27 x 27 x 96       -
+
+
+           Conv 2         256          5x5          1         2      27 x 27 x 256     ReLU
+
+          Max Pool 2       -           3x3          2         -      13 x 13 x 256       -
+
+
+           Conv 3         384          3x3          1         1      13 x 13 x 384     ReLU
+
+           Conv 4         384          3x3          1         1      13 x 13 x 384     ReLU
+
+           Conv 5         256          3x3          1         1      13 x 13 x 256     ReLU
+
+          Max Pool 3       -           3x3          2         -       6 x 6 x 256        -
+
+          Dropout 1    Rate = 0.5        -          -         -       6 x 6 x 256        -        Paper Link   31
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer. Each convolution layer consists of a convolution filter
+  and a non-linear activation function called “ReLU”.
+
+
+
+
+                                                                                    Paper Link    32
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer.
+
+➢ The neural network architecture has 60 million parameters.
+
+➢ Stochastic Gradient Descent was used with a batch size of 128.
+
+➢ The network was trained for roughly 90 cycles through the training set of 1.2 million images,
+  which, the authors claim, took five to six days on two NVIDIA GTX 580 3GB GPUs
+
+
+
+
+                                                                                     Paper Link   33
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer.
+
+➢ Data Augmentation
+
+
+
+
+                                                                                    Paper Link   34
+Alex-Net (2012)
+
+➢ AlexNet consists of 5 convolution layers, 3 max-pooling layers, 2 Normalized layers, 2 fully
+  connected layers and 1 SoftMax layer.
+
+➢ Data Augmentation
+
+
+
+
+                                                                                    Paper Link   35
+Alex-Net (2012)
+
+Limitations of Alex-Net
+➢ Shallow depth – Only 8 layers, limiting representational capacity compared to later deeper
+  networks.
+➢ Large convolution filters – Used 11×11 and 7×7 filters, which increased parameters and
+  reduced ability to capture fine details.
+➢ Irregular architecture – Mixed filter sizes and non-uniform structure, lacking the simplicity
+  and scalability of later designs
+
+
+
+
+                                                                                     Paper Link   36
+37
+Part - III
+VGG-16
+
+
+
+
+             38
+VGG-16 (2014)
+
+Motivation
+➢ Need for deeper architectures – VGGNet tested 16–19 layers to achieve richer
+  hierarchical representations and higher accuracy.
+
+➢ Small Filters - replaced large filters with multiple stacked 3×3 filters, which increased
+  nonlinearity, reduced parameters, and captured fine-grained patterns more effectively.
+
+➢ Uniform architecture design - a simple and consistent architecture: stacked 3×3×3
+  convolutions followed by max pooling, making it more systematic and scalable.
+
+
+
+
+                                                                                      Paper Link   39
+VGG-16 (2014)
+
+➢ VGG 16 was proposed by Karen Simonyan and Andrew Zisserman.
+
+
+
+
+                                                                Paper Link   40
+VGG-16 (2014)
+
+➢ VGG 16 was proposed by Karen Simonyan and Andrew Zisserman.
+
+
+
+
+                                                                Paper Link   41
+VGG-16 (2014)
+
+➢ VGG 16 variants
+
+
+
+
+                    Paper Link   42
+VGG-16 (2014)
+
+➢ VGG 16 variants – Number of parameters
+
+
+
+       Network                     A         B          C      D     E
+
+       Number of Parameters       133        133       134     138   144
+
+                          Number of parameters (in millions)
+
+
+
+
+                                                                           Paper Link   43
+VGG-16 (2014)
+
+Limitations
+
+➢ Large Parameter Count - ~138 million parameters, mostly from fully connected layers leading
+  to high memory usage and risk of overfitting.
+
+➢ Computationally Expensive - Requires significant GPU resources for both training and
+  inference; Slow inference makes deployment challenging on resource-constrained devices.
+
+➢ High Storage and Memory Demand - Model size ~500 MB, making it impractical for
+  edge/mobile applications.
+
+
+
+
+                                                                                Paper Link   44
+45
+Part - IV
+GoogLeNet
+
+
+
+
+            46
+GoogLeNet (2014)
+
+Motivation
+
+➢ Reduce Parameter Explosion - aimed to design deep networks (~22 layers) with fewer
+  parameters (~5M), making them memory- and storage-efficient.
+
+➢ Multi-Scale Feature Extraction - introduced Inception modules to process 1×1, 3×3, and 5×5
+  convolutions in parallel, capturing local and global context.
+
+
+
+
+                                                                                 Paper Link   47
+GoogLeNet (2014)
+
+➢ Participant in the ImageNet Large Scale Visual Recognition Challenge.
+
+➢ The most straightforward way of improving the performance of deep neural networks is by
+  increasing their size which can be done by:
+      ❑ Increasing the depth (levels) or
+      ❑ Increasing its width
+
+➢ Easy and safe way of training higher quality models, especially given the availability of a large
+  amount of labeled training data. However this solution comes with two major drawbacks:
+      ❑ Larger number of parameters, which makes the enlarged network more prone to
+        overfitting, especially if the number of labeled examples in the training set is limited.
+
+      ❑ Uniformly increased network size which dramatically increased use of computational
+        resources.
+                                                                                         Paper Link   48
+GoogLeNet (2014)
+
+➢ GoogLeNet, also known as Inception v1, was proposed to address the limitations of previous
+  deep neural network architectures, particularly in terms of computational efficiency, model
+  size, and accuracy.
+➢ Computational efficiency
+   ❑ Introduced the Inception module, which incorporates multiple parallel convolutional
+     pathways with different filter sizes.
+
+
+
+
+                                                                                    Paper Link   49
+GoogLeNet (2014)
+
+➢ GoogLeNet, also known as Inception v1, was proposed to address the limitations of previous
+  deep neural network architectures, particularly in terms of computational efficiency, model
+  size, and accuracy.
+➢ Model Size
+   ❑ Inception module includes 1x1 conv layers to perform dimensionality reduction before
+     applying larger filters.
+   ❑ This helps reduce the number of input channels and computational complexity while
+     preserving valuable information, enabling the network to learn more discriminative features.
+
+
+
+
+                                                                                    Paper Link   50
+GoogLeNet (2014)
+
+➢ GoogLeNet, also known as Inception v1, was proposed to address the limitations of previous
+  deep neural network architectures, particularly in terms of computational efficiency, model
+  size, and accuracy.
+➢ Model Size
+   ❑ Inception module includes 1x1 conv layers to perform dimensionality reduction before
+     applying larger filters.
+   ❑ This helps reduce the number of input channels and computational complexity while
+     preserving valuable information, enabling the network to learn more discriminative features.
+
+
+
+
+                                                                                    Paper Link   51
+GoogLeNet (2014)
+
+➢ GoogLeNet architecture
+
+
+
+
+➢ Auxiliary Classifier is a classification unit added twice in the middle of the GoogLeNet network.
+➢ They used Auxiliary Classifiers to tackle the problem of vanishing gradients
+                                                                                       Paper Link   52
+GoogLeNet (2014)
+
+➢ GoogLeNet architecture
+
+
+
+
+                           Paper Link 53
+GoogLeNet (2014)
+
+➢ GoogLeNet architecture
+
+
+
+
+                           Paper Link 54
+GoogLeNet (2014)
+
+➢ GoogLeNet, also known as Inception v1, was proposed to address the limitations of previous
+  deep neural network architectures, particularly in terms of computational efficiency, model
+  size, and accuracy.
+➢ Accuracy
+
+
+
+
+➢ Top-5 Error: percentage of times that the target label does not appear among the 5 highest-
+  probability predictions.                                                          Paper Link   55
+56
+Part - IV
+ ResNet
+
+
+
+
+            57
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+➢ They present a residual learning framework to ease the training of networks that are
+  substantially deeper than those used previously.
+
+
+
+
+➢ On the ImageNet dataset, they evaluate residual nets with a depth of up to 152 layers— 8 ×
+  deeper than VGG nets but still having lower complexity.
+➢ An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result
+  won the 1st place on the ILSVRC 2015 classification task.
+                                                                                    Paper Link   58
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   59
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   60
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   61
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   62
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   63
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   64
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   65
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+                                                  Paper Link   66
+ResNet (2015)
+
+➢ Deep Residual Learning for Image Recognition.
+
+
+
+
+       The table above shows the classification error on the CIFAR-10 test set. All methods are with data augmentation
+
+
+
+
+                                                                                                              Paper Link   67
+68
+Part - V
+MobileNet
+
+
+
+
+            69
+MobileNet (2017)
+
+➢ A type of convolutional neural network designed for mobile and embedded vision applications..
+
+
+
+
+➢ MobileNet models can be applied to various recognition tasks for efficient on device intelligence.
+                                                                                      Paper Link   70
+MobileNet (2017)
+
+➢ A type of convolutional neural network designed for mobile and embedded vision applications..
+➢ The core layers that MobileNet is built on which are depth-wise separable filters.
+
+
+
+
+                                                                                       Paper Link   71
+MobileNet (2017)
+
+➢ A type of convolutional neural network designed for mobile and embedded vision applications..
+➢ The core layers that MobileNet is built on which are depth-wise separable filters.
+
+
+
+
+                                                                                       Paper Link   72
+MobileNet (2017)
+
+➢ A type of convolutional neural network designed for mobile and embedded vision applications..
+➢ The core layers that MobileNet is built on which are depth-wise separable filters.
+
+
+
+
+                                                                                       Paper Link   73
+MobileNet (2017)
+
+➢ A type of convolutional neural network designed for mobile and embedded vision applications..
+➢ The core layers that MobileNet is built on which are depth-wise separable filters.
+
+
+
+
+                                                                                       Paper Link   74
+MobileNet (2017)
+
+
+
+
+                   Paper Link   75
+MobileNet (2017)
+
+➢ Result analysis
+
+
+      MobileNet Comparison with Popular Models   Smaller MobileNet Comparison to Popular Models
+
+
+
+
+                                                                                     Paper Link   76
+MobileNet (2017)
+
+➢ Result analysis
+
+          Classification using the MobileNet architecture. Each row corresponds to a different hyper-
+                            parameter setting (width multiplier and image resolution)
+
+
+
+
+                                                                                                        Paper Link   77
+78
+Part - V
+DenseNet
+
+
+
+
+           79
+DenseNet
+
+Motivation
+
+➢ Maximize Feature Reuse – DenseNet connects each layer to every other layer to leverage all
+  previous feature maps.
+
+➢ Mitigate Vanishing Gradients - Dense connectivity provides shorter paths from loss to earlier
+  layers, improving gradient flow.
+
+➢ Implicit Deep Supervision - Direct access to loss gradients at each layer stabilizes training of
+  very deep networks.
+
+
+
+
+                                                                                     Paper Link   80
+DenseNet
+
+➢ DenseNets tend to yield consistent improvement in accuracy with growing number of
+  parameters, without any signs of performance degradation or overfitting.
+➢ Under multiple settings, it achieved state-of-the-art results across several highly competitive
+  datasets.
+➢ DenseNets require substantially fewer parameters and less computation to achieve state-of-
+  the-art performances.
+➢ Following a simple connectivity rule, DenseNets naturally integrate the properties of identity
+  mappings, deep supervision, and diversified depth
+➢ They allow feature reuse throughout the networks and can consequently learn more compact
+  and, according to our experiments, more accurate models.
+
+
+                                                                                       Paper Link   81
+DenseNet
+
+➢ Densely Connected Convolutional Networks
+
+
+
+
+                                             Paper Link   82
+DenseNet
+
+➢ Densely Connected Convolutional Networks
+
+➢ Dense Connectivity
+
+   ❑ Each layer is connected to every other layer in a feed-forward fashion.
+
+   ❑ This dense connectivity pattern ensures maximum information flow between layers
+     and facilitates feature reuse.
+
+   ❑ It helps in mitigating the vanishing gradient problem, allowing for effective training of
+     very deep networks.
+
+
+
+
+                                                                                     Paper Link   83
+DenseNet
+
+➢ Densely Connected Convolutional Networks
+
+➢ Feature Reuse
+
+   ❑ Dense connectivity encourages feature reuse throughout the network.
+
+   ❑ Features extracted at earlier layers are directly passed to subsequent layers,
+     enabling the network to reuse these features at different depths.
+
+   ❑ This promotes gradient flow and helps in learning more discriminative features.
+
+
+
+
+                                                                                  Paper Link   84
+DenseNet
+
+➢ Densely Connected Convolutional Networks
+
+➢ Parameter Efficiency
+
+   ❑ Due to dense connectivity, DenseNets typically have fewer parameters compared to
+     traditional CNN architectures of similar depth.
+
+   ❑ This parameter efficiency leads to better utilization of parameters and reduces the
+     risk of overfitting, especially when dealing with limited training data.
+
+
+
+
+                                                                                  Paper Link   85
+DenseNet
+
+➢ Densely Connected Convolutional Networks
+
+➢ Gradient Flow
+
+   ❑ Dense connectivity facilitates gradient flow during backpropagation.
+
+   ❑ Since each layer receives direct gradients from all subsequent layers, the gradients do
+     not need to propagate through as many layers, which helps in alleviating the vanishing
+     gradient problem and enables more efficient training of very deep networks.
+
+
+
+
+                                                                                   Paper Link   86
+DenseNet
+
+➢ Densely Connected Convolutional Networks
+
+➢ Feature Fusion
+
+   ❑ DenseNets naturally encourage feature fusion across different levels of abstraction.
+
+   ❑ Each layer receives feature maps from all preceding layers, allowing it to incorporate
+     multi-level features.
+   ❑ This promotes richer representations and enables the network to capture complex
+     patterns in the data.
+
+
+
+
+                                                                                     Paper Link   87
+DenseNet
+
+➢ Architecture
+
+
+
+
+                                A deep DenseNet with three dense blocks
+
+
+
+
+➢ The layers between two adjacent blocks are referred to as transition layers and change
+  feature-map sizes via convolution and pooling.
+
+                                                                                   Paper Link   88
+DenseNet
+
+➢ Architecture
+
+
+
+
+                 Paper Link   89
+DenseNet
+
+Databases used
+
+➢ CIFAR
+
+  ❑ CIFAR-10 (C10) and CIFAR-100 (C100) consists of images drawn from 10 and 100
+    classes.
+  ❑ Training: 50000, Testing: 10000 and Validation 5000 images.
+
+  ❑ Normalize the data using the channel means and standard deviations.
+
+  ❑ Standard data augmentation scheme: mirroring, shifting
+
+
+
+
+                                                                            Paper Link   90
+DenseNet
+
+Databases used
+
+➢ Street View House Numbers (SVHN)
+
+  ❑ Contains 32x32 coloured digit images.
+
+  ❑ 73,257 (531,131 additional) in the training set, 26,032 in the test set, and Validation 6000
+    images.
+  ❑ Standard data augmentation scheme: mirroring, shifting
+
+
+
+
+                                                                                      Paper Link   91
+DenseNet
+
+Databases used
+
+➢ ImageNet
+
+  ❑ Contains 224x224 coloured digit images.
+
+  ❑ Consists 1.2 million images for training, and 50,000 for validation, from 1,000 classes.
+
+  ❑ Standard data augmentation scheme: mirroring, shifting
+
+
+
+
+                                                                                     Paper Link   92
+DenseNet
+
+Training
+
+➢ All the networks are trained using stochastic gradient descent (SGD).
+
+➢ On CIFAR and SVHN, batch size 64 for 300 and 40 epochs, respectively. Initial learning
+  rate is set to 0.1, and is divided by 10 at 50% and 75% of the total number of training
+  epochs.
+➢ On ImageNet, they train models for 90 epochs with a batch size of 256. The learning rate
+  is set to 0.1 initially, and is lowered by 10 times at epoch 30 and 60.
+
+➢ Add a dropout layer after each convolutional layer (except the first one) and set the
+  dropout rate to 0.2.
+
+
+
+                                                                                      Paper Link   93
+DenseNet
+
+Result Analysis
+
+
+
+
+                  The top-1 and top-5 error rates on the ImageNet validation set,
+
+
+
+
+                                                                                    Paper Link   94
+DenseNet
+
+Result Analysis
+
+
+
+
+➢ Error rates (%) on CIFAR and SVHN datasets.
+➢ k denotes network’s growth rate.
+➢ Results that surpass all competing methods are bold and the overall best results are blue.
+➢ “+” indicates standard data augmentation (translation and/or mirroring).
+➢ “*” indicates results run by ourselves. All the results of DenseNets without data augmentation
+  (C10, C100, SVHN) are obtained using Dropout,                                        Paper Link 95
+DenseNet
+
+Result Analysis
+
+
+
+
+   Comparison of the DenseNets and ResNets top-1 error rates (single-crop testing) on the ImageNet validation dataset as a
+                          function of learned parameters (left) and FLOPs during test-time (right).
+
+
+                                                                                                              Paper Link     96
+97
+Part - V
+SegNet
+
+
+
+
+           98
+SegNet
+
+➢ Deep fully convolutional neural network architecture for semantic pixel-wise segmentation.
+
+
+
+
+                  Input Image                                 Segmented Output
+
+
+                                                                                    Paper Link   99
+SegNet
+
+➢ Deep fully convolutional neural network architecture for semantic pixel-wise segmentation.
+
+
+
+
+                   Input Image                                 Segmented Output
+
+
+                                                                                    Paper Link 100
+SegNet
+
+➢ Deep fully convolutional neural network architecture for semantic pixel-wise segmentation.
+
+➢ Core trainable segmentation engine consists of an encoder network, a corresponding
+  decoder network followed by a pixel-wise classification layer.
+
+
+
+
+                                                                                    Paper Link 101
+SegNet
+
+➢ Architecture of the encoder network is topologically identical to the 13 convolutional layers in
+  the VGG16 network.
+➢ Role of the decoder network is to map the low resolution encoder feature maps to full input
+  resolution feature maps for pixel-wise classification.
+➢ Specifically, the decoder uses pooling indices computed in the max-pooling step of the
+  corresponding encoder to perform non-linear up-sampling.
+
+
+
+
+                                                                                        Paper Link 102
+SegNet
+
+Architecture
+
+
+
+
+➢ There are no fully connected layers and hence it is only convolutional.
+➢ A decoder up-samples its input using the transferred pool indices from its encoder to produce
+  a sparse feature map(s).
+➢ It then performs convolution with a trainable filter bank to densify the feature map
+➢ The final decoder output feature maps are fed to a soft-max classifier for pixel-wise classification.
+                                                                                        Paper Link 103
+SegNet
+
+➢ Core trainable segmentation engine consists of an encoder network, a corresponding decoder
+  network followed by a pixel-wise classification layer.
+
+➢ Architecture of the encoder network is topologically identical to the 13 convolutional layers in
+  the VGG16 network.
+
+➢ Role of the decoder network is to map the low resolution encoder feature maps to full input
+  resolution feature maps for pixel-wise classification
+
+➢ Specifically, the decoder uses pooling indices computed in the max-pooling step of the
+  corresponding encoder to perform non-linear up-sampling
+
+➢ It is designed to be efficient both in terms of memory and computational time during inference
+
+                                                                                        Paper Link 104
+SegNet
+
+➢ They discard the fully connected layers in favor of retaining higher resolution feature maps at
+  the deepest encoder output.
+➢ This also reduces the number of parameters in the SegNet encoder network significantly (from
+  134 to 14.7 M).
+➢ Max-pooling is used to achieve translation invariance over small spatial shifts in the input
+  image.
+➢ The appropriate decoder in the decoder network up-samples its input feature map(s) using the
+  memorized max-pooling indices from the corresponding encoder feature map(s).
+
+
+
+
+                                                                                       Paper Link 105
+SegNet
+
+➢ They discard the fully connected layers in favor of retaining higher resolution feature maps at
+  the deepest encoder output.
+➢ This also reduces the number of parameters in the SegNet encoder network significantly (from
+  134 to 14.7 M).
+➢ Max-pooling is used to achieve translation invariance over small spatial shifts in the input
+  image.
+➢ The appropriate decoder in the decoder network up-samples its input feature map(s) using the
+  memorized max-pooling indices from the corresponding encoder feature map(s).
+➢ This soft-max classifies each pixel independently. The output of the soft-max classifier is a K
+  channel image of probabilities where K is the number of classes.
+
+
+
+
+                                                                                       Paper Link 106
+SegNet
+
+Training
+
+➢ CamVid road scenes dataset to benchmark the performance of the decoder variants.
+
+➢ This dataset is small, consisting of 367 training and 233 testing RGB images (day and dusk
+  scenes) at 360 x 480 resolution.
+
+➢ The challenge is to segment 11 classes such as road, building, cars, pedestrians, signs, poles,
+  side-walk etc.
+
+
+
+
+                                                                                     Paper Link 107
+SegNet
+
+Result Analysis
+
+➢ Global accuracy (G) which measures the percentage of pixels correctly classified in the
+  dataset.
+
+➢ Class average accuracy (C) is the mean of the predictive accuracy over all classes.
+
+➢ Mean intersection over union (mIoU) over all classes.
+
+➢ Semantic contour measure (BF)
+
+
+
+
+                                                                                    Paper Link 108
+SegNet
+
+Result Analysis
+
+
+
+
+➢ The testing and training accuracies are shown as percentages for both natural frequency and
+  median frequency balanced training loss function.
+
+➢ SegNet-Basic performs at the same level as FCN-Basic but requires only storing max-pooling
+  indices and is therefore more memory efficient during inference.                Paper Link109
+SegNet
+
+Road Scene Segmentation Analysis
+
+
+
+
+     Quantitative comparisons of SegNet with traditional methods on the CamVid 11 road class segmentation problem.
+
+
+
+                                                                                                           Paper Link 110
+SegNet
+
+Road Scene Segmentation Analysis
+
+
+
+
+ Quantitative Comparison of Deep Networks for Semantic Segmentation on the CamVid Test Set When Trained on a Corpus of
+                                      3,433 Road Scenes Without Class Balancing
+
+
+
+
+                                                                                                         Paper Link 111
+SegNet
+
+Road Scene Segmentation Analysis
+
+
+          Input
+
+
+
+
+        Ground-
+         truth
+
+
+
+        SegNet
+        Output
+
+
+
+                                   Paper Link 112
+113
+Summary
+
+➢ LeNet: Simple 5-layer architecture
+
+➢ AlexNet: Complex as compared LeNet
+
+➢ VGG: Deep architecture
+
+➢ GoogLeNet: Inception module
+
+➢ ResNet: Residual connection
+
+➢ MobileNet: Depth-wise separable convolution
+
+➢ DenseNet: Dense connection
+
+➢ SegNet: Semantic segmentation
+
+                                                114
+

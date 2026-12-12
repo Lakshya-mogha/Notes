@@ -1,0 +1,2010 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 9
+
+              Introduction to Sequential Modelling
+Learning objective of Module 9
+
+
+
+➢ Develop an understanding of sequential learning by exploring
+  Recurrent Neural Networks (RNNs), their training, and the challenges
+  that arise in deep sequence modeling.
+
+
+
+
+                                                                     2
+Parts
+
+➢ Introduction to Sequential Learning
+
+➢ Recurrent Neural Networks (RNN)
+
+➢ Backpropagation Through Time (BPTT)
+
+➢ Problem of Vanishing and Exploding Gradients
+
+➢ Limitations of Recurrent Neural Networks (RNN’s)
+
+
+
+
+                                                     3
+4
+            Part - I
+Introduction to Sequence Learning
+
+
+
+
+                                    5
+Introduction to Sequence Learning
+
+So far we have seen,
+
+➢ In feedforward and convolutional neural networks, the size of the input was always fixed.
+
+
+
+
+                                                                                              6
+Introduction to Sequence Learning
+
+So far we have seen,
+
+➢ In feedforward and convolutional neural networks, the size of the input was always fixed.
+➢ For example, we fed images of fixed size (32x32) to convolutional neural networks for image
+  classification.
+
+
+
+
+                                                                                                7
+Introduction to Sequence Learning
+
+So far we have seen,
+
+➢ In feedforward and convolutional neural networks, the size of the input was always fixed.
+➢ For example, we fed images of fixed size (32x32) to convolutional neural networks for image
+  classification.
+➢ Further, each input to the network was independent of the previous or future inputs.
+
+
+
+
+                                                                                                8
+Introduction to Sequence Learning
+
+So far we have seen,
+
+➢ In feedforward and convolutional neural networks, the size of the input was always fixed.
+➢ For example, we fed images of fixed size (32x32) to convolutional neural networks for image
+  classification.
+➢ Further, each input to the network was independent of the previous or future inputs.
+
+
+
+
+                                                                                                9
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+
+➢ In many applications the input is not a fixed size
+
+
+
+
+                                                       10
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+
+➢ In many applications the input is not a fixed size
+➢ Further successive inputs may not be independent of each other.
+
+
+
+
+                                                                    11
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+                                                                    𝒆
+➢ In many applications the input is not a fixed size
+➢ Further successive inputs may not be independent of each other.
+➢ For example, consider the task of auto completion.
+     ▪ Given the first character ‘d’ you want to predict the next
+       character ‘e’.
+
+
+
+                                                                    𝒅
+
+
+
+                                                                        12
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+                                                                    𝒆
+➢ In many applications the input is not a fixed size
+➢ Further successive inputs may not be independent of each other.
+➢ For example, consider the task of auto completion.
+     ▪ Given the second character ‘e’ you want to predict the
+       next character ‘e’.
+
+
+
+                                                                    𝒆
+
+
+
+                                                                        13
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+                                                                    𝒑
+➢ In many applications the input is not a fixed size
+➢ Further successive inputs may not be independent of each other.
+➢ For example, consider the task of auto completion.
+     ▪ Given the third character ‘e’ you want to predict the next
+       character ‘p’.
+
+
+
+                                                                    𝒆
+
+
+
+                                                                        14
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+                                                                    < 𝒔𝒕𝒐𝒑 >
+
+➢ In many applications the input is not a fixed size
+➢ Further successive inputs may not be independent of each other.
+➢ For example, consider the task of auto completion.
+     ▪ ‘Deep’ is the word to be predicted and once the characters
+       in it are predicted we would want to stop.
+
+
+
+                                                                       𝒑
+
+
+
+                                                                               15
+Introduction to Sequence Learning
+
+Why do we need Sequence Models?
+                                                                    𝑒   𝑒   𝑝   < 𝑠𝑡𝑜𝑝 >
+
+➢ In many applications the input is not a fixed size
+➢ Further successive inputs may not be independent of each other.
+➢ For example, consider the task of auto completion.
+
+
+
+
+                                                                    𝑑   𝑒   𝑒      𝑝
+
+
+
+                                                                                    16
+Introduction to Sequence Learning
+
+What is Sequence Learning?
+
+➢ Sequence learning involves learning patterns from data that is ordered over time, space, or
+  any dimension.
+
+➢ Examples
+
+    ❑ Characters in a word
+    ❑ Words in a sentence (NLP)
+    ❑ Stock prices over time (Time Series)
+    ❑ Video frames (Computer Vision)
+
+
+
+
+                                                                                                17
+Introduction to Sequence Learning
+
+What is Sequence Learning?
+                                                                  𝑒   𝑒   𝑝   < 𝑠𝑡𝑜𝑝 >
+Notice a few things
+➢ First, successive inputs are no longer independent (while
+  predicting `e' you would want to know what the previous input
+  was in addition to the current input).
+
+
+
+
+                                                                  𝑑   𝑒   𝑒      𝑝
+
+
+
+                                                                                  18
+Introduction to Sequence Learning
+
+What is Sequence Learning?
+                                                                   𝑒   𝑒   𝑝   < 𝑠𝑡𝑜𝑝 >
+Notice a few things
+➢ First, successive inputs are no longer independent (while
+  predicting `e' you would want to know what the previous input
+  was in addition to the current input).
+➢ Second, the length of the inputs and the number of predictions
+  is not fixed (for example, “learn", “deep", “machine" have
+  different number of characters)
+
+
+                                                                   𝑑   𝑒   𝑒      𝑝
+
+
+
+                                                                                   19
+Introduction to Sequence Learning
+
+What is Sequence Learning?
+                                                                       𝑒   𝑒   𝑝   < 𝑠𝑡𝑜𝑝 >
+Notice a few things
+➢ First, successive inputs are no longer independent (while
+  predicting `e' you would want to know what the previous input
+  was in addition to the current input).
+➢ Second, the length of the inputs and the number of predictions
+  is not fixed (for example, “learn", “deep", “machine" have
+  different number of characters).
+➢ Third, each network (light blue - dark blue - yellow structure) is
+  performing the same task (input : character output : character)
+                                                                       𝑑   𝑒   𝑒      𝑝
+
+
+
+                                                                                       20
+Introduction to Sequence Learning
+
+What is Sequence Learning?
+                                                                       𝑒   𝑒   𝑝   < 𝑠𝑡𝑜𝑝 >
+Notice a few things
+➢ First, successive inputs are no longer independent (while
+  predicting `e' you would want to know what the previous input
+  was in addition to the current input).
+➢ Second, the length of the inputs and the number of predictions
+  is not fixed (for example, “learn", “deep", “machine" have
+  different number of characters).
+➢ Third, each network (light blue - dark blue - yellow structure) is
+  performing the same task (input : character output : character).
+                                                                       𝑑   𝑒   𝑒      𝑝
+➢ These are known as sequence learning problems. We need to
+  look at a sequence of (dependent) inputs and produce an output
+  (or outputs). Each input corresponds to one time step.
+                                                                                       21
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Consider the task of predicting the part of speech tag (noun, adverb, adjective verb) of each
+  word in a sentence.
+
+
+
+
+                                                                                                  22
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Consider the task of predicting the part of speech tag (noun, adverb, adjective verb) of each
+  word in a sentence.
+                                                                 𝑛𝑜𝑢𝑛   𝑣𝑒𝑟𝑏   𝑎𝑟𝑡𝑖𝑐𝑙𝑒   𝑎𝑑𝑗𝑒𝑐𝑡𝑖𝑣𝑒   𝑛𝑜𝑢𝑛
+
+
+
+
+                                                                  𝑚𝑎𝑛     𝑖𝑠       𝑎      𝑠𝑜𝑐𝑖𝑎𝑙     𝑎𝑛𝑖𝑚𝑎𝑙
+
+                                                                                                        23
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Consider the task of predicting the part of speech tag (noun, adverb, adjective verb) of each
+  word in a sentence.
+                                                                        𝑣𝑒𝑟𝑏             𝑎𝑑𝑗𝑒𝑐𝑡𝑖𝑣𝑒   𝑛𝑜𝑢𝑛
+➢ Once we see an adjective (social) we are almost sure that      𝑛𝑜𝑢𝑛          𝑎𝑟𝑡𝑖𝑐𝑙𝑒
+
+  the next word should be a noun (man).
+
+
+
+
+                                                                  𝑚𝑎𝑛     𝑖𝑠       𝑎      𝑠𝑜𝑐𝑖𝑎𝑙     𝑎𝑛𝑖𝑚𝑎𝑙
+
+                                                                                                        24
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Consider the task of predicting the part of speech tag (noun, adverb, adjective verb) of each
+  word in a sentence.
+                                                                        𝑣𝑒𝑟𝑏             𝑎𝑑𝑗𝑒𝑐𝑡𝑖𝑣𝑒   𝑛𝑜𝑢𝑛
+➢ Once we see an adjective (social) we are almost sure that      𝑛𝑜𝑢𝑛          𝑎𝑟𝑡𝑖𝑐𝑙𝑒
+
+  the next word should be a noun (man).
+➢ Thus the current output (noun) depends on the current
+  input as well as the previous input.
+
+
+
+
+                                                                  𝑚𝑎𝑛     𝑖𝑠       𝑎      𝑠𝑜𝑐𝑖𝑎𝑙     𝑎𝑛𝑖𝑚𝑎𝑙
+
+                                                                                                        25
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Consider the task of predicting the part of speech tag (noun, adverb, adjective verb) of each
+  word in a sentence.
+                                                                        𝑣𝑒𝑟𝑏             𝑎𝑑𝑗𝑒𝑐𝑡𝑖𝑣𝑒   𝑛𝑜𝑢𝑛
+➢ Once we see an adjective (social) we are almost sure that      𝑛𝑜𝑢𝑛          𝑎𝑟𝑡𝑖𝑐𝑙𝑒
+
+  the next word should be a noun (man).
+➢ Thus the current output (noun) depends on the current
+  input as well as the previous input.
+➢ Further the size of the input is not fixed (sentences could
+  have arbitrary number of words).
+
+
+
+
+                                                                  𝑚𝑎𝑛     𝑖𝑠       𝑎      𝑠𝑜𝑐𝑖𝑎𝑙     𝑎𝑛𝑖𝑚𝑎𝑙
+
+                                                                                                        26
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Sometimes we may not be interested in producing an output at every stage. Instead we would
+  look at the full sequence and then produce an output.
+➢ For example, consider the task of predicting the                                          +/−
+
+  polarity (positive or negative) of a movie review.
+
+
+
+
+                                                        𝑇ℎ𝑒   𝑚𝑜𝑣𝑖𝑒   𝑤𝑎𝑠   𝑏𝑜𝑟𝑖𝑛𝑔   𝑎𝑛𝑑   𝑙𝑜𝑛𝑔
+
+                                                                                               27
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Sometimes we may not be interested in producing an output at every stage. Instead we would
+  look at the full sequence and then produce an output.
+➢ For example, consider the task of predicting the                                          +/−
+
+  polarity (positive or negative) of a movie review.
+➢ The prediction clearly does not depend only on the
+  last word but also on some words which appear
+  before.
+
+
+
+
+                                                        𝑇ℎ𝑒   𝑚𝑜𝑣𝑖𝑒   𝑤𝑎𝑠   𝑏𝑜𝑟𝑖𝑛𝑔   𝑎𝑛𝑑   𝑙𝑜𝑛𝑔
+
+                                                                                               28
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Sometimes we may not be interested in producing an output at every stage. Instead we would
+  look at the full sequence and then produce an output.  ′      ′       ′      ′      ′
+                                                       𝑑𝑜𝑛 𝑡   𝑑𝑜𝑛 𝑡   𝑑𝑜𝑛 𝑡   𝑑𝑜𝑛 𝑡    𝑑𝑜𝑛 𝑡
+➢ For example, consider the task of predicting the      𝑐𝑎𝑟𝑒    𝑐𝑎𝑟𝑒    𝑐𝑎𝑟𝑒    𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒    +/−
+
+  polarity (positive or negative) of a movie review.
+➢ The prediction clearly does not depend only on the
+  last word but also on some words which appear
+  before.
+➢ Here again we could think that the network
+  is performing the same task at each step
+  (input : word, output : +/-) but it's just that we
+  don't care about intermediate outputs.
+                                                        𝑇ℎ𝑒    𝑚𝑜𝑣𝑖𝑒   𝑤𝑎𝑠     𝑏𝑜𝑟𝑖𝑛𝑔   𝑎𝑛𝑑     𝑙𝑜𝑛𝑔
+
+                                                                                                   29
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Sequences could be composed of
+  anything (not just words).
+
+
+
+
+                                    30
+Introduction to Sequence Learning
+
+Sequence Learning
+➢ Sequences could be composed of
+  anything (not just words).            𝐶𝑜𝑜𝑘𝑖𝑛𝑔 𝑎
+➢ For example, a video could be       𝐹𝑟𝑒𝑛𝑐ℎ 𝑜𝑚𝑒𝑙𝑒𝑡𝑡𝑒
+
+  treated as a sequence of images.
+➢ We may want to look at the entire
+  video sequence and detect the
+  activity being performed.
+
+
+
+
+                                                31
+Introduction to Sequence Learning
+
+Important aspect of sequence learning
+➢ Output can be:
+
+    ❑ One-to-One,
+    ❑ One-to-Many,
+    ❑ Many-to-One,
+    ❑ Many-to-Many
+
+
+
+
+                                        32
+33
+            Part - II
+Recurrent Neural Networks (RNN’s)
+
+
+
+
+                                    34
+Recurrent Neural Networks
+
+➢ How do we model such tasks involving sequences ?
+
+
+
+
+                                                     35
+Recurrent Neural Networks
+
+➢ How do we model such tasks involving sequences ?
+
+       ❑ Account for dependence between inputs.
+       ❑ Account for variable number of inputs.
+       ❑ Make sure that the function executed at each time step is the same.
+
+
+➢ We will focus on each of these to arrive at a model for dealing with sequences.
+
+
+
+
+                                                                                    36
+Recurrent Neural Networks
+
+➢ The network is analogous to a neural network.
+
+
+
+                                                                 𝑦1   𝑦2
+
+                                                  𝑂𝑢𝑡𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+
+                                                                  𝑉        𝑉
+
+                                                  𝐻𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   𝑠1   𝑠2
+
+                                                                  𝑈        𝑈
+
+                                                   𝐼𝑛𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+                                                                 𝑥1   𝑥2
+
+                                                                               37
+Recurrent Neural Networks
+
+➢ The network is analogous to a neural network.
+
+➢ What is the function being executed at each time step ?
+                    𝑠𝑖 = 𝜎(𝑈𝑥𝑖 + 𝑏)                              𝑦1   𝑦2
+
+                    𝑦𝑖 = 𝑂(𝑉𝑠𝑖 + 𝑐)               𝑂𝑢𝑡𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+
+                 𝑤ℎ𝑒𝑟𝑒 𝑖 𝑖𝑠 𝑡ℎ𝑒 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝
+                                                                  𝑉        𝑉
+
+                                                  𝐻𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   𝑠1   𝑠2
+
+                                                                  𝑈        𝑈
+
+                                                   𝐼𝑛𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+                                                                 𝑥1   𝑥2
+
+                                                                               38
+Recurrent Neural Networks
+
+➢ The network is analogous to a neural network.
+
+➢ What is the function being executed at each time step ?
+                    𝑠𝑖 = 𝜎(𝑈𝑥𝑖 + 𝑏)                              𝑦1   𝑦2
+
+                    𝑦𝑖 = 𝑂(𝑉𝑠𝑖 + 𝑐)               𝑂𝑢𝑡𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+
+                 𝑤ℎ𝑒𝑟𝑒 𝑖 𝑖𝑠 𝑡ℎ𝑒 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝
+                                                                  𝑉        𝑉
+
+                                                  𝐻𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   𝑠1   𝑠2
+➢ Since we want the same function to be
+  executed at each timestep. We should share                      𝑈        𝑈
+  the same network (i.e., same parameters at
+  each timestep).                                  𝐼𝑛𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+                                                                 𝑥1   𝑥2
+
+                                                                               39
+Recurrent Neural Networks
+
+➢ This parameter sharing also ensures that the network becomes agnostic to the length (size) of
+  the input.
+
+
+
+
+                                                                                              40
+Recurrent Neural Networks
+
+➢ This parameter sharing also ensures that the network becomes agnostic to the length (size) of
+  the input.
+
+➢ Since we are simply going to compute the
+  same function (with same parameters) at each
+  timestep, the number of timesteps doesn't
+  matter.
+
+
+
+
+                                                                                              41
+Recurrent Neural Networks
+
+➢ This parameter sharing also ensures that the network becomes agnostic to the length (size) of
+  the input.
+
+➢ Since we are simply going to compute the
+                                                                 𝑦1    𝑦2       𝑦3           𝑦𝑛
+  same function (with same parameters) at each
+  timestep, the number of timesteps doesn't    𝑂𝑢𝑡𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+  matter.
+                                                                  𝑉         𝑉        𝑉        𝑉
+➢ We just create multiple copies of the network
+  and execute them at each timestep.              𝐻𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   𝑠1    𝑠2       𝑠3       …   𝑠𝑛
+
+                                                                  𝑈         𝑈        𝑈        𝑈
+
+                                                   𝐼𝑛𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟
+                                                                 𝑥1    𝑥2       𝑥3           𝑥𝑛
+
+                                                                                              42
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+
+
+
+                               43
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+➢ Let us first see an infeasible
+  way of doing this
+
+
+
+
+                                   44
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+➢ Let us first see an infeasible
+  way of doing this                𝑦1
+
+➢ At each timestep, we will feed
+  all the previous inputs to the        𝑉
+  network.
+                                   𝑠1
+
+                                    𝑈
+
+
+
+                                   𝑥1
+                                            45
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+➢ Let us first see an infeasible
+  way of doing this                𝑦1            𝑦2
+
+➢ At each timestep, we will feed
+  all the previous inputs to the        𝑉             𝑉
+  network.
+                                   𝑠1            𝑠2
+
+                                    𝑈                 𝑈
+
+
+
+                                   𝑥1       𝑥1   𝑥2
+                                                          46
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+➢ Let us first see an infeasible
+  way of doing this                𝑦1            𝑦2                 𝑦3
+
+➢ At each timestep, we will feed
+  all the previous inputs to the        𝑉             𝑉                  𝑉
+  network.
+                                   𝑠1            𝑠2                 𝑠3
+
+                                    𝑈                 𝑈              𝑈
+
+
+
+                                   𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3
+                                                                             47
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+➢ Let us first see an infeasible
+  way of doing this                𝑦1            𝑦2                 𝑦3                      𝑦4
+
+➢ At each timestep, we will feed
+  all the previous inputs to the        𝑉             𝑉                  𝑉                       𝑉
+  network.
+                                   𝑠1            𝑠2                 𝑠3                      𝑠4
+
+                                    𝑈                 𝑈              𝑈                           𝑈
+
+
+
+                                   𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3       𝑥1   𝑥2   𝑥3   𝑥4
+                                                                                             48
+Recurrent Neural Networks
+
+➢ How do we account for
+  dependence between inputs?
+
+➢ Let us first see an infeasible
+  way of doing this                𝑦1            𝑦2                 𝑦3                      𝑦4
+
+➢ At each timestep, we will feed
+  all the previous inputs to the        𝑉             𝑉                  𝑉                       𝑉
+  network.
+                                   𝑠1            𝑠2                 𝑠3                      𝑠4
+➢ Will this solution work?
+                                    𝑈                 𝑈              𝑈                           𝑈
+
+
+
+                                   𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3       𝑥1   𝑥2   𝑥3   𝑥4
+                                                                                             49
+Recurrent Neural Networks
+
+➢ Will this solution work?
+
+
+
+                             𝑦1            𝑦2                 𝑦3                      𝑦4
+
+
+
+                                  𝑉             𝑉                  𝑉                       𝑉
+
+                             𝑠1            𝑠2                 𝑠3                      𝑠4
+
+                              𝑈                 𝑈              𝑈                           𝑈
+
+
+
+                             𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3       𝑥1   𝑥2   𝑥3   𝑥4
+                                                                                       50
+Recurrent Neural Networks
+
+➢ Will this solution work?
+
+➢ The function being computed at
+  each time-step now is different.
+                                     𝑦1            𝑦2                 𝑦3                      𝑦4
+         𝑦1 = 𝑓1 (𝑥1 )
+         𝑦2 = 𝑓2 (𝑥1 , 𝑥2 )
+         𝑦3 = 𝑓3 (𝑥1 , 𝑥2 , 𝑥3 )          𝑉             𝑉                  𝑉                       𝑉
+
+                                     𝑠1            𝑠2                 𝑠3                      𝑠4
+
+                                      𝑈                 𝑈              𝑈                           𝑈
+
+
+
+                                     𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3       𝑥1   𝑥2   𝑥3   𝑥4
+                                                                                               51
+Recurrent Neural Networks
+
+➢ Will this solution work?
+
+➢ The function being computed at
+  each time-step now is different.
+                                     𝑦1            𝑦2                 𝑦3                      𝑦4
+         𝑦1 = 𝑓1 (𝑥1 )
+         𝑦2 = 𝑓2 (𝑥1 , 𝑥2 )
+         𝑦3 = 𝑓3 (𝑥1 , 𝑥2 , 𝑥3 )          𝑉             𝑉                  𝑉                       𝑉
+
+➢ The network is now sensitive to    𝑠1            𝑠2                 𝑠3                      𝑠4
+  the length of the sequence.
+                                      𝑈                 𝑈              𝑈                           𝑈
+
+
+
+                                     𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3       𝑥1   𝑥2   𝑥3   𝑥4
+                                                                                               52
+Recurrent Neural Networks
+
+➢ Will this solution work?
+
+➢ The function being computed at
+  each time-step now is different.
+                                           𝑦1            𝑦2                 𝑦3                      𝑦4
+          𝑦1 = 𝑓1 (𝑥1 )
+          𝑦2 = 𝑓2 (𝑥1 , 𝑥2 )
+          𝑦3 = 𝑓3 (𝑥1 , 𝑥2 , 𝑥3 )               𝑉             𝑉                  𝑉                       𝑉
+
+➢ The network is now sensitive to          𝑠1            𝑠2                 𝑠3                      𝑠4
+  the length of the sequence.
+                                            𝑈                 𝑈              𝑈                           𝑈
+➢ For example a sequence of length
+  10 will require 𝑓1 , … , 𝑓10 whereas a
+  sequence of length 100 will              𝑥1       𝑥1   𝑥2       𝑥1   𝑥2   𝑥3       𝑥1   𝑥2   𝑥3   𝑥4
+  require 𝑓1 , … , 𝑓100 .
+                                                                                                     53
+Recurrent Neural Networks
+
+➢ The solution is to add a recurrent connection in the
+  network.
+
+                                                         𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+
+
+                                                          𝑉            𝑉            𝑉      𝑉
+                                                              𝑾                       𝑾
+                                                         𝑠1       𝑠2
+                                                                           𝑾   𝑠3 𝑾 …     𝑠𝑛
+
+                                                          𝑈            𝑈            𝑈      𝑈
+
+
+
+                                                         𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                           54
+Recurrent Neural Networks
+
+➢ The solution is to add a recurrent connection in the
+  network.
+          𝑠𝑖 = 𝜎(𝑈𝑥𝑖 + 𝑊𝑠𝑖−1 + 𝑏)
+          𝑠𝑖 = 𝑂(𝑉𝑠𝑖 + 𝑐)                                𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+    𝑠𝑖 𝑖𝑠 𝑡ℎ𝑒 𝑠𝑡𝑎𝑡𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑛𝑒𝑡𝑤𝑜𝑟𝑘 𝑎𝑡 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝 𝑖
+
+                                                          𝑉            𝑉            𝑉      𝑉
+                                                              𝑾                       𝑾
+                                                         𝑠1       𝑠2
+                                                                           𝑾   𝑠3 𝑾 …     𝑠𝑛
+
+                                                          𝑈            𝑈            𝑈      𝑈
+
+
+
+                                                         𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                           55
+Recurrent Neural Networks
+
+➢ The solution is to add a recurrent connection in the
+  network.
+          𝑠𝑖 = 𝜎(𝑈𝑥𝑖 + 𝑊𝑠𝑖−1 + 𝑏)
+          𝑠𝑖 = 𝑂(𝑉𝑠𝑖 + 𝑐)                                    𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+    𝑠𝑖 𝑖𝑠 𝑡ℎ𝑒 𝑠𝑡𝑎𝑡𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑛𝑒𝑡𝑤𝑜𝑟𝑘 𝑎𝑡 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝 𝑖
+
+➢ The parameters are 𝑊, 𝑈, 𝑉, 𝑐, 𝑏 which are shared across    𝑉            𝑉            𝑉      𝑉
+  timesteps                                                       𝑾                       𝑾
+                                                             𝑠1       𝑠2
+                                                                               𝑾   𝑠3 𝑾 …     𝑠𝑛
+
+                                                              𝑈            𝑈            𝑈      𝑈
+
+
+
+                                                             𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                               56
+Recurrent Neural Networks
+
+➢ The solution is to add a recurrent connection in the
+  network.
+          𝑠𝑖 = 𝜎(𝑈𝑥𝑖 + 𝑊𝑠𝑖−1 + 𝑏)
+          𝑠𝑖 = 𝑂(𝑉𝑠𝑖 + 𝑐)                                    𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+    𝑠𝑖 𝑖𝑠 𝑡ℎ𝑒 𝑠𝑡𝑎𝑡𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑛𝑒𝑡𝑤𝑜𝑟𝑘 𝑎𝑡 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝 𝑖
+
+➢ The parameters are 𝑊, 𝑈, 𝑉, 𝑐, 𝑏 which are shared across    𝑉            𝑉            𝑉      𝑉
+  timesteps                                                       𝑾                       𝑾
+                                                             𝑠1       𝑠2
+                                                                               𝑾   𝑠3 𝑾 …     𝑠𝑛
+➢ The same network (and parameters) can be used to
+  compute 𝑦1 , … , 𝑦10 or 𝑦100 .                              𝑈            𝑈            𝑈      𝑈
+
+
+
+                                                             𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                               57
+Recurrent Neural Networks
+
+➢ More compact representation
+
+         𝑠𝑖 = 𝜎(𝑈𝑥𝑖 + 𝑊𝑠𝑖−1 + 𝑏)
+         𝑠𝑖 = 𝑂(𝑉𝑠𝑖 + 𝑐)                           𝑦1
+
+   𝑠𝑖 𝑖𝑠 𝑡ℎ𝑒 𝑠𝑡𝑎𝑡𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑛𝑒𝑡𝑤𝑜𝑟𝑘 𝑎𝑡 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝 𝑖
+
+                                                       𝑉
+
+                                                  𝑠𝑖       𝑾
+
+
+                                                       𝑈
+
+
+
+                                                  𝑥1
+
+                                                               58
+Recurrent Neural Networks
+➢ Let us revisit the sequence learning problems that we saw earlier - Next character
+  prediction (auto-completion)
+           𝑒        𝑒        𝑝     < 𝑠𝑡𝑜𝑝 >                  𝑒        𝑒        𝑝     < 𝑠𝑡𝑜𝑝 >
+
+
+
+
+           𝑑        𝑒        𝑒        𝑝                      𝑑        𝑒        𝑒        𝑝
+               𝑛𝑜 𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠          𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑡𝑖𝑚𝑒 𝑠𝑡𝑒𝑝𝑠 𝑤ℎ𝑖𝑐ℎ 𝑎𝑐𝑐𝑜𝑢𝑛𝑡 𝑓𝑜𝑟
+                                                                 𝑑𝑒𝑝𝑒𝑛𝑑𝑒𝑛𝑐𝑒 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑖𝑛𝑝𝑢𝑡𝑠
+                                                                                                              59
+Recurrent Neural Networks
+➢ Let us revisit the sequence learning problems that we saw earlier – Predicting Parts of
+  Speech in a Sentence
+
+    𝑛𝑜𝑢𝑛   𝑣𝑒𝑟𝑏   𝑎𝑟𝑡𝑖𝑐𝑙𝑒   𝑎𝑑𝑗𝑒𝑐𝑡𝑖𝑣𝑒   𝑛𝑜𝑢𝑛           𝑛𝑜𝑢𝑛     𝑣𝑒𝑟𝑏   𝑎𝑟𝑡𝑖𝑐𝑙𝑒   𝑎𝑑𝑗𝑒𝑐𝑡𝑖𝑣𝑒   𝑛𝑜𝑢𝑛
+
+
+
+
+     𝑚𝑎𝑛     𝑖𝑠       𝑎      𝑠𝑜𝑐𝑖𝑎𝑙     𝑎𝑛𝑖𝑚𝑎𝑙         𝑚𝑎𝑛       𝑖𝑠        𝑎      𝑠𝑜𝑐𝑖𝑎𝑙     𝑎𝑛𝑖𝑚𝑎𝑙
+            𝑛𝑜 𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠             𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑡𝑖𝑚𝑒 𝑠𝑡𝑒𝑝𝑠 𝑤ℎ𝑖𝑐ℎ 𝑎𝑐𝑐𝑜𝑢𝑛𝑡 𝑓𝑜𝑟
+                                                                 𝑑𝑒𝑝𝑒𝑛𝑑𝑒𝑛𝑐𝑒 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑖𝑛𝑝𝑢𝑡𝑠
+                                                                                                              60
+Recurrent Neural Networks
+➢ Let us revisit the sequence learning problems that we saw earlier – Polarity of a movie
+  review.
+    𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡       𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡             𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡   𝑑𝑜𝑛′ 𝑡
+     𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒         𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒     +/−       𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒     𝑐𝑎𝑟𝑒     +/−
+
+
+
+
+     𝑇ℎ𝑒     𝑚𝑜𝑣𝑖𝑒         𝑤𝑎𝑠     𝑏𝑜𝑟𝑖𝑛𝑔   𝑎𝑛𝑑      𝑙𝑜𝑛𝑔       𝑇ℎ𝑒     𝑚𝑜𝑣𝑖𝑒     𝑤𝑎𝑠     𝑏𝑜𝑟𝑖𝑛𝑔   𝑎𝑛𝑑      𝑙𝑜𝑛𝑔
+                      𝑛𝑜 𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠              𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑡𝑖𝑚𝑒 𝑠𝑡𝑒𝑝𝑠 𝑤ℎ𝑖𝑐ℎ 𝑎𝑐𝑐𝑜𝑢𝑛𝑡 𝑓𝑜𝑟
+                                                                            𝑑𝑒𝑝𝑒𝑛𝑑𝑒𝑛𝑐𝑒 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑖𝑛𝑝𝑢𝑡𝑠
+                                                                                                                         61
+Recurrent Neural Networks
+➢ Let us revisit the sequence learning problems that we saw earlier – Detecting the activity
+  from a video sequence
+                                                    𝐶𝑜𝑜𝑘𝑖𝑛𝑔 𝑎
+                                                  𝐹𝑟𝑒𝑛𝑐ℎ 𝑜𝑚𝑒𝑙𝑒𝑡𝑡𝑒
+
+
+
+
+              𝑛𝑜 𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠
+                                                                                               62
+Recurrent Neural Networks
+➢ Let us revisit the sequence learning problems that we saw earlier – Detecting the activity
+  from a video sequence
+                                                               𝐶𝑜𝑜𝑘𝑖𝑛𝑔 𝑎
+                                                             𝐹𝑟𝑒𝑛𝑐ℎ 𝑜𝑚𝑒𝑙𝑒𝑡𝑡𝑒
+
+
+
+
+     𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑐𝑜𝑛𝑛𝑒𝑐𝑡𝑖𝑜𝑛𝑠 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑡𝑖𝑚𝑒 𝑠𝑡𝑒𝑝𝑠 𝑤ℎ𝑖𝑐ℎ 𝑎𝑐𝑐𝑜𝑢𝑛𝑡 𝑓𝑜𝑟
+                     𝑑𝑒𝑝𝑒𝑛𝑑𝑒𝑛𝑐𝑒 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝑖𝑛𝑝𝑢𝑡𝑠
+                                                                                               63
+64
+             Part - III
+Backpropagation Through Time (BPTT)
+
+
+
+
+                                      65
+Backpropagation through time
+
+➢ We now have recurrent connections between time steps
+  which account for dependence between inputs.
+
+                                                         𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+
+
+                                                          𝑉            𝑉            𝑉      𝑉
+                                                              𝑾                       𝑾
+                                                         𝑠1       𝑠2
+                                                                           𝑾   𝑠3 𝑾 …     𝑠𝑛
+
+                                                          𝑈            𝑈            𝑈      𝑈
+
+
+
+                                                         𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                           66
+Backpropagation through time
+
+➢ We now have recurrent connections between time steps
+  which account for dependence between inputs.
+
+➢ Before proceeding let us look at the dimensions of the
+  parameters carefully.                                    𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+                𝑥𝑖 ∈ ℝ𝑛   (𝑛 − 𝑑𝑖𝑚𝑒𝑛𝑠𝑖𝑜𝑛𝑎𝑙 𝑖𝑛𝑝𝑢𝑡)
+                𝑠𝑖 ∈ ℝ𝑑   (𝑑 − 𝑑𝑖𝑚𝑒𝑛𝑠𝑖𝑜𝑛𝑎𝑙 𝑠𝑡𝑎𝑡𝑒)           𝑉            𝑉            𝑉      𝑉
+                𝑦𝑖 ∈ ℝ𝑘   (𝑠𝑎𝑦 𝑘 𝑐𝑙𝑎𝑠𝑠𝑒𝑠)                       𝑾                       𝑾
+                                                           𝑠1       𝑠2
+                                                                             𝑾   𝑠3 𝑾 …     𝑠𝑛
+               𝑈 ∈ ℝ𝑛×𝑑
+               𝑊 ∈ ℝ𝑑×𝑑                                     𝑈            𝑈            𝑈      𝑈
+               𝑉 ∈ ℝ𝑑×𝑘
+
+                                                           𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                             67
+Backpropagation through time
+
+➢ Suppose, we consider our task of autocompletion (predicting the next character). For
+  simplicity we assume that there are only 4 characters in our vocabulary (d, e, p, <stop>).
+
+➢ At each timestep we want to predict one of these 4
+  characters.                                                    𝑒           𝑒           𝑝       < 𝑠𝑡𝑜𝑝 >
+
+
+➢ What are the suitable output and loss functions?
+                                                                     𝑉           𝑉           𝑉           𝑉
+                                                                         𝑾
+                                                                 𝑠1          𝑠2
+                                                                                     𝑾   𝑠3 𝑾       𝑠4
+
+                                                                     𝑈           𝑈           𝑈           𝑈
+
+
+
+                                                                 𝑑           𝑒           𝑒           𝑝
+                                                                                                             68
+Backpropagation through time
+
+➢ Suppose, we consider our task of autocompletion (predicting the next character). For
+  simplicity we assume that there are only 4 characters in our vocabulary (d, e, p, <stop>).
+
+➢ At each timestep we want to predict one of these 4
+  characters.                                                    𝑒           𝑒           𝑝       < 𝑠𝑡𝑜𝑝 >
+
+
+➢ What are the suitable output and loss functions?
+                                                                     𝑉           𝑉           𝑉           𝑉
+    ❑ Output Function : SoftMax
+                                                                         𝑾
+                                                                 𝑠1          𝑠2
+                                                                                     𝑾   𝑠3 𝑾       𝑠4
+    ❑ Loss Function : Cross Entropy
+
+                                                                     𝑈           𝑈           𝑈           𝑈
+
+
+
+                                                                 𝑑           𝑒           𝑒           𝑝
+                                                                                                             69
+Backpropagation through time
+
+➢ Suppose, we initialize U, V, W randomly and                      𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑃𝑟𝑜𝑏𝑎𝑏𝑖𝑙𝑖𝑡𝑖𝑒𝑠
+                                                                      𝑎𝑡 𝑒𝑎𝑐ℎ 𝑡𝑖𝑚𝑒 𝑠𝑡𝑒𝑝
+  the network predicts the probabilities as                𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑      𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑       𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑       𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑
+  shown.                                            𝑑           0.2          0.2            0.2             0.2
+                                                    𝑒           0.6          0.6            0.1             0.6
+                                                    𝑝           0.1          0.1            0.6             0.1
+                                                < 𝑠𝑡𝑜𝑝 >        0.1          0.1            0.1             0.1
+
+
+
+
+                                                                 𝑉            𝑉              𝑉              𝑉
+
+                                                                        𝑾             𝑾               𝑾
+                                                                  𝑠1          𝑠2             𝑠3              𝑠4
+
+
+                                                                 𝑈           𝑈               𝑈               𝑈
+
+
+
+
+                                                                  𝑑               𝑒           𝑒               𝑝
+                                                                                                                      70
+Backpropagation through time
+
+➢ Suppose, we initialize U, V, W randomly and
+  the network predicts the probabilities as                𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+  shown.                                            𝑑           0.2    0      0.2     0       0.2   0       0.2   0
+                                                    𝑒           0.6    1      0.6     1       0.1   0       0.1   0
+➢ And the true probabilities are as shown.          𝑝
+                                                < 𝑠𝑡𝑜𝑝 >
+                                                                0.1
+                                                                0.1
+                                                                       0
+                                                                       0
+                                                                              0.1
+                                                                              0.1
+                                                                                      0
+                                                                                      0
+                                                                                              0.6
+                                                                                              0.1
+                                                                                                    1
+                                                                                                    0
+                                                                                                            0.6
+                                                                                                            0.1
+                                                                                                                  0
+                                                                                                                  1
+
+
+
+
+                                                                 𝑉            𝑉               𝑉             𝑉
+
+                                                                        𝑾                 𝑾             𝑾
+                                                                  𝑠1           𝑠2              𝑠3            𝑠4
+
+
+                                                                 𝑈            𝑈               𝑈             𝑈
+
+
+
+
+                                                                  𝑑               𝑒            𝑒             𝑝
+                                                                                                                        71
+Backpropagation through time
+
+➢ Suppose, we initialize U, V, W randomly and
+  the network predicts the probabilities as                 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+  shown.                                             𝑑           0.2    0      0.2     0       0.2   0       0.2   0
+                                                     𝑒           0.6    1      0.6     1       0.1   0       0.1   0
+➢ And the true probabilities are as shown.           𝑝
+                                                 < 𝑠𝑡𝑜𝑝 >
+                                                                 0.1
+                                                                 0.1
+                                                                        0
+                                                                        0
+                                                                               0.1
+                                                                               0.1
+                                                                                       0
+                                                                                       0
+                                                                                               0.6
+                                                                                               0.1
+                                                                                                     1
+                                                                                                     0
+                                                                                                             0.6
+                                                                                                             0.1
+                                                                                                                   0
+                                                                                                                   1
+
+
+
+➢ What is the total loss made by the model?
+                                                                  𝑉            𝑉               𝑉             𝑉
+
+                                                                         𝑾                 𝑾             𝑾
+➢ How do we backpropagate this loss and                            𝑠1           𝑠2              𝑠3            𝑠4
+
+  update the parameters 𝜃 = {𝑈, 𝑉, 𝑊, 𝑏, 𝑐} of
+  the network?                                                    𝑈            𝑈               𝑈             𝑈
+
+
+
+
+                                                                   𝑑               𝑒            𝑒             𝑝
+                                                                                                                         72
+Backpropagation through time
+                                                               𝐿1 (𝜃)        𝐿2 (𝜃)             𝐿3 (𝜃)           𝐿4 (𝜃)
+➢ The total loss is simply the sum of the loss
+                                                                 𝑦1            𝑦2                𝑦3               𝑦4
+  over all time-steps.                                      𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+                                                     𝑑           0.2    0      0.2      0        0.2     0        0.2     0
+                                                     𝑒           0.6    1      0.6      1        0.1     0        0.1     0
+                                                     𝑝           0.1    0      0.1      0        0.6     1        0.6     0
+                                                 < 𝑠𝑡𝑜𝑝 >        0.1    0      0.1      0        0.1     0        0.1     1
+
+
+
+
+                                                                  𝑉            𝑉                  𝑉               𝑉
+
+                                                                         𝑾                  𝑾                𝑾
+                                                                   𝑠1           𝑠2                𝑠3               𝑠4
+
+
+                                                                  𝑈            𝑈                 𝑈                𝑈
+
+
+
+
+                                                                   𝑑                𝑒              𝑒                𝑝
+                                                                                                                              73
+Backpropagation through time
+                                                               𝐿1 (𝜃)        𝐿2 (𝜃)             𝐿3 (𝜃)           𝐿4 (𝜃)
+➢ The total loss is simply the sum of the loss
+                                                                 𝑦1            𝑦2                𝑦3               𝑦4
+  over all time-steps.                                      𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+                                                     𝑑           0.2    0      0.2      0        0.2     0        0.2     0
+                     𝑇                               𝑒           0.6    1      0.6      1        0.1     0        0.1     0
+                                                     𝑝           0.1    0      0.1      0        0.6     1        0.6     0
+             𝐿 𝜃 = ෍ 𝐿𝑡 (𝜃)                      < 𝑠𝑡𝑜𝑝 >        0.1    0      0.1      0        0.1     0        0.1     1
+                    𝑡=1
+
+             𝐿𝑡 𝜃 = −log(𝑦𝑡𝑐 )
+                                                                  𝑉            𝑉                  𝑉               𝑉
+
+       𝑦𝑡𝑐 = 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑝𝑟𝑜𝑏𝑎𝑏𝑖𝑙𝑖𝑡𝑦 𝑜𝑓 𝑡𝑟𝑢𝑒
+                                                                         𝑾                  𝑾                𝑾
+             𝑐ℎ𝑎𝑟𝑎𝑐𝑡𝑒𝑟 𝑎𝑡 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝 𝑡                               𝑠1           𝑠2                𝑠3               𝑠4
+
+
+       𝑇 = 𝑛𝑜. 𝑜𝑓 𝑡𝑖𝑚𝑒𝑠𝑡𝑒𝑝𝑠                                       𝑈            𝑈                 𝑈                𝑈
+
+
+
+
+                                                                   𝑑                𝑒              𝑒                𝑝
+                                                                                                                              74
+Backpropagation through time
+                                                             𝐿1 (𝜃)        𝐿2 (𝜃)             𝐿3 (𝜃)           𝐿4 (𝜃)
+➢ For backpropagation we need to compute the
+                                                               𝑦1            𝑦2                𝑦3               𝑦4
+  gradients w.r.t. W, U, V, b, c.                         𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+                                                   𝑑           0.2    0      0.2      0        0.2     0        0.2     0
+                                                   𝑒           0.6    1      0.6      1        0.1     0        0.1     0
+                                                   𝑝           0.1    0      0.1      0        0.6     1        0.6     0
+                                               < 𝑠𝑡𝑜𝑝 >        0.1    0      0.1      0        0.1     0        0.1     1
+
+
+
+
+                                                                𝑉            𝑉                  𝑉               𝑉
+
+                                                                       𝑾                  𝑾                𝑾
+                                                                 𝑠1           𝑠2                𝑠3               𝑠4
+
+
+                                                                𝑈            𝑈                 𝑈                𝑈
+
+
+
+
+                                                                 𝑑                𝑒              𝑒                𝑝
+                                                                                                                            75
+Backpropagation through time
+                                                                   𝐿1 (𝜃)        𝐿2 (𝜃)             𝐿3 (𝜃)           𝐿4 (𝜃)
+➢ For backpropagation we need to compute the
+                                                                     𝑦1            𝑦2                𝑦3               𝑦4
+  gradients w.r.t. 𝑊, 𝑈, 𝑉, 𝑏, 𝑐.                               𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+                                                         𝑑           0.2    0      0.2      0        0.2     0        0.2     0
+                    𝜕𝐿 𝜃                                 𝑒           0.6    1      0.6      1        0.1     0        0.1     0
+➢   Let us consider      (V is a matrix so ideally       𝑝           0.1    0      0.1      0        0.6     1        0.6     0
+                     𝜕𝑉                              < 𝑠𝑡𝑜𝑝 >                      0.1      0        0.1     0        0.1     1
+                                                                     0.1    0
+    we should write 𝛻𝑣 𝐿(𝜃) as:
+                           𝑇
+               𝜕𝐿 𝜃     𝜕𝐿𝑡 (𝜃)
+                    = ෍                                               𝑉            𝑉                  𝑉               𝑉
+                𝜕𝑉        𝜕𝑉
+                       𝑡=1
+                                                                             𝑾                  𝑾                𝑾
+                                                                       𝑠1           𝑠2                𝑠3               𝑠4
+➢ Each term in the summation is simply the
+  derivative of the loss w.r.t the weights in the                     𝑈            𝑈                 𝑈                𝑈
+  output layer.
+➢ We have already seen how to do this when
+  we studied backpropagation.                                          𝑑                𝑒              𝑒                𝑝
+                                                                                                                                  76
+Backpropagation through time
+                    𝜕𝐿 𝜃                                        𝐿1 (𝜃)        𝐿2 (𝜃)             𝐿3 (𝜃)           𝐿4 (𝜃)
+➢ Let us consider                                                 𝑦1            𝑦2                𝑦3               𝑦4
+                     𝜕𝑊
+                                                             𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒 𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑇𝑟𝑢𝑒
+                       𝑇                              𝑑           0.2    0      0.2      0        0.2     0        0.2     0
+              𝜕𝐿 𝜃     𝜕𝐿𝑡 (𝜃)                        𝑒           0.6    1      0.6      1        0.1     0        0.1     0
+                   = ෍                                𝑝           0.1    0      0.1      0        0.6     1        0.6     0
+               𝜕𝑊       𝜕𝑊                        < 𝑠𝑡𝑜𝑝 >        0.1    0      0.1      0        0.1     0        0.1     1
+                      𝑡=1
+
+                                         𝜕𝐿 (𝜃)
+➢ By chain rule of derivative we know that 𝑡
+                                           𝜕𝑊
+  is obtained by summing gradients along all                       𝑉            𝑉                  𝑉               𝑉
+
+  the paths from 𝐿𝑡 (𝜃) to 𝑊.                                             𝑾                  𝑾                𝑾
+                                                                    𝑠1           𝑠2                𝑠3               𝑠4
+
+➢ What are the paths connecting 𝐿𝑡 (𝜃) to 𝑊?
+                                                                   𝑈            𝑈                  𝑈                𝑈
+
+➢ Let’s see this by considering 𝐿4 (𝜃)
+
+                                                                    𝑑                𝑒              𝑒                𝑝
+                                                                                                                               77
+Backpropagation through time                  𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                                 𝑦1        𝑦2             𝑦3         𝑦4
+➢ Let’s see this by considering 𝐿4 (𝜃)
+
+
+                                                  𝑉             𝑉              𝑉       𝑉
+                                                       𝑾
+                                                𝑠1         𝑠2
+                                                                    𝑾     𝑠3 𝑾       𝑠4
+                                                                                             𝑾
+
+
+                                                  𝑈             𝑈              𝑈         𝑈
+
+
+
+                                                𝑥1         𝑥2             𝑥3        𝑥4
+
+                                         𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                    𝑊
+                                                                                                   78
+Backpropagation through time                  𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                                 𝑦1        𝑦2             𝑦3         𝑦4
+➢ Let’s see this by considering 𝐿4 (𝜃)
+
+➢ 𝐿4 (𝜃) depends on 𝑠4 :
+                                                  𝑉             𝑉              𝑉       𝑉
+    ❑ 𝑠4 in turn depends on 𝑠3 and 𝑊,
+                                                       𝑾
+                                                𝑠1         𝑠2
+                                                                    𝑾     𝑠3 𝑾       𝑠4
+                                                                                             𝑾
+    ❑ 𝑠3 in turn depends on 𝑠3 and 𝑊,
+    ❑ 𝑠2 in turn depends on 𝑠1 and 𝑊,             𝑈             𝑈              𝑈         𝑈
+    ❑ 𝑠1 in turn depends on 𝑠0 and 𝑊.
+
+                                                𝑥1         𝑥2             𝑥3        𝑥4
+
+                                         𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                    𝑊
+                                                                                                   79
+Backpropagation through time                  𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                                 𝑦1        𝑦2             𝑦3         𝑦4
+➢ Let’s see this by considering 𝐿4 (𝜃)
+
+➢ 𝐿4 (𝜃) depends on 𝑠4 :
+                                                  𝑉             𝑉              𝑉       𝑉
+    ❑ 𝑠4 in turn depends on 𝑠3 and 𝑊,
+                                                       𝑾
+                                                𝑠1         𝑠2
+                                                                    𝑾     𝑠3 𝑾       𝑠4
+                                                                                             𝑾
+    ❑ 𝑠3 in turn depends on 𝑠3 and 𝑊,
+    ❑ 𝑠2 in turn depends on 𝑠1 and 𝑊,             𝑈             𝑈              𝑈         𝑈
+    ❑ 𝑠1 in turn depends on 𝑠0 and 𝑊.
+
+                                                𝑥1         𝑥2             𝑥3        𝑥4
+
+                                         𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                    𝑊
+                                                                                                   80
+Backpropagation through time                  𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                                 𝑦1        𝑦2             𝑦3         𝑦4
+➢ Let’s see this by considering 𝐿4 (𝜃)
+
+➢ 𝐿4 (𝜃) depends on 𝑠4 :
+                                                  𝑉             𝑉              𝑉       𝑉
+    ❑ 𝑠4 in turn depends on 𝑠3 and 𝑊,
+                                                       𝑾
+                                                𝑠1         𝑠2
+                                                                    𝑾     𝑠3 𝑾       𝑠4
+                                                                                             𝑾
+    ❑ 𝑠3 in turn depends on 𝑠3 and 𝑊,
+    ❑ 𝑠2 in turn depends on 𝑠1 and 𝑊,             𝑈             𝑈              𝑈         𝑈
+    ❑ 𝑠1 in turn depends on 𝑠0 and 𝑊,
+
+➢ Now, we have                                  𝑥1         𝑥2             𝑥3        𝑥4
+
+           𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4         𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+                   =
+             𝜕𝑊       𝜕𝑠4 𝜕𝑊
+
+                                                                    𝑊
+                                                                                                   81
+Backpropagation through time        𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                       𝑦1        𝑦2             𝑦3         𝑦4
+➢ Now, we have
+       𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4
+               =
+         𝜕𝑊       𝜕𝑠4 𝜕𝑊
+                                        𝑉             𝑉              𝑉       𝑉
+                                             𝑾
+                                      𝑠1         𝑠2
+                                                          𝑾     𝑠3 𝑾       𝑠4
+                                                                                   𝑾
+
+
+                                        𝑈             𝑈              𝑈         𝑈
+
+
+
+                                      𝑥1         𝑥2             𝑥3        𝑥4
+
+                               𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                          𝑊
+                                                                                         82
+Backpropagation through time              𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                             𝑦1        𝑦2             𝑦3         𝑦4
+➢ Now, we have
+        𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4
+                =
+          𝜕𝑊       𝜕𝑠4 𝜕𝑊
+                                              𝑉             𝑉              𝑉       𝑉
+➢ But, how to compute second term?                 𝑾            𝑾     𝑠3 𝑾               𝑾
+                                            𝑠1         𝑠2                        𝑠4
+
+                                              𝑈             𝑈              𝑈         𝑈
+
+
+
+                                            𝑥1         𝑥2             𝑥3        𝑥4
+
+                                     𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                𝑊
+                                                                                               83
+Backpropagation through time              𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                             𝑦1        𝑦2             𝑦3         𝑦4
+➢ Now, we have
+        𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4
+                =
+          𝜕𝑊       𝜕𝑠4 𝜕𝑊
+                                              𝑉             𝑉              𝑉       𝑉
+➢ But, how to compute second term?                 𝑾            𝑾     𝑠3 𝑾               𝑾
+                                            𝑠1         𝑠2                        𝑠4
+➢ Recall,
+                                              𝑈             𝑈              𝑈         𝑈
+         𝑠4 = 𝜎(𝑊𝑠3 + 𝑏)
+
+
+                                            𝑥1         𝑥2             𝑥3        𝑥4
+
+                                     𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                𝑊
+                                                                                               84
+Backpropagation through time                            𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+                                                           𝑦1        𝑦2             𝑦3         𝑦4
+➢ Now, we have
+          𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4
+                  =
+            𝜕𝑊       𝜕𝑠4 𝜕𝑊
+                                                            𝑉             𝑉              𝑉       𝑉
+➢ But, how to compute second term?                               𝑾            𝑾     𝑠3 𝑾               𝑾
+                                                          𝑠1         𝑠2                        𝑠4
+➢ Recall,
+                                                            𝑈             𝑈              𝑈         𝑈
+          𝑠4 = 𝜎(𝑊𝑠3 + 𝑏)
+
+➢ As 𝑠3 is also a function of 𝑊, this derivative
+                                                          𝑥1         𝑥2             𝑥3        𝑥4
+  has two parts:
+       ❑ Explicit: Treating all other inputs as    𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+         constant
+       ❑ Implicit: Summing over all indirect                                  𝑊
+         paths from 𝑠4 to 𝑊                                                                                  85
+Backpropagation through time        𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,            𝑦1        𝑦2             𝑦3         𝑦4
+𝜕𝑠4   𝜕 + 𝑠4 𝜕𝑠4 𝜕𝑠3
+    =
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊
+                                        𝑉             𝑉              𝑉       𝑉
+      𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡   𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+                                             𝑾
+                                      𝑠1         𝑠2
+                                                          𝑾     𝑠3 𝑾       𝑠4
+                                                                                   𝑾
+
+
+                                        𝑈             𝑈              𝑈         𝑈
+
+
+
+                                      𝑥1         𝑥2             𝑥3        𝑥4
+
+                               𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                          𝑊
+                                                                                         86
+Backpropagation through time                    𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                        𝑦1        𝑦2             𝑦3         𝑦4
+𝜕𝑠4   𝜕 + 𝑠4 𝜕𝑠4 𝜕𝑠3
+    =
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊
+                                                    𝑉             𝑉              𝑉       𝑉
+      𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡    𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+      𝜕 + 𝑠4     𝜕𝑠4 𝜕 + 𝑠3                              𝑾
+𝜕𝑠4
+    =   +      +
+                 𝜕𝑠3 𝜕𝑠2                          𝑠1         𝑠2
+                                                                      𝑾     𝑠3 𝑾       𝑠4
+                                                                                               𝑾
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊
+                                                    𝑈             𝑈              𝑈         𝑈
+                     𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡   𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+
+
+
+
+                                                  𝑥1         𝑥2             𝑥3        𝑥4
+
+                                           𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                      𝑊
+                                                                                                     87
+Backpropagation through time                   𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                       𝑦1        𝑦2             𝑦3         𝑦4
+𝜕𝑠4   𝜕 + 𝑠4 𝜕𝑠4 𝜕𝑠3
+    =
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊
+                                                   𝑉             𝑉              𝑉       𝑉
+      𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡    𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+      𝜕 + 𝑠4     𝜕𝑠4 𝜕 + 𝑠3                             𝑾
+𝜕𝑠4
+    =   +      +
+                 𝜕𝑠3 𝜕𝑠2                         𝑠1         𝑠2
+                                                                     𝑾     𝑠3 𝑾       𝑠4
+                                                                                              𝑾
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊
+                                                   𝑈             𝑈              𝑈         𝑈
+                    𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡   𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+𝜕𝑠4   𝜕 + 𝑠4     𝜕𝑠4 𝜕 + 𝑠3
+                 𝜕𝑠4 𝜕𝑠3 𝜕 + 𝑠2 𝜕𝑠2 𝜕𝑠1
+    =        + +               +
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊
+                                                 𝑥1         𝑥2             𝑥3        𝑥4
+
+                                          𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                     𝑊
+                                                                                                    88
+Backpropagation through time                             𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                                 𝑦1        𝑦2             𝑦3         𝑦4
+𝜕𝑠4   𝜕 + 𝑠4 𝜕𝑠4 𝜕𝑠3
+    =
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊
+                                                             𝑉             𝑉              𝑉       𝑉
+      𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡    𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+      𝜕 + 𝑠4     𝜕𝑠4 𝜕 + 𝑠3                                       𝑾
+𝜕𝑠4
+    =   +      +
+                 𝜕𝑠3 𝜕𝑠2                                   𝑠1         𝑠2
+                                                                               𝑾     𝑠3 𝑾       𝑠4
+                                                                                                        𝑾
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊
+                                                             𝑈             𝑈              𝑈         𝑈
+                    𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡   𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+𝜕𝑠4   𝜕 + 𝑠4     𝜕𝑠4 𝜕 + 𝑠3
+                 𝜕𝑠4 𝜕𝑠3 𝜕 + 𝑠2 𝜕𝑠2 𝜕𝑠1
+    =        + +               +
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊
+                                                           𝑥1         𝑥2             𝑥3        𝑥4
+        +              +                  +   +
+𝜕𝑠4   𝜕 𝑠4 𝜕𝑠4 𝜕 𝑠3 𝜕𝑠4 𝜕𝑠3 𝜕 𝑠2 𝜕𝑠4 𝜕𝑠3 𝜕𝑠2 𝜕 𝑠1
+    =     +        +            +
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑠1 𝜕𝑊           𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+
+
+                                                                               𝑊
+                                                                                                              89
+ Backpropagation through time                                       𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                                            𝑦1        𝑦2             𝑦3         𝑦4
+𝜕𝑠4   𝜕 + 𝑠4 𝜕𝑠4 𝜕𝑠3
+    =
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊
+                                                                        𝑉             𝑉              𝑉       𝑉
+       𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡    𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+       𝜕 + 𝑠4     𝜕𝑠4 𝜕 + 𝑠3                                                 𝑾
+𝜕𝑠4
+    =   +      +
+                 𝜕𝑠3 𝜕𝑠2                                              𝑠1         𝑠2
+                                                                                          𝑾     𝑠3 𝑾       𝑠4
+                                                                                                                   𝑾
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊
+                                                                        𝑈             𝑈              𝑈         𝑈
+                     𝑒𝑥𝑝𝑙𝑖𝑐𝑖𝑡   𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡
+𝜕𝑠4   𝜕 + 𝑠4      𝜕𝑠4 𝜕 + 𝑠3
+                 𝜕𝑠4 𝜕𝑠3 𝜕 + 𝑠2 𝜕𝑠2 𝜕𝑠1
+    =        + +               +
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊
+                                                                      𝑥1         𝑥2             𝑥3        𝑥4
+         +              +                  +               +
+𝜕𝑠4   𝜕 𝑠4 𝜕𝑠4 𝜕 𝑠3 𝜕𝑠4 𝜕𝑠3 𝜕 𝑠2 𝜕𝑠4 𝜕𝑠3 𝜕𝑠2 𝜕 𝑠1
+    =     +        +            +
+𝜕𝑊    𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑊 𝜕𝑠3 𝜕𝑠2 𝜕𝑠1 𝜕𝑊                      𝑠0      𝑠1        𝑠2              𝑠3         𝑠4         𝐿4 (𝜃)
+𝐹𝑜𝑟 𝑠𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡𝑦 𝑤𝑒 𝑤𝑖𝑙𝑙 𝑠ℎ𝑜𝑟𝑡 − 𝑐𝑖𝑟𝑐𝑢𝑖𝑡 𝑠𝑜𝑚𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑝𝑎𝑡ℎ𝑠
+𝜕𝑠4   𝜕𝑠4 𝜕 + 𝑠4 𝜕𝑠4 𝜕 + 𝑠3 𝜕𝑠4 𝜕 + 𝑠2 𝜕𝑠4 𝜕 + 𝑠1                                         𝑊
+    =           +          +          +
+𝜕𝑊 𝜕𝑠4 𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊
+                                                                                                                         90
+Backpropagation through time                                      𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                                          𝑦1        𝑦2             𝑦3         𝑦4
+
+𝐹𝑜𝑟 𝑠𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡𝑦 𝑤𝑒 𝑤𝑖𝑙𝑙 𝑠ℎ𝑜𝑟𝑡 − 𝑐𝑖𝑟𝑐𝑢𝑖𝑡 𝑠𝑜𝑚𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑝𝑎𝑡ℎ𝑠
+                                                       4
+𝜕𝑠4   𝜕𝑠4 𝜕 + 𝑠4 𝜕𝑠4 𝜕 + 𝑠3 𝜕𝑠4 𝜕 + 𝑠2 𝜕𝑠4 𝜕 + 𝑠1    𝜕𝑠4 𝜕 + 𝑠𝑘
+    =           +          +          +           =෍                  𝑉             𝑉              𝑉       𝑉
+𝜕𝑊 𝜕𝑠4 𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊                       𝜕𝑠𝑘 𝜕𝑊
+                                                      𝑘=1
+                                                                           𝑾
+                                                                    𝑠1         𝑠2
+                                                                                        𝑾     𝑠3 𝑾       𝑠4
+                                                                                                                 𝑾 …
+
+
+                                                                      𝑈             𝑈              𝑈         𝑈
+
+
+
+                                                                    𝑥1         𝑥2             𝑥3        𝑥4
+
+                                                             𝑠0      𝑠1        𝑠2              𝑠3         𝑠4       𝐿4 (𝜃)
+
+
+                                                                                        𝑊
+                                                                                                                       91
+Backpropagation through time                                      𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                                          𝑦1        𝑦2             𝑦3         𝑦4
+
+𝐹𝑜𝑟 𝑠𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡𝑦 𝑤𝑒 𝑤𝑖𝑙𝑙 𝑠ℎ𝑜𝑟𝑡 − 𝑐𝑖𝑟𝑐𝑢𝑖𝑡 𝑠𝑜𝑚𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑝𝑎𝑡ℎ𝑠
+                                                       4
+𝜕𝑠4   𝜕𝑠4 𝜕 + 𝑠4 𝜕𝑠4 𝜕 + 𝑠3 𝜕𝑠4 𝜕 + 𝑠2 𝜕𝑠4 𝜕 + 𝑠1    𝜕𝑠4 𝜕 + 𝑠𝑘
+    =           +          +          +           =෍                  𝑉             𝑉              𝑉       𝑉
+𝜕𝑊 𝜕𝑠4 𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊                       𝜕𝑠𝑘 𝜕𝑊
+                                                      𝑘=1
+                                                                           𝑾
+                                                                    𝑠1         𝑠2
+                                                                                        𝑾     𝑠3 𝑾       𝑠4
+                                                                                                                 𝑾 …
+➢ Finally, we have
+           𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4                                      𝑈             𝑈              𝑈         𝑈
+                   =
+             𝜕𝑊       𝜕𝑠4 𝜕𝑊
+
+                                                                    𝑥1         𝑥2             𝑥3        𝑥4
+
+                                                             𝑠0      𝑠1        𝑠2              𝑠3         𝑠4       𝐿4 (𝜃)
+
+
+                                                                                        𝑊
+                                                                                                                       92
+Backpropagation through time                                      𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                                          𝑦1        𝑦2             𝑦3         𝑦4
+
+𝐹𝑜𝑟 𝑠𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡𝑦 𝑤𝑒 𝑤𝑖𝑙𝑙 𝑠ℎ𝑜𝑟𝑡 − 𝑐𝑖𝑟𝑐𝑢𝑖𝑡 𝑠𝑜𝑚𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑝𝑎𝑡ℎ𝑠
+                                                        4
+𝜕𝑠4   𝜕𝑠4 𝜕 + 𝑠4 𝜕𝑠4 𝜕 + 𝑠3 𝜕𝑠4 𝜕 + 𝑠2 𝜕𝑠4 𝜕 + 𝑠1    𝜕𝑠4 𝜕 + 𝑠𝑘
+    =           +          +          +           =෍                  𝑉             𝑉              𝑉       𝑉
+𝜕𝑊 𝜕𝑠4 𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊                       𝜕𝑠𝑘 𝜕𝑊
+                                                       𝑘=1
+                                                                           𝑾
+                                                                    𝑠1         𝑠2
+                                                                                        𝑾     𝑠3 𝑾       𝑠4
+                                                                                                                 𝑾 …
+➢ Finally, we have
+                                                  4
+           𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4         𝜕𝑠4    𝜕𝑠4 𝜕 + 𝑠𝑘            𝑈             𝑈              𝑈         𝑈
+                   =               𝑤ℎ𝑒𝑟𝑒     =෍
+             𝜕𝑊       𝜕𝑠4 𝜕𝑊             𝜕𝑊     𝜕𝑠𝑘 𝜕𝑊
+                                                 𝑘=1
+
+
+                                                                    𝑥1         𝑥2             𝑥3        𝑥4
+
+                                                             𝑠0      𝑠1        𝑠2              𝑠3         𝑠4       𝐿4 (𝜃)
+
+
+                                                                                        𝑊
+                                                                                                                       93
+Backpropagation through time                                      𝐿1 (𝜃)   𝐿2 (𝜃)           𝐿3 (𝜃)     𝐿4 (𝜃)
+➢ Let’s see how to do this,                                          𝑦1        𝑦2             𝑦3         𝑦4
+
+𝐹𝑜𝑟 𝑠𝑖𝑚𝑝𝑙𝑖𝑐𝑖𝑡𝑦 𝑤𝑒 𝑤𝑖𝑙𝑙 𝑠ℎ𝑜𝑟𝑡 − 𝑐𝑖𝑟𝑐𝑢𝑖𝑡 𝑠𝑜𝑚𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑝𝑎𝑡ℎ𝑠
+                                                        4
+𝜕𝑠4   𝜕𝑠4 𝜕 + 𝑠4 𝜕𝑠4 𝜕 + 𝑠3 𝜕𝑠4 𝜕 + 𝑠2 𝜕𝑠4 𝜕 + 𝑠1    𝜕𝑠4 𝜕 + 𝑠𝑘
+    =           +          +          +           =෍                  𝑉             𝑉              𝑉       𝑉
+𝜕𝑊 𝜕𝑠4 𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊                       𝜕𝑠𝑘 𝜕𝑊
+                                                       𝑘=1
+                                                                           𝑾
+                                                                    𝑠1         𝑠2
+                                                                                        𝑾     𝑠3 𝑾       𝑠4
+                                                                                                                 𝑾 …
+➢ Finally, we have
+                                                  4
+           𝜕𝐿4 (𝜃)   𝜕𝐿4 (𝜃) 𝜕𝑠4         𝜕𝑠4    𝜕𝑠4 𝜕 + 𝑠𝑘            𝑈             𝑈              𝑈         𝑈
+                   =               𝑤ℎ𝑒𝑟𝑒     =෍
+             𝜕𝑊       𝜕𝑠4 𝜕𝑊             𝜕𝑊     𝜕𝑠𝑘 𝜕𝑊
+                                                 𝑘=1
+                              4
+           𝜕𝐿𝑡 (𝜃)   𝜕𝐿𝑡 (𝜃)   𝜕𝑠4 𝜕 + 𝑠𝑘
+         ∴         =         ෍                                      𝑥1         𝑥2             𝑥3        𝑥4
+            𝜕𝑊        𝜕𝑠𝑡      𝜕𝑠𝑘 𝜕𝑊
+                             𝑘=1
+                                                             𝑠0      𝑠1        𝑠2              𝑠3         𝑠4       𝐿4 (𝜃)
+ ➢ This algorithm is called Backpropagation
+   Through Time (BPTT) as we backpropagate
+   over all previous time steps.                                                        𝑊
+                                                                                                                       94
+95
+                   Part - IV
+The problem of Vanishing and Exploding Gradients
+
+
+
+
+                                                   96
+Problem of Vanishing and Exploding Gradients
+                                                                  𝐿1 (𝜃)       𝐿2 (𝜃)         𝐿3 (𝜃)     𝐿4 (𝜃)
+                                                    4                𝑦1           𝑦2            𝑦3        𝑦4
+𝜕𝑠4   𝜕𝑠4 𝜕 + 𝑠4 𝜕𝑠4 𝜕 + 𝑠3 𝜕𝑠4 𝜕 + 𝑠2 𝜕𝑠4 𝜕 + 𝑠1    𝜕𝑠4 𝜕 + 𝑠𝑘
+    =           +          +          +           =෍
+𝜕𝑊 𝜕𝑠4 𝜕𝑊 𝜕𝑠3 𝜕𝑊 𝜕𝑠2 𝜕𝑊 𝜕𝑠1 𝜕𝑊                       𝜕𝑠𝑘 𝜕𝑊
+                                                   𝑘=1
+
+                     𝜕𝑠𝑡   𝜕𝑠𝑡 𝜕𝑠𝑡−1 𝜕𝑠𝑘+1                           𝑉                𝑉              𝑉       𝑉
+                         =           …
+                     𝜕𝑠𝑘 𝜕𝑠𝑡−1 𝜕𝑠𝑡−2   𝜕𝑠𝑘                                 𝑾
+                                                                   𝑠1            𝑠2
+                                                                                          𝑾     𝑠3 𝑾       𝑠4
+                                                                                                                   𝑾 …
+                          𝑡−1
+                                𝜕𝑠𝑗+1
+                         =ෑ
+                                 𝜕𝑠𝑗                                 𝑈                𝑈              𝑈         𝑈
+                          𝑗=𝑘
+
+
+➢ Let’s look at one such term in the product
+             𝜕𝑠𝑗+1                                                 𝑥1            𝑥2             𝑥3        𝑥4
+    (i.e.,           )
+              𝜕𝑠𝑗
+                                                             𝑠0     𝑠1           𝑠2              𝑠3        𝑠4        𝐿4 (𝜃)
+
+
+                                                                                          𝑊
+                                                                                                                         97
+Problem of Vanishing and Exploding Gradients
+                         𝜕𝑠𝑗
+➢ We are interested in
+                         𝜕𝑠𝑗−1
+
+
+
+
+                                               98
+Problem of Vanishing and Exploding Gradients
+                          𝜕𝑠𝑗
+➢ We are interested in
+                          𝜕𝑠𝑗−1
+
+
+          𝑎𝑗 = 𝑊𝑠𝑗 + 𝑏
+          𝑠𝑗 = 𝜎(𝑎𝑗 )
+
+         𝜕𝑠𝑗   𝜕𝑠𝑗 𝜕𝑎𝑗
+             =
+        𝜕𝑠𝑗−1 𝜕𝑎𝑗 𝜕𝑠𝑗−1
+
+
+
+
+                                               99
+Problem of Vanishing and Exploding Gradients
+                          𝜕𝑠𝑗
+➢ We are interested in                   𝑎𝑗 = 𝑎𝑗1 , 𝑎𝑗2 , … , 𝑎𝑗𝑑
+                          𝜕𝑠𝑗−1
+                                         𝑠𝑗 = 𝜎(𝑎𝑗1 ), 𝜎(𝑎𝑗2 ), … , 𝜎(𝑎𝑗𝑑 )
+          𝑎𝑗 = 𝑊𝑠𝑗 + 𝑏
+          𝑠𝑗 = 𝜎(𝑎𝑗 )
+
+         𝜕𝑠𝑗   𝜕𝑠𝑗 𝜕𝑎𝑗
+             =
+        𝜕𝑠𝑗−1 𝜕𝑎𝑗 𝜕𝑠𝑗−1
+
+
+
+
+                                                                              100
+Problem of Vanishing and Exploding Gradients
+                          𝜕𝑠𝑗
+➢ We are interested in                     𝑎𝑗 = 𝑎𝑗1 , 𝑎𝑗2 , … , 𝑎𝑗𝑑
+                          𝜕𝑠𝑗−1
+                                            𝑠𝑗 = 𝜎(𝑎𝑗1 ), 𝜎(𝑎𝑗2 ), … , 𝜎(𝑎𝑗𝑑 )
+          𝑎𝑗 = 𝑊𝑠𝑗 + 𝑏
+          𝑠𝑗 = 𝜎(𝑎𝑗 )                          𝜕𝑠𝑗1
+                                                  𝜕𝑠𝑗2 𝜕𝑠𝑗3             𝜕𝑠𝑗𝑑
+                                                                      ⋯
+                                               𝜕𝑎𝑗1
+                                                  𝜕𝑎𝑗1 𝜕𝑎𝑗1             𝜕𝑎𝑗1
+         𝜕𝑠𝑗   𝜕𝑠𝑗 𝜕𝑎𝑗
+             =                        𝜕𝑠𝑗        ⋮ ⋮ ⋮                ⋱   ⋮
+        𝜕𝑠𝑗−1 𝜕𝑎𝑗 𝜕𝑠𝑗−1                   = 𝜕𝑠    𝜕𝑠𝑗2 𝜕𝑠𝑗3             𝜕𝑠𝑗𝑑
+                                      𝜕𝑎𝑗     𝑗1
+                                                                      ⋯
+                                            𝜕𝑎𝑗𝑑 𝜕𝑎𝑗𝑑 𝜕𝑎𝑗𝑑              𝜕𝑎𝑗𝑑
+
+                                           σ′(𝑎𝑗1 )    0              0           0
+                                     𝜕𝑠𝑗      0     σ′(𝑎𝑗1 )          0           0
+                                         =
+                                     𝜕𝑎𝑗      0        0              ⋱ 0         ⋮
+                                              0        0              …          σ′(𝑎𝑗1 )
+
+
+                                         = diag (σ′(𝑎𝑗 ))
+                                                                                            101
+Problem of Vanishing and Exploding Gradients
+
+➢ Finally, we have
+            𝜕𝑠𝑗   𝜕𝑠𝑗 𝜕𝑎𝑗
+                =
+           𝜕𝑠𝑗−1 𝜕𝑎𝑗 𝜕𝑠𝑗−1
+
+                   = diag σ′ 𝑎𝑗   𝑊
+
+                                               𝜕𝑠𝑗
+➢ We are interested in the magnitude of
+                                               𝜕𝑠𝑗−1
+                 𝜕𝑠                                𝜕𝑠
+   if it is small 𝑡 will vanish and if it is large 𝑡
+                 𝜕𝑠𝑘                                𝜕𝑠𝑘
+   will explode.
+
+
+
+
+                                                          102
+Problem of Vanishing and Exploding Gradients
+                  𝜕𝑠𝑗            𝜕𝑠𝑗
+➢ Magnitude of            , is
+                  𝜕𝑠𝑗−1          𝜕𝑠𝑗−1
+
+           𝜕𝑠𝑗
+                = diag σ′ 𝑎𝑗             𝑊
+          𝜕𝑠𝑗−1
+
+                 ≤ diag σ′ 𝑎𝑗                𝑊
+ 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝜎 𝑎𝑗 𝑖𝑠 𝑏𝑜𝑢𝑛𝑑𝑒𝑑 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛 𝑓𝑜𝑟 𝑠𝑖𝑔𝑚𝑜𝑖𝑑, 𝑡𝑎𝑛ℎ
+  σ′ 𝑎𝑗 𝑖𝑠 𝑏𝑜𝑢𝑛𝑑𝑒𝑑
+
+
+
+
+                                                      103
+Problem of Vanishing and Exploding Gradients
+                   𝜕𝑠𝑗           𝜕𝑠𝑗
+➢ Magnitude of            , is
+                  𝜕𝑠𝑗−1          𝜕𝑠𝑗−1
+
+           𝜕𝑠𝑗
+                = diag σ′ 𝑎𝑗             𝑊
+          𝜕𝑠𝑗−1
+
+                  ≤ diag σ′ 𝑎𝑗               𝑊
+ 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝜎 𝑎𝑗 𝑖𝑠 𝑏𝑜𝑢𝑛𝑑𝑒𝑑 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛 𝑓𝑜𝑟 𝑠𝑖𝑔𝑚𝑜𝑖𝑑, 𝑡𝑎𝑛ℎ
+  σ′ 𝑎𝑗 𝑖𝑠 𝑏𝑜𝑢𝑛𝑑𝑒𝑑
+
+                    1
+          σ′ 𝑎𝑗   ≤   = 𝛾 [𝑖𝑓 𝜎 𝑖𝑠 𝑙𝑜𝑔𝑖𝑠𝑡𝑖𝑐]
+                    4
+          σ′ 𝑎𝑗   ≤ 1 = 𝛾 [𝑖𝑓 𝜎 𝑖𝑠 𝑡𝑎𝑛ℎ]
+                   𝜕𝑠𝑗
+                        ≤γ 𝑊
+                  𝜕𝑠𝑗−1
+                   𝜕𝑠𝑗
+                        ≤ γ𝜆                          104
+                  𝜕𝑠𝑗−1
+Problem of Vanishing and Exploding Gradients
+                   𝜕𝑠𝑗               𝜕𝑠𝑗
+➢ Magnitude of            , is
+                  𝜕𝑠𝑗−1              𝜕𝑠𝑗−1
+
+           𝜕𝑠𝑗                                                                 𝑡
+                = diag σ′ 𝑎𝑗                 𝑊                𝜕𝑠𝑡                  𝜕𝑠𝑗+1
+          𝜕𝑠𝑗−1                                                      =     ෑ
+                                                              𝜕𝑠𝑘                   𝜕𝑠𝑗
+                                                                          𝑗=𝑘+1
+                                 ′
+                  ≤ diag σ 𝑎𝑗                    𝑊
+                                                                           𝑡
+ 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝜎 𝑎𝑗 𝑖𝑠 𝑏𝑜𝑢𝑛𝑑𝑒𝑑 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛 𝑓𝑜𝑟 𝑠𝑖𝑔𝑚𝑜𝑖𝑑, 𝑡𝑎𝑛ℎ           𝜕𝑠𝑡
+                                                                     ≤ ෑ γ𝜆
+  σ′ 𝑎𝑗 𝑖𝑠 𝑏𝑜𝑢𝑛𝑑𝑒𝑑                                            𝜕𝑠𝑘
+                                                                         𝑗=𝑘+1
+
+                    1                                          𝜕𝑠𝑡
+            ′
+          σ 𝑎𝑗    ≤ = 𝛾 [𝑖𝑓 𝜎 𝑖𝑠 𝑙𝑜𝑔𝑖𝑠𝑡𝑖𝑐]                           ≤ γ𝜆 𝑡−𝑘
+                    4                                          𝜕𝑠𝑘
+          σ′ 𝑎𝑗   ≤ 1 = 𝛾 [𝑖𝑓 𝜎 𝑖𝑠 𝑡𝑎𝑛ℎ]
+                                                      𝑖𝑓 γ𝜆 < 1 𝑡ℎ𝑒𝑛 𝑡ℎ𝑒 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑤𝑖𝑙𝑙 𝑣𝑎𝑛𝑖𝑠ℎ
+                   𝜕𝑠𝑗                                𝑖𝑓 γ𝜆 > 1 𝑡ℎ𝑒𝑛 𝑡ℎ𝑒 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑐𝑜𝑢𝑙𝑑 𝑒𝑥𝑝𝑙𝑜𝑑𝑒
+                        ≤γ 𝑊
+                  𝜕𝑠𝑗−1                                    𝑇ℎ𝑖𝑠 𝑖𝑠 𝑐𝑎𝑙𝑙𝑒𝑑 𝑡ℎ𝑒 𝑝𝑟𝑜𝑏𝑙𝑒𝑚 𝑜𝑓
+                   𝜕𝑠𝑗                                  𝑉𝑎𝑛𝑖𝑠ℎ𝑖𝑛𝑔 𝑜𝑟 𝐸𝑥𝑝𝑙𝑜𝑑𝑖𝑛𝑔 𝐺𝑟𝑎𝑑𝑖𝑒𝑛𝑡𝑠
+                        ≤ γ𝜆                                                                105
+                  𝜕𝑠𝑗−1
+Problem of Vanishing and Exploding Gradients
+
+➢ One simple way of avoiding this is to use
+  truncated back-propagation where we restrict
+  the product to (< t-k) terms
+                                                 𝑦1       𝑦2           𝑦3       𝐿𝑡   𝑦𝑛
+
+
+
+                                                  𝑉            𝑉            𝑉         𝑉
+                                                      𝑾                       𝑾
+                                                 𝑠1       𝑠2
+                                                                   𝑾   𝑠3 𝑾 …        𝑠𝑛
+
+                                                  𝑈            𝑈            𝑈         𝑈
+
+
+
+                                                 𝑥1       𝑥2           𝑥3            𝑥𝑛
+
+                                                                                     106
+107
+                   Part - V
+Limitations of Recurrent Neural Networks (RNN’s)
+
+
+
+
+                                                   108
+Limitations of Recurrent Neural Networks (RNN’s)
+
+RNN Forward Path
+
+➢ The state (𝑠𝑖 ) of an RNN records information from all
+  previous time steps.
+                                                             𝑦1       𝑦2           𝑦3         𝑦𝑛
+
+➢ At each new timestep, the old information gets
+  morphed by the current input.
+                                                              𝑉            𝑉            𝑉      𝑉
+➢ One could imagine that after t steps, the information           𝑾                       𝑾
+                                                             𝑠1       𝑠2
+                                                                               𝑾   𝑠3 𝑾 …     𝑠𝑛
+  stored at time step 𝑡 − 𝑘 (for some 𝑘 < 𝑡) gets
+  completely morphed so much that it would be
+  impossible to extract the original information stored at    𝑈            𝑈            𝑈      𝑈
+  time step 𝑡 − 𝑘.
+
+                                                             𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                              109
+Limitations of Recurrent Neural Networks (RNN’s)
+
+RNN Backward Path
+
+➢ A similar problem occurs when the information flows
+  backwards (backpropagation).
+                                                              𝑦1       𝑦2           𝑦3         𝑦𝑛
+➢ It is very hard to assign the responsibility of the error
+  caused at time step t to the events that occurred at
+  time step 𝑡 − 𝑘                                              𝑉            𝑉            𝑉      𝑉
+➢ This responsibility is of course in the form of                  𝑾                       𝑾
+                                                              𝑠1       𝑠2
+                                                                                𝑾   𝑠3 𝑾 …     𝑠𝑛
+  gradients and we studied the problem in backward
+  flow of gradients.
+                                                               𝑈            𝑈            𝑈      𝑈
+➢ We saw a formal argument for this while discussing
+  vanishing gradients.
+                                                              𝑥1       𝑥2           𝑥3         𝑥𝑛
+
+                                                                                               110
+Limitations of Recurrent Neural Networks (RNN’s)
+
+Limitations of RNN
+
+➢ Long-term Dependencies: Earlier information gets diluted over time, making it hard for the
+  network to remember crucial details from the beginning of the sequence.
+
+➢ Vanishing and Exploding Gradient Problem: If the gradient values are small, they keep
+  getting smaller as they move backward, eventually becoming almost zero. If weight values are
+  large, gradients can keep growing exponentially while propagating backward.
+
+➢ Sequential Processing: RNNs process input sequentially (one timestep at a time). This
+  makes training slower and less efficient on modern hardware.
+
+
+
+
+                                                                                               111
+112
+Summary
+➢ This chapter introduces the fundamentals of sequence learning and its mathematical foundations.
+
+➢ Some of the important points are as follows:
+
+    ❑ Recurrent Neural Networks (RNNs) provide memory by carrying information from one step
+      to the next.
+
+    ❑ Backpropagation Through Time (BPTT) unrolls the network across timesteps and distributes
+      the error signal backward.
+
+    ❑ Challenges of vanishing and exploding gradients.
+
+    ❑ limitations of RNNs.
+
+
+
+
+                                                                                             113
+

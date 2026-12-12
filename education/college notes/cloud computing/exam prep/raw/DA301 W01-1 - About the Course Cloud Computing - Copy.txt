@@ -1,0 +1,226 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+About the Course
+      Cloud Computing
+
+                        by
+              Dr. Manas Khatua
+     Computer Science and Engineering
+   Indian Institute of Technology Guwahati
+           Guwahati, Assam, India
+         Email: manaskhatua@iitg.ac.in
+What is Computing?
+
+Cloud                             Computing refers to any goal-oriented activity or action performed
+Computing                         by mechanical computing machines or human computers.
+
+                                  Computing is also defined as the process running by a machine to
+                                  perform tasks like calculations, data processing, etc.
+                                                               Primary Entity for Computing
+                                                               •     Computer
+
+                                                       ENIAC (Electronic Numerical Integrator & Computer)
+                                                       was the first programmable, electronic, general-
+                                                       purpose digital computer, completed in 1945.
+
+                                                           Key Characteristics of Computing
+                                                           •       Automation
+                                                           •       Speed
+                                                           •       Accuracy
+                                                           •       Scalability
+                                                           •       Programmability
+
+                                                                                                            3
+   Image Source: https://en.wikipedia.org/wiki/Computing
+ Evolution of Computer
+ Generations of
+                   Time-Period            Evolving Hardware
+ Computers                                                                                                                                                        Transistors
+                                                                                                                        Vacuum Tube
+
+   1st Gen.       1940s - 1950s           Vacuum Tube Based
+
+   2nd Gen.       1950s - 1960s           Transistor Based
+                                                                                                                     Integrated Circuit                        Microprocessor
+   3rd Gen.       1960s - 1970s           Integrated Circuit Based
+
+   4th Gen.       1970s – Present         Microprocessor Based
+
+
+
+
+ Size of                                                                      Speed of
+Computing                                                                    Computing
+ Device
+
+
+
+                                                                                                                                                                                             2010
+
+
+                                                                                                                                                                                                    4
+                             Image Source: https://www.linkedin.com/pulse/evolution-computers-abinaya-s , https://eos.org/features/how-quantum-computing-can-tackle-climate-and-energy-challenges
+                             https://www.geeksforgeeks.org/computer-science-fundamentals/generations-of-computers-computer-fundamentals/
+Demand of Large Computing Resource
+Distributed          Distributed Computing refers to the practice of dividing a computational
+Computing            task among multiple interconnected computers, rather than relying on a
+                     single machine.
+                                                 •       These individual computers work together over a network to
+                                                         solve a problem, effectively creating a powerful, unified system.
+
+
+                                                                      Communication Network
+
+                                                                     Communication Network
+                                                                     connects the devices or
+                                                                     systems, allowing them to
+                                                                     communicate and exchange
+                                                                     data.
+
+  Resource
+                     Software to allocate and manage shared resources
+  Management
+                     such as computing power, storage, and networking.
+  Software
+                                                                                                                                                                                                       5
+               Image Source: V. Saxena, D. Arora, “UML Modeling of Network Topologies for Distributed Computer System”, in Journal of Computing and Information Technology, 17(4):327-334, Dec 2009.
+6
+Moving towards Computing as Utility
+  Electricity as a Utility
+  • Ubiquitous
+  • Used as a service
+  • Pay-per-use
+  • Dynamic provisioning
+
+
+
+
+                                                                                     Internet as a Utility
+                                                                                     • Ubiquitous
+                                                                                     • Used as a service
+                                                                                     • Pay-per-use
+                                                                                     • Dynamic provisioning
+
+
+
+                     How can we realize Computing as Utility?
+                                                                                                                                                                 7
+  Image Source: https://edurev.in/t/100517/Overview-Generation--Transmission-and-Distribution , https://networkencyclopedia.com/internet-service-provider-isp/
+Cloud Computing
+                                                                           “Cloud Computing is a model
+ Cloud computing offers                                                       • for enabling ubiquitous, convenient, on-demand network access
+ computing as utility.                                                        • to a shared pool of configurable computing resources
+                                                                              • that can be rapidly provisioned and released
+ Few resources:                                                               • with minimal management effort or service provider interaction”.
+ • servers, storage,
+                                                                                                                    – National Institute of Standards and Technology (NIST)
+    applications, networks
+
+
+
+
+                                                                                                                                                                              8
+  Image Source: https://www.analyticsvidhya.com/blog/2022/08/most-frequently-asked-cloud-computing-interview-questions/
+9
+Cloud Computing – Models and Characteristics
+Basic Service Models:
+•   Software as a Service (SaaS)
+•   Platform as a Service (PaaS)
+•   Infrastructure as a Service (IaaS)
+
+
+
+Essential Characteristics:
+•   On-demand self-services
+•   Broad network access
+•   Resource pooling
+•   Rapid elasticity
+•   Measured service
+
+
+
+                                         How to provide those service models?
+
+                                    How to satisfy the essential characteristics?
+
+                                                            Necessity of Security?
+                                                                                     10
+     Image Source: https://en.wikipedia.org/wiki/Cloud_computing
+Cloud Computing Enablers
+  •   Network and Internet
+
+  •   Distributed Computing
+
+  •   Service Oriented Architecture
+
+  •   Cloud Delivery, Deployment, and
+      Management Mechanism
+
+  •   Virtualization and Containerization
+
+  •   Service Technology and Service APIs
+
+  •   Cloud Computing Security
+
+
+                                            11
+12
+You Will Learn in this Course
+
+ 01 Basics of Cloud Computing
+
+ 02 Overview of Distributed Computing; Internet
+
+ 03 Computing as Utility; Service Oriented Architecture
+
+ 04 Cloud Computing Models and Architectures
+
+ 05 Cloud Computing Enabling Technologies
+
+ 06 Virtualization; Containers; Serverless Computing
+
+ 07 Cloud-Centric IoT; Edge and Fog Computing
+
+ 08 Cloud Computing Security
+
+
+                                                          13
+ Text Books and Reference Books
+
+1.   R. Buyya, C. Vecciola, T. Selvi, S. Poojara,
+     and S. N. Srirama, Mastering Cloud
+     Computing, McGraw-Hill, 2nd Ed., 2024
+
+2.   T. Erl and E. B. Monroy, Cloud Computing:
+     Concepts, Technology, Security &
+     Architecture, Pearson, 2nd Ed., 2024.
+
+Reference Books
+
+1.   A. T. Velte, T. J. Velte, and R. Elsenpeter,
+     Cloud Computing: A Practical Approach,
+     McGraw-Hill, New Delhi, 2010.
+
+2.   N. B. Ruparelia, Cloud Computing, MIT
+     Press, 2023.
+
+
+
+
+                                                    14
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                15
+

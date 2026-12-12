@@ -1,0 +1,1630 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 1
+
+                   Introduction to Deep Learning
+Learning objective of Module 1
+
+
+
+
+➢ Understand the core concepts and motivation behind deep learning, distinguish it
+   from traditional machine learning approaches.
+
+
+
+
+                                                                                 2
+Parts
+
+➢ Applications of Deep Learning
+
+➢ What is Deep Learning?
+
+➢ Why Deep Learning?
+
+➢ Importance of features
+
+➢ Various Feature Extraction Techniques
+
+➢ Overview of Machine Learning
+
+                                          3
+4
+          Part - I
+Applications of Deep Learning
+
+
+
+
+                                5
+Applications of Deep Learning
+
+
+
+
+                                6
+Applications of Deep Learning
+
+
+                        Education     E-Commerce
+            Finance                                    Online
+                                                      Shopping
+
+      Navigation                                            Marketing
+                           Applications of Deep
+                                 Learning
+       Robotics                                             Agricultural
+
+
+         Healthcare                                 Social 7
+                                                          Media
+                                       Domestic
+                       Gaming
+                                      Application
+                                                                           7
+Applications of Deep Learning
+
+➢ Various deep learning applications in medical image processing
+
+
+
+
+                                                 Deep
+                                               Learning
+                                              in Medical
+
+
+
+
+                                                                   8
+Applications of Deep Learning
+
+➢ Various deep learning applications in agriculture
+
+
+
+
+                                         Deep Learning
+                                          in agriculture
+
+
+
+
+                                                           9
+Applications of Deep Learning
+
+➢ Various deep learning applications in transportation
+
+             Traffic flow prediction                        Traffic congestion
+               and management                                   mitigation
+
+
+
+      Traffic sign and vehicle                                      Autonomous
+                                               Deep                vehicle systems
+             recognition                     Learning in
+                                           transportation
+
+
+             Intersection and urban                         Data integration and
+               traffic management                            traffic optimization
+
+
+
+
+                                                                                     10
+Major Categories of Deep Learning Applications
+
+
+
+
+                                                 11
+12
+      Part - II
+What is Deep Learning?
+
+
+
+
+                         13
+What is Artificial Intelligence?
+
+➢ Artificial Intelligence – concept of creating machines that has the capacity to learn and solve
+  problems.
+
+
+
+
+                                                                                                    14
+What is Artificial Intelligence?
+
+➢ Artificial Intelligence – concept of creating machines that has the capacity to learn and solve
+  problems
+
+                      Artificial                            Ability of machine to imitate human
+                    Intelligence                                         intelligence
+
+
+
+
+                                                                                                    15
+What is Machine Learning?
+
+➢ Machine Learning – subset of artificial intelligence that helps in building AI-driven applications.
+
+
+
+
+                                                                                                    16
+What is Machine Learning?
+
+➢ Machine Learning – subset of artificial intelligence that helps in building AI-driven applications
+
+
+                       Artificial                            Ability of machine to imitate human
+                     Intelligence                                         intelligence
+
+                      Machine                                     Algorithms to incorporate
+                      Learning                           intelligence into machine by automatically
+                                                                      learning from data
+
+
+
+
+                                                                                                       17
+What is Deep Learning?
+
+➢ Deep Learning – subset of machine learning that uses vast volumes of data and complex
+  algorithms to train a model.
+
+
+
+
+                                                                                          18
+What is Deep Learning?
+
+➢ Deep Learning – subset of machine learning that uses vast volumes of data and complex
+  algorithms to train a model.
+
+                     Artificial                        Ability of machine to imitate human
+                   Intelligence                                     intelligence
+
+                    Machine                                  Algorithms to incorporate
+                    Learning                        intelligence into machine by automatically
+                                                                 learning from data
+
+                     Deep
+                                                       Algorithms that mimics human brain
+                    Learning
+                                                          to incorporate intelligence into
+                                                                     machine
+
+                                                                                             19
+What is Deep Learning?
+
+➢ Deep Learning – subset of machine learning that uses vast volumes of data and complex
+  algorithms to train a model.
+
+➢ Deep learning allows computational models that are composed of multiple processing layers to
+  learn representations of data with multiple levels of abstraction.
+                                                 Source: Nature, 2015 — "Deep Learning" by LeCun, Bengio, Hinton
+
+
+
+➢ Deep learning is a form of representation learning where a machine is given the raw data and
+  discovers the representations needed for detection or classification tasks.
+                                                                                   Source: Author of Deep Learning
+
+
+
+
+                                                                                                               20
+21
+    Part - III
+Why Deep Learning?
+
+
+
+
+                     22
+Traditional Machine Learning
+
+➢ A set of algorithms and techniques in artificial intelligence that enable systems to learn patterns
+  from data and make predictions or decisions.
+
+➢ The manually extracted features are given as input to the model to learn patterns and classify
+  or predict the outcomes.
+
+
+
+
+                                                                                                   23
+Traditional Machine Learning
+
+➢ A set of algorithms and techniques in artificial intelligence that enable systems to learn patterns
+  from data and make predictions or decisions
+
+➢ The manually extracted features are given as input to the model to learn patterns and classify
+  or predict the outcomes.
+
+
+
+                                                                                          Dog
+                                                                                          Cat
+
+
+
+     Input           Manual Feature           Machine Learning Model for                Output
+                       Extraction                   Classification
+                                                                                                   24
+Deep Learning
+
+➢ Feature Extraction and classification or prediction from data is done by the model
+➢ End to end task
+
+
+
+
+                                                                                       25
+Deep Learning
+
+➢ Feature Extraction and classification or prediction from data is done by the model
+➢ End to end task
+
+
+
+
+                                                                                   Dog
+                                                                                   Cat
+
+
+
+           Input                Feature Extraction + Classification                Output
+
+
+
+                                                                                            26
+27
+      Part - IV
+Importance of Features
+
+
+
+
+                         28
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+➢ What is image?
+                    Grayscale image
+
+
+
+
+                                                                                               29
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+➢ What is image?
+                    Grayscale image                                 Color image
+
+
+                                                                                         Blue component
+                                                                                         image plane
+
+
+
+                                                                                        Green component
+                                                                                        image plane
+                                                                                  Red component
+                                                                                  image plane
+
+
+
+
+                                                                                                      30
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+➢ What is image?
+                    Grayscale image                                 Color image
+
+
+
+
+                                                                                               31
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+
+
+
+                                                                                               32
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+
+
+           Image with cats
+              and dogs
+
+
+
+
+                                                                                               33
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+                                                                 Image with
+                                                                 3 cats and
+           Image with cats                                         1 dog
+              and dogs
+
+
+
+
+                                                                                               34
+What is a feature?
+
+➢ A feature is a significant piece of information extracted from a data/image which provides
+  more detailed understanding of the data/image.
+
+                                                                 Image with
+                                                                 3 cats and
+           Image with cats                                         1 dog
+              and dogs
+
+
+
+
+                                                                            Cats are
+                                                                        sitting and dog
+                                                                          is standing
+
+                                                                                               35
+Importance of Feature Extraction
+
+➢ Any analysis with respect to pixel information is time consuming and complicated task.
+
+
+
+
+                                                                                           36
+Importance of Feature Extraction
+
+➢ Any analysis with respect to pixel information is time consuming and complicated task.
+
+
+➢ Simple problem of Image similarity search
+
+
+
+
+            Query Image
+
+
+
+
+                                                                                           37
+Importance of Feature Extraction
+
+➢ Any analysis with respect to pixel information is time consuming and complicated task.
+
+
+➢ Simple problem of Image similarity search
+
+
+
+
+            Query Image
+
+
+
+                                                           Database Images
+                                                                                           38
+Importance of Feature Extraction
+
+➢ Any analysis with respect to pixel information is time consuming and complicated task.
+
+
+➢ Simple problem of Image similarity search
+
+
+
+
+               Query Image
+
+
+
+                                                                   Database Images         39
+Importance of Feature Extraction
+
+➢ Any analysis with respect to pixel information is time consuming and complicated task.
+
+
+➢ Simple problem of Image similarity search
+
+
+
+                                                     Feature
+                                                     Dataset
+
+            Image              Feature
+           Database           Extraction
+
+                                                     Index                Retrieval
+                                                    Matching              Results
+              Query             Feature
+              Image            Extraction                                                  40
+Importance of Feature Extraction
+
+➢ Any analysis with respect to pixel information is time consuming and complicated task.
+
+
+➢ Simple problem of Image similarity search
+
+                                            Important step
+
+                                                              Feature
+                                                              Dataset
+
+            Image              Feature
+           Database           Extraction
+                                            Important step
+
+                                                              Index       Retrieval
+                                                             Matching     Results
+              Query             Feature
+              Image            Extraction                                                  41
+42
+              Part - V
+Various Feature Extraction Techniques
+
+
+
+
+                                        43
+Types of Features
+
+➢ There are two types of features:
+
+
+
+
+                                     Types of Features
+
+
+
+
+                   Engineered Features               Learned Features
+
+
+
+                                                                        44
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+
+
+
+                                                                                            45
+Image Histogram
+
+➢ Image histogram is a grayscale value distribution showing the frequency of occurrence of
+  each gray value
+
+
+
+
+                                                                                       Book Link
+                                                                                             46
+Image Histogram
+
+➢ Image histogram is a grayscale value distribution showing the frequency of occurrence of
+  each gray value
+
+
+
+
+                                                                                       Book Link
+                                                                                             47
+Image Histogram
+
+➢ Image histogram is a grayscale value distribution showing the frequency of occurrence of
+  each gray value
+
+                                 Histograms are different
+                                     from bar graphs
+
+
+
+
+                                      Features of
+                                      Histogram
+
+
+
+     Histograms are graphical                                Histograms are used to
+     representations to depict                              display data of continuous
+               data                                                  classes
+                                                                                         Book Link
+                                                                                               48
+Image Histogram
+
+➢ Image histogram is a grayscale value distribution showing the frequency of occurrence of
+  each gray value
+
+
+
+
+                                                                                       Book Link
+                                                                                             49
+Image Histogram
+
+➢ Image histogram is a grayscale value distribution showing the frequency of occurrence of
+  each gray value
+
+
+
+
+                                                                                       Book Link
+                                                                                             50
+Image Histogram
+
+➢ Limitations of Histogram
+  ❑ Inter pixel relationship
+  ❑ Two images may have same histogram
+
+
+
+
+                                         Book Link
+                                               51
+Image Histogram
+
+➢ Limitations of Histogram
+  ❑ Inter pixel relationship
+  ❑ Two images may have same histogram
+
+
+
+
+                                         Book Link
+                                               52
+Co-occurrence Matrix
+
+➢ Contains elements that are counts of the number of pixel pairs for specific brightness levels.
+
+
+
+
+                                                                                          Paper Link
+                                                                                                   53
+Co-occurrence Matrix
+
+➢ Contains elements that are counts of the number of pixel pairs for specific brightness levels.
+
+
+
+                                                      Pixel
+              0    0    1   0    1                    pair    0   1   2   3
+              3    1    2   3    1                    0       1   4   1   0
+              1    0    1   3    1                    1       3   0   2   2
+              2    1    2   1    3                    2       0   3   0   1
+              0    1    0   2    1                    3       0   3   0   0
+
+
+                                                                                          Paper Link
+                                                                                                   54
+Co-occurrence Matrix
+
+➢ Contains elements that are counts of the number of pixel pairs for specific brightness levels.
+
+
+                                           1   2   3   4    5   6    7   8
+
+                                       1   1   2   0   0   1    0   0    0
+
+   1   1    5   6   8                  2   0   0   1   0   1    0   0    0
+                                       3   0   0   0   0   1    0   0    0
+   2   3    5   7   1                                                                    90°
+                                       4   0   0   0   0   1    0   0    0        135°           45°
+   4   5    7   1   2
+                                       5   1   0   0   0   0    1   2    0                        0°
+   8   5    1   2   5
+                                       6   0   0   0   0   0    0   0    1
+                                       7   2   0   0   0   0    0   0    0
+                                           0   0   0   0   1    0   0    0                     Paper Link
+                                       8
+                                                                                                       55
+Co-occurrence Matrix
+
+➢ Limitations of Co-occurrence Matrix
+  ❑ Requires huge memory to store the co-occurrence matrix
+
+
+
+
+                                                             Paper Link
+                                                                    56
+Local Binary Pattern
+
+➢ Relationship between center pixel and its surrounding neighbours
+  ❑ If neighbor pixel gray value >= gray value of center pixel   LBP bit is “1”
+  ❑ Else     LBP bit is “0”
+
+                          𝑃
+                                                            𝑔𝑝 - Gray value of neighbor
+                               𝑝−1
+                   𝐿𝐵𝑃 = ෍ 2         × 𝑓1 𝑔𝑝 − 𝑔𝑐           𝑔𝑐 - Gray value of center pixel
+                         𝑝=1
+
+
+
+
+                                                                                              Paper Link
+                                                                                                     57
+Local Binary Pattern
+
+
+
+                                                                 LBP
+      2    5    3       9   1
+      6   17   29       1   5   1   1   0   8    4     2
+      2    5    9   18      2   0       1   16         1    45
+      3   17    3       2   9   1   0   0   32   64   128
+      1    2    3       2   1
+          Input Image
+
+
+
+
+                                                                  Paper Link
+                                                                         58
+Local Binary Pattern
+
+
+
+
+                                       Parameters :
+                                       P : Number of neighboring pixels
+                                       R : Radius
+     P=8, R=1   P=16, R=2   P=8, R=2
+
+
+                                                                          Paper Link
+                                                                                 59
+Local Ternary Pattern (LTP)
+
+➢ Relationship between center pixel and its surrounding neighbors using thresholds (t)
+  ❑ Lower limit      gc - t; Upper limit   gc + t
+  ❑ If neighbor pixel gray value >= Upper limit     LTP bit is “1”
+  ❑ If neighbor pixel gray value <= Lower limit     LTP bit is “-1”
+   ❑ Else     LBP bit is “0”
+
+
+
+
+                                                                                         Paper Link
+                                                                                                60
+Local Ternary Pattern (LTP)
+                                                                                   LTP
+
+                                                 1   1   0   8    4     2
+
+                                                 0       1   16         1    45
+2    5    3       9   1
+                                                 1   0   0   32   64   128
+6   17   29       1   5
+                           1           1    -1
+2    5    9   18      2
+                           0                1
+3   17    3       2   9
+                           1           -1   -1
+1    2    3       2   1                          0   0   1   8    4     2
+                          t=5 [4,14]
+    Input Image                                  0       0   16         1    194
+                                                 0   1   1   32   64   128
+
+                                                                              Paper Link
+                                                                                         61
+Accuracy Analysis with Various Feature Extractor
+
+➢ Accuracy comparison for image classification task
+
+
+                            Methods           5-Class   6-Class
+                            Histogram          92.2      87.8
+                          co-occurrence        88.6      85.0
+                               LBP             94.0      90.0
+                               LTP             93.4      91.0
+
+
+
+
+                                                                  62
+Accuracy Analysis
+
+➢ Measuring the accuracy (how well the model is performing on the data)
+
+
+➢ Simple problem of Image similarity search : Solution
+                                           Important step
+
+                                                             Feature
+                                                             Dataset
+
+            Image             Feature
+           Database          Extraction                                Important step
+                                           Important step
+
+                                                             Index                  Retrieval
+                                                            Matching                Results
+             Query             Feature
+             Image            Extraction
+                                                                                                63
+Accuracy Analysis with Distance Measures
+
+
+
+➢ Manhattan distance measure
+
+➢ Euclidean distance measure
+
+➢ Canberra distance measure
+
+➢ D1 distance measure
+
+
+
+
+                                           64
+Accuracy Analysis with Distance Measures
+
+
+
+➢ Manhattan (L1 or city block) distance measure:
+
+
+➢ Euclidean (L2) distance measure:
+
+
+➢ Canberra distance measure:
+
+
+
+➢ D1 distance measure:
+
+
+
+                                                   65
+Accuracy Analysis with Distance Measures
+
+
+
+  ➢ Manhattan distance measure   Accuracy analysis with different distance measures
+
+                                        Classifier       LBP        LTP
+  ➢ Euclidean distance measure
+                                        Manhattan        46.5      41.7
+
+  ➢ Canberra distance measure           Euclidean        55.4      42.0
+                                        Canberra         50.5      74.0
+  ➢ D1 distance measure
+                                            d1           52.5      63.0
+
+
+
+
+                                                                                 66
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+
+
+
+                                                                                            67
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+➢ Typical Engineered Features
+    ➢ Color Features
+      ➢ Color Histogram: Distribution of pixel intensities across color channels
+       ➢ Mean and Standard Deviation: Average and variation of pixel values for each channel
+       ➢ Dominant Colors: Key colors presents in the image using clustering (K-means on pixel
+         values)
+
+
+
+
+                                                                                            68
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+➢ Typical Engineered Features
+    ➢ Color Features
+    ➢ Texture Features
+      ➢ Haralick Features: Derived from the Gray Level Co-occurrence Matrix
+         (GLCM),representing texture properties like contrast, correlation and entropy.
+       ➢ Local Binary Pattern (LBP): Captures texture by thresholding the neighborhood of
+         each pixel and encoding it as a binary pattern.
+       ➢ Gabor Filters: Filters that capture texture and frequency information at multiple
+         orientations and scales.
+
+
+                                                                                             69
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+➢ Typical Engineered Features
+    ➢ Color Features
+    ➢ Texture Features
+    ➢ Shape Features
+      ➢ Edge Detectors: Extract edges using methods like Sobel, Canny or Laplacian operators.
+       ➢ Contours: Identifies the boundaries of objects in the image.
+       ➢ Fourier Descriptors: Represents shape boundaries in the frequency domain.
+       ➢ Hough Transform: Detects shapes like lines, circles and ellipses.
+       ➢ Aspect Ratio: Ratio of height to width of detected objects.
+                                                                                            70
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+➢ Typical Engineered Features
+    ➢ Color Features
+    ➢ Texture Features
+    ➢ Shape Features
+    ➢ Keypoint Features
+      ➢ SIFT: Detects and describes local keypoints invariant to scale and production.
+       ➢ SURF: A faster alternative to SIFT for keypoint detection and description.
+
+
+
+                                                                                            71
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+➢ These engineered features are widely used in:
+    ➢ Object recognition and detection
+    ➢ Texture Classification
+    ➢ Medical image analysis
+    ➢ Industrial vision systems
+    ➢ Preprocessing for machine learning or deep learning
+
+
+
+
+                                                                                            72
+Engineered Features
+
+➢ Features manually created or selected by domain experts based on their knowledge of the
+  data and the problem
+
+➢ Advantages
+    ➢ Highly interpretable and explainable
+    ➢ Often improves performance in simpler models like linear regression
+
+
+
+➢ Disadvantages
+    ➢ Time-consuming and labour-intensive
+    ➢ Limited by human understanding of the problem
+
+
+                                                                                            73
+Learned Features
+
+➢ Features automatically extracted by machine learning algorithms, especially in deep
+  learning, where models learn representations directly from raw data.
+
+➢ Advantages
+    ➢ Requires less domain expertise
+    ➢ Scalable to large datasets and complex problems
+    ➢ Often leads to state-of-the-art performance for various vision, NLP and audio based tasks
+
+➢ Disadvantages
+    ➢ Computationally expensive
+    ➢ Can be less interpretable (black-box models)
+
+
+                                                                                              74
+75
+         Part - VI
+Overview of Machine Learning
+
+
+
+
+                               76
+What is Machine Learning
+
+➢ Machine Learning is a subset of artificial intelligence that uses statistical techniques to enable
+  systems to learn patterns from data.
+
+
+
+➢ Types of Learning
+
+  ❑ Supervised Learning                         All Data are labelled                    Model
+
+
+
+                                                Small portion of data
+                                                     is labelled
+  ❑ Semi-supervised Learning                                                             Model
+                                                   Lots of data are
+                                                     unlabelled
+
+
+  ❑ Unsupervised Learning                       All Data are unlabelled                  Model
+
+
+                                                                                                       77
+Supervised Learning
+
+➢ Data is labeled and the algorithms learn to predict the output from the input data
+➢ It is classified as
+  ❑ Regression
+  ❑ Classification                                                              Training
+                                    Training                    Feature
+                                     Data –                     Vectors
+                                      Text,
+                                    Images,
+                                                                          Machine
+                                     Audio
+                                                                          Learning
+                                                                          Algorithm
+
+                                     Labels
+
+
+
+                                                                                              Testing
+                         New data
+                           Text,
+                          Image,                                          Predictive       Expected
+                           Audio                                            Model           Label
+
+                                               Feature Vector                                           78
+Semi-supervised Learning
+
+➢ A broad category of machine learning techniques that utilizes both labeled and unlabeled data.
+➢ A mixture of supervised and unsupervised techniques can be used.
+
+
+                                                     Machine Learning
+                                                        Algorithm
+             Input
+             Data                                                            Prediction
+                                             Predictive                        It's a
+                                               Model                          Mango
+
+               Partial   Apple
+               Labels
+                         Grapes
+
+
+
+
+                                                           Unlabelled Data
+
+
+
+                                                                                               79
+Unsupervised Learning
+
+➢ Data is unlabeled and the algorithms learn the inherent structure from input data
+➢ Deals with unlabeled data. It is a self-learning algorithm
+➢ It is classified as
+ ❑ Clustering                                                                   Training
+  ❑ Association                     Training
+                                     Data –
+                                                                Feature
+                                                                Vectors
+ ❑ Dimensionality                     Text,
+                                    Images,
+      Reduction                      Audio
+                                                                          Machine
+                                                                          Learning
+                                                                          Algorithm
+
+
+
+
+                                                                                              Testing
+                         New data
+                           Text,
+                          Image,                                          Predictive       Expected
+                           Audio                                            Model           Label
+
+                                               Feature Vector                                           80
+Types of Machine Learning
+
+
+
+
+       Supervised                                  Unsupervised
+        learning                                     learning
+
+
+
+
+                                                                  81
+                        Semi-supervised learning
+Machine Learning – Modelling Flow
+
+
+
+
+         Get Data
+                       2         Train Model
+                                                 4         Improve the
+                                                             model
+                      Clean,
+                     Prepare
+                       and                     Test Data
+                    Manipulate
+          1            Data         3                          5
+
+                                                                         82
+Machine Learning Modelling Flow – Data
+
+➢ Data can be in the form of text, numbers, clickstreams, graphs, tables, images, transactions,
+  video or a combination of them.
+➢ Data in divided into Training, Validation and Testing set in Machine Learning done using a
+  technique called Cross Validation
+   ❑ Training Data is used for learning the parameters of the model.
+   ❑ Validation Data is not used for learning instead used for deciding the appropriate
+     hyperparameters that works best.
+   ❑ Test data is used to get a final, unbiased estimate of how well the ML model works. We
+     expect this estimate to be worse than on the validation data.
+➢ K-fold cross validation for hyper-parameter tuning is most used to split the data into training and
+  test set.
+
+
+                                                                                                  83
+Machine Learning Modelling Flow – Data
+
+➢ Cross-validation: A better way to choose meta parameters
+
+➢ We could divide the total dataset into one final test set and N other subsets and train on all but
+  one of those subsets to get N different estimates of the validation error rate.
+
+➢ Using k-fold cross-validation for hyper-parameter tuning is common when the size of the
+  training data is small.
+
+➢ E.g., 5-fold cross-validation (see the figure on the next slide)
+      ❑   Split the train data into 5 equal folds
+      ❑   First use folds 2-5 for training and fold 1 for validation
+      ❑   Repeat by using fold 2 for validation, then fold 3, fold 4, and fold 5
+      ❑   Average the results over the 5 runs (for reporting purposes)
+      ❑   Once the best hyper-parameters are determined, evaluate the model on the test data
+
+
+                                                                                                   84
+Machine Learning Modelling Flow – Data
+
+➢ Illustration of a 5-fold cross-validation
+
+
+
+
+                                                                                                                            85
+                                              Picture from: https://scikit-learn.org/stable/modules/cross_validation.html
+Machine Learning Modelling Flow – Data
+
+➢ Illustration of a 5-fold cross-validation
+
+
+
+
+                                                                                                                            86
+                                              Picture from: https://scikit-learn.org/stable/modules/cross_validation.html
+Machine Learning Modelling Flow – Performance Measures
+
+➢ Performance measures for regression are used to evaluate learning algorithms and form an
+  important aspect of machine learning.
+
+➢ These measures can also be used as heuristics to build learning models
+
+➢ Performance Measures / Loss functions for Regression problems:
+  ❑ Mean Squared Error (MSE)
+  ❑ Mean Absolute Error (MAE)
+  ❑ Root Mean Square Error (RMSE)
+
+➢ Performance Measures / Loss functions for Classification problems:
+  ❑ In a classification problem, you can represent the errors using “Confusion Matrix”
+
+                                                                                             87
+Machine Learning Modelling Flow – Performance Measures
+
+Mean Squared Error (MSE)
+
+➢ Measures the average of the squares of the errors
+
+➢ Always non-negative, and values closer to zero are better
+
+
+
+                                                              Pi - predicted values
+                                                              Ai - observed values
+                                                              n - number of observations
+
+
+
+
+                                                                                           88
+Machine Learning Modelling Flow – Performance Measures
+
+Mean Absolute Error (MAE)
+➢ Mean Absolute Error (MAE) is a measure of difference between two continuous variables
+➢ It is the average of the absolute errors
+➢ More intuitive and less sensitive to outliers
+➢ It doesn’t consider the direction, that is, positive or negative
+
+                                                                     Pi - predicted values
+                                                                     Ai - observed values
+                                                                     n - number of observations
+
+
+
+
+                                                                                                  89
+Machine Learning Modelling Flow – Performance Measures
+
+Root Mean Square Error (RMSE)
+
+➢ It indicates the spread of the residual errors. It is always positive, and a lower value indicates
+  better performance. Ideal value would be 0 but it is never achieved.
+
+
+                                                                  Pi - predicted values
+                                                                  Ai - observed values
+                                                                  n - number of observations
+
+
+➢ Effect of each error on RMSE is directly proportional to the squared error therefore, RMSE is
+  sensitive to outliers and can exaggerate results if there are outliers in the data set.
+
+
+                                                                                                       90
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix
+➢ A confusion matrix is a table used to evaluate the performance of a classification model by
+  comparing its predictions against the actual labels.
+➢ It is a table with two dimensions viz. “Actual” and “Predicted”
+➢ It is the easiest way to measure the performance of a classification problem where the output
+  can be of two or more type of classes.
+➢ Focuses on the predictive capability of a model rather than how fast it takes to classify or
+  build models, scalability etc.
+
+
+
+
+                                                                                                  91
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix
+
+
+                                     Actual Class
+                                                               A : TP (True Positive)
+                                     Class=Yes      Class=No
+                                                               B : FP (False Positive)
+             Predicted
+                         Class=Yes        A            B       C : FN (False Negative)
+               Class
+                                                               D : TN (True Negative)
+                         Class=No         C            D
+
+
+
+
+                                                                                         92
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix - Accuracy
+➢ Accuracy is the percent of predictions that were correct
+
+
+
+
+➢ For example, consider 10,000 records (Binary Classification)
+
+                               Action       Cat         Dog
+
+                                 Cat      TP : 500    FP : 100
+
+                                Dog       FN : 400   TN : 9000
+
+                     ➢ The "accuracy" is (9,000+500) out of 10,000 = 95%   93
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Precision or Positive Predictive Values
+➢ Precision is the percent of positive predictions that were correct
+
+
+
+
+➢ For example, consider 10,000 records (Binary Classification)
+
+                                Action        Cat         Dog
+
+                                 Cat       TP : 500    FP : 100
+
+                                 Dog       FN : 400    TN : 9000
+
+                     ➢ The "precision" is 500 out of 600 = 83.33%      94
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Recall or Sensitivity or True Positive Rate
+➢ Recall measures the proportion of actual positive cases that the model correctly identified
+
+
+
+
+➢ For example, consider 10,000 records (Binary Classification)
+
+                               Action        Cat         Dog
+
+                                 Cat      TP : 500     FP : 100
+
+                                 Dog      FN : 400    TN : 9000
+
+                        ➢ The "recall" is 500 out of 900 = 55.55%                               95
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Specificity or True Negative Rate
+➢ Specificity measures a model's ability to correctly identify negative cases.
+
+
+
+
+➢ For example, consider 10,000 records (Binary Classification)
+
+                                Action        Cat         Dog
+
+                                 Cat       TP : 500    FP : 100
+
+                                 Dog       FN : 400    TN : 9000
+
+                         ➢ The "specificity" is 9000 out of 9100 = 98.90%        96
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – False Positive Rate (1-Specificity)
+➢ Specificity measures a model's ability to correctly identify negative cases.
+                                                     𝐹𝑃
+                                 1 − 𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦 =
+                                                   𝐹𝑃 + 𝑇𝑁
+➢ For example, consider 10,000 records (Binary Classification)
+
+                                   Action        Cat         Dog
+
+                                    Cat       TP : 500    FP : 100
+
+                                    Dog       FN : 400    TN : 9000
+
+                         ➢ The "specificity" is 100 out of 9100 = 1.09%          97
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Multiclass Classification
+
+                     Actual
+                    Cat       Dog   Horse
+
+
+Predicted
+             Cat    12        102    93
+            Dog     112       23     77
+            Horse   83        92     17
+
+
+
+
+                                                         98
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Multiclass Classification
+
+                     Actual
+                    Cat       Dog   Horse                   Find
+
+
+Predicted
+                                               Specificitycat      Sensitivitycat
+             Cat    12        102    93
+                                               Specificitydog      Sensitivitydog
+            Dog     112       23     77
+                                               Specificityhorse    Sensitivityhorse
+            Horse   83        92     17
+
+
+
+
+                                                                                      99
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 1: cat
+
+                     Actual
+                    Cat       Dog   Horse                        𝑇𝑃𝑐𝑎𝑡
+
+Predicted
+                                            𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝑐𝑎𝑡 =
+             Cat    12        102    93                      𝑇𝑃𝑐𝑎𝑡 + 𝐹𝑁𝑐𝑎𝑡
+            Dog     112       23     77
+                                                                  𝑇𝑁𝑐𝑎𝑡
+            Horse   83        92     17     𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦𝑐𝑎𝑡 =
+                                                               𝑇𝑁𝑐𝑎𝑡 + 𝐹𝑃𝑐𝑎𝑡
+
+
+
+
+                                                                               100
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 1: cat
+
+                     Actual
+                    Cat       Dog   Horse                          12
+
+
+Predicted
+                                            𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝑐𝑎𝑡 =                 = 𝟎. 𝟎𝟔
+             Cat    12        102    93                      12 + (112 + 83)
+
+            Dog     112       23     77
+            Horse   83        92     17
+
+
+
+
+                                                                                       101
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 1: cat
+
+                     Actual
+                    Cat       Dog   Horse                              12
+
+
+Predicted
+                                                𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝑐𝑎𝑡 =                 = 𝟎. 𝟎𝟔
+             Cat    12        102    93                          12 + (112 + 83)
+
+            Dog     112       23     77
+            Horse   83        92     17                               23 + 77 + 92 + 17
+                                            𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦𝑐𝑎𝑡 =                                    = 𝟎. 𝟓𝟐
+                                                               (23 + 77 + 92 + 17) + (102 + 93)
+
+
+
+
+                                                                                                    102
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 2: dog
+
+                     Actual
+                    Cat       Dog   Horse
+
+
+Predicted
+             Cat    12        102    93
+            Dog     112       23     77
+            Horse   83        92     17
+
+
+
+
+                                                         103
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 2: dog
+
+                     Actual
+                    Cat       Dog   Horse                          𝑇𝑃𝑑𝑜𝑔
+
+
+Predicted
+                                            𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝑑𝑜𝑔 =
+                                                               𝑇𝑃𝑑𝑜𝑔 + 𝐹𝑁𝑑𝑜𝑔
+             Cat    12        102    93
+            Dog     112       23     77
+                                                                   𝑇𝑁𝑐𝑎𝑡
+            Horse   83        92     17     𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦𝑑𝑜𝑔 =
+                                                               𝑇𝑁𝑑𝑜𝑔 + 𝐹𝑃𝑑𝑜𝑔
+
+
+
+
+                                                                               104
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 2: dog
+
+                     Actual
+                    Cat       Dog   Horse
+
+
+Predicted
+                                                                     23
+                                            𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝑑𝑜𝑔 =                   = 0.11
+             Cat    12        102    93                        23 + (102 + 92)
+            Dog     112       23     77
+            Horse   83        92     17
+
+
+
+
+                                                                                        105
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 2: dog
+
+                     Actual
+                    Cat       Dog   Horse
+
+
+Predicted
+                                                                           23
+                                                  𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝑑𝑜𝑔 =                   = 0.11
+             Cat    12        102    93                              23 + (102 + 92)
+            Dog     112       23     77
+            Horse   83        92     17                               12 + 93 + 83 + 17
+                                            𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦𝑑𝑜𝑔 =                                    = 0.52
+                                                               (12 + 93 + 83 + 17) + (112 + 77)
+
+
+
+
+                                                                                                   106
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 3: horse
+
+                     Actual
+                    Cat       Dog   Horse
+
+
+Predicted
+             Cat    12        102    93
+            Dog     112       23     77
+            Horse   83        92     17
+
+
+
+
+                                                         107
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 3: horse
+
+                     Actual
+                    Cat       Dog   Horse                             𝑇𝑃ℎ𝑜𝑟𝑠𝑒
+
+
+Predicted
+                                            𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦ℎ𝑜𝑟𝑠𝑒 =
+                                                                 𝑇𝑃ℎ𝑜𝑟𝑠𝑒 + 𝐹𝑁ℎ𝑜𝑟𝑠𝑒
+             Cat    12        102    93
+            Dog     112       23     77
+                                                                     𝑇𝑁ℎ𝑜𝑟𝑠𝑒
+            Horse   83        92     17     𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦ℎ𝑜𝑟𝑠𝑒 =
+                                                                 𝑇𝑁ℎ𝑜𝑟𝑠𝑒 + 𝐹𝑃ℎ𝑜𝑟𝑠𝑒
+
+
+
+
+                                                                                     108
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 3: horse
+
+                     Actual
+                    Cat       Dog   Horse                              17
+
+
+Predicted
+                                            𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝐻𝑜𝑟𝑠𝑒 =                  = 0.09
+                                                                 17 + (77 + 93)
+             Cat    12        102    93
+            Dog     112       23     77
+            Horse   83        92     17
+
+
+
+
+                                                                                         109
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – Class 3: horse
+
+                     Actual
+                    Cat       Dog   Horse                                  17
+
+
+Predicted
+                                                𝑆𝑒𝑛𝑠𝑖𝑡𝑖𝑣𝑖𝑡𝑦𝐻𝑜𝑟𝑠𝑒 =                  = 0.09
+                                                                     17 + (77 + 93)
+             Cat    12        102    93
+            Dog     112       23     77
+                                                                        12 + 102 + 112 + 23
+            Horse   83        92     17     𝑆𝑝𝑒𝑐𝑖𝑓𝑖𝑐𝑖𝑡𝑦𝐻𝑜𝑟𝑠𝑒 =                                     = 0.58
+                                                                 (12 + 102 + 112 + 23) + (83 + 92)
+
+
+
+
+                                                                                                     110
+Machine Learning Modelling Flow – Performance Measures
+
+Confusion Matrix – 4 class classification task
+
+                                              Actual
+
+                                    Class 1   Class 2   Class 3   Class 4
+
+                          Class 1     12       102        93        56
+
+
+              Predicted
+                          Class 2    112         23       77        36
+
+                          Class 3     83         92       17        45
+
+                          Class 4     12         45       68        48
+
+                                                                            111
+112
+Module 1 Summary
+
+➢ This chapter defines deep learning, feature engineering, foundations on machine learning.
+
+➢ Some of the important points are as follows:
+   ❑ Deep Learning (DL) is a specialized subset of Machine Learning (ML) which itself falls
+     under Artificial Intelligence(AI).
+
+   ❑ Features are meaningful representations derived from data.
+
+   ❑ Machine Learning workflow involves data acquisition, preprocessing, model training and
+     testing with iterative improvement.
+
+   ❑ Majorly data is split into train/test/validation sets and normalized for better accuracy.
+
+   ❑ Model performance is evaluated using key metrics: MAE, MSE, and RMSE for regression
+     tasks, and precision, recall, sensitivity, specificity via confusion matrices for classification.
+
+                                                                                                   113
+

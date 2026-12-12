@@ -8,26 +8,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "2bb6cfe7378e8959",
-            "type": "leaf",
-            "state": {
-              "type": "split-diff-view",
-              "state": {
-                "aFile": "notes/daily notes/2026-12-07.md",
-                "bFile": "notes/daily notes/2026-12-07.md",
-                "aRef": ""
-              },
-              "icon": "diff",
-              "title": "Diff: 2026-12-07  (Working Tree)"
-            }
-          },
-          {
             "id": "80b4c8707215d635",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/automations.md",
+                "file": "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -42,24 +28,35 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "automations"
+              "title": "01-study-plan"
             }
           },
           {
-            "id": "26662f31b4629074",
+            "id": "5480a69894d27bd7",
             "type": "leaf",
             "state": {
-              "type": "webviewer",
+              "type": "markdown",
               "state": {
-                "url": "https://developer-docs.amazon/sp-api/docs/report-type-values",
-                "title": "Report Type Values",
-                "mode": "webview"
+                "file": "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
               },
-              "icon": "globe-2",
-              "title": "Report Type Values"
+              "icon": "lucide-file",
+              "title": "04-convolution"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -71,7 +68,7 @@
       {
         "id": "ea9b8fd5e769fb37",
         "type": "tabs",
-        "dimension": 50,
+        "dimension": 66.66666666666667,
         "children": [
           {
             "id": "0a61e3bf9601e3fc",
@@ -118,10 +115,20 @@
         ]
       },
       {
-        "id": "6868e2cb91de68cf",
+        "id": "0f29a0986496e1ef",
         "type": "tabs",
-        "dimension": 50,
+        "dimension": 33.333333333333336,
         "children": [
+          {
+            "id": "bbabeaf26df880bc",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          },
           {
             "id": "a1ecdf3d4d02e424",
             "type": "leaf",
@@ -130,16 +137,6 @@
               "state": {},
               "icon": "git-pull-request",
               "title": "Source Control"
-            }
-          },
-          {
-            "id": "5a0312af10c4c6e1",
-            "type": "leaf",
-            "state": {
-              "type": "calendar",
-              "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
             }
           },
           {
@@ -156,7 +153,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 302.5
+    "width": 453.5
   },
   "right": {
     "id": "5fb5fa43b9253904",
@@ -248,52 +245,54 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "2bb6cfe7378e8959",
+  "active": "5480a69894d27bd7",
   "lastOpenFiles": [
-    "projects/unified market place listing/keyword-data-and-worth.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/03-backpropagation.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
+    "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
+    "education/college notes/deep learning essentials/exam prep/videos.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/02-learning.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/01-neurons.md",
+    "education/college notes/deep learning essentials/exam prep/03-formulas.md",
+    "notes/daily notes/2026-12-11.md",
+    "notes/daily notes/2026-12-12.md",
+    "education/college notes/from-zero-plan.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/07-generative.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/05-architectures.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
+    "education/college notes/cloud computing/exam prep/from-zero/03-architecture-edge-security.md",
+    "education/college notes/cloud computing/exam prep/from-zero/02-distributed-and-virtualization.md",
+    "education/college notes/cloud computing/exam prep/from-zero/01-networks-and-cloud.md",
+    "education/college notes/cloud computing/exam prep/from-zero",
+    "education/college notes/deep learning essentials/exam prep/from-zero",
+    "education/college notes/deep learning essentials/exam prep/backprop-walkthrough.html",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-05-optimization.md",
+    "education/college notes/deep learning essentials/exam prep/06-real-papers-key.md",
+    "education/college notes/cloud computing/exam prep/02-real-papers.md",
+    "education/college notes/deep learning essentials/exam prep/05-real-papers.md",
+    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera.html",
+    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/searchvideos_ZmMo.js",
+    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files",
+    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera.html",
+    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera_files/searchvideos_ngLi.js",
+    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera_files",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera.html",
+    "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_003_tFZ4.avif",
+    "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
+    "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-02-foundations.md",
     "projects/automations.md",
-    "projects/unified market place listing/v2-week1-kanban-lakshya.md",
-    "projects/unified market place listing/v2-week1-lakshya-brief.md",
-    "notes/daily notes/2026-11-30.md",
-    "projects/unified market place listing/v2-competitor-research.md",
-    "projects/unified market place listing/v2-monitoring-research.md",
-    "Untitled.md",
-    "projects/unified market place listing/keyword-research-methods.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-01-introduction.md",
+    "education/college notes/exam-plan-sunday.md",
+    "education/college notes/cloud computing/exam prep/01-study-plan.md",
     "Pasted image 20260903182022.png",
-    "notes/daily notes/2026-06-16.md",
-    "notes/daily notes/2026-07-07.md",
-    "projects/unified market place listing/keyword-mvp.md",
-    "projects/unified market place listing/architecture.md",
-    "education/languages/french/The Complete Idiots Guide to Learning French on Your Own (Gail Stein) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-    "education/languages/french/Practice Makes Perfect Complete French All-In-One 3rd Edition (Annie Heminway) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-    "projects/real time video upscalling/reseach papers/todo.md",
-    "education/languages/french",
-    "education/languages/books",
-    "education/languages",
-    "projects/real time video upscalling/reseach papers/super resolution for single image.pdf",
-    "projects/real time video upscalling/notes.md",
-    "projects/unified market place listing/v1.md",
-    "projects/unified market place listing/mvp.md",
-    "projects/unified market place listing/mvp_draft.md",
-    "projects/unified market place listing/product_spec.md",
-    "Module Roadmap.md",
-    "projects/unified market place listing/AI Listing Agent — Pricing & MCP Planning.md",
-    "projects/unified market place listing/AI Listing Agent — High-Level Design.md",
-    "projects/unified market place listing",
-    "projects/how to start/project milestones.md",
-    "education/Machine Learning/4. Linear regression.md",
-    "notes/daily notes/2026-07-14.md",
-    "templates/daily.md",
-    "education/Study notes/machine learning",
-    "Untitled",
-    "education/Study notes",
     "time table.png",
     "Untitled.canvas",
     "topic3_hse_instruction 1.png",
     "education/Machine Learning/images/topic3_hse_instruction.png",
     "education/Machine Learning/images/585257b4a3d001fff62659255bb3f04f9a8be55f4f312a32b0cb0050e51a58b9.png",
     "Dsa/prime/images/Pasted image 20250102143417.png",
-    "Dsa/prime/images/Pasted image 20250102152208.png",
-    "Dsa/prime/images/Pasted image 20250102150202.png"
+    "Dsa/prime/images/Pasted image 20250102152208.png"
   ]
 }

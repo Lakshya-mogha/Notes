@@ -1,0 +1,548 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+ Introduction to
+Cloud Computing
+
+                     by
+
+           Dr. Manas Khatua
+
+Dept. of Computer Science and Engineering
+ Indian Institute of Technology Guwahati
+    Guwahati, Assam – 781039, India.
+
+        Email: manaskhatua@iitg.ac.in
+Vision of Cloud Computing
+
+
+
+
+                                               Internet
+
+
+
+
+                                                          3
+  Image Source: https://www.bing.com/images/
+Vision of Cloud Computing
+I want to see
+my data from
+ everywhere
+
+
+I can’t invest in
+ infrastructure.                                             Internet
+  I just started
+  my business.
+
+
+
+
+                                                     I want to
+                                                   focus on my
+                                                  app logic, not
+                                                     in others          4
+     Image Source: https://www.bing.com/images/
+Vision of Cloud Computing
+                                                                            I have database
+I want to see                                                                platform to rent
+my data from
+ everywhere
+
+                                                                                            I have
+I can’t invest in                                                                      infrastructure
+ infrastructure.                                             Internet                     to deploy
+  I just started                                                                         application
+  my business.
+
+
+
+
+                                                                        I have many
+                                                     I want to
+                                                                        applications
+                                                   focus on my
+                                                                           for you
+                                                  app logic, not
+                                                     in others                                          5
+     Image Source: https://www.bing.com/images/
+Vision of Cloud Computing
+                                                                            I have database
+I want to see                                                                platform to rent
+my data from                                               Cloud
+ everywhere                                              Computing
+                                                                                            I have
+I can’t invest in                                                                      infrastructure
+ infrastructure.                                             Internet                     to deploy
+  I just started                                                                         application
+  my business.
+
+
+
+
+                                                                        I have many
+                                                     I want to
+                                                                        applications
+                                                   focus on my
+                                                                           for you
+                                                  app logic, not
+                                                     in others                                          6
+     Image Source: https://www.bing.com/images/
+7
+ What is Cloud Computing?
+“Cloud Computing is a model
+   • for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable
+      computing resources that can be rapidly provisioned and released with minimal management effort
+      or service provider interaction.”
+                                                                            – National Institute of Standards and Technology (NIST)
+
+                                                                                     Key resources:
+                                                                                     •       Server
+                                                                                     •       Storage
+                                                                                     •       Network
+                                                                                     •       Application
+                                                                                     •       Middleware
+                                                                                     •       Runtime environment
+
+                                                                                      Important features:
+                                                                                      •       Scalable resources
+                                                                                      •       On-demand service
+                                                                                      •       Web-based access
+                                                                                      •       Pay-per-use
+                                                                                      •       No maintenance by user
+
+                                                                                                                                      8
+    Image Source: https://www.analyticsvidhya.com/blog/2022/08/most-frequently-asked-cloud-computing-interview-questions/
+    Cloud Computing Reference Model
+•   Software-as-a-Service                •     Platform-as-a-Service   •   Infrastructure-as-a-Service
+
+                               Users
+
+
+                            Application
+                 Word, Excel, PowerPoint, Games, etc.
+                                                           SaaS
+Hierarchy of
+Software and
+Hardware in              Middleware,
+a Computer           Runtime Environment
+System          WebSphere, ApacheTomcat, JVM, etc.
+                                                            PaaS
+
+                       System Software
+                     OS, Compilers, Linkers, etc.
+
+
+
+                     Computer Hardware
+                 CPU, Motherboard, RAM, Disk, etc.
+                                                           IaaS
+                                                                                                         9
+Cloud Computing Reference Model
+
+
+
+
+                                                                                                        10
+         Image Source: Mastering Cloud Computing by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+11
+Infrastructure-as-a-Service (IaaS)
+▪   It delivers infrastructure on demand in the form of virtual hardware, storage,
+    and networking.
+
+    ➢ Virtual Hardware is utilized to provide compute on
+       demand in the form of virtual machine instances (VMs).
+
+
+
+
+                                                                                               VMM
+
+
+
+
+                                                                                                     12
+                     Image Source: https://www.liquidweb.com/blog/what-is-a-virtual-machine/
+Infrastructure-as-a-Service (IaaS)
+▪   It delivers infrastructure on demand in the form of virtual hardware, storage,
+    and networking.
+
+    ➢ Virtual Hardware is utilized to provide compute on
+       demand in the form of virtual machine instances (VMs).
+
+    ➢ Virtual Storage is delivered in the form of raw disk space
+       or object store.
+
+    ➢ Virtual Networking identifies the collection of services
+       that manage the networking among virtual instances
+       and their connectivity towards the Internet or private
+       networks.
+
+                                                                                     13
+Platform-as-a-Service (PaaS)
+▪   It delivers runtime environment and middleware on demand.
+
+▪   Service provider provides the scalability, elasticity and fault tolerance of the environment.
+Example:
+• Azure App Service for Web or mobile App development
+• AWS Lambda for serverless compute service
+
+
+
+
+                                                                                                    14
+     Image Source: https://informationq.com/what-is-a-web-server/
+Software-as-a-Service (SaaS)
+▪   It delivers applications and services on demand.
+▪   Many desktop applications (e.g. office automation, document management, photo editing,
+    etc.) are replicated on the provider’s infrastructure, made more scalable, and accessible
+    through a browser on demand.
+
+▪   These applications are shared across multiple users.
+
+
+
+
+                                                                                                15
+     Image Source: https://secrets-software.mystrikingly.com/blog/microsoft-office-cloud
+On-Premise vs IaaS vs PaaS vs SaaS
+On-Premise             IaaS            PaaS             SaaS
+
+Applications       Applications     Applications     Applications
+    Data               Data             Data             Data
+  Runtime            Runtime          Runtime          Runtime
+Middleware         Middleware       Middleware       Middleware
+     OS                 OS               OS               OS
+Virtualization     Virtualization   Virtualization   Virtualization
+  Servers            Servers          Servers          Servers
+  Storage            Storage          Storage          Storage
+Networking         Networking       Networking       Networking
+
+
+                 Managed by User / Consumer
+
+                 Managed by Cloud Service Provider
+                                                                      16
+17
+ Cloud Computing Characteristics
+        ▪   There are two main players
+              ▪    Cloud Service Consumer (CSCs)
+                                                        Meeting via Internet
+              ▪    Cloud Service Providers (CSPs)
+
+Characteristics:
+
+1) Broad network access
+    ▪   Capabilities are available over the network and accessed
+        through standard communication mechanisms
+
+
+
+                       Cloud
+
+
+
+
+                                                                               18
+ Cloud Computing Characteristics
+2) On-demand self-service
+    ▪   A consumer can unilaterally provision computing capabilities as
+        needed automatically without requiring human interaction
+
+
+
+
+3) Pay-per-use pricing model
+    ▪   Cloud systems automatically monitor, control and optimize
+        resource use by leveraging a pay-per-use pricing model
+
+                                                                                         19
+        Image Source: https://hitechmv.com/cloud-computing-the-characteristics-part-2/
+Cloud Computing Characteristics
+4) Resource pooling
+    ▪   The provider’s computing resources are pooled to serve
+        multiple consumers using a multi-tenant model, with different
+        physical and virtual resources dynamically assigned and
+        reassigned according to consumer demand.
+
+    ▪   The customer generally has no control or knowledge over
+        the exact location of the provided resources
+
+    ▪   Resource: storage, processing, memory, network bandwidth
+
+
+
+
+                                                                        20
+                 Image Source: https://www.bing.com/images/
+ Cloud Computing Characteristics
+5) Rapid elasticity
+      ▪      Capabilities can be elastically provisioned and released, in some cases automatically,
+             to scale rapidly outward and inward corresponding with demand at any time.
+
+Vertical scaling (i.e. scaling up) is the process of increasing the resources
+(such as CPU, memory, and storage) of a single server or machine.
+
+Horizontal scaling (i.e. scaling out) is a method of increasing the
+capacity of a target resource in a system by adding more
+identical system in parallel.
+
+
+
+
+          Vertical Scaling   Horizontal Scaling
+
+                                                                                                      21
+22
+ Benefits of Cloud Computing
+1) Increased Revenue by reducing CapEx and OpEx
+     ▪   Cloud computing transforms the IT assets (e.g. software and infrastructure) into
+         utility costs which are paid for as long as they are used, but not upfront.
+
+
+
+2) Helps Start-ups and Entrepreneurship to grow
+
+     ▪   They do not need large investments to start their business, but
+         they can comfortably grow by leveraging cloud computing.
+
+3) Increased Agility in defining and structuring software system
+     ▪   There is reduced need for capital planning.
+     ▪   Lesser time required to establish software and hardware
+         infrastructure.
+
+                                                                                            23
+ Benefits of Cloud Computing
+4) Ease of Scalability
+
+     ▪   By leveraging the potentially huge capacity of Cloud, organizations can extend their
+         IT capability more easily.
+     ▪   Scalability can be leveraged across the entire computing stack
+
+
+5) Accessible always, from anywhere, at any time
+     ▪   Information and services stored in the Cloud are exposed to
+         end-users by Web-based interfaces
+     ▪   End-user can easily access the service using portable devices
+
+6) Increased Resource Utilization
+     ▪   Multi-tenancy allows better utilization of shared resources
+     ▪   Opportunity for optimization in terms of resource allocation and
+         utilization
+                                                                                                24
+ Benefits of Cloud Computing
+7) Lesser Impact on Environment
+
+    ▪   The concentration of IT infrastructure and services into large
+        Datacenters provides the opportunity for considerable
+        optimization in energy efficiency
+
+
+
+8) Create New Opportunities
+
+    ▪   Service orientation provides new opportunity by aggregating
+        existing services and concentrating on added values.
+    ▪   It has become easier to turn ideas into products.
+
+
+
+
+                                                                         25
+26
+    Challenges Ahead
+▪   Many practical challenges and new issues are posed to the Cloud
+    Computing community:
+
+▪   Practical challenges related to configuration, networking,
+    and sizing of cloud computing systems
+     ▪   Management of large computing infrastructure
+     ▪   Use of virtualization technology on top of real infrastructure
+     ▪   Integration of real and virtual infrastructure
+     ▪   Networking of resource pools
+     ▪   Etc.
+
+▪   Issues related to dynamic provisioning
+     ▪   How many resources need to be provisioned for how long?
+     ▪   What pricing model?
+                                                                          27
+Challenges Ahead
+▪   Security and Privacy of data
+     ▪   Security in terms of Confidentiality, Integrity, Authentication
+     ▪   Organizations do not own the infrastructure they use to
+         process data and store information. So, it needs security
+         assurance.
+
+
+
+▪   Legal issue may arise
+     ▪   Computing resources are distributed over geographical
+         locations
+     ▪   Different legislative holds different meaning of privacy and
+         security
+
+
+
+
+                                                                           28
+29
+Cloud Computing Enablers
+▪ Internet and Web
+  •   Internet is the network of networks through which Cloud Computing deliver its services
+
+  •   It encompasses a set of technologies and services that facilitate interactive information
+      sharing, collaboration, user-centric design, and application composition.
+
+  •   The Web is a way to access information through the Internet.
+
+
+
+
+                                                                                                  30
+      Image Source: https://informationq.com/what-is-a-web-server/
+ Cloud Computing Enablers
+▪ Distributed System
+    •       “A distributed system is a collection of independent computers that appears to its users
+            as a single coherent system”. – Tanenbaum et al.
+    •       The primary purpose is to share resources and to utilize them better.
+    •       Milestones: Mainframe and Supercomputers → Cluster Computing → Grid Computing
+
+
+
+
+                                                                                                                                                                                             31
+     Image Source: V, Saxena, D. Arora, “UML Modeling of Network Topologies for Distributed Computer System”, in Journal of Computing and Information Technology, 17(4):327-334, Dec 2009.
+ Cloud Computing Enablers
+▪ Virtualization
+     •         It encompasses a collection of solutions allowing the abstraction of some of the fundamental
+               elements for computing such as Hardware, Runtime Environment, Storage, and Networking.
+     •         It is the fundamental component for Cloud Computing.
+
+
+
+
+                                                                                                              32
+         Image Source: https://www.helpwire.app/blog/desktop-virtualization/ , https://www.bing.com/images/
+33
+ Cloud Computing Enablers
+▪ Service-Oriented Architecture (SOA)
+   •     SOA is a software design paradigm that enables the creation of reusable software components, known as
+         services, which can be invoked over a network to build complex applications
+
+   •      Each service is required to run a specific business function
+           •   E.g. create invoice, check customer status, check order status, check inventory, check credit, etc.
+
+   •     Interoperability between services are performed through Enterprise Service Bus (ESB)
+
+
+
+  User Interface      User Interface         User Interface      User Interface             User Interface         User Interface
+    for App1            for App2               for App1            for App2                   for App1               for App2
+
+
+             All Business                          Enterprise Service Bus
+                                                                                               API or Lightweight Protocol
+                 Logics                              or Other Protocols
+
+
+            Data Interface                   Service1     Service2       Service3          µService     µService         µService
+                                                                                              1            2                3
+
+                                                        Data Interface
+             DB       DB                                                                     DB1             DB2           DB3
+
+
+                                                         DB       DB
+       Monolithic Architecture                                                                 Microservice Architecture
+
+                                            Service Oriented Architecture (SOA)
+                                                                                                                                    34
+  Cloud Computing Enablers
+▪ SOA features
+  •   Developers can easily assemble their apps using those services
+
+  •   Provides methods for service encapsulation, discovery, composition, reusability and integration
+
+  •   Provides loosely coupled services which means that they can be called with little or no knowledge
+      of how the integration is implemented
+
+  •   Facilitates QoS through service contract based on Service Level Agreement (SLA)
+
+
+  •   It also uses other protocols (e.g., SOAP, AMQP, MSMQ) to communicate
+
+  •   It is more useful for large-scale enterprise projects
+
+  •   Typically a single data storage layer shared by multiple services
+
+  •   Little bit complex to deploy and develop
+
+  •   Centralized data governance across all services
+
+
+
+                                                                                                          35
+ Cloud Computing Enablers
+▪ Utility-oriented Computing
+  •   Providing computing as a utility like natural gas, water, power, telephone, etc.
+  •   Defines a service provisioning model for compute services in which resources are
+      offered on a pay-per-use basis.
+
+
+
+
+                                                                                                            36
+      Image Source: https://medium.com/@benwycliffmugalu_35295/utility-computing-an-overview-d3eeedc0e37b
+37
+    Deployment Models
+▪   Private Cloud
+                                                           •   Limited Scalability
+     ▪   The cloud infrastructure is provisioned for       •   Very High Reliability
+         exclusive use by a single organization            •   High Security
+         comprising multiple consumers                     •   Very High Cost
+                                                           •     e.g. VMWare, Azure, AWS, OpenStack
+
+▪   Community Cloud                                    •       Limited Scalability
+     ▪   The cloud infrastructure is provisioned for   •       Very High Reliability
+         exclusive use by a specific community of      •       Moderate Security
+                                                       •       Moderate Cost
+         consumers from organizations that have        •        e.g. SolaS Community Cloud
+         shared concerns
+                                                       •       High Scalability
+▪   Public Cloud                                       •       Moderate Reliability
+     ▪   The cloud infrastructure is provisioned for   •       Security depends on service providers
+                                                       •       Low Cost
+         open use by the general public.               •        e.g. Amazon EC2, Google AppEngine
+
+▪   Hybrid Cloud
+     ▪   Any combination of the above clouds.                                                          38
+Summary of Learning
+➢ What is Cloud Computing
+➢ Vision of Cloud Computing
+➢ Cloud Computing Reference Model
+    ▪   IaaS, PaaS, SaaS
+➢ Characteristics of Cloud Computing
+➢ Benefits of Cloud Computing
+➢ Challenges Ahead
+➢ Cloud Computing Enabling Technologies
+    ▪   Internet and Web, Distributed Systems, Virtualization,
+        Utility-oriented Computing, Service-Oriented Architecture
+➢ Cloud Deployment Models
+
+                                                                    39
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                40
+

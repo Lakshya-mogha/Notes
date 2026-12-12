@@ -1,0 +1,2317 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 6
+
+                    Convolutional Neural Networks
+Learning objective of Module 6
+
+
+
+➢ Learn how CNNs address the limitations of ANNs by using convolution
+  operations, exploring their types, and feature normalization to enhance
+  learning efficiency and performance
+
+
+
+
+                                                                       2
+Parts
+➢ Limitation of Artificial Neural Networks
+
+➢ Introduction to Convolutional Neural Networks
+
+➢ Types of Convolution
+
+➢ Receptive Fields
+
+➢ Feature Normalization in Convolution Neural Networks
+
+
+
+
+                                                         3
+4
+                Part - I
+Limitations of Artificial Neural Networks
+
+
+
+
+                                            5
+Limitations of Artificial Neural Networks
+
+➢ Artificial Neural Network
+                                   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟
+                              ℎ1         ℎ2       ℎ3   𝑂𝑢𝑡𝑝𝑢𝑡 𝐿𝑎𝑦𝑒𝑟
+          𝐼𝑛𝑝𝑢𝑡 𝐿𝑎𝑦𝑒𝑟
+                                                             𝑜
+              𝑖
+
+         𝐼𝑛𝑝𝑢𝑡 1
+                                                               𝑂𝑢𝑡𝑝𝑢𝑡 1
+
+         𝐼𝑛𝑝𝑢𝑡 2
+                                                           ⋮
+
+             ⋮                                                 𝑂𝑢𝑡𝑝𝑢𝑡 𝑛
+                              ⋮          ⋮        ⋮
+         𝐼𝑛𝑝𝑢𝑡 𝑛
+
+
+                                                                          6
+Limitations of Artificial Neural Networks
+
+➢ Limitation1: Need feature extraction and learning
+
+
+
+
+                                                      7
+Limitations of Artificial Neural Networks
+
+➢ What if I do not have “n” features?
+
+
+
+
+                                  16x16 Input Image
+
+                                                      8
+Limitations of Artificial Neural Networks
+
+➢ What if I do not have “n” features?
+                                        256 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                26 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+
+                                             𝑥1
+
+                                             ⋮                               𝐴
+                                            𝑥25
+                                                                             ⋮
+                                                                             𝑍
+                                             ⋮
+                   16x16 Input Image
+                                                      ⋮
+                                            𝑥256
+
+
+                                                          100 ℎ𝑖𝑑𝑑𝑒𝑛 𝑢𝑛𝑖𝑡𝑠
+
+
+
+                                                                                 9
+Limitations of Artificial Neural Networks
+
+➢ What if I do not have “n” features?
+                                        256 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                26 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+
+                                             𝑥1
+
+                                             ⋮                               𝐴
+                                            𝑥25
+                                                                             ⋮
+                                                                             𝑍
+                                             ⋮
+                   16x16 Input Image
+                                                      ⋮
+                                            𝑥256
+
+
+                                                          100 ℎ𝑖𝑑𝑑𝑒𝑛 𝑢𝑛𝑖𝑡𝑠
+
+
+➢ Number of weights: ?                                                           10
+Limitations of Artificial Neural Networks
+
+➢ What if I do not have “n” features?
+                                        256 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                26 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+
+                                             𝑥1
+
+                                             ⋮                               𝐴
+                                            𝑥25
+                                                                             ⋮
+                                                                             𝑍
+                                             ⋮
+                   16x16 Input Image
+                                                      ⋮
+                                            𝑥256
+
+
+                                                          100 ℎ𝑖𝑑𝑑𝑒𝑛 𝑢𝑛𝑖𝑡𝑠
+
+
+➢ Number of weights: 25600+100+2600+26= 28326                                    11
+Limitations of Artificial Neural Networks
+
+➢ What if I have 256x256 grey scale image?
+             𝐼𝑛𝑝𝑢𝑡 𝐿𝑎𝑦𝑒𝑟   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟 1   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟 2   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟 3
+
+
+
+                                                                              𝑂𝑢𝑡𝑝𝑢𝑡 𝐿𝑎𝑦𝑒𝑟
+          𝐼(1,1)
+
+
+
+
+      𝐼(256,256)
+
+
+
+
+➢ Number of weights: ?                                                                       12
+Limitations of Artificial Neural Networks
+
+➢ What if I have 256x256 grey scale image?
+             𝐼𝑛𝑝𝑢𝑡 𝐿𝑎𝑦𝑒𝑟   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟 1   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟 2   𝐻𝑖𝑑𝑑𝑒𝑛 𝐿𝑎𝑦𝑒𝑟 3
+
+
+
+                                                                              𝑂𝑢𝑡𝑝𝑢𝑡 𝐿𝑎𝑦𝑒𝑟
+          𝐼(1,1)
+
+
+
+
+      𝐼(256,256)
+
+
+
+
+➢ Number of weights: (256*256*1000+1000)+(1000*500+500)+(500*25+25)+(25*4+4)= ~66M           13
+Limitations of Artificial Neural Networks
+
+➢ Limitation 1: Need feature extraction and learning
+
+➢ Limitation 2: Computational complexity
+
+
+
+
+                                                       14
+Limitations of Artificial Neural Networks
+
+➢ Artificial Neural Network
+
+
+
+
+                      Input Image
+
+
+
+
+                                            15
+Limitations of Artificial Neural Networks
+
+➢ Artificial Neural Network
+                   Image Shifted left
+
+
+
+
+                      Input Image
+
+
+
+
+                                            16
+Limitations of Artificial Neural Networks
+
+➢ Artificial Neural Network
+
+
+
+                                            Image Shifted left
+
+
+
+
+      Input Image                            Input Image
+
+
+
+
+                                                                 17
+Limitations of Artificial Neural Networks
+
+➢ Limitation 1: Need feature extraction and learning
+
+➢ Limitation 2: Computational complexity
+
+➢ Limitation 3: Little or no invariance to shifting, scaling, and other forms of distortion
+
+
+
+➢ Is there an architecture that overcomes the above mentioned limitations of Artificial Neural
+  Networks?
+
+                                            Yes!!
+
+                                  Convolutional Neural Networks!!
+                                                                                                 18
+19
+                  Part - II
+Introduction to Convolutional Neural Networks
+
+
+
+
+                                                20
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ The purpose of doing convolution is to extract useful features from the input.
+
+➢ Different features are extracted through convolution using filters whose weights are learned
+  during training.
+
+
+
+
+                                                                                                 21
+Convolutional Neural Networks
+
+2D Convolution
+
+
+               32 x 32 x 1 𝑖𝑚𝑎𝑔𝑒
+
+
+                                     5 x 5 𝑓𝑖𝑙𝑡𝑒𝑟
+                               32
+                                              5
+
+                                          5
+                                                    Convolve the filter with the image
+                                                    i.e., “Slide the filter over the image
+                         32                            spatially and compute the dot
+                                                                   products”
+
+
+  𝐻x𝑊x𝐶
+     𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+     𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+     𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                                                             22
+Convolutional Neural Networks
+
+2D Convolution                                    Filters always extend the full depth of
+                                                             the input volume
+
+
+               32 x 32 x 3 𝑖𝑚𝑎𝑔𝑒
+
+
+                                     5 x 5 x 3 𝑓𝑖𝑙𝑡𝑒𝑟
+                               32
+                                              5
+
+                                       3 5
+                                                          Convolve the filter with the image
+                                                          i.e., “Slide the filter over the image
+                         32                                  spatially and compute the dot
+               3                                                         products”
+
+
+  𝐻x𝑊x𝐶
+     𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+     𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+     𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                                                                   23
+Convolutional Neural Networks
+
+2D Convolution
+
+                                     32 x 32 x 3 𝑖𝑚𝑎𝑔𝑒
+
+
+                                     5 x 5 x 3 𝑓𝑖𝑙𝑡𝑒𝑟
+
+
+                               32
+
+
+
+                                               Convolve (slide) over all spatial
+                                                         locations
+                         32
+               3
+
+
+  𝐻x𝑊x𝐶
+     𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+     𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+     𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                                                   24
+Convolutional Neural Networks
+
+2D Convolution
+
+                                     32 x 32 x 3 𝑖𝑚𝑎𝑔𝑒
+                                                                                   𝐅𝐞𝐚𝐭𝐮𝐫𝐞 𝐌𝐚𝐩
+                                     5 x 5 x 3 𝑓𝑖𝑙𝑡𝑒𝑟
+
+
+                               32                                                                28
+
+
+
+                                               Convolve (slide) over all spatial
+                                                         locations
+                         32                                                              28
+               3                                                                   1
+
+  𝐻x𝑊x𝐶
+     𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+     𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+     𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                                                                      25
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ If we had 6, 5x5x3 filters
+
+
+
+                               32
+
+                                     Convolutional Layer
+
+
+
+                         32
+               3
+
+
+  𝐻x𝑊x𝐶
+     𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+     𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+     𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                           26
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ If we had 6, 5x5x3 filters                               𝟔 𝐅𝐞𝐚𝐭𝐮𝐫𝐞 𝐌𝐚𝐩𝐬
+
+
+
+
+                               32
+                                                                                 28
+                                     Convolutional Layer
+
+
+
+                         32
+               3                                                            28
+                                                              6
+
+  𝐻x𝑊x𝐶
+     𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+     𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+     𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                                                      27
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ If we had 6, 5x5x3 filters
+
+
+
+                 32                                   28                             24
+
+
+                       CONV, ReLU                       CONV, ReLU                        CONV, ReLU
+                           e. g. 𝟔                         e. g. 𝟏𝟎
+                      5 x 5 x 3 filters                5 x 5 x 6 filters
+          32                                     28                             24
+  3                                       𝟔                                𝟏𝟎
+
+
+  𝐻x𝑊x𝐶
+      𝐻 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 ℎ𝑒𝑖𝑔ℎ𝑡
+                                              ➢ Loosing Spatial Information at boundaries.
+      𝑊 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑤𝑖𝑑𝑡ℎ
+      𝐶 𝑑𝑒𝑛𝑜𝑡𝑒𝑠 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑐ℎ𝑎𝑛𝑛𝑒𝑙𝑠
+                                                                                                       28
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ Padding                                e.g., Input dimension 𝑁 = 7,
+                                             Filter dimension K = 3
+     0   0   0   0   0   0   0   0   0       Stride = 1
+     0                                   then pad with 1 pixel border
+     0
+     0                                   Output size = ?
+     0
+     0
+     0
+     0
+     0
+
+
+
+                                                                        29
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ Padding                                e.g., Input dimension 𝑁 = 7,
+                                             Filter dimension K = 3
+     0   0   0   0   0   0   0   0   0       Stride = 1
+     0                                   then pad with 1 pixel border
+     0
+     0                                   Output size = 7 x 7
+     0
+     0
+     0
+     0
+     0
+
+
+
+                                                                        30
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ Padding                                e.g., Input dimension 𝑁 = 7,
+                                                 Filter dimension K = 3
+     0   0   0   0   0   0   0   0   0           Stride = 1
+     0                                   then pad with 1 pixel border
+     0
+     0                                   Output size = 7 x 7
+     0
+     0                                                          (𝐾 − 1)
+     0                                                     𝑃=
+                                                                   2
+     0
+     0                                   e.g.,      K = 3 => zero pad with 1
+                                                    K = 5 => zero pad with 2
+                                                    K = 7 => zero pad with 3
+                                                                               31
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ Zero Padding
+
+
+
+
+➢ Borders filled with 0 → can create artificial black edges in images.
+
+                                                                         32
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ Replicate Padding
+
+
+
+
+➢ Borders extended from nearest pixels → smoother, more natural for image tasks.
+
+                                                                                   33
+Convolutional Neural Networks
+
+2D Convolution
+
+ Example to find the output size after convolution:
+
+ Input volume 32 x 32 x 3
+ Filter volume 5 x 5
+ No. of Filters = 10
+ Stride = 1
+ Padding = 2
+
+ Output volume =?
+                                                      Input Volume   Output Volume
+
+
+
+
+                                                                                     34
+Convolutional Neural Networks
+
+2D Convolution
+
+ Example to find the output size after convolution:
+
+ Input volume 32 x 32 x 3
+ Filter volume 5 x 5
+ No. of Filters = 10
+ Stride = 1
+ Padding = 2
+
+ Output volume = 32 x 32 x 10
+                                                      Input Volume   Output Volume
+
+
+ How ?
+
+
+                                                                                     35
+Convolutional Neural Networks
+
+2D Convolution
+
+ Example to find the output size after convolution:
+
+ Input volume 32 x 32 x 3
+ Filter volume 5 x 5
+ No. of Filters = 10
+ Stride = 1
+ Padding = 2
+
+ Output volume = 32 x 32 x 10
+                                                            Input Volume   Output Volume
+
+ Formula for calculate the output size
+                𝐼𝑛𝑝𝑢𝑡 𝑑𝑖𝑚𝑒𝑛𝑠𝑖𝑜𝑛 − 𝐹𝑖𝑙𝑡𝑒𝑟 𝑑𝑖𝑚𝑒𝑛𝑠𝑖𝑜𝑛 + 2 ∗ 𝑃𝑎𝑑𝑑𝑖𝑛𝑔
+𝑜𝑢𝑡𝑝𝑢𝑡 𝑠𝑖𝑧𝑒 =                                                    +1
+                                     𝑆𝑡𝑟𝑖𝑑𝑒
+                                                                                           36
+Convolutional Neural Networks
+
+2D Convolution
+
+ Example to find the output size after convolution:
+
+ Input volume 32 x 32 x 3
+ Filter volume 5 x 5
+ No. of Filters = 10
+ Stride = 1
+ Padding = 2
+
+ Output volume = 32 x 32 x 10
+                                                      Input Volume   Output Volume
+
+ Formula for calculate the output size
+                32 − 5 + 2 ∗ 2
+𝑜𝑢𝑡𝑝𝑢𝑡 𝑠𝑖𝑧𝑒 =                  + 1 = 32
+                      1
+                                                                                     37
+Convolutional Neural Networks
+
+2D Convolution
+
+ Example to calculate the no. of learnable parameters:
+
+ Input volume 32 x 32 x 3
+ Filter volume 5 x 5
+ No. of Filters = 10
+ Stride = 1
+ Padding = 2
+
+ Output volume = 32 x 32 x 10
+                                                                Input Volume   Output Volume
+ No. of learnable parameters:
+ For each filter ∶ 5 ∗ 5 ∗ 3 + 1 bias = 76
+ Total no. of filters = 10
+ Total no. of learnable parameters = 5 ∗ 5 ∗ 3 + 1 ∗ 10 = 760
+                                                                                               38
+Convolutional Neural Networks
+
+2D Convolution
+
+➢ Accepts input of dimension 𝑾𝟏 𝐱 𝑯𝟏 𝐱 𝑫𝟏
+    ❑ Hyperparameters
+                                                                𝐻1                   𝐻2
+       •   Number of Filters (F)
+       •   Kernel (K)
+       •   Stride (S)
+                                                        𝑊1                     𝑊2
+       •   Padding (P)
+                                                 𝐷1                     𝐷2
+➢ Produces output 𝑾𝟐 𝐱 𝑯𝟐 𝐱 𝑫𝟐                   Input Volume        Output Volume
+                  (𝑊1 −𝐾+ 2𝑃)
+       •   𝑊2 =                 +1
+                       𝑆
+                  (𝐻1 −𝐾+ 2𝑃)
+       •   𝐻2 =                 +1
+                        𝑆
+       •   𝐷2 = 𝐾
+➢ Total Number of parameters (K x K x D1) x D2
+                                                                                          39
+Convolutional Neural Networks
+
+Pooling
+
+
+
+
+                                28
+                                     pooling            14
+
+
+
+                                               6   14
+
+                          28
+                    6
+
+
+
+
+                                                             40
+Convolutional Neural Networks
+
+Pooling
+
+
+
+
+                                  Pooling
+
+
+
+                                Convolution
+
+
+
+                                  Image
+
+
+                                              41
+Convolutional Neural Networks
+
+Pooling
+
+                                             Max Pooling
+                                             12    7
+
+          8    7   5    3    2x2 Pooling     13    14
+          12   9   5    7      Stride 2
+          13   2   10   3
+          9    4   5    14                 Average Pooling
+
+                                              9    5
+
+                                              7    8
+
+                                                             42
+43
+   Part - III
+Receptive Fields
+
+
+
+
+                   44
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   45
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   46
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   47
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   48
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   49
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   50
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   51
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   52
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   53
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+
+
+
+                    Layer 1                      Layer 2                       Layer 3
+
+
+
+                                                                                                   54
+Receptive Field
+
+➢ The receptive field (RF) of a neuron in a CNN is the region of the input image that can affect
+  that neuron’s value.
+
+➢ Determines how much context each neuron can capture.
+       ❑ Small RF → captures fine details.
+       ❑ Large RF → captures global patterns.
+
+➢ Formula:
+                𝑅𝑙 = 𝑅𝑙−1 + (𝐾𝑙 − 1) ∗ 𝑗𝑙−1
+      ❑   𝑅𝑙 ​: receptive field size at layer l,
+      ❑   𝑅𝑙−1 ​: receptive field of previous layer,
+      ❑   K​: kernel size of current layer,
+      ❑   𝑗𝑙−1 ​: “jump” (effective stride between input and 𝑖 − 1𝑡ℎ layer).
+                   𝑗𝑙 = 𝑗𝑙−1 ∗ 𝑆𝑙   (𝑆𝑙 ​ = stride of current layer)
+                                                                                                   55
+Receptive Field
+
+➢ Simple network with four convolution operation having each kernel 3x3 with stride 1. What is receptive
+  field of layer 4 with original image?
+
+
+
+
+                                                                                                      56
+Receptive Field
+
+➢ Simple network with four convolution operation having each kernel 3x3 with stride 1. What is receptive
+  field of layer 4 with original image?
+
+➢ After 1st Conv,   RF1​=1+(3−1)×1=3
+
+
+➢ After 2nd Conv,   RF2​=3+(3−1)×1=5
+
+
+➢ After 3rd Conv,   RF3​=5+(3−1)×1= 7
+
+
+
+➢ After 4th Conv,   RF3​=7+(3−1)×1= 9
+
+
+➢ The receptive field of Layer 4 with respect to input image is 9x9.
+
+                                                                                                      57
+Receptive Field
+
+➢ Simple network with four convolution operation having each kernel 3x3 with stride 2. What is receptive
+  field of layer 4 with original image?
+
+
+
+
+                                                                                                      58
+Receptive Field
+
+➢ Simple network with four convolution operation having each kernel 3x3 with stride 2. What is receptive
+  field of layer 4 with original image?
+
+➢ After 1st Conv,   RF1​=1+(3−1)×1=3
+
+
+➢ After 2nd Conv,   RF2​=3+(3−1)×2=7
+
+
+
+➢ After 3rd Conv,   RF3​=7+(3−1)×4= 15
+
+
+➢ After 4th Conv,   RF3​=15+(3−1)×8= 31
+
+
+
+➢ The receptive field of Layer 4 with respect to input image is 31×31.
+                                                                                                      59
+Receptive Field
+
+➢ Simple network with four convolution operation having each kernel 3x3 with stride 1. After each conv layer,
+  max pooling operation is performed with stride 2. What is receptive field of layer 4 with original image?
+
+
+
+
+                                                                                                            60
+Receptive Field
+
+➢ Simple network with four convolution operation having each kernel 3x3 with stride 1. After each conv layer,
+  max pooling operation is performed with stride 2. What is receptive field of layer 4 with original image?
+
+
+➢ After 1st Conv,                                          ➢ After 1st max, RF
+                     RF1​=1+(3−1)×1=3                                            after pool 1​=3+(2−1)×1=4
+
+
+
+➢ After 2nd Conv,    RF2​=4+(3−1)×2=8
+                                                           ➢ After 2nd max, RF
+                                                                                  after pool 2​=8+(2−1)×2=10
+
+
+
+➢ After 3rd Conv,    RF3​=10+(3−1)×4= 18
+                                                           ➢ After 3rd max, RF
+                                                                                  after pool 3​=18+(2−1)×4=22
+
+
+
+➢ After 4th Conv,    RF4​=22+(3−1)×8=38
+                                                           ➢ After 4th max, RF
+                                                                                  after pool 4​=38+(2−1)×8= 46
+
+
+
+
+➢ With max pooling, the RF grows significantly (46 × 46) because each pooling layer doubles the
+  effective step size, leading to exponential growth in RF.
+
+                                                                                                                 61
+62
+   Part - IV
+Types of Convolution
+
+
+
+
+                       63
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       64
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       65
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       66
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       67
+Types of Convolution
+
+Dilated Convolution
+
+➢ Receptive Field (RF) w. r. t. previous layer
+
+                 𝑹𝑭 = 𝟗                      𝑹𝑭 = 𝟐𝟓   𝑹𝑭 = 𝟒𝟗
+
+
+
+
+                                                                 68
+Types of Convolution
+
+Dilated Convolution
+
+➢ Application: Apple leaf disease identification
+
+
+
+
+                                                   69
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       70
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       Convolution with
+                       Dilation Rate = 1
+
+
+
+
+                                           71
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       Convolution with
+                       Dilation Rate = 2
+
+
+
+
+                                           72
+Types of Convolution
+
+Dilated Convolution
+
+
+
+
+                       Convolution with
+                       Dilation Rate = 3
+
+
+
+
+                                           73
+Types of Convolution
+
+Dilated Convolution
+
+➢ Dilated convolution remains a valuable tool in the deep learning toolbox, particularly for tasks
+  where capturing spatial context over larger receptive fields is critical
+
+➢ Limitations of Dilated Convolution
+
+    ❑ Loss of Local Detail: with larger dilation rates can lead to a loss of local detail in the
+      feature maps.
+
+    ❑ Limited Adaptability to Input Variability: It operates on fixed-size receptive fields
+      determined by the dilation rate and kernel size. This may not be adaptable to inputs of
+      varying scales, limiting the model's ability to generalize across diverse input distributions.
+
+
+
+
+                                                                                                       74
+Types of Convolution
+
+Depth-wise Separable Convolution
+
+➢ Convolution performs the channel-wise and spatial-wise computation in one step.
+
+
+
+
+                                                                                    75
+Types of Convolution
+
+Depth-wise Separable Convolution
+
+➢ Convolution performs the channel-wise and spatial-wise computation in one step.
+
+➢ Depth-wise Separable Convolution splits the computation into two steps:
+
+    1. A single convolutional filter per each input channel
+    2. Pointwise convolution is used to create a final feature maps.
+
+
+
+
+                                                                                    76
+Types of Convolution
+
+Depth-wise Separable Convolution
+
+
+
+
+                                   77
+Types of Convolution
+
+Depth-wise Separable Convolution
+
+
+
+
+                                   78
+Types of Convolution
+
+Depth-wise Separable Convolution
+
+➢ Computational Complexity
+   ❑ Normal Convolution
+        •   Dimension of Input Image ∶         256 x 256 x 3
+        •   Dimension of Filter Kernel :       3x3x3
+        •   No. of filters ∶                   10
+        •   Dimension of Output Image ∶        256 x 256 x 10
+        •   Number of Learnable parameters ∶ 3 ∗ 3 ∗ 3 ∗ 10 + 10
+
+   ❑ Depth-wise Separable Convolution
+        •   Dimension of Input Image ∶         256 x 256 x 3
+        •   Dimension of Filter Kernel :       3 x 3 x 1 , Dim of Point wise kernels: 1 x 1 x 3
+        •   No. of pointwise filters ∶         10
+        •   Dimension of Output Image ∶        256 x 256 x 10
+        •   Number of Learnable parameters ∶    3 ∗ 3 ∗ 1 ∗ 3 + 3 + (1 ∗ 1 ∗ 3 ∗ 10 + 10)         79
+Types of Convolution
+
+Depth-wise Convolution
+
+
+
+
+                         Depth-wise    Depth-wise
+                          Separable    Convolution
+                         Convolution
+                                                     80
+Types of Convolution
+
+Depth-wise Convolution
+
+➢ Computational Complexity
+   ❑ Normal Convolution
+       •   Dimension of Input Image ∶       256 x 256 x 3
+       •   Dimension of Output Image ∶      256 x 256 x 10 with kernel dim ∶ 10, 3 x 3 x 3
+       •   Number of Learnable parameters ∶ 3 ∗ 3 ∗ 3 ∗ 10 + 10
+
+   ❑ Depth-wise Separable Convolution
+       •   Dimension of Input Image ∶       256 x 256 x 3
+       •   Dimension of Output Image ∶      256 x 256 x 10 with kernel dim ∶ 3, 3 x 3 x 1 and 10, 1 x 1 x 3
+       •   Number of Learnable parameters ∶ 3 ∗ 3 ∗ 1 ∗ 3 + 3 + (1 ∗ 1 ∗ 3 ∗ 10 + 10)
+
+   ❑ Depth-wise Convolution
+       •   Dimension of Input Image ∶       256 x 256 x 3
+       •   Dimension of Output Image ∶      256 x 256 x 10 with kernel dim ∶ 1, 3 x 3 x 3 and 10, 1 x 1 x 3
+       •   Number of Learnable parameters ∶ ?
+                                                                                                              81
+Types of Convolution
+
+Depth-wise Convolution
+
+➢ Computational Complexity
+   ❑ Normal Convolution
+       •   Dimension of Input Image ∶       256 x 256 x 3
+       •   Dimension of Output Image ∶      256 x 256 x 10 with kernel dim ∶ 10, 3 x 3 x 3
+       •   Number of Learnable parameters ∶ 3 ∗ 3 ∗ 3 ∗ 10 + 10
+
+   ❑ Depth-wise Separable Convolution
+       •   Dimension of Input Image ∶       256 x 256 x 3
+       •   Dimension of Output Image ∶      256 x 256 x 10 with kernel dim ∶ 1, 3 x 3 x 3 and 10, 1 x 1 x 3
+       •   Number of Learnable parameters ∶ 3 ∗ 3 ∗ 3 + 3 + (10 ∗ 1 ∗ 1 ∗ 3 + 10)
+
+   ❑ Depth-wise Convolution
+       •   Dimension of Input Image ∶       256 x 256 x 3
+       •   Dimension of Output Image ∶      256 x 256 x 10 with kernel dim ∶ 1, 3 x 3 x 3 and 10, 1 x 1 x 3
+       •   Number of Learnable parameters ∶ 𝑁𝑜𝑡 𝑝𝑜𝑠𝑠𝑖𝑏𝑙𝑒 𝑡𝑜 𝑐𝑎𝑙𝑐𝑢𝑙𝑎𝑡𝑒
+                                                                                                              82
+Types of Convolution
+
+Transpose Convolution
+➢ Transpose convolution is up-sampling technique
+
+
+
+
+                                         Kernel
+                       Input
+                                                   Output
+                                                            83
+Types of Convolution
+
+Transpose Convolution
+➢ Revisiting normal convolution operation
+
+
+               Input
+                                           Kernel
+                                                               Output
+          4    5       8   7
+                                       1     4      1
+          1    8       8   8                                   122
+                                       1     4      3
+          3    6       6   4
+                                       3     3      1                   dim: 2x2
+          6    5       7   8
+                                                    dim: 3x3
+                           dim: 4x4
+
+
+
+                                                                                   84
+Types of Convolution
+
+Transpose Convolution
+➢ Revisiting normal convolution operation
+
+
+               Input
+                                           Kernel
+                                                               Output
+          4    5       8   7
+                                       1     4      1
+          1    8       8   8                                   122   148
+                                       1     4      3
+          3    6       6   4
+                                       3     3      1                   dim: 2x2
+          6    5       7   8
+                                                    dim: 3x3
+                           dim: 4x4
+
+
+
+                                                                                   85
+Types of Convolution
+
+Transpose Convolution
+➢ Revisiting normal convolution operation
+
+
+               Input
+                                           Kernel
+                                                               Output
+          4    5       8   7
+                                       1     4      1
+          1    8       8   8                                   122   148
+                                       1     4      3
+          3    6       6   4                                   126
+                                       3     3      1                   dim: 2x2
+          6    5       7   8
+                                                    dim: 3x3
+                           dim: 4x4
+
+
+
+                                                                                   86
+Types of Convolution
+
+Transpose Convolution
+➢ Revisiting normal convolution operation
+
+
+               Input
+                                           Kernel
+                                                               Output
+          4    5       8   7
+                                       1     4      1
+          1    8       8   8                                   122   148
+                                       1     4      3
+          3    6       6   4                                   126   134
+                                       3     3      1                   dim: 2x2
+          6    5       7   8
+                                                    dim: 3x3
+                           dim: 4x4
+
+
+
+                                                                                   87
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input               Kernel               Output
+   4   5   8   7
+                          1   4     1          122   148
+   1   8   8   8
+                          1   4     3          126   134
+   3   6   6   4
+                          3   3     1                    dim: 2x2
+   6   5   7   8                    dim: 3x3
+               dim: 4x4
+                           Rewriting the 3x3 kernel as
+           1   4    1
+
+
+
+
+                                                                    dim: 4x16   88
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel               Output
+   4   5   8   7
+                              1   4    1          122   148
+   1   8   8   8
+                              1   4    3          126   134
+   3   6   6   4
+                              3   3    1                    dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0
+
+
+
+
+                                                                       dim: 4x16   89
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel               Output
+   4   5   8   7
+                              1   4    1          122   148
+   1   8   8   8
+                              1   4    3          126   134
+   3   6   6   4
+                              3   3    1                    dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3
+
+
+
+
+                                                                       dim: 4x16   90
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel                   Output
+   4   5   8   7
+                              1   4    1              122   148
+   1   8   8   8
+                              1   4    3              126   134
+   3   6   6   4
+                              3   3    1                        dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3      0
+
+
+
+
+                                                                           dim: 4x16   91
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel                       Output
+   4   5   8   7
+                              1   4    1                  122   148
+   1   8   8   8
+                              1   4    3                  126   134
+   3   6   6   4
+                              3   3    1                            dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3      0   3    3    1
+
+
+
+
+                                                                               dim: 4x16   92
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel                       Output
+   4   5   8   7
+                              1   4    1                  122   148
+   1   8   8   8
+                              1   4    3                  126   134
+   3   6   6   4
+                              3   3    1                            dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3      0   3    3    1     0        0   0   0   0
+
+
+
+
+                                                                                               dim: 4x16   93
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel                       Output
+   4   5   8   7
+                              1   4    1                  122   148
+   1   8   8   8
+                              1   4    3                  126   134
+   3   6   6   4
+                              3   3    1                            dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3      0   3    3    1     0        0   0   0   0
+           0   1    4     1   0   1        4      3   0    3    3     1        0   0   0   0
+
+
+                                                                                               dim: 4x16   94
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel                       Output
+   4   5   8   7
+                              1   4    1                  122   148
+   1   8   8   8
+                              1   4    3                  126   134
+   3   6   6   4
+                              3   3    1                            dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3      0   3    3    1     0        0   0   0   0
+           0   1    4     1   0   1        4      3   0    3    3     1        0   0   0   0
+           0   0    0     0   1   4        1      0   1    4    3     0        3   3   1   0
+                                                                                               dim: 4x16   95
+Types of Convolution
+Transpose Convolution
+➢ Another way of convolution operation
+       Input                  Kernel                       Output
+   4   5   8   7
+                              1   4    1                  122   148
+   1   8   8   8
+                              1   4    3                  126   134
+   3   6   6   4
+                              3   3    1                            dim: 2x2
+   6   5   7   8                       dim: 3x3
+               dim: 4x4
+                              Rewriting the 3x3 kernel as
+           1   4    1     0   1   4        3      0   3    3    1     0        0   0   0   0
+           0   1    4     1   0   1        4      3   0    3    3     1        0   0   0   0
+           0   0    0     0   1   4        1      0   1    4    3     0        3   3   1   0
+           0   0    0     0   0   1        4      1   0    1    4     3        0   3   3   1   dim: 4x16   96
+                                                                                    4
+Types of Convolution                                                                5
+
+Transpose Convolution                                                               8
+
+➢ Another way of convolution operation                                              7
+                                                                                    1
+       Input               Kernel               Output                              8
+   4   5   8   7
+                          1   4     1          122   148                            8
+   1   8   8   8                                                    Rewriting the
+                          1   4     3                                               8
+                                               126   134            4x4 input as
+   3   6   6   4                                                                    3
+                          3   3     1                    dim: 2x2
+   6   5   7   8                    dim: 3x3                                        6
+               dim: 4x4                                                             6
+                                                                                    4
+                                                                                    6
+                                                                                    5
+                                                                                    7   dim: 16x1
+                                                                                                97
+                                                                                    8
+                                                                          Input
+                                                                      4
+Types of Convolution                                                  5
+
+Transpose Convolution                                                 8
+
+➢ Another way of convolution operation                                7
+                                                                      1
+                                                                      8
+                                                                      8
+                                                                      8         Output
+                         Kernel                                       3
+ 1   4   1   0   1   4    3   0   3   3   1   0   0   0   0   0       6
+ 0   1   4   1   0   1    4   3   0   3   3   1   0   0   0   0       6
+ 0   0   0   0   1   4    1   0   1   4   3   0   3   3   1   0       4
+ 0   0   0   0   0   1    4   1   0   1   4   3   0   3   3   1       6               dim: ?
+                                                          dim: 4x16   5
+                                                                      7
+                                                                                               98
+                                                                      8   dim: 16x1
+                                                                          Input
+                                                                      4
+Types of Convolution                                                  5
+
+Transpose Convolution                                                 8
+
+➢ Another way of convolution operation                                7
+                                                                      1
+                                                                      8
+                                                                      8
+                                                                      8         Output
+                         Kernel                                       3
+ 1   4   1   0   1   4    3   0   3   3   1   0   0   0   0   0       6
+ 0   1   4   1   0   1    4   3   0   3   3   1   0   0   0   0       6
+ 0   0   0   0   1   4    1   0   1   4   3   0   3   3   1   0       4
+ 0   0   0   0   0   1    4   1   0   1   4   3   0   3   3   1       6               dim: 4x1
+                                                          dim: 4x16   5
+                                                                      7
+                                                                                                 99
+                                                                      8   dim: 16x1
+                                                                          Input
+                                                                      4
+Types of Convolution                                                  5
+
+Transpose Convolution                                                 8
+
+➢ Another way of convolution operation                                7
+                                                                      1
+                                                                      8
+                                                                      8
+                                                                      8         Output
+                         Kernel                                       3
+                                                                                      122
+ 1   4   1   0   1   4    3   0   3   3   1   0   0   0   0   0       6
+ 0   1   4   1   0   1    4   3   0   3   3   1   0   0   0   0       6
+ 0   0   0   0   1   4    1   0   1   4   3   0   3   3   1   0       4
+ 0   0   0   0   0   1    4   1   0   1   4   3   0   3   3   1       6                 dim: 4x1
+                                                          dim: 4x16   5
+                                                                      7
+                                                                                                   100
+                                                                      8   dim: 16x1
+                                                                          Input
+                                                                      4
+Types of Convolution                                                  5
+
+Transpose Convolution                                                 8
+
+➢ Another way of convolution operation                                7
+                                                                      1
+                                                                      8
+                                                                      8
+                                                                      8         Output
+                         Kernel                                       3
+                                                                                      122
+ 1   4   1   0   1   4    3   0   3   3   1   0   0   0   0   0       6
+                                                                                      148
+ 0   1   4   1   0   1    4   3   0   3   3   1   0   0   0   0       6
+ 0   0   0   0   1   4    1   0   1   4   3   0   3   3   1   0       4
+ 0   0   0   0   0   1    4   1   0   1   4   3   0   3   3   1       6                 dim: 4x1
+                                                          dim: 4x16   5
+                                                                      7
+                                                                                                   101
+                                                                      8   dim: 16x1
+                                                                          Input
+                                                                      4
+Types of Convolution                                                  5
+
+Transpose Convolution                                                 8
+
+➢ Another way of convolution operation                                7
+                                                                      1
+                                                                      8
+                                                                      8
+                                                                      8         Output
+                         Kernel                                       3
+                                                                                      122
+ 1   4   1   0   1   4    3   0   3   3   1   0   0   0   0   0       6
+                                                                                      148
+ 0   1   4   1   0   1    4   3   0   3   3   1   0   0   0   0       6
+                                                                                      126
+ 0   0   0   0   1   4    1   0   1   4   3   0   3   3   1   0       4
+ 0   0   0   0   0   1    4   1   0   1   4   3   0   3   3   1       6                 dim: 4x1
+                                                          dim: 4x16   5
+                                                                      7
+                                                                                                   102
+                                                                      8   dim: 16x1
+                                                                          Input
+                                                                      4
+Types of Convolution                                                  5
+
+Transpose Convolution                                                 8
+
+➢ Another way of convolution operation                                7
+                                                                      1
+                                                                      8
+                                                                      8
+                                                                      8         Output
+                         Kernel                                       3
+                                                                                      122
+ 1   4   1   0   1   4    3   0   3   3   1   0   0   0   0   0       6
+                                                                                      148
+ 0   1   4   1   0   1    4   3   0   3   3   1   0   0   0   0       6
+                                                                                      126
+ 0   0   0   0   1   4    1   0   1   4   3   0   3   3   1   0       4
+                                                                                      134
+ 0   0   0   0   0   1    4   1   0   1   4   3   0   3   3   1       6                 dim: 4x1
+                                                          dim: 4x16   5
+                                                                      7
+                                                                                                   103
+                                                                      8   dim: 16x1
+                                                                          4
+                                                                              Input
+Types of Convolution                                                      5
+
+Transpose Convolution                                                     8
+
+➢ Another way of convolution operation                                    7
+                                                                          1
+                                                                          8
+                                                                          8                     Output
+                                                                          8
+                         Kernel                                           3
+                                                                                                  Reshape 4x1 matrix to 2x2
+                                                                                          122              matrix
+ 1   4   1   0   1   4   3   0    3   3   1   0   0   0   0     0         6
+                                                                                          148            122    148
+ 0   1   4   1   0   1   4   3    0   3   3   1   0   0   0     0         6
+                                                                                          126
+ 0   0   0   0   1   4   1   0    1   4   3   0   3   3   1     0         4
+                                                                                                         126    134
+                                                                                          134
+ 0   0   0   0   0   1   4   1    0   1   4   3   0   3   3     1                                                   dim: 2x2
+                                                                          6                 dim: 4x1
+                                                              dim: 4x16   5
+                                                                          7
+                                                                                                                      104
+                                                                          8   dim: 16x4
+Types of Convolution
+
+➢ Normal Convolution
+
+       Input              Kernel               Output
+   4   5   8   7
+                          1   4    1          122   148
+   1   8   8   8
+                          1   4    3          126   134
+   3   6   6   4
+                          3   3    1                    dim: 2x2
+   6   5   7   8                   dim: 3x3
+               dim: 4x4
+
+
+
+
+                                                                   105
+                                                                          4
+                                                                              Input
+Types of Convolution                                                      5
+                                                                          8
+➢ Another way of convolution operation
+                                                                          7
+                                                                          1
+                                                                          8
+                                                                          8
+                                                                          8
+                         Kernel                                           3                Output
+ 1   4   1   0   1   4   3   0    3   3   1   0   0   0   0     0         6
+                                                                                          122   148
+ 0   1   4   1   0   1   4   3    0   3   3   1   0   0   0     0         6
+ 0   0   0   0   1   4   1   0    1   4   3   0   3   3   1     0                         126   134
+                                                                          4
+                                                                                                    dim: 2x2
+ 0   0   0   0   0   1   4   1    0   1   4   3   0   3   3     1         6
+                                                              dim: 4x16   5
+                                                                          7
+                                                                                                               106
+                                                                          8   dim: 16x4
+Types of Convolution
+
+➢ Transpose Convolution
+   Input              Kernel
+                      1   4    1
+   2   1
+                      1   4    3
+   4   4
+           dim: 2x2   3   3    1
+                               dim: 3x3
+
+
+
+
+                                          107
+Types of Convolution
+
+➢ Transpose Convolution
+     Input                    Kernel
+                              1   4       1
+     2    1
+                              1   4       3
+     4    4
+              dim: 2x2        3   3       1
+                                       dim: 3x3
+
+
+
+
+                     Rewriting the 3x3 kernel as
+      1   4      1    0   1   4   3   0       3   3   1   0   0   0   0   0
+      0   1      4    1   0   1   4   3       0   3   3   1   0   0   0   0
+A=
+      0   0      0    0   1   4   1   0       1   4   3   0   3   3   1   0
+      0   0      0    0   0   1   4   1       0   1   4   3   0   3   3   1
+                                                                                      108
+                                                                          dim: 4x16
+                                                                                      1   0   0   0
+Types of Convolution                                                                  4   1   0   0
+                                                                                      1   4   0   0
+➢ Transpose Convolution
+                                                                                      0   1   0   0
+     Input                    Kernel
+                                                                                      1   0   1   0
+                              1   4       1
+     2    1                                                           Transpose of    4   1   4   1
+                              1   4       3                              matrix A
+     4    4                                                                           3   4   1   4
+              dim: 2x2        3   3       1                                           0   3   0   1
+                                       dim: 3x3
+                                                                                      3   0   1   0
+                                                                                      3   3   4   1
+                     Rewriting the 3x3 kernel as                                      1   3   3   4
+
+      1   4      1    0   1   4   3   0       3   3   1   0   0   0   0   0           0   1   0   3
+
+      0   1      4    1   0   1   4   3       0   3   3   1   0   0   0   0           0   0   3   0
+A=                                                                                    0   0   3   3
+      0   0      0    0   1   4   1   0       1   4   3   0   3   3   1   0
+      0   0      0    0   0   1   4   1       0   1   4   3   0   3   3   1           0   0   1   3
+                                                                                                                  109
+                                                                          dim: 4x16   0   0   0   1   dim: 16x4
+Types of Convolution
+
+➢ Transpose Convolution
+   Input                Kernel
+                        1     4       1
+   2   1
+                        1     4       3
+   4   4
+           dim: 2x2     3     3       1
+                                      dim: 3x3
+
+
+
+
+                Rewriting the 2x2 input as
+                                  2
+                                  1
+                         I=
+                                  4
+                                  4       dim: 2x1   110
+Types of Convolution
+
+➢ Transpose Convolution
+   Input              Kernel
+                      1   4    1
+   2   1
+                      1   4    3
+   4   4
+           dim: 2x2   3   3    1
+                               dim: 3x3
+
+
+
+
+   Transpose Convolution
+         Operation
+
+
+                                          111
+                                          1   0   0   0
+Types of Convolution                      4   1   0   0
+                                          1   4   0   0
+➢ Transpose Convolution
+                                          0   1   0   0
+   Input              Kernel
+                                          1   0   1   0
+                      1   4    1                                  2
+   2   1                                  4   1   4   1
+                      1   4    3                                  1
+   4   4                                  3   4   1   4
+           dim: 2x2   3   3    1          0   3   0   1           4
+                               dim: 3x3                           4
+                                          3   0   1   0
+                                          3   3   4   1         dim: 4x1
+
+                                          1   3   3   4
+                                          0   1   0   3
+   Transpose Convolution
+         Operation                        0   0   3   0
+                                          0   0   3   3
+                                          0   0   1   3
+                                                                                    112
+                                          0   0   0   1   dim: 16x4        dim: ?
+                                          1   0   0   0                    2
+Types of Convolution                      4   1   0   0                    9
+                                          1   4   0   0                    6
+➢ Transpose Convolution
+                                          0   1   0   0                    1
+   Input              Kernel
+                                          1   0   1   0                    6
+                      1   4    1                                  2
+   2   1                                  4   1   4   1                    29
+                      1   4    3                                  1
+   4   4                                  3   4   1   4                    30
+           dim: 2x2   3   3    1          0   3   0   1           4        7
+                               dim: 3x3                           4
+                                          3   0   1   0                    10
+                                          3   3   4   1         dim: 4x1   29
+                                          1   3   3   4                    33
+                                          0   1   0   3                    13
+   Transpose Convolution
+         Operation                        0   0   3   0                    12
+                                          0   0   3   3                    24
+                                          0   0   1   3                    16
+                                                                                            113
+                                          0   0   0   1   dim: 16x4        4    dim: 16x1
+                                          1   0   0   0                    2
+Types of Convolution                      4   1   0   0                    9
+                                          1   4   0   0                    6
+➢ Transpose Convolution
+                                          0   1   0   0                    1                     Output
+   Input              Kernel
+                                          1   0   1   0                    6
+                      1   4    1                                                            2    9    6     1
+   2   1                                  4   1   4   1           2        29
+                      1   4    3                                                            6    29   30    7
+   4   4                                  3   4   1   4           1        30
+                                                                                            10   29   33    13
+           dim: 2x2   3   3    1          0   3   0   1           4        7    𝑟𝑒𝑠ℎ𝑎𝑝𝑒
+                               dim: 3x3                                                     12   24   16    4
+                                          3   0   1   0           4        10
+                                                                                                      dim: 4x4
+                                          3   3   4   1         dim: 4x1   29
+                                          1   3   3   4                    33
+                                          0   1   0   3                    13
+   Transpose Convolution
+         Operation                        0   0   3   0                    12
+                                          0   0   3   3                    24
+                                          0   0   1   3                    16
+                                                                                                           114
+                                          0   0   0   1   dim: 16x4        4    dim: 16x1
+Types of Convolution
+
+➢ So far we have seen
+
+   ❑ Normal Convolution
+   ❑ Dilated Convolution
+   ❑ Depth-wise Convolution
+   ❑ Depth-wise Separable Convolution
+   ❑ Transpose Convolution
+
+
+➢ Major limitation: Standard convolution has fixed, grid-based receptive fields
+
+
+
+
+                                                                                  115
+Limitations of Standard Convolution
+
+➢ Problem with Standard Convolution
+
+   ❑ Rigid Spatial Sampling: Convolution samples
+     at predefined positions, making it inefficient at
+     handling objects with complex shapes, scales,
+     and orientations.
+
+   ❑ Poor Adaptability to Geometric
+     Transformations: Objects in images are not
+     always aligned perfectly. Real-world objects
+     vary in pose, shape, and viewpoint.
+
+   ❑ Limitations in Object Detection and
+     Segmentation: Fixed receptive fields can
+     cause inaccurate bounding boxes or
+     misaligned segmentation masks.
+                                                         116
+Types of Convolution
+➢ Deformable Convolution
+
+➢    Learnable Offsets: Instead of using fixed grid points, convolution learns spatial offsets to
+    sample from the most relevant positions.
+
+➢ Flexible Receptive Fields: Allows CNNs to focus on important object regions, improving
+  recognition of complex shapes.
+
+➢ Improved Feature Extraction: Enables CNNs to handle scale, rotation, and deformation
+  variations better.
+
+
+
+
+                                                                                                    117
+                                                                                       Paper Link
+Types of Convolution
+➢ Deformable Convolution
+
+
+
+
+                                        118
+                           Paper Link
+Types of Convolution
+➢ Deformable Convolution
+
+
+
+
+ Illustration of the sampling locations in 3 × 3 standard and deformable convolutions. (a) regular sampling grid (green points) of standard
+ convolution. (b) deformed sampling locations (dark blue points) with augmented offsets (light blue arrows) in deformable convolution and (c)(d)
+ are special cases of (b), showing that the deformable convolution generalizes various transformations for scale, aspect ratio and rotation.
+
+
+
+                                                                                                                                           119
+                                                                                                                           Paper Link
+Types of Convolution
+➢ Deformable Convolution
+
+
+
+
+                                        120
+                           Paper Link
+Types of Convolution
+➢ Deformable Convolution
+
+
+
+
+                                        121
+                           Paper Link
+Types of Convolution
+➢ Deformable Convolution
+
+
+
+
+ Each image triplet shows the sampling locations (93 = 729 red points in each image) in three levels of 3 × 3 deformable for three activation
+                units (green points) on the background (left), a small object (middle), and a large object (right), respectively
+                                                                                                                                           122
+                                                                                                                          Paper Link
+Types of Convolution
+➢ Deformable Convolution
+
+
+
+
+ Each image triplet shows the sampling locations (93 = 729 red points in each image) in three levels of 3 × 3 deformable for three activation
+                units (green points) on the background (left), a small object (middle), and a large object (right), respectively            123
+                                                                                                                          Paper Link
+124
+                      Part - V
+Feature Normalization in Convolutional Neural Networks
+
+
+
+
+                                                         125
+Feature Normalization in Convolutional Neural Networks
+
+Why Normalization?
+
+➢ Internal Covariate Shift Problem
+  •   During training, the distribution of inputs to each layer constantly changes.
+  •   As lower layers update their weights, the inputs to higher layers shift.
+  •   Networks have to continuously readjust to these changing input distributions.
+  •   This slows down training and makes it unstable.
+
+➢ Gradient-Related Issues
+  •   Vanishing Gradients: Deep networks suffer from gradients becoming too small.
+  •   Exploding Gradients: Gradients can become too large, causing training instability.
+  •   Saturation: Activations get stuck in saturated regions (especially with sigmoid/tanh).
+  •   Normalization keeps activations in optimal ranges for gradient flow.
+
+                                                                                               126
+Feature Normalization in Convolutional Neural Networks
+
+Why Normalization?
+
+➢ Training Speed & Convergence
+  •   Faster Training: Networks converge much quicker with normalization.
+  •   Higher Learning Rates: Can use larger learning rates safely.
+  •   Fewer Epochs: Reach good performance with less training time.
+  •   More Stable Training: Less sensitive to weight initialization.
+
+➢ Regularization Effect
+  •   Acts as implicit regularization (similar to dropout).
+  •   Reduces overfitting.
+  •   Adds slight noise during training (due to batch statistics).
+  •   Can sometimes replace or reduce need for other regularization techniques.
+                                                                                  127
+Feature Normalization in Convolutional Neural Networks
+
+What is Normalization?
+
+➢ A technique to standardize data by transforming it to have consistent statistical properties.
+
+➢ Goal: Convert data to have zero mean and unit variance.
+
+➢ Basic Mathematical Formula
+                                (𝑥 − 𝜇)
+         ❑ Normalized value =
+                                𝜎
+                  Where:
+                x = original value
+                μ = mean of the data
+                σ = standard deviation of the data
+
+
+                                                                                                  128
+Feature Normalization in Convolutional Neural Networks
+
+Types of Normalization
+
+➢ Batch Normalization
+
+➢ Instance Normalization
+
+➢ Layer Normalization
+
+➢ Group Normalization
+
+
+
+
+                                                         129
+Feature Normalization in Convolutional Neural Networks
+
+Batch Normalization
+
+➢ Normalizes each layer by adjusting the mean and standard deviation of the activations within
+  each mini-batch during training.
+
+➢ Batch normalization is typically applied before the activation function in each layer of the
+  network(it's not universally true in modern practice).
+             𝑥1                    𝑥2                    𝑥3                     𝑥4
+                                                                                            𝜇4 , 𝜎4
+                                                                                             𝜇3 , 𝜎3
+                                                                                               𝜇2 , 𝜎2
+                                                                                                  𝜇1 , 𝜎1
+
+
+
+
+                                                                                                            130
+Feature Normalization in Convolutional Neural Networks
+
+Batch Normalization
+           𝑥1               𝑥2               𝑥3             𝑥4
+
+
+
+
+           𝜇1 , 𝜎1
+                      𝜇2 , 𝜎2      𝜇3 , 𝜎3        𝜇4 , 𝜎4        131
+Feature Normalization in Convolutional Neural Networks
+
+Batch Normalization
+
+➢ Input : 𝑉𝑎𝑙𝑢𝑒𝑠 𝑜𝑓 𝑥 𝑜𝑣𝑒𝑟 𝑎 𝑚𝑖𝑛𝑖 − 𝑏𝑎𝑡𝑐ℎ: 𝐵 = 𝑥1…𝑚 ;
+
+➢ Output : 𝑦𝑡 = 𝐵𝑁𝛾,𝛽 (𝑥𝑡 ) ;
+              𝑚
+       1
+   𝜇𝐵 = ෍ 𝑥𝑡                    Mini-batch mean       Learnable Scale and Shift Parameters : γ , 𝛽
+       𝑚
+             𝑡=1
+              𝑚                                       Learning γ = 𝜎 , 𝛽 = 𝜇 will recover the
+        1
+   𝜎𝐵2 = ෍(𝑥𝑡 − 𝜇𝐵 )2           Mini-batch variance   identity function
+        𝑚
+             𝑡=1
+
+           𝑥𝑡 − 𝜇𝐵
+   𝑥ෝ𝑡 =                          Normalize
+            𝜎𝐵2 + ∈
+
+  𝑦𝑡 = 𝛾𝑥ෝ𝑡 + 𝛽 ≡ 𝐵𝑁𝛾,𝛽 (𝑥𝑡 )     Scale and Shift
+                                                                                                     132
+Feature Normalization in Convolutional Neural Networks
+
+Layer Normalization
+
+➢ Layer normalization normalizes inputs across features for each individual sample, computing
+  mean and variance along the feature dimension.
+
+➢ It stabilizes training by reducing internal covariate shift and ensuring consistent statistical
+  properties at each layer.
+
+➢ Unlike batch normalization, it works independently of batch size.
+
+
+
+
+                                                                                                    133
+Feature Normalization in Convolutional Neural Networks
+
+Layer Normalization
+
+                      Batch has 2 images each with 4 feature maps
+
+
+
+
+                              𝜇11 , 𝜎11
+
+
+
+
+         𝜇11 , 𝜎11                                             𝜇21 , 𝜎21
+         𝜇12 , 𝜎12                                             𝜇22 , 𝜎22
+
+           ⋮                                                        ⋮
+        𝜇120 , 𝜎120                                           𝜇220 , 𝜎220
+                                                                            134
+Feature Normalization in Convolutional Neural Networks
+
+Layer Normalization
+
+➢ Input : 𝑥 ∈ ℝ𝑁x𝐶x𝐻x𝑊
+               𝐶    𝑊   𝐻
+       1
+ 𝜇𝑁 =     ෍ ෍ ෍ 𝑥𝑁𝑖𝑗𝑘        Mean              𝑁 just indexes the sample in the batch
+      𝐶𝐻𝑊
+              𝑖=1 𝑗=1 𝑘=1
+
+               𝐶    𝑊   𝐻                      Learnable Scale and Shift Parameters : γ , 𝛽
+        1
+ 𝜎𝑁2 =     ෍ ෍ ෍ (𝑥𝑁𝑖𝑗𝑘 − 𝜇𝑁 )2 variance
+       𝐶𝐻𝑊                                     Learning γ = 𝜎 , 𝛽 = 𝜇 will recover the
+              𝑖=1 𝑗=1 𝑘=1
+                                               identity function
+         𝑥𝑡 − 𝜇𝑁
+  𝑥ො =                      Normalize
+          𝜎𝑁2 + ∈
+
+
+ 𝑦 = 𝛾𝑥ො + 𝛽 ≡ 𝐿𝑁𝛾,𝛽 (𝑥)     Scale and Shift
+
+                                                                                              135
+Feature Normalization in Convolutional Neural Networks
+
+Instance Normalization
+
+➢ Instance normalization normalizes each feature map independently by computing mean and
+  variance across spatial dimensions (height and width) for each channel separately.
+
+➢ It preserves style-agnostic information while removing instance-specific contrast and brightness
+  variations, making it highly effective for style transfer tasks.
+
+➢ Unlike batch normalization which uses batch statistics, instance normalization operates on
+  individual samples, enabling consistent performance regardless of batch size or content
+  diversity.
+
+
+
+
+                                                                                               136
+Feature Normalization in Convolutional Neural Networks
+
+Instance Normalization
+
+
+                                            Batch has only 1 image with
+                                            4 feature maps
+
+
+
+
+                                                                          137
+Feature Normalization in Convolutional Neural Networks
+
+Instance Normalization
+
+➢ Input : 𝑥 ∈ ℝ𝑁x𝐶x𝐻x𝑊
+              𝑊     𝐻
+        1
+ 𝜇𝑁𝐶 =    ෍ ෍ 𝑥𝑁𝑗𝑘           Mean              𝑁 just indexes the sample in the batch
+       𝐻𝑊
+             𝑗=1 𝑘=1
+
+               𝑊        𝐻                      Learnable Scale and Shift Parameters : γ , 𝛽
+  2
+        1
+ 𝜎𝑁𝐶 =     ෍ ෍ (𝑥𝑁𝑗𝑘 − 𝜇𝑁 )2     Variance
+       𝐶𝐻𝑊                                     Learning γ = 𝜎 , 𝛽 = 𝜇 will recover the
+               𝑗=1 𝑘=1
+                                               identity function
+         𝑥𝑡 − 𝜇𝑁𝐶
+  𝑥ො =                      Normalize
+           2
+          𝜎𝑁𝐶 +∈
+
+ 𝑦 = 𝛾𝑥ො + 𝛽 ≡ 𝐼𝑁𝛾,𝛽 (𝑥)     Scale and Shift
+
+                                                                                              138
+Feature Normalization in Convolutional Neural Networks
+
+Group Normalization
+
+➢ Group normalization divides channels into groups and normalizes each group separately,
+  computing mean and variance within each group for individual samples.
+
+➢ It provides a middle ground between layer normalization (one group) and instance normalization
+  (channels as groups), offering stable training independent of batch size.
+
+➢ Particularly effective for computer vision tasks and small batch training, it maintains performance
+  consistency across different batch sizes unlike batch normalization.
+
+
+
+
+                                                                                                 139
+Feature Normalization in Convolutional Neural Networks
+
+Group Normalization
+
+
+                                                   Batch has only 1 image with
+                                                   4 feature maps
+
+
+       𝜇1 , 𝜎1                           𝜇2 , 𝜎2
+
+
+
+
+                                                                                 140
+Feature Normalization in Convolutional Neural Networks
+
+Group Normalization
+                                          ′
+➢ Input : 𝑥 ∈ ℝ𝑁x𝐶x𝐻x𝑊 → ℝ𝑁x 𝐺x 𝐶 x𝐻x𝑊 where 𝐶 = 𝐺. 𝐶 ′
+                 𝐶′   𝑊   𝐻                           𝐺 is the number of groups
+         1
+ 𝜇𝑁𝐺 = ′
+      𝐶 𝐻𝑊
+           ෍ ෍ ෍ 𝑥𝑁𝐺𝑖𝑗𝑘             Mean              𝐶 ′ is the number of channels per group
+                𝑖=1 𝑗=1 𝑘=1
+
+                 𝐶′   𝑊   𝐻                      Learnable Scale and Shift Parameters : γ , 𝛽
+  2
+         1
+ 𝜎𝑁𝐺 = ′   ෍ ෍ ෍ (𝑥𝑁𝐺𝑗𝑘 − 𝜇𝑁𝐺 )2 Variance
+      𝐶 𝐻𝑊
+                𝑖=1 𝑗=1 𝑘=1                      Learning γ = 𝜎 , 𝛽 = 𝜇 will recover the
+          𝑥𝑡 − 𝜇𝑁𝐺                               identity function
+   𝑥ො =                       Normalize
+            2
+           𝜎𝑁𝐺 +∈
+
+  𝑦 = 𝛾𝑥ො + 𝛽 ≡ 𝐺𝑁𝛾,𝛽 (𝑥)      Scale and Shift
+
+                                                                                                141
+Feature Normalization in Convolutional Neural Networks
+
+➢ Batch Normalization
+   ❑ Normalizes across batch + spatial, depends on batch size.
+
+➢ Layer Normalization
+  ❑ Normalizes across all features of one sample, independent of batch size.
+
+➢ Instance Normalization
+   ❑ Normalizes each channel of each sample independently
+
+➢ Group Normalization
+   ❑ Normalizes groups of channels, balances flexibility and batch-size independence.
+
+
+                                                                                        142
+143
+Summary
+➢ This chapter provides a introduction to Convolutional Neural Networks, the general architecture
+  of CNN’s, the types of Convolution, and types of feature Normalization.
+
+
+➢ Some of the important points are as follows
+    ❑ Limitations of ANNs.
+
+    ❑ Introduction to CNNs.
+
+    ❑ Receptive Fields.
+
+    ❑ Types of Convolution.
+
+    ❑ Feature Normalization.
+
+
+
+                                                                                              144
+

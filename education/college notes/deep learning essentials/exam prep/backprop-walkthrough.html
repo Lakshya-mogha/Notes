@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4 backpropagation walkthrough</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 20px 28px;
+    font-family: var(--app-font, ui-sans-serif, system-ui, sans-serif);
+    color: var(--foreground, #14161a);
+    background: transparent;
+    font-size: 14px; line-height: 1.5;
+  }
+  h1 { font-size: 17px; font-weight: 650; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted-foreground, #5b6270); font-size: 12.5px; margin: 0 0 16px; }
+  .wrap { display: grid; grid-template-columns: minmax(240px, 0.85fr) minmax(300px, 1.15fr); gap: 22px; align-items: start; }
+  @media (max-width: 720px) { .wrap { grid-template-columns: 1fr; } }
+
+  svg { width: 100%; height: auto; overflow: visible; }
+  .edge { stroke: var(--border, #d6dae1); stroke-width: 1.4; transition: stroke .18s, stroke-width .18s; }
+  .edge.on { stroke: var(--accent, #1f6feb); stroke-width: 3; }
+  .wlabel { fill: var(--muted-foreground, #5b6270); font-size: 10.5px; font-weight: 600; font-family: ui-monospace, monospace; }
+  .wlabel.on { fill: var(--accent, #1f6feb); font-weight: 700; font-size: 11px; }
+  .node circle { fill: var(--card, #ffffff); stroke: var(--border, #d6dae1); stroke-width: 1.4; transition: stroke .18s, fill .18s; }
+  .node.on circle { stroke: var(--accent, #1f6feb); stroke-width: 2.6; }
+  .nlabel { fill: var(--muted-foreground, #5b6270); font-size: 10.5px; font-weight: 600; text-anchor: middle; letter-spacing: .02em; }
+  .val { fill: var(--foreground, #14161a); font-size: 10.5px; text-anchor: middle; font-family: ui-monospace, monospace; }
+  .val.empty { fill: var(--muted-foreground, #aab1bb); }
+
+  .panel { border: 1px solid var(--border, #d6dae1); border-radius: 10px; padding: 14px 16px; background: var(--card, #f7f8fa); }
+  .stepno { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground, #5b6270); }
+  .title { font-size: 15px; font-weight: 620; margin: 3px 0 10px; }
+  .formula { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12.5px; padding: 9px 11px; border-radius: 7px;
+             border: 1px solid var(--border, #d6dae1); background: rgba(127,127,127,.07); margin-bottom: 9px; overflow-x: auto; white-space: nowrap; }
+  .work { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12.5px; color: var(--muted-foreground, #3f4652); margin-bottom: 9px; }
+  .res { font-size: 13.5px; }
+  .res b { color: var(--accent, #1f6feb); font-family: ui-monospace, monospace; }
+  .note { margin-top: 10px; font-size: 12.5px; color: var(--muted-foreground, #5b6270); border-left: 2px solid var(--border, #d6dae1); padding-left: 9px; }
+
+  .controls { display: flex; gap: 8px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-size: 12.5px; padding: 7px 13px; border-radius: 7px; cursor: pointer;
+    background: transparent; color: var(--foreground, #14161a);
+    border: 1px solid var(--border, #d6dae1); transition: border-color .15s, background .15s;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent, #1f6feb); background: rgba(127,127,127,.09); }
+  button:disabled { opacity: .38; cursor: default; }
+  button.primary { border-color: var(--accent, #1f6feb); }
+  .count { font-size: 12px; color: var(--muted-foreground, #5b6270); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .progress { display: flex; gap: 3px; margin-top: 10px; }
+  .tick { height: 3px; flex: 1; border-radius: 2px; background: var(--border, #d6dae1); }
+  .tick.done { background: var(--accent, #1f6feb); }
+</style>
+</head>
+<body>
+<h1>One pass through the module 4 network</h1>
+<p class="sub">The slide's own numbers, computed one step at a time. Inputs 0.05 and 0.10, targets 0.01 and 0.99, learning rate 0.5. Press next and watch the same arithmetic the exam expects.</p>
+
+<div class="wrap">
+  <div>
+    <svg viewBox="0 0 380 270" role="img" aria-label="A two input, two hidden, two output network with weights">
+      <g id="edges"></g>
+      <g id="nodes"></g>
+    </svg>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="stepno" id="stepno">Step 1 of 10</div>
+      <div class="title" id="title"></div>
+      <div class="formula" id="formula"></div>
+      <div class="work" id="work"></div>
+      <div class="res" id="res"></div>
+      <div class="note" id="note"></div>
+    </div>
+    <div class="controls">
+      <button id="prev">Back</button>
+      <button id="next" class="primary">Next</button>
+      <button id="reset">Reset</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+
+<script>
+const W = { w1:0.15, w2:0.25, w3:0.20, w4:0.35, w5:0.40, w6:0.45, w7:0.50, w8:0.55, b1:0.35, b2:0.60 };
+
+const P = {
+  i1:[38,88], i2:[38,190], h1:[178,68], h2:[178,196], o1:[318,96], o2:[318,170]
+};
+
+const edges = [
+  {id:'w1', a:'i1', b:'h1', v:0.15, lx:95, ly:66},
+  {id:'w3', a:'i2', b:'h1', v:0.20, lx:95, ly:120},
+  {id:'w2', a:'i1', b:'h2', v:0.25, lx:95, ly:150},
+  {id:'w4', a:'i2', b:'h2', v:0.35, lx:95, ly:206},
+  {id:'w5', a:'h1', b:'o1', v:0.40, lx:243, ly:66},
+  {id:'w7', a:'h2', b:'o1', v:0.50, lx:243, ly:150},
+  {id:'w6', a:'h1', b:'o2', v:0.45, lx:243, ly:122},
+  {id:'w8', a:'h2', b:'o2', v:0.55, lx:243, ly:202}
+];
+
+const nodes = [
+  {id:'i1', label:'i1', base:'0.05'},
+  {id:'i2', label:'i2', base:'0.10'},
+  {id:'h1', label:'h1', base:''},
+  {id:'h2', label:'h2', base:''},
+  {id:'o1', label:'o1', base:''},
+  {id:'o2', label:'o2', base:''}
+];
+
+// values revealed as steps progress
+const R = {};
+const steps = [
+  {
+    t:'Forward pass, first hidden unit',
+    f:'net_h1 = w1·i1 + w3·i2 + b1',
+    w:'= 0.15 × 0.05 + 0.20 × 0.10 + 0.35 × 1',
+    r:'net_h1 = <b>0.3775</b>',
+    note:'The bias acts like an input of 1 with its own weight. Nothing has been squashed yet, this is just the weighted sum.',
+    on:['w1','w3'], set:{h1net:'0.3775'}
+  },
+  {
+    t:'Squash it with the sigmoid',
+    f:'out_h1 = 1 / (1 + e^(−net_h1))',
+    w:'= 1 / (1 + e^(−0.3775))',
+    r:'out_h1 = <b>0.5933</b>',
+    note:'This value is kept. Its slope is out times 1 minus out, which is why the backward pass needs no extra work later.',
+    on:[], set:{h1:'0.5933'}
+  },
+  {
+    t:'Forward pass, second hidden unit',
+    f:'net_h2 = w2·i1 + w4·i2 + b1',
+    w:'= 0.25 × 0.05 + 0.35 × 0.10 + 0.35',
+    r:'net_h2 = 0.3975, so out_h2 = <b>0.5981</b>',
+    note:'Same machinery, different weights. Both hidden units read both inputs.',
+    on:['w2','w4'], set:{h2:'0.5981'}
+  },
+  {
+    t:'Forward pass, first output unit',
+    f:'net_o1 = w5·out_h1 + w7·out_h2 + b2',
+    w:'= 0.40 × 0.5933 + 0.50 × 0.5981 + 0.60',
+    r:'net_o1 = 1.1364, so out_o1 = <b>0.7570</b>',
+    note:'The hidden outputs are now the inputs. Watch the weight numbers carefully, o1 takes w5 and w7.',
+    on:['w5','w7'], set:{o1:'0.7570'}
+  },
+  {
+    t:'Forward pass, second output unit',
+    f:'net_o2 = w6·out_h1 + w8·out_h2 + b2',
+    w:'= 0.45 × 0.5933 + 0.55 × 0.5981 + 0.60',
+    r:'net_o2 = 1.1959, so out_o2 = <b>0.7678</b>',
+    note:'The target was 0.99, so this unit is also wrong, just less badly than o1.',
+    on:['w6','w8'], set:{o2:'0.7678'}
+  },
+  {
+    t:'How wrong are we',
+    f:'E_total = ½ Σ (target − out)²',
+    w:'= ½(0.01 − 0.7570)² + ½(0.99 − 0.7678)²',
+    r:'E_total = <b>0.3037</b>',
+    note:'The half exists so the square falls without a leftover 2 in the derivative. If a question drops it, the gradient doubles.',
+    on:[], set:{err:'0.3037'}
+  },
+  {
+    t:'Backward pass starts at the output unit',
+    f:'δ_o1 = −(t − o)·o·(1 − o)',
+    w:'= −(0.01 − 0.7570) × 0.7570 × (1 − 0.7570)',
+    r:'δ_o1 = 0.7470 × 0.1839 = <b>0.1374</b>',
+    note:'Two things multiply here. The residual says which way, the slope says how sensitive this unit is. Slope is always below 0.25, so a saturated sigmoid stops learning.',
+    on:[], set:{d1:'δ 0.1374'}
+  },
+  {
+    t:'Gradient for the weight feeding that unit',
+    f:'∂E/∂w5 = δ_o1 · out_h1',
+    w:'= 0.1374 × 0.5933',
+    r:'∂E/∂w5 = <b>0.0815</b>',
+    note:'A weight gradient is always its delta times the activation on the other end of the wire. That is the whole rule.',
+    on:['w5'], set:{g5:'∂E 0.0815'}
+  },
+  {
+    t:'Update only after every gradient is computed',
+    f:'w5_new = w5 − η·∂E/∂w5',
+    w:'= 0.40 − 0.5 × 0.0815',
+    r:'w5_new = <b>0.3593</b>',
+    note:'Nothing moves until the whole backward pass is finished, because every gradient must come from the same set of weights.',
+    on:['w5'], set:{w5new:'0.3593'}
+  },
+  {
+    t:'Now the hidden unit, and this is the part people miss',
+    f:'δ_h1 = (δ_o1·w5 + δ_o2·w6) · out_h1(1 − out_h1)',
+    w:'= (0.1374×0.40 + (−0.0396)×0.45) × 0.2413',
+    r:'sum of paths 0.0371, times slope 0.2413 = <b>0.00895</b>',
+    note:'h1 feeds both output units, so its error arrives down two wires and the chain rule adds them. Then ∂E/∂w1 = 0.00895 × 0.05 = 0.00045, and w1 moves from 0.15 to 0.1498.',
+    on:['w5','w6'], set:{dh:'δ 0.00895'}
+  }
+];
+
+const NS='http://www.w3.org/2000/svg';
+const eg=document.getElementById('edges'), ng=document.getElementById('nodes');
+const edgeEls={}, wEls={}, nodeEls={}, valEls={};
+
+edges.forEach(e=>{
+  const [x1,y1]=P[e.a], [x2,y2]=P[e.b];
+  const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',x1); l.setAttribute('y1',y1); l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+  l.setAttribute('class','edge'); eg.appendChild(l); edgeEls[e.id]=l;
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',e.lx); t.setAttribute('y',e.ly); t.setAttribute('class','wlabel');
+  t.textContent=e.v.toFixed(2); eg.appendChild(t); wEls[e.id]=t;
+});
+
+nodes.forEach(n=>{
+  const [x,y]=P[n.id];
+  const g=document.createElementNS(NS,'g'); g.setAttribute('class','node');
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',23);
+  g.appendChild(c);
+  const lab=document.createElementNS(NS,'text');
+  lab.setAttribute('x',x); lab.setAttribute('y',y-31); lab.setAttribute('class','nlabel');
+  lab.textContent=n.label; g.appendChild(lab);
+  const v=document.createElementNS(NS,'text');
+  v.setAttribute('x',x); v.setAttribute('y',y+3.5); v.setAttribute('class','val');
+  v.textContent=n.base||'–'; if(!n.base) v.classList.add('empty');
+  g.appendChild(v);
+  ng.appendChild(g);
+  nodeEls[n.id]=g; valEls[n.id]=v;
+});
+
+let i=0;
+const D=document.createDocumentFragment();
+steps.forEach(()=>{ const d=document.createElement('div'); d.className='tick'; D.appendChild(d); });
+document.getElementById('progress').appendChild(D);
+const ticks=[...document.querySelectorAll('.tick')];
+
+function render(){
+  const s=steps[i];
+  document.getElementById('stepno').textContent=`Step ${i+1} of ${steps.length}`;
+  document.getElementById('title').textContent=s.t;
+  document.getElementById('formula').textContent=s.f;
+  document.getElementById('work').textContent=s.w;
+  document.getElementById('res').innerHTML=s.r;
+  document.getElementById('note').textContent=s.note;
+  document.getElementById('prev').disabled = i===0;
+  document.getElementById('next').disabled = i===steps.length-1;
+  document.getElementById('count').textContent = i===steps.length-1 ? 'that is the full pass' : '';
+
+  Object.values(edgeEls).forEach(e=>e.classList.remove('on'));
+  Object.values(wEls).forEach(e=>e.classList.remove('on'));
+  Object.values(nodeEls).forEach(e=>e.classList.remove('on'));
+  s.on.forEach(id=>{
+    if(edgeEls[id]){ edgeEls[id].classList.add('on'); wEls[id].classList.add('on'); }
+    if(nodeEls[id]) nodeEls[id].classList.add('on');
+  });
+  // light up nodes being computed
+  const touch = {0:['h1'],1:['h1'],2:['h2'],3:['o1'],4:['o2'],5:[],6:['o1'],7:['o1'],8:['o1'],9:['h1']}[i] || [];
+  touch.forEach(id=>nodeEls[id] && nodeEls[id].classList.add('on'));
+
+  // reveal values cumulatively
+  const labels={h1:'',h2:'',o1:'',o2:''};
+  if(i>=1) labels.h1='0.593';
+  if(i>=2) labels.h2='0.598';
+  if(i>=3) labels.o1='0.757';
+  if(i>=4) labels.o2='0.768';
+  ['h1','h2','o1','o2'].forEach(k=>{
+    valEls[k].textContent = labels[k] || '–';
+    valEls[k].classList.toggle('empty', !labels[k]);
+  });
+
+  ticks.forEach((t,k)=>t.classList.toggle('done', k<=i));
+}
+
+document.getElementById('next').onclick=()=>{ if(i<steps.length-1){ i++; render(); } };
+document.getElementById('prev').onclick=()=>{ if(i>0){ i--; render(); } };
+document.getElementById('reset').onclick=()=>{ i=0; render(); };
+render();
+</script>
+</body>
+</html>

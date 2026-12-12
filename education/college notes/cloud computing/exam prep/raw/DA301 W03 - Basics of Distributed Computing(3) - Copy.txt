@@ -1,0 +1,184 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+       Basics of
+Distributed Computing
+
+                     by
+
+            Dr. Manas Khatua
+
+    Computer Science and Engineering
+  Indian Institute of Technology Guwahati
+     Guwahati, Assam – 781039, India.
+
+        Email: manaskhatua@iitg.ac.in
+Computing Models
+▪   Many application today require more computing power than a sequential computer can offer.
+▪   However, in silicon-based processor, the processing speed is constrained by physical law.
+
+▪   Solution: Connect multiple processors working in coordination with each other to solve grand
+    challenge problems
+
+    ❖ Fundamental shift in computing model: Sequential → Parallel
+
+
+
+                                             Sequential
+                                             Computing
+
+
+
+                                 Parallel
+                                 Computing
+
+                                                                                                   3
+Parallel Computing
+▪    In parallel computing,
+       •   a program is broken down into several units of execution,
+       •   each unit can be allocated to different processor, and
+       •   processors can communicate with each other by means of the shared memory.
+
+                                 Program   ….
+
+
+                                                              Real-life example:
+                                                              Online gaming
+
+
+
+
+    ❖ Core elements of parallel computing are CPUs.
+           ✓   We have observed significant improvement in CPU design.
+
+    ❖ Second most important aspect is parallel programming.
+           ✓   Few common approaches – Data Parallelism, Process
+               Parallelism, Farmer and Worker Model, etc.
+                                                                                       4
+Advantages of Parallel Computing
+▪   Increased Performance
+      ✓ by distributing tasks across multiple processing units
+
+▪   Scalability
+      ✓ it can efficiently handle larger workloads as the number of processing
+          units increases
+
+▪   Resource Utilization
+      ✓ it ensures that no processing power goes unused by load-balancing
+
+▪   Fault Tolerance and Reliability
+      ✓ If one CPU fails, the system can continue operating with the remaining
+          CPUs.
+
+▪   Real-time Processing
+      ✓ certain applications (e.g. video processing, real-time simulations, online
+          gaming, etc.) require rapid and continuous processing of data.
+
+                                                                                     5
+Disadvantages of Parallel Computing
+▪   Increased Complexity in System Design
+      ✓ Managing communication and synchronization between CPUs requires
+          sophisticated algorithms and hardware support.
+
+▪   Overhead in Communication
+      ✓ Multiple CPUs require efficient communication channels to exchange data
+          and synchronize tasks
+
+▪   Software Compatibility Challenges
+      ✓ Many existing software might need to be restructured or rewritten to take full
+          advantage of a multi-CPU architecture.
+
+▪   Limited Performance Gains for Non-Parallelizable Tasks
+      ✓ Tasks that involve complex dependencies or require sequential processing
+          may not benefit significantly from a multi-CPU setup.
+
+▪   Higher Initial Setup and Maintenance Costs
+      ✓ The need for additional hardware, such as interconnects, cooling solutions,
+          and power supplies, can increase the overall cost of deployment.
+                                                                                         6
+7
+Distributed Computing
+▪   Distributed Computing encompasses any architecture or system that allows
+     ✓ the computation to be broken down into units, and
+     ✓ the units are executed concurrently on different computing element.
+
+▪   Computing elements can be:
+                                                                                   Multiprocessor
+     ✓ Multiple processor in the same computer                                     System
+     ✓ Multiple core within the same processor
+     ✓ Processors in different nodes/computer
+           •   Nodes can be heterogeneous
+           •   Nodes location can be distributed
+
+
+                                                                             Multi-Core
+                                                                             System
+
+
+     4 or more Core     Intel Dual-CPU
+                        Motherboard
+                                                                                                    8
+Distributed Computing
+▪   Distributed Computing encompasses any architecture or system that allows
+     ✓ the computation to be broken down into units, and
+     ✓ the units are executed concurrently on different computing element.
+
+▪   Computing elements can be:
+     ✓ Multiple processor in the same computer
+     ✓ Multiple core within the same processor
+     ✓ Processors in different nodes/computer
+          •   Nodes can be heterogeneous
+          •   Nodes location can be distributed
+
+
+
+
+                                                                     Multicomputer System
+
+
+
+                                                                                            9
+    Distributed System
+▪   Distributed System is the base of Distributed Computing.
+
+▪   “A distributed system is a collection of independent computers that appears to its users
+    as a single coherent system” – Tanenbaum et al.
+
+➢ Distributed System focuses on
+     ✓ providing reliability, availability, scalability, fault tolerance
+         by distributing services and data across multiple nodes.
+
+
+➢ Distributed Computing focuses on
+     ✓ splitting large computational tasks into smaller chunks
+         that can be executed concurrently.
+
+      ❖ We should know the following:
+           ▪   Components of Distributed System
+           ▪   Architectural Styles of Distributed Computing
+           ▪   Communication in Distributed System
+                                                                                               10
+    Components of a Distributed System
+▪    Main Components:
+      ✓   Bottom Layer – Computer and Network hardware
+      ✓   System Software Layer – Operating Systems, Hypervisor
+      ✓   Middleware Layer – Uniform runtime environment or Framework for application deployment
+      ✓   Application Layer – Application and Services designed and developed to use middleware
+
+
+
+
+                                                                                                             11
+              Image Source: Mastering Cloud Computing by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+12
+

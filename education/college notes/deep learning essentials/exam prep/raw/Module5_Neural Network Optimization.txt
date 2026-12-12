@@ -1,0 +1,1600 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 5
+
+                  Neural Networks Optimization
+Learning objective of Module 5
+
+
+
+➢ Understand the foundational concepts of optimizing neural networks,
+  including the role of optimization algorithms, the bias–variance trade-
+  off, regularization techniques, and activation functions.
+
+
+
+
+                                                                        2
+Parts
+➢ Introduction to Optimization in Neural Networks
+
+➢ Optimization Techniques
+
+➢ Bias Variance Trade-off
+
+➢ Regularization
+
+➢ Activation Functions
+
+➢ Derivatives of Some Commonly used Activation Functions
+
+
+
+
+                                                           3
+4
+                   Part - I
+Introduction to Optimization in Neural Networks
+
+
+
+
+                                                  5
+Introduction to Optimization in Neural Networks
+
+What is Optimization in Neural Networks?
+
+➢ Optimization refers to the process of adjusting a neural network's parameters (weights and
+  biases) to minimize a loss function.
+
+➢ This is typically done using gradient-based algorithms that iteratively update parameters to
+  converge toward an optimal solution.
+
+
+
+
+                                                                                                 6
+Introduction to Optimization in Neural Networks
+
+Why is Optimization needed?
+
+➢ Finding the best parameters, of the millions(or billons) of parameters, that minimize the loss.
+
+➢ Neural network loss functions are highly non-convex (many local minima, saddle points).
+  Optimization techniques help escape poor solutions.
+
+➢ Naive brute-force parameter search is computationally infeasible. Optimization techniques
+  enable scalable learning on large datasets
+
+
+
+
+                                                                                                    7
+Introduction to Optimization in Neural Networks
+
+Basic Terminology
+
+➢ Iteration
+    A single update of the model's parameters using one batch of data.
+
+➢ Batch Size
+    The number of training examples processed together in a single forward and backward pass
+    before updating the model's parameters.
+
+➢ Epoch
+    A complete pass through the entire training dataset.
+
+➢ Gradient Learning (Gradient Descent)
+     The process of minimizing the loss function by adjusting model parameters using gradients.
+                                                                                                  8
+Introduction to Optimization in Neural Networks
+
+Basic Terminology - Example
+
+➢ Consider a dataset with 1000 images.
+➢ Batch Size means
+    Instead of processing one image at a time, we group 100 images together and process them
+    simultaneously.
+➢ In practice,
+    Batch 1: Images 1-100
+    Batch 2: Images 101-200      … and so on
+
+➢ Why Batch
+    More efficient computation (GPUs are optimized for parallel processing)
+    More stable learning (averaging gradients across 100 images reduces noise)
+                                                                                               9
+Introduction to Optimization in Neural Networks
+
+Basic Terminology - Example
+
+➢ Consider a dataset with 1000 images.
+➢ Epoch
+    Complete pass through all the data.
+➢ In practice,
+    Process all 10 batches (10 iterations).
+    Every single image in the dataset gets seen exactly once.
+    Model weights get updated 10 times.
+
+
+
+
+                                                                10
+Introduction to Optimization in Neural Networks
+
+Basic Terminology - Example
+
+➢ Consider a dataset with 1000 images.
+➢ Iteration
+    Processing one batch
+➢ In practice,
+    (1). Forward pass: Feed 100 images through the model
+    (2). Calculate loss: Compare predictions with actual labels for 100 images
+    (3). Backward pass: Calculate gradients
+    (4). Update weights: Adjust model parameters based on gradients
+
+
+                                                                                 11
+Introduction to Optimization in Neural Networks
+
+Basic Terminology
+
+➢ Gradient Learning (Gradient Descent)
+                                                  𝒅𝑳
+                                𝒘∗ 𝒊 = 𝒘𝒊 − 𝜼 ∗
+                                                  𝒅𝒘𝒊
+
+
+
+                                Learning rate
+
+
+➢ Learning rate
+    ❑ The learning rate is a critical hyperparameter in the context of gradient descent, influencing
+      the size of steps taken during the optimization process to update the model parameters.
+
+    ❑ Choosing an appropriate learning rate is crucial for efficient and effective model training.
+
+                                                                                                     12
+Introduction to Optimization in Neural Networks
+
+Basic Terminology
+
+➢ Learning rate
+
+➢ Low Learning rate
+    ❑ When the learning rate is too small, the optimization process progresses very slowly. The
+      model makes tiny updates to its parameters in each iteration, leading to sluggish
+      convergence and potentially getting stuck in local minima.
+
+
+➢ High Learning Rate
+    ❑ An excessively large learning rate can cause the optimization algorithm to overshoot the
+      optimal parameter values, leading to divergence.
+
+                                                                                              13
+Introduction to Optimization in Neural Networks
+
+Basic Terminology
+
+➢ Learning rate
+
+
+
+
+➢ A small learning rate might result in vanishing gradients and slow convergence, while a large
+  learning rate may lead to overshooting and instability.
+                                                                                                  14
+Introduction to Optimization in Neural Networks
+
+Basic Terminology
+
+➢ Learning rate
+➢ Given below are the loss landscapes for different learning rates
+
+
+
+
+      Too small Learning rate                                        Optimal Learning rate
+                                      Too Large Learning rate                                15
+16
+       Part - II
+Optimization Techniques
+
+
+
+
+                          17
+Optimization Techniques
+
+Gradient Descent - Observations
+
+➢ It takes a lot of time to navigate the regions having gentle slope because the gradients in these
+  regions is very small.
+
+            Update Rule in case of Gradient Descent: 𝑤𝑡+1 = 𝑤𝑡 − 𝜂𝛻𝐿(𝑤𝑡 )
+
+➢ Can we do something better to this?
+
+➢ Yes!
+
+
+
+
+                                                                                                  18
+Optimization Techniques
+
+Gradient Descent - Observations
+
+
+
+
+                                  19
+Optimization Techniques
+
+Batch Gradient Descent
+
+➢ Batch gradient descent sums the error for each point in a training set, updating the model only
+  after all training examples have been evaluated. This process referred to as a training epoch.
+
+➢ While this batching provides computation efficiency, it can still have a long processing time for
+  large training datasets as it still needs to store all of the data into memory.
+
+➢ This can be slow for large datasets but may lead to a more accurate model. This can result in
+  longer training times and higher computational costs.
+
+
+
+
+                                                                                                      20
+Optimization Techniques
+
+Stochastic Gradient Descent (SGD)
+
+➢ Recall that normal gradient descent algorithm goes over the entire data once before updating
+  the parameters, updates are small and it is computationally expensive for many data points in
+  training set.
+
+➢ Instead of making an update to the parameters after going through all the data points in the
+  training set, SGD use only one training example to compute the gradient and update the
+  parameters at each iteration.
+
+➢ Memory usage is minimized since only a single training example is processed per iteration.
+
+
+
+
+                                                                                                  21
+Optimization Techniques
+
+Stochastic Gradient Descent (SGD)
+
+                                    ➢ While these frequent updates can offer more
+                                      detail and speed, it can result in losses in
+                                      computational efficiency when compared to
+                                      batch gradient descent because it is just an
+                                      approximate gradient not the true gradient.
+
+                                    ➢ This can be faster than batch gradient
+                                      descent but may lead to more noise in the
+                                      updates.
+
+                                    ➢ The gradient is stochastic because the total
+                                      gradient is estimated based on a single data
+                                      point
+
+                                                                                     22
+Optimization Techniques
+
+Mini-batch Gradient Descent
+
+➢ Mid way between Stochastic Gradient Descent and Batch Gradient Descent
+
+➢ It splits the training dataset into small batch sizes and performs updates on each of those
+  batches.
+
+➢ A small batch of training examples is used to compute the gradient and update the parameters
+  at each iteration.
+
+➢ This approach strikes a balance between the computational efficiency of batch gradient
+  descent and the speed of stochastic gradient descent.
+
+➢ It can be faster than batch gradient descent and less noisy than Stochastic Gradient Descent.
+
+                                                                                                  23
+Optimization Techniques
+
+Momentum Based Gradient Descent
+
+➢ Intuition: Let’s say you want to reach destination A and you ask for the direction to reach A. If
+  you are repeatedly being asked to move in the same direction then you should probably gain
+  some confidence and start taking bigger steps in that direction.
+➢ Update Rule for Momentum Based Gradient Descent
+
+                                 𝑢𝑝𝑑𝑎𝑡𝑒𝑡 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒𝑡−1 + 𝜂𝛻𝐿(𝑤𝑡 )
+                                 𝑤𝑡+1 = 𝑤𝑡 − 𝑢𝑝𝑑𝑎𝑡𝑒𝑡
+
+
+➢ In addition to the current step also look at the history, accumulate the points in the history and
+  start moving faster
+
+
+                                                                                                       24
+Optimization Techniques
+
+Momentum Based Gradient Descent
+➢ Update Rule for Momentum Based Gradient Descent
+                                     𝑢𝑝𝑑𝑎𝑡𝑒𝑡 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒𝑡−1 + 𝜂𝛻 𝐿(𝑤𝑡 )
+                                     𝑤𝑡+1 = 𝑤𝑡 − 𝑢𝑝𝑑𝑎𝑡𝑒𝑡
+
+𝑢𝑝𝑑𝑎𝑡𝑒0 = 0
+𝑢𝑝𝑑𝑎𝑡𝑒1 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒0 + 𝜂𝛻𝐿(𝑤1 ) = 𝜂𝛻𝐿(𝑤1 )
+𝑢𝑝𝑑𝑎𝑡𝑒2 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒1 + 𝜂𝛻𝐿(𝑤2 ) = 𝛾. 𝜂𝛻𝐿(𝑤1 ) + 𝜂𝛻𝐿(𝑤2 )
+𝑢𝑝𝑑𝑎𝑡𝑒3 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒2 + 𝜂𝛻𝐿(𝑤3 ) = 𝛾. 𝛾. 𝜂𝛻𝐿(𝑤1 ) + 𝜂𝛻𝐿(𝑤2 + 𝜂𝛻𝐿(𝑤3 )
+         = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒2 + 𝜂𝛻𝐿(𝑤3 ) = 𝛾 2 . 𝜂𝛻𝐿(𝑤1 ) + 𝛾. 𝜂𝛻𝐿(𝑤2 ) + 𝜂𝛻𝐿(𝑤3 )
+ 𝑢𝑝𝑑𝑎𝑡𝑒4 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒3 + 𝜂𝛻𝐿(𝑤4 ) = 𝛾 3 . 𝜂𝛻𝐿 𝑤1 + 𝛾 2 . 𝜂𝛻𝐿(𝑤2 ) + 𝛾. 𝜂𝛻𝐿(𝑤3 ) + 𝜂𝛻𝐿(𝑤4 )
+            ⋮                                                                               Exponentially weighted
+𝑢𝑝𝑑𝑎𝑡𝑒𝑡 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒𝑡−1 + 𝜂𝛻𝐿(𝑤𝑡 ) = 𝛾 𝑡−1 . 𝜂𝛻𝐿 𝑤1 + 𝛾 𝑡−2 . 𝜂𝛻𝐿(𝑤2 ) + ⋯ + 𝜂𝛻𝐿(𝑤𝑡 )        moving average      25
+Optimization Techniques
+
+Momentum Based Gradient Descent
+➢ Update Rule for Momentum Based Gradient Descent
+                                   𝑢𝑝𝑑𝑎𝑡𝑒𝑡 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒𝑡−1 + 𝜂𝛻𝐿(𝑤𝑡 )
+                                   𝑤𝑡+1 = 𝑤𝑡 − 𝑢𝑝𝑑𝑎𝑡𝑒𝑡
+
+   𝑢𝑝𝑑𝑎𝑡𝑒𝑡 = 𝛾. 𝑢𝑝𝑑𝑎𝑡𝑒𝑡−1 + 𝜂𝛻𝐿(𝑤𝑡 ) = 𝛾 𝑡−1 . 𝜂𝛻𝐿 𝑤1 + 𝛾 𝑡−2 . 𝜂𝛻𝐿(𝑤2 ) + ⋯ + 𝜂𝛻𝐿(𝑤𝑡 ) Exponentially weighted
+                                           Lesser weight for            Higher weight for
+                                                                                            moving average
+                                           older updates                recent updates
+
+
+
+
+                                                                                                             26
+Optimization Techniques
+
+Momentum Based Gradient Descent
+
+➢ It is a variant of gradient descent that incorporates information from the previous weight
+  updates to help the algorithm converge more quickly to the optimal solution.
+
+➢ The momentum is the moving average of the gradients. The larger the momentum term, the
+  smoother the moving average, and the more resistant it is to changes in the gradients.
+
+
+
+
+                                                                                               27
+Optimization Techniques
+
+Momentum Based Gradient Descent
+
+➢ It is a variant of gradient descent that incorporates information from the previous weight
+  updates to help the algorithm converge more quickly to the optimal solution.
+
+➢ The momentum is the moving average of the gradients. The larger the momentum term, the
+  smoother the moving average, and the more resistant it is to changes in the gradients.
+
+         𝑤𝑡+1 = 𝑤𝑡 − 𝛼𝑚𝑡              𝑚𝑡 → 𝑎𝑔𝑔𝑟𝑒𝑔𝑎𝑡𝑒 𝑜𝑓 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡 𝑐𝑢𝑟𝑟𝑒𝑛𝑡 𝑖𝑛𝑖𝑡𝑖𝑎𝑙𝑙𝑦, 𝑚𝑡 = 0)
+                                      𝑚𝑡−1 → 𝑎𝑔𝑔𝑟𝑒𝑔𝑎𝑡𝑒 𝑜𝑓 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡 − 1 𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠
+                                𝜕𝐿
+         𝑚𝑡 = 𝛽𝑚𝑡−1 + (1 − 𝛽)         𝑤𝑡 → 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡
+                                𝜕𝑤𝑡
+                                      𝑤𝑡−1 → 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡 + 1
+                                      𝛼𝑡 → 𝑙𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑎𝑡𝑒 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡 + 1
+                                       𝜕𝐿
+                                          → 𝑝𝑎𝑟𝑡𝑖𝑎𝑙 𝑑𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒 𝑜𝑓 𝑙𝑜𝑠𝑠 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛 𝑤. 𝑟. 𝑡 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡
+                                      𝜕𝑤𝑡
+                                       𝛽 → 𝑚𝑜𝑣𝑖𝑛𝑔 𝑎𝑣𝑒𝑟𝑎𝑔𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟 (𝑐𝑜𝑛𝑠𝑡, 0.9)                          28
+Optimization Techniques
+
+Momentum Based Gradient Descent
+
+
+                                  ➢ Even in the regions with gentle slopes
+                                    momentum based gradient descent is able to
+                                    take large steps because the momentum
+                                    carries it along.
+                                  ➢ But, is moving fast always good?
+                                  ➢ Would there be a situation where momentum
+                                    would cause us to run pass our goal?
+                                  ➢ Limitations of Momentum based Gradient
+                                    Descent
+                                     ❑ Lot of oscillations
+                                     ❑ Overshoot the objective
+                                                                             29
+Optimization Techniques
+
+Adaptive Gradient Optimizer (Adagrad)
+
+➢ The learning rate is adaptively adjusted for each parameter based on the historical gradient
+  information.
+                                         𝜕𝐿                        𝜕𝐿
+                 (𝑤)𝑛𝑒𝑤 = (𝑤)𝑜𝑙𝑑 − 𝜂              𝑤𝑡 = 𝑤𝑡−1 − 𝜂
+                                       𝜕(𝑤)𝑜𝑙𝑑                    𝜕𝑤𝑡−1
+
+
+
+
+                                                                                                 30
+Optimization Techniques
+
+Adaptive Gradient Optimizer (Adagrad)
+
+➢ The learning rate is adaptively adjusted for each parameter based on the historical gradient
+  information.
+                                         𝜕𝐿                              𝜕𝐿
+                 (𝑤)𝑛𝑒𝑤 = (𝑤)𝑜𝑙𝑑 − 𝜂                    𝑤𝑡 = 𝑤𝑡−1 − 𝜂
+                                       𝜕(𝑤)𝑜𝑙𝑑                          𝜕𝑤𝑡−1
+
+➢ Typically, 𝜂 = 0.01. But in Adagrad Optimizer the core idea is that each weight has a different
+  learning rate.
+                                    𝜕𝐿
+                 𝑤𝑡 = 𝑤𝑡−1 − 𝜂′𝑡
+                                   𝜕𝑤𝑡−1
+                                                         𝑡
+                                    𝜂            𝛼𝑡 = ෍ 𝑔𝑖 2
+                 where 𝜂′𝑡 =
+                               𝑠𝑞𝑟𝑡(𝛼𝑡 +∈)              𝑖=1
+
+                                                          𝜕𝐿
+                                                 𝑔𝑖 =                                            31
+                                                        𝜕(𝑤)𝑜𝑙𝑑
+Optimization Techniques
+
+Adaptive Gradient Optimizer (Adagrad)
+
+
+
+
+                                        32
+Optimization Techniques
+
+Root Mean Square Propagation (RMSprop)
+
+➢ It is an adaptive learning algorithm that tries to improve AdaGrad.
+
+➢ The learning rate is adaptively adjusted for each parameter based on the moving average of
+  the squared gradient.
+
+
+
+
+                                                                                               33
+Optimization Techniques
+
+Root Mean Square Propagation (RMSprop)
+
+➢ It is an adaptive learning algorithm that tries to improve AdaGrad.
+
+➢ The learning rate is adaptively adjusted for each parameter based on the moving average of
+  the squared gradient.
+                                       𝑤𝑡 → 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡
+                       𝛼𝑡 𝜕𝐿
+     𝑤𝑡+1 = 𝑤𝑡 −     1ൗ ∗ 𝜕𝑤           𝑤𝑡−1 → 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡 + 1
+                 𝑣 +∈ 2
+                   𝑡        𝑡
+                                        𝛼𝑡 → 𝑙𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑎𝑡𝑒 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡 + 1
+                                   2    𝜕𝐿
+                             𝜕𝐿             → 𝑝𝑎𝑟𝑡𝑖𝑎𝑙 𝑑𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒 𝑜𝑓 𝑙𝑜𝑠𝑠 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛 𝑤. 𝑟. 𝑡 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑡 𝑡𝑖𝑚𝑒 𝑡
+ 𝑤ℎ𝑒𝑟𝑒, 𝑣𝑡 = 𝛽𝑣𝑡−1 + 1 − 𝛽 ∗           𝜕𝑤𝑡
+                             𝜕𝑤𝑡
+                                       𝑣𝑡 → 𝑠𝑢𝑚 𝑜𝑓 𝑠𝑞𝑢𝑎𝑟𝑒 𝑜𝑓 𝑝𝑎𝑠𝑡 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡𝑠 (𝑖𝑛𝑖𝑡𝑖𝑎𝑙𝑙𝑦, 𝑣𝑡 = 0)
+                                        𝛽 → 𝑚𝑜𝑣𝑖𝑛𝑔 𝑎𝑣𝑒𝑟𝑎𝑔𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟 (𝑐𝑜𝑛𝑠𝑡, 0.9)
+                                       ∈ → 𝐴 𝑠𝑚𝑎𝑙𝑙 𝑝𝑜𝑠𝑖𝑡𝑖𝑣𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡 10−8
+                                                                                                              34
+Optimization Techniques
+
+Root Mean Square Propagation (RMSprop)
+
+
+
+
+                                         35
+Optimization Techniques
+
+Adaptive Moment Estimation (Adam)
+
+➢ It is a combination of the ‘gradient descent with momentum’ algorithm and the ‘RMSP (Root
+  Mean Square Propagation)’ algorithm.
+
+➢ Adam optimizer involves a combination of two gradient descent methodologies:
+
+        Momentum: This algorithm is used to accelerate the gradient descent algorithm by
+        taking into consideration the ‘exponentially weighted average’ of the gradients.
+        RMSProp: The learning rate is adaptively adjusted for each parameter based on the
+        moving average of the squared gradient.
+
+
+
+
+                                                                                              36
+Optimization Techniques
+
+Adaptive Moment Estimation (Adam)
+
+➢ It is a combination of the ‘gradient descent with momentum’ algorithm and the ‘RMSP (Root
+  Mean Square Propagation)’ algorithm.
+
+➢ Adam optimizer involves a combination of two gradient descent methodologies:
+                               𝑚ෝ𝑡
+    𝑤𝑡+1 = 𝑤𝑡 − 𝛼 ∗
+                           𝑠𝑞𝑟𝑡 𝑣ො𝑡 + ∈
+
+
+         𝑚𝑡                                       𝜕𝐿
+ 𝑚
+ ෝ𝑡 =          𝑡   𝑎𝑛𝑑 𝑚𝑡 = 𝛽1 𝑚𝑡−1 + (1 − 𝛽1 )
+        1−𝛽2                                      𝜕𝑤𝑡
+                                                        2
+        𝑣𝑡                               𝜕𝐿
+ 𝑣ො𝑡 =        𝑎𝑛𝑑 𝑣𝑡 = 𝛽 𝑣
+                        2 𝑡−1 + 1 − 𝛽2 ∗
+       1−𝛽2 𝑡                            𝜕𝑤𝑡
+                                                                                              37
+Optimization Techniques
+
+Adaptive Moment Estimation (Adam)
+
+➢ It is a combination of the ‘gradient descent with momentum’ algorithm and the ‘RMSP (Root
+  Mean Square Propagation)’ algorithm.
+
+➢ Adam optimizer involves a combination of two gradient descent methodologies:
+                               𝑚ෝ𝑡
+    𝑤𝑡+1 = 𝑤𝑡 − 𝛼 ∗                                         𝛼 : Also referred to as the learning rate or step size.
+                           𝑠𝑞𝑟𝑡 𝑣ො𝑡 + ∈
+                                                            The proportion that weights are updated (e.g. 0.001).
+                                                            Larger values (e.g. 0.3) results in faster initial learning.
+         𝑚𝑡                                       𝜕𝐿        Smaller values (e.g. 1.0E-5) slow learning
+ 𝑚
+ ෝ𝑡 =          𝑡   𝑎𝑛𝑑 𝑚𝑡 = 𝛽1 𝑚𝑡−1 + (1 − 𝛽1 )
+        1−𝛽2                                      𝜕𝑤𝑡
+                                                        2   ∈: Is a very small number to prevent any division by
+        𝑣𝑡                               𝜕𝐿
+ 𝑣ො𝑡 =
+       1−𝛽2 𝑡
+              𝑎𝑛𝑑 𝑣𝑡 = 𝛽 𝑣
+                        2 𝑡−1 + 1 − 𝛽2 ∗                    zero in the implementation (e.g. 10E-8)
+                                         𝜕𝑤𝑡
+                                                                                                                   38
+Optimization Techniques
+
+Adaptive Moment Estimation (Adam)
+
+➢ It is a combination of the ‘gradient descent with momentum’ algorithm and the ‘RMSP (Root
+  Mean Square Propagation)’ algorithm.
+
+➢ Adam optimizer involves a combination of two gradient descent methodologies:
+                                                                                             2
+                                         𝜕𝐿                                            𝜕𝐿
+      Momentum: 𝑚𝑡 = 𝛽1 𝑚𝑡−1 + (1 − 𝛽1 )              RMSProp: 𝑣𝑡 = 𝛽2 𝑣𝑡−1 + 1 − 𝛽2 ∗
+                                         𝜕𝑤𝑡                                           𝜕𝑤𝑡
+
+
+
+           𝛽1 : The exponential decay rate for the first moment estimates (e.g. 0.9).
+
+           𝛽2 : The exponential decay rate for the second-moment estimates (e.g. 0.999).
+           This value should be set close to 1.0 on NLP and computer vision problems.
+
+                                                                                                 39
+Optimization Techniques
+
+Adaptive Moment Estimation (Adam)
+
+
+
+
+                                    40
+Optimization Techniques
+
+
+
+
+                          41
+Optimization Techniques
+
+
+
+
+                          42
+43
+         Part - III
+Bias and Variance Trade-off
+
+
+
+
+                              44
+Bias and Variance Trade-Off
+
+Introduction
+
+➢ Let us consider the problem of fitting a curve through a
+  given set of points.
+
+➢ We consider two models :
+
+
+
+
+                                                             The points were drawn from a
+                                                             sinusoidal function (the true 𝑓(𝑥))
+
+
+
+                                                                                                   45
+Bias and Variance Trade-Off
+
+Introduction
+
+➢ Let us consider the problem of fitting a curve through a
+  given set of points.
+
+➢ We consider two models :
+    Simple
+ (degree ∶ 1)   𝑦 = 𝑓መ 𝑥 = 𝑤1 𝑥 + 𝑤0
+
+
+
+
+                                                             The points were drawn from a
+                                                             sinusoidal function (the true 𝑓(𝑥))
+
+
+
+                                                                                                   46
+Bias and Variance Trade-Off
+
+Introduction
+
+➢ Let us consider the problem of fitting a curve through a
+  given set of points.
+
+➢ We consider two models :
+    Simple
+ (degree ∶ 1)   𝑦 = 𝑓መ 𝑥 = 𝑤1 𝑥 + 𝑤0
+
+                            9
+  Complex
+(degree ∶ 9)    𝑦 = 𝑓መ 𝑥 = ෍ 𝑤𝑖 𝑥 𝑖 + 𝑤0                                                Complex
+                           𝑖=1
+
+➢ Note that in both cases we are making an assumption        The points were drawn from a
+                                                             sinusoidal function (the true 𝑓(𝑥))
+  about how 𝑦 is related to 𝑥. We have no idea about
+  the true relation 𝑓(𝑥)
+                                                                                                   47
+Bias and Variance Trade-Off
+
+Introduction
+
+➢ Let us consider the problem of fitting a curve through a
+  given set of points.
+
+➢ We consider two models :
+    Simple
+ (degree ∶ 1)   𝑦 = 𝑓መ 𝑥 = 𝑤1 𝑥 + 𝑤0
+
+                            9
+  Complex
+(degree ∶ 9)    𝑦 = 𝑓መ 𝑥 = ෍ 𝑤𝑖 𝑥 𝑖 + 𝑤0                                                Complex
+                           𝑖=1
+
+➢ Note that in both cases we are making an assumption        The points were drawn from a
+                                                             sinusoidal function (the true 𝑓(𝑥))
+  about how 𝑦 is related to 𝑥. We have no idea about
+  the true relation 𝑓(𝑥).
+                                                                                                   48
+Bias and Variance Trade-Off
+
+Introduction
+
+➢ The training data consists of 100 points.
+
+➢ We sample 25 points from the training data and train a
+  simple and a complex model.
+
+➢ We repeat the process ‘k’ times to train multiple
+  models (each model sees a different sample of the
+  training data).
+
+➢ We make a few observations from these plots.
+
+
+
+
+                                                           49
+Bias and Variance Trade-Off
+
+Introduction
+
+➢ Simple models trained on different samples of the data
+  do not differ much from each other.
+➢ However they are very far from the true sinusoidal
+  curve (high bias).
+➢ On the other hand, complex models trained on
+  different samples of the data are very different from
+  each other (high variance).
+
+
+
+
+                                                           50
+Bias and Variance Trade-Off
+
+Bias
+
+➢ Let 𝑓(𝑥) be the true model (sinusoidal in this case) and
+  𝑓መ 𝑥 be our estimate of the model (simple or complex,
+  in this case) then:
+           𝐵𝑖𝑎𝑠 𝑓መ 𝑥   = 𝐸 𝑓መ 𝑥   − 𝑓(𝑥)
+
+➢ 𝐸 𝑓መ 𝑥    is the average (or expected) value of the model.
+
+➢ Bias tells us on an average how much the prediction
+  𝑓መ 𝑥 ’s (trained on different samples of the data) differ
+  from true value 𝑓(𝑥) (sinusoidal function).
+➢ Mathematically, this means that the simple
+  model has a high bias and complex model has
+  low bias.
+                                                               51
+Bias and Variance Trade-Off
+
+Variance
+
+➢ Let 𝑓(𝑥) be the true model (sinusoidal in this case) and
+  𝑓መ 𝑥 be our estimate of the model (simple or complex,
+  in this case) then:
+                                                   2
+           𝑉𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑓መ 𝑥   =𝐸    𝑓መ 𝑥   − 𝐸 𝑓መ 𝑥
+
+
+➢ Variance tells us on an average how much the
+  different 𝑓መ 𝑥 ’s (trained on different samples of the
+  data) differ from each other.
+
+➢ Mathematically, this means that the simple model has
+  a low variance whereas the complex model has a high
+  variance.                                                  52
+Bias and Variance Trade-Off
+
+Variance
+
+➢ Simple model: high bias, low variance.
+
+➢ Complex model: low bias, high variance.
+
+➢ There is always a trade-off between the bias and
+  variance.
+
+➢ Both bias and variance contribute to the mean square
+  error. Let us see how.
+
+
+
+
+                                                         53
+Bias and Variance Trade-Off
+
+Bias and Variance trade-off
+
+➢ The parameters of 𝑓መ 𝑥 (all 𝑤𝑖 ’s ) are trained using a
+                                                                  Error
+  training set (𝑥𝑖 , 𝑦𝑖 ) 𝑛𝑖=1 .
+
+➢ However, at test time we are interested in evaluating
+  the model on a validation (unseen) set which was not
+  used for training.
+
+➢ This gives rise to the following two entities of interest:
+         𝑡𝑟𝑎𝑖𝑛𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)
+         𝑡𝑒𝑠𝑡𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)                                 Model Complexity
+
+
+➢ Typically these errors exhibit the trend shown in the figure.
+                                                                                         54
+Bias and Variance Trade-Off
+                                                                  High Bias
+Bias and Variance trade-off
+
+➢ The parameters of 𝑓መ 𝑥 (all 𝑤𝑖 ’s ) are trained using a
+                                                                  Error
+  training set (𝑥𝑖 , 𝑦𝑖 ) 𝑛𝑖=1 .
+
+➢ However, at test time we are interested in evaluating
+  the model on a validation (unseen) set which was not
+  used for training.
+
+➢ This gives rise to the following two entities of interest:
+         𝑡𝑟𝑎𝑖𝑛𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)
+         𝑡𝑒𝑠𝑡𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)                                     Model Complexity
+
+
+➢ Typically these errors exhibit the trend shown in the figure.
+                                                                                             55
+Bias and Variance Trade-Off
+                                                                  High Bias     High Variance
+Bias and Variance trade-off
+
+➢ The parameters of 𝑓መ 𝑥 (all 𝑤𝑖 ’s ) are trained using a
+                                                                  Error
+  training set (𝑥𝑖 , 𝑦𝑖 ) 𝑛𝑖=1 .
+
+➢ However, at test time we are interested in evaluating
+  the model on a validation (unseen) set which was not
+  used for training.
+
+➢ This gives rise to the following two entities of interest:
+         𝑡𝑟𝑎𝑖𝑛𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)
+         𝑡𝑒𝑠𝑡𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)                                     Model Complexity
+
+
+➢ Typically these errors exhibit the trend shown in the figure.
+                                                                                             56
+Bias and Variance Trade-Off
+                                                                  High Bias                    High Variance
+Bias and Variance trade-off
+
+➢ The parameters of 𝑓መ 𝑥 (all 𝑤𝑖 ’s ) are trained using a
+                                                                  Error
+  training set (𝑥𝑖 , 𝑦𝑖 ) 𝑛𝑖=1 .                                              Sweet spot –
+                                                                              perfect tradeoff –
+                                                                              ideal model
+➢ However, at test time we are interested in evaluating                       complexity
+  the model on a validation (unseen) set which was not
+  used for training.
+
+➢ This gives rise to the following two entities of interest:
+         𝑡𝑟𝑎𝑖𝑛𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)
+         𝑡𝑒𝑠𝑡𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)                                                   Model Complexity
+
+
+➢ Typically these errors exhibit the trend shown in the figure.
+                                                                                                           57
+Bias and Variance Trade-Off
+                                                               High Bias                    High Variance
+Bias and Variance trade-off
+
+➢ The parameters of 𝑓መ 𝑥 (all 𝑤𝑖 ’s ) are trained using a
+                                                               Error
+  training set (𝑥𝑖 , 𝑦𝑖 ) 𝑛𝑖=1.                                            Sweet spot –
+                                                                           perfect tradeoff –
+                                                                           ideal model
+➢ However, at test time we are interested in evaluating                    complexity
+  the model on a validation (unseen) set which was not
+  used for training.
+
+➢ This gives rise to the following two entities of interest:
+        𝑡𝑟𝑎𝑖𝑛𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)
+        𝑡𝑒𝑠𝑡𝑒𝑟𝑟 (𝑠𝑎𝑦, 𝑚𝑒𝑎𝑛 𝑠𝑞𝑢𝑎𝑟𝑒 𝑒𝑟𝑟𝑜𝑟)                                                 Model Complexity
+
+
+➢ We need to find the sweet spot – a perfect tradeoff
+  between bias and variance.
+                                                                                                        58
+Bias and Variance Trade-Off
+
+Why bother about Bias and Variance trade-off and model complexity
+
+➢ Deep Neural networks are highly complex models.
+
+➢ Deep Neural networks have many parameters, many non-linearities.
+
+➢ It is easy for them to overfit and drive training error to 0.
+
+➢ Hence we need some form of regularization.
+
+
+
+
+                                                                     59
+60
+  Part - IV
+Regularization
+
+
+
+
+                 61
+Regularization
+
+What is Regularization
+➢ Regularization in deep neural networks refers to a set of techniques used to prevent
+  overfitting — when a model performs well on training data but poorly on unseen or test data.
+
+➢ It works by adding constraints or penalties to the learning process, encouraging the model
+  to learn simpler or more generalizable patterns.
+
+
+
+Need for Regularization
+➢ Deep neural networks have many parameters and are capable of learning complex functions.
+  This flexibility can lead to overfitting, especially when the training dataset is small or noisy.
+
+➢ Regularization helps the model generalize better by discouraging it from fitting too closely
+  to the training data.
+                                                                                                      62
+Regularization
+
+Different forms of Regularization
+
+➢ L2 Regularization
+➢ Dataset Augmentation
+➢ Early stopping
+➢ Ensemble methods
+➢ Dropout
+
+
+
+
+                                    63
+Regularization
+
+Different forms of Regularization
+
+➢ L2 Regularization
+➢ Dataset Augmentation
+➢ Early stopping
+➢ Ensemble methods
+➢ Dropout
+
+
+
+
+                                    64
+Regularization
+
+L2 Regularization
+
+➢ L2 regularization (also called Ridge regularization) adds a penalty term to the loss function
+  that discourages large weights in the model.
+
+                    𝐿2 𝑅𝑒𝑔𝑢𝑙𝑎𝑟𝑖𝑧𝑒𝑑 𝐿𝑜𝑠𝑠 𝐿෠ 𝑤 = 𝐿 𝑤 + 𝜆 𝑤 2
+
+              where 𝐿 𝑤 𝑖𝑠 𝑡ℎ𝑒 𝑙𝑜𝑠𝑠 𝑡𝑒𝑟𝑚 + 𝜆 𝑤 2
+                    𝜆 𝑖𝑠 𝑡ℎ𝑒 𝑝𝑒𝑛𝑎𝑙𝑡𝑦 𝑡𝑒𝑟𝑚
+                    𝜆 𝑤 2 𝑖𝑠 𝑡ℎ𝑒 𝑟𝑒𝑔𝑢𝑙𝑎𝑟𝑖𝑧𝑎𝑡𝑖𝑜𝑛 𝑡𝑒𝑟𝑚
+
+
+
+➢ The penalty term 𝜆 forces the model to keep weights smaller and more evenly distributed.
+
+➢ In deep learning, we regularize weights across ALL layers simultaneously.
+                                                                                                  65
+Regularization
+
+Different forms of Regularization
+
+➢ L2 Regularization
+➢ Dataset Augmentation
+➢ Early stopping
+➢ Ensemble methods
+➢ Dropout
+
+
+
+
+                                    66
+Regularization
+
+Dataset Augmentation
+
+➢ Dataset augmentation (or data augmentation) is a technique used to artificially expand the
+  size and diversity of a dataset by creating modified versions of existing data samples.
+
+➢ Prevents overfitting by increasing the variety of training examples. Because more data
+  better the learning.
+
+
+
+
+                                                                                               67
+Regularization
+
+Dataset Augmentation
+
+
+
+
+                                      Rotated by 20o              Rotated by 65o             Shifted Vertically
+
+
+
+     [Given Training Data]
+
+
+
+ We exploit the fact that certain
+ transformations to the image       Shifted Horizontally               Blurred             Changed some pixels
+ do not change the label of the
+ image                                        Augmented data is created using some knowledge of the task
+
+                                                                                                                  68
+Regularization
+
+Different forms of Regularization
+
+➢ L2 Regularization
+➢ Dataset Augmentation
+➢ Early stopping
+➢ Ensemble methods
+➢ Dropout
+
+
+
+
+                                    69
+Regularization
+
+Early Stopping
+
+                                                                                      Validation Error
+➢ Early stopping is a regularization technique where we halt
+                                                                     Error
+  training before the model fully converges, to prevent
+  overfitting.
+➢ Instead of training for a fixed number of epochs, we monitor
+  validation performance and stop when validation error
+  starts increasing.
+
+➢ Basically, stop the training early before it drives the training                        Training Error
+  error to 0 and blows up the validation error.
+                                                                             Return
+                                                                             this     Model Complexity
+                                                                             model
+
+
+
+
+                                                                                                           70
+Regularization
+
+Different forms of Regularization
+
+➢ L2 Regularization
+➢ Dataset Augmentation
+➢ Early stopping
+➢ Ensemble methods
+➢ Dropout
+
+
+
+
+                                    71
+Regularization
+
+Ensemble Methods
+
+➢ Combine the output of different models to reduce generalization error.
+
+➢ The models can correspond to different neural networks.
+
+
+
+
+                                                                           72
+Regularization
+
+Ensemble Methods
+
+                              Training
+                               Data x
+
+
+
+
+          Network   Network              Network   Network
+             1         2                    3         4
+
+
+
+
+            y1        y2                   y3        y4
+
+
+                               Average                       73
+Regularization
+
+Ensemble Methods
+
+➢ Combine the output of different models to reduce generalization error.
+
+➢ The models can correspond to different neural networks.
+
+➢ It could be different instances of the same Neural Network trained with:
+    ❑ Different hyperparameters
+    ❑ Different features
+    ❑ Different samples of the training data
+
+
+
+                                                                             74
+Regularization
+
+Ensemble Methods
+
+                                         Training
+                                          Data x
+
+
+
+
+        Network 1            Network 1             Network 1            Network 1
+      Learning rate 1      Learning rate 2       Learning rate 3      Learning rate 4
+    Hyper parameters 1   Hyper parameters 2    Hyper parameters 3   Hyper parameters 4
+
+
+
+              y1                  y2                   y3                  y4
+
+
+                                          Average                                        75
+Regularization
+
+Ensemble Methods
+
+➢ Types
+
+  ❑ Bagging → parallel, reduces variance.
+  ❑ Boosting → sequential, reduces bias.
+  ❑ Stacking → meta-model combines base models’ predictions.
+
+
+
+
+                                                               76
+Regularization
+
+Different forms of Regularization
+
+➢ L2 Regularization
+➢ Dataset Augmentation
+➢ Early stopping
+➢ Ensemble methods
+➢ Dropout
+
+
+
+
+                                    77
+Regularization
+
+Dropout
+
+➢ Training several large neural networks for making an ensemble is prohibitively expensive.
+
+➢ Even if we manage to train several neural networks having different architectures or training
+  multiple instances of the same network using different hyperparameters, combining several
+  models at test time is infeasible in real time applications.
+
+➢ Dropout is a technique which addresses these issues.
+
+➢ It allows training several neural networks without any significant computational overhead.
+
+
+
+
+                                                                                                  78
+Regularization
+
+Dropout
+
+➢ Dropout refers to dropping out units.
+
+➢ Temporarily remove a node and all its incoming/outgoing connections resulting in a thinned
+  network.
+
+
+
+
+                                                                                               79
+Regularization
+
+Dropout - Training
+
+
+
+
+➢ If a team relies too heavily on a few star players, the whole group becomes fragile when those
+  key members are absent.
+➢ However if the other team members are aware that the key members will dropout, they perform
+  better.                                                                                   80
+Regularization
+
+Dropout - Training
+
+
+
+
+➢ Each time before computing the gradients
+    ▪ Each neuron has p% to dropout.
+
+                                             81
+Regularization
+
+Dropout - Training
+
+
+
+
+                                                    Thinner!
+➢ Each time before computing the gradients
+    ▪ Each neuron has p% to dropout.
+    ▪ Uses new network for training. The remaining active neurons are scaled up by 1/(1-p) to
+      maintain the expected sum.                                                              82
+Regularization
+
+Dropout - Testing
+
+
+
+
+➢ No dropout during testing
+    ▪ If the dropout rate at training is p%, all the weights times (1-p)%.
+    ▪ Assume that the dropout rate is 50%. If a weight w=1 by training, set 𝑤=0.5 for testing.
+                                                                                                 83
+Regularization
+
+Dropout as an Implicit Ensemble of Sub-Networks - Training
+
+➢ Train a bunch of networks with different structures.
+                                             Training
+                                               Set
+
+
+
+
+               Set 1                 Set 2                Set 3     Set 4
+
+
+
+
+             Network               Network               Network   Network
+                1                     2                     3         4
+                                                                             84
+Regularization
+
+Dropout as an Implicit Ensemble of Sub-Networks - Testing
+
+➢ During inference, dropout is turned off, and all neurons are active.
+
+
+➢ However, the weights are scaled down by (1-p) to approximate the geometric mean of all
+  possible sub-networks.
+
+➢ This is equivalent to taking an ensemble average of all the thinned models trained during
+  dropout.
+
+
+
+
+                                                                                              85
+Regularization
+
+Dropout as an Implicit Ensemble of Sub-Networks - Testing
+
+                                         Testing
+                                         Data x
+
+
+
+
+            Network            Network              Network   Network
+               1                  2                    3         4
+
+
+
+
+              y1                  y2                  y3        y4
+
+
+                                          Average                       86
+Regularization
+
+Dropout as an Implicit Ensemble of Sub-Networks - Testing
+                      testing data x
+
+
+
+
+                                                    ……
+
+
+             y1                   y2         y3
+                                                            87
+                               average
+Regularization
+
+Dropout as an Implicit Ensemble of Sub-Networks - Testing
+                      testing data x
+
+
+
+
+                                                                All the weights
+                                                                multiply (1-p)%
+
+
+                                                    ……
+
+
+             y1                   y2         y3
+                                                                                  88
+                               average                      y
+89
+     Part - V
+Activation Functions
+
+
+
+
+                       90
+Activation functions
+
+Why do we need Activation Functions
+
+➢ To add non-linearity to the neural network and works only in forward propagation.
+
+
+➢ Decides whether a neuron should be activated or not.
+
+
+➢ To transform the summed weighted input from the node into an output value to be fed to the
+  next hidden layer or as output.
+
+
+
+
+                                                                                               91
+Activation functions
+
+Sigmoid Function (𝝈)
+
+➢ Takes a real-valued number and “squashes” it into the range                   1
+                                                                     𝑓 𝑥 =
+  between 0 and 1.                                                           1 + 𝑒 −𝑥
+
+➢ The output can be interpreted as the firing rate of a biological
+  neuron:
+                 Not firing = 0;
+                   Fully firing = 1
+➢ When the neuron’s activation are 0 or 1, sigmoid neurons
+  saturate and gradients at these regions are almost zero
+  (almost no signal will flow).
+➢ Sigmoid activations are less common in modern NNs.
+
+                                                                                        92
+Activation functions
+
+Tan hyperbolic function (tanh)
+
+➢ Takes a real-valued number and “squashes” it into range        𝑒 𝑥 − 𝑒 −𝑥
+                                                            𝑓 𝑥 = 𝑥
+  between -1 and 1.                                              𝑒 + 𝑒 −𝑥
+
+➢ Like sigmoid, tanh neurons saturate.
+➢ Unlike sigmoid, the output is zero-centered.
+       It is therefore preferred than sigmoid.
+
+
+
+
+                                                                              93
+Activation functions
+
+Rectified Linear Unit (ReLU) function
+                                                                       ℝ𝑛 → ℝ𝑛+
+➢ Takes a real-valued number and thresholds it at zero.                           0 𝑓𝑜𝑟 𝑥 < 0
+                                                               𝑓 𝑥 = max 0, 𝑥 = ቊ
+                                                                                 𝑥 𝑓𝑜𝑟 𝑥 ≥ 0
+➢ Most modern deep NNs use ReLU activations.
+➢ ReLU is fast to compute compared to sigmoid and tanh.
+➢ Simply thresholds a matrix at zero.
+➢ Accelerates the convergence of gradient descent due to its
+  linear behavior in +ve space.
+
+
+
+
+                                                                                                94
+Activation functions
+
+Leaky Rectified Linear Unit (ReLU) function
+                                                                                    𝑎 𝑖𝑠 𝑎 𝑠𝑚𝑎𝑙𝑙 𝑣𝑎𝑙𝑢𝑒
+
+➢ A variant of ReLU.                                                                𝑎𝑥 𝑓𝑜𝑟 𝑥 < 0
+                                                               𝑓 𝑥 = max 0.1𝑥, 𝑥 = ቊ
+                                                                                     𝑥 𝑓𝑜𝑟 𝑥 ≥ 0
+➢ Instead of the function being 0 when 𝑥<0, a leaky ReLU
+  has a small negative slope (e.g., α = 0.01, or similar).
+➢ This resolves the dying ReLU problem.
+➢ Most current works still use ReLU.
+➢ With a proper setting of the learning rate, the problem of
+  dying ReLU can be avoided.
+
+
+
+
+                                                                                                   95
+        ReLU function      Sigmoid function
+
+
+
+                                              Activation functions
+
+
+
+
+     Leaky ReLU function    Tanh function
+
+
+
+
+96
+97
+                      Part - VI
+Derivatives of some commonly used Activation functions
+
+
+
+
+                                                         98
+Derivatives of some commonly used Activation Functions
+
+➢ We need derivatives because they guide how to update weights to reduce error during learning.
+             Logistic Function
+    𝑔 𝑧 = 𝜎(𝑧)
+             1
+        =
+          1 + 𝑒 −𝑧
+
+
+
+
+                                                                                             99
+Derivatives of some commonly used Activation Functions
+
+➢ We need derivatives because they guide how to update weights to reduce error during learning.
+               Logistic Function
+    𝑔 𝑧 = 𝜎(𝑧)
+             1
+        =
+          1 + 𝑒 −𝑧
+
+                   1        𝑑
+    𝑔′ (𝑧) = −1       −𝑧 2
+                               (1 + 𝑒 −𝑧 )
+                1+𝑒         𝑑𝑧
+                   1
+         = (−1)            (−𝑒 −𝑧 )
+                1 + 𝑒 −𝑧 2
+       𝑎𝑑𝑑𝑖𝑛𝑔 𝑎𝑛𝑑 𝑠𝑢𝑏𝑡𝑟𝑎𝑐𝑡𝑖𝑛𝑔 1 𝑖𝑛 𝑡ℎ𝑒 𝑛𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟
+
+              1     1 + 𝑒 −𝑧 − 1
+         =
+           1 + 𝑒 −𝑧   1 + 𝑒 −𝑧
+          = 𝑔 𝑧 (1 − 𝑔 𝑧 )
+                                                                                            100
+Derivatives of some commonly used Activation Functions
+
+➢ We need derivatives because they guide how to update weights to reduce error during learning.
+               Logistic Function                               Tanh function
+    𝑔 𝑧 = 𝜎(𝑧)                                     𝑔 𝑧 = 𝑡𝑎𝑛ℎ(𝑧)
+             1                                           𝑒 𝑧 − 𝑒 −𝑧
+        =                                              = 𝑧
+          1 + 𝑒 −𝑧                                       𝑒 + 𝑒 −𝑧
+
+                   1        𝑑
+    𝑔′ (𝑧) = −1       −𝑧 2
+                               (1 + 𝑒 −𝑧 )
+                1+𝑒         𝑑𝑧
+                   1
+         = (−1)            (−𝑒 −𝑧 )
+                1 + 𝑒 −𝑧 2
+       𝑎𝑑𝑑𝑖𝑛𝑔 𝑎𝑛𝑑 𝑠𝑢𝑏𝑡𝑟𝑎𝑐𝑡𝑖𝑛𝑔 1 𝑖𝑛 𝑡ℎ𝑒 𝑛𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟
+
+              1     1 + 𝑒 −𝑧 − 1
+         =
+           1 + 𝑒 −𝑧   1 + 𝑒 −𝑧
+          = 𝑔 𝑧 (1 − 𝑔 𝑧 )
+                                                                                            101
+Derivatives of some commonly used Activation Functions
+
+➢ We need derivatives because they guide how to update weights to reduce error during learning.
+               Logistic Function                                           Tanh function
+    𝑔 𝑧 = 𝜎(𝑧)                                     𝑔 𝑧 = 𝑡𝑎𝑛ℎ(𝑧)
+             1                                           𝑒 𝑧 − 𝑒 −𝑧
+        =                                              = 𝑧
+          1 + 𝑒 −𝑧                                       𝑒 + 𝑒 −𝑧
+
+                   1        𝑑                                 𝑒 𝑧 + 𝑒 −𝑧
+                                                                           𝑑 𝑧
+                                                                              𝑒 − 𝑒 −𝑧 − (𝑒 𝑧 − 𝑒 −𝑧 )
+                                                                                                       𝑑 𝑧
+                                                                                                          𝑒 + 𝑒 −𝑧
+    𝑔′ (𝑧) = −1       −𝑧 2
+                               (1 + 𝑒 −𝑧 )         𝑔′ (𝑧) =
+                                                                           𝑑𝑧                          𝑑𝑧
+                1+𝑒         𝑑𝑧                                                     (𝑒 𝑧 + 𝑒 −𝑧 )2
+                   1
+         = (−1)            (−𝑒 −𝑧 )                           (𝑒 𝑧 + 𝑒 −𝑧 )2 −(𝑒 𝑧 − 𝑒 −𝑧 )2
+                1 + 𝑒 −𝑧 2                               =
+       𝑎𝑑𝑑𝑖𝑛𝑔 𝑎𝑛𝑑 𝑠𝑢𝑏𝑡𝑟𝑎𝑐𝑡𝑖𝑛𝑔 1 𝑖𝑛 𝑡ℎ𝑒 𝑛𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟
+                                                                       𝑒 𝑧 + 𝑒 −𝑧 2
+
+              1     1 + 𝑒 −𝑧 − 1                            (𝑒 𝑧 − 𝑒 −𝑧 )2
+         =                                               =1− 𝑧
+           1 + 𝑒 −𝑧   1 + 𝑒 −𝑧                               𝑒 + 𝑒 −𝑧 2
+
+          = 𝑔 𝑧 (1 − 𝑔 𝑧 )                               = 1 − (𝑔 𝑧 )2
+                                                                                                                     102
+Derivatives of some commonly used Activation Functions
+
+➢ We need derivatives because they guide how to update weights to reduce error during learning.
+                     ReLU function
+    𝑔 𝑧 = 𝑅𝑒𝐿𝑈(𝑧)
+                          𝑧,                      𝑧>0
+           = max 0, 𝑧 = ቊ
+                         0,                       𝑧≤0
+   𝑔′ 𝑧           𝑃𝑖𝑒𝑐𝑒𝑤𝑖𝑠𝑒 𝐷𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒
+    𝐹𝑜𝑟 𝑧 > 0: 𝑔 𝑧 = 𝑧 ⇒ 𝑔′ 𝑧 = 1
+    𝐹𝑜𝑟 𝑧 < 0: 𝑔 𝑧 = 0 ⇒ 𝑔′ 𝑧 = 0
+    𝐴𝑡 𝑧 = 0: 𝑔 𝑧 𝑖𝑠 𝑛𝑜𝑡 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+    𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝐿𝐻𝐿 = 0 𝑎𝑛𝑑 𝑅𝐻𝐿 = 1.
+    𝑃𝑖𝑐𝑘 𝑎 𝑠𝑢𝑏𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑢𝑠𝑢𝑎𝑙𝑙𝑦 0 𝑜𝑟 1 𝑎𝑡 𝑥 = 0.
+
+                1,                     𝑧>0
+       𝑔′(𝑧) = ቐ0,                     𝑧<0
+                0 𝑜𝑟 1,                𝑧=0
+                                                                                            103
+Derivatives of some commonly used Activation Functions
+
+➢ We need derivatives because they guide how to update weights to reduce error during learning.
+                     ReLU function                                    Leaky ReLU function
+    𝑔 𝑧 = 𝑅𝑒𝐿𝑈(𝑧)                                       𝑔 𝑧 = 𝐿𝑒𝑎𝑘𝑦 𝑅𝑒𝐿𝑈(𝑧)
+                          𝑧,                      𝑧>0                           𝑧,                       𝑧>0
+           = max 0, 𝑧 = ቊ                                       = max 𝛼𝑧, 𝑧 = ቊ
+                         0,                       𝑧≤0                          𝛼𝑧,                       𝑧≤0
+   𝑔′ 𝑧           𝑃𝑖𝑒𝑐𝑒𝑤𝑖𝑠𝑒 𝐷𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒                  𝑔′ 𝑧          𝑃𝑖𝑒𝑐𝑒𝑤𝑖𝑠𝑒 𝐷𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒
+    𝐹𝑜𝑟 𝑧 > 0: 𝑔 𝑧 = 𝑧 ⇒ 𝑔′ 𝑧 = 1                       𝐹𝑜𝑟 𝑧 > 0: 𝑔 𝑧 = 𝑧 ⇒ 𝑔′ 𝑧 = 1
+    𝐹𝑜𝑟 𝑧 < 0: 𝑔 𝑧 = 0 ⇒ 𝑔′ 𝑧 = 0                       𝐹𝑜𝑟 𝑧 < 0: 𝑔 𝑧 = 0 ⇒ 𝑔′ 𝑧 = 𝛼 (𝑠𝑚𝑎𝑙𝑙 𝑣𝑎𝑙𝑢𝑒
+                                                                                         𝛼 > 0)
+
+    𝐴𝑡 𝑧 = 0: 𝑔 𝑧 𝑖𝑠 𝑛𝑜𝑡 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒                 𝐴𝑡 𝑧 = 0: 𝑔 𝑧 𝑖𝑠 𝑛𝑜𝑡 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+    𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝐿𝐻𝐿 = 0 𝑎𝑛𝑑 𝑅𝐻𝐿 = 1.                        𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝐿𝐻𝐿 = 𝛼 𝑎𝑛𝑑 𝑅𝐻𝐿 = 1.
+    𝑃𝑖𝑐𝑘 𝑎 𝑠𝑢𝑏𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑢𝑠𝑢𝑎𝑙𝑙𝑦 0 𝑜𝑟 1 𝑎𝑡 𝑥 = 0.         𝑃𝑖𝑐𝑘 𝑎 𝑠𝑢𝑏𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑖𝑛 𝛼, 1 𝑢𝑠𝑢𝑎𝑙𝑙𝑦 𝛼 𝑎𝑡 𝑥 = 0.
+
+                1,                     𝑧>0                          1,                    𝑧>0
+       𝑔′(𝑧) = ቐ0,                     𝑧<0                 𝑔′(𝑧) = ቐ𝛼,                    𝑧<0
+                0 𝑜𝑟 1,                𝑧=0                          𝛼,                    𝑧=0
+                                                                                                               104
+Derivatives of some commonly used Activation Functions
+
+
+
+
+                                                         105
+106
+Summary
+➢ This chapter provides a detailed explanation on optimization in neural networks along with the
+  most commonly used activation functions and the regularization techniques.
+
+➢ Some of the important points are as follows:
+
+    ❑ Optimization in Neural Networks.
+
+    ❑ Scalable Learning.
+
+    ❑ Advanced Optimizers.
+
+    ❑ Regularization Techniques.
+
+    ❑ Activation Functions.
+
+
+                                                                                              107
+

@@ -1,0 +1,1975 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                              Module 11
+
+                         Generative Models
+Learning objective of Module 11
+
+
+
+➢ Understand generative models and their key architectures, including
+  Autoencoders, Variational Autoencoders, and Generative Adversarial
+  Networks.
+
+
+
+
+                                                                    2
+Parts
+➢ Introduction to Generative Models
+
+➢ Autoencoders
+
+➢ Variational Autoencoders
+
+➢ Generative Adversarial Networks
+
+➢ Variants of Generative Adversarial Networks
+
+
+
+
+                                                3
+4
+            Part - I
+Introduction to Generative Models
+
+
+
+
+                                    5
+Introduction to Generative Models
+
+Discriminative vs Generative Models
+
+➢ Discriminative: learn decision boundaries
+    ❑ Convolutional Neural Network, Recurrent Neural Network
+
+
+➢ Generative: learn data distribution P(x), can create new data points
+    ❑ Autoencoders, Variational Autoencoders and Generative Adversarial Networks
+
+
+
+
+                                                                                   6
+Introduction to Generative Models
+
+Generative Models
+
+➢ Given : Training Data coming from an underlying distribution
+
+➢ Goal : To generate more images from this distribution (i.e., create images which look similar to
+  the images from the training data)
+
+
+
+                           Complex                   Generated                           Training Data
+                        Transformation               Distribution           𝑙𝑜𝑠𝑠       (True Underlying
+                                                                                          Distribution)
+
+
+                                                                    𝐺𝑒𝑛𝑒𝑟𝑎𝑡𝑒𝑑 𝑆𝑎𝑚𝑝𝑙𝑒
+     𝑧~𝑵(𝟎, 𝑰)
+
+                                                                                                          7
+8
+  Part - II
+Autoencoders
+
+
+
+
+               9
+Autoencoders
+
+Introduction
+
+➢ An autoencoder is a encoder decoder
+  model which:
+                                                𝑥𝑖             ℎ             𝑥ො𝑖
+   ❑ Encodes its input 𝑥𝑖 into a hidden              Encoder       Decoder
+     representation ℎ
+
+   ❑ Decodes the input again from this hidden
+     representation
+
+
+
+
+                                                                               10
+Autoencoders
+
+Importance of Autoencoders
+
+➢ Non-linear Dimensionality reduction – Unlike PCA which is a linear method, autoencoders
+  capture non-linear relationships in the data.
+
+➢ Feature Learning –The encoder learns useful patterns or representations automatically,
+  without labels. These features can then be used for classification, clustering, or anomaly
+  detection.
+
+➢ Noise Reduction – Autoencoders can be trained to remove noise from data as in
+  denoising autoencoders.
+
+
+
+
+                                                                                               11
+Autoencoders
+
+Major types Autoencoders
+
+➢ Under complete Autoencoders
+
+
+➢ Over complete Autoencoders
+
+
+
+
+                                12
+Autoencoders
+
+Under complete Autoencoders
+                                                           𝑾                    𝑾∗
+➢ A autoencoder where the dim 𝒉 < dim (𝒙𝒊 )
+
+                                                     𝒙𝒊                                  ෝ𝒊
+                                                                                         𝒙
+➢ A special case of Principal Component            Input                             Reconstructed
+  Analysis.                                                                             Input
+                                                                     𝒉
+                                                                  Hidden
+                                                               Representation
+➢ If the input can be reconstructed faithfully
+  from 𝒉 when dim 𝒉 < dim (𝒙𝒊 ), then 𝒉 is
+  a loss-free encoding of 𝒙𝒊 . 𝒉 is said to have
+  captured all the important characteristics of
+  𝒙𝒊 .
+
+
+                                                                                              13
+Autoencoders
+
+Over complete Autoencoders
+                                                         𝑾                    𝑾∗
+➢ A autoencoder where the dim 𝒉 ≥ dim (𝒙𝒊 )
+
+                                                   𝒙𝒊                                  ෝ𝒊
+                                                                                       𝒙
+➢ In such a case the autoencoder could learn     Input                             Reconstructed
+  a trivial encoding by simply copying 𝒙𝒊 into                                        Input
+  𝒉 and then copying 𝒉 into 𝒙ෝ𝒊
+
+
+                                                                  𝒉
+                                                                Hidden
+                                                             Representation
+
+
+
+
+                                                                                            14
+Autoencoders
+
+Mathematical Model
+                                                                   𝑾                    𝑾∗
+➢ Consider the case of real valued inputs
+
+➢ The objective of the autoencoder is to
+                                                       𝒙𝒊                                         ෝ𝒊
+                                                                                                  𝒙
+              ෝ𝒊 to be as close to 𝒙𝒊 as
+  reconstruct 𝒙                                      Input                                    Reconstructed
+  possible                                                                                       Input
+                                                                             𝒉
+                                                                          Hidden
+      Encoder        𝒉 = 𝑔 (𝑾𝒙𝒊 + 𝒃)                                   Representation
+
+      Decoder         𝒙𝒊 = 𝑓 (𝑾∗ 𝒉 + 𝒄)
+                      ෝ
+
+➢ The activation functions 𝑔 and 𝑓 can be used based on the use case and inputs
+
+➢ The model is trained to minimize a certain loss function which will ensure that 𝑥ො𝑖 is close to 𝑥𝑖
+                                                                                                       15
+Autoencoders
+
+Mathematical Model
+                                                                     𝑾                     𝑾∗
+➢ The objective of the autoencoder is to
+              ෝ𝒊 to be as close to 𝒙𝒊 as
+  reconstruct 𝒙
+  possible                                              𝒙𝒊                                          ෝ𝒊
+                                                                                                    𝒙
+➢ The training happens using the following            Input                                     Reconstructed
+                                                                                                   Input
+  objective function                                                            𝒉
+                                                                             Hidden
+                      𝑚    𝑛                                              Representation
+           𝑚𝑖𝑛     1                2
+       𝑾,𝑾∗ 𝒃, 𝒄     ෍ ෍ 𝑥ො𝑖𝑗 − 𝑥𝑖𝑗                                   𝒉 = 𝑔 (𝑾𝒙𝒊 + 𝒃)
+                   𝑚
+                     𝑖=1 𝑗=1
+                     𝑚                                                𝒙𝒊 = 𝑓 (𝑾∗ 𝒉 + 𝒄)
+                                                                      ෝ
+           𝑚𝑖𝑛     1
+       𝑾,𝑾∗ 𝒃, 𝒄       𝒙𝒊 − 𝒙𝒊 𝑇 ෝ
+                     ෍ ෝ         𝒙𝒊 − 𝒙𝒊
+                   𝑚
+                     𝑖=1
+
+    𝑚 is the number of training instances, 𝑥𝑖 𝑚    𝑖=1 and each 𝑥𝑖 ∈ ℝ
+                                                                      𝑛
+
+    (𝑥𝑖𝑗 is the 𝑗𝑡ℎ dimension of the 𝑖𝑡ℎ training instance)                                              16
+Autoencoders
+                                                                                                                   𝒙𝒊 − 𝒙𝒊 𝑇 ෝ
+                                                                                                             𝐿 𝜃 = ෝ         𝒙𝒊 − 𝒙𝒊
+                                                                         𝒉𝟎 = 𝒙𝒊                                𝒂𝟐 𝒉𝟐 = ෝ
+                                                                                                                        𝒙𝒊
+Mathematical Model
+                                                                                   𝑾      𝒂𝟏 𝒉𝟏         𝑾∗
+➢ The autoencoder can be trained just like a
+  regular feedforward network using
+  backpropagation                                                  𝒙𝒊                                                      ෝ𝒊
+                                                                                                                           𝒙
+                                                                 Input                                                Reconstructed
+   𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝒉𝟐 𝜕𝒂𝟐
+        =                                                                                                                Input
+    𝜕𝑾∗   𝜕𝒉𝟐 𝜕𝒂𝟐 𝜕𝑾∗                                                                        𝒉
+                                                                                          Hidden
+   𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝒉𝟐 𝜕𝒂𝟐 𝜕𝒉𝟏 𝜕𝒂𝟏                                                         Representation
+        =
+    𝜕𝑾    𝜕𝒉𝟐 𝜕𝒂𝟐 𝜕𝒉𝟏 𝜕𝒂𝟏 𝜕𝑾                                                       𝒉 = 𝑔 (𝑾𝒙𝒊 + 𝒃)
+             𝜕𝐿(𝜃)       𝜕𝐿(𝜃)   𝜕𝒂𝟐
+     Where
+             𝜕𝒉𝟐
+                     =
+                         𝜕𝒂𝟐     𝜕ෝ
+                                  𝒙𝒊
+                                                                                   𝒙𝒊 = 𝑓 (𝑾∗ 𝒉 + 𝒄)
+                                                                                   ෝ
+
+                     = 𝛻ෝ𝒙𝒊    𝒙𝒊 − 𝒙𝒊 𝑇 ෝ
+                               ෝ         𝒙𝒊 − 𝒙𝒊
+                     = 2. ෝ
+                          𝒙𝒊 − 𝒙𝒊
+          Note that the loss function is shown for only one training example.                                                   17
+Autoencoders
+
+Limitations
+                                                    𝑾                    𝑾∗
+➢ Is generation possible using
+  autoencoders?
+                                              𝒙𝒊                                  ෝ𝒊
+                                                                                  𝒙
+➢ In other words, once the autoencoder is   Input                             Reconstructed
+                                                                                 Input
+  trained can the encoder be removed, and                     𝒉
+  feed a hidden representation ℎ to the                    Hidden
+                                                        Representation
+  decoder and decode a 𝑋෡ from it ?
+                                                    𝒉 = 𝑔 (𝑾𝒙𝒊 + 𝒃)
+                                                    𝒙𝒊 = 𝑓 (𝑾∗ 𝒉 + 𝒄)
+                                                    ෝ
+
+
+
+
+                                                                                       18
+Autoencoders
+
+Limitations
+                                                                                        𝑾∗
+➢ In other words, once the autoencoder is
+  trained can the encoder be removed, and
+  feed a hidden representation ℎ to the                                                                 ෝ𝒊
+                                                                                                        𝒙
+  decoder and decode a 𝑋෡ from it ?                                                                 Reconstructed
+                                                                                                       Input
+                                                                             𝒉
+➢ In principle, yes! But in practice there is a
+                                                                          Hidden
+  problem with this approach                                           Representation
+
+
+➢ ℎ is a very high dimensional vector and only a few vectors in this
+  space would actually correspond to meaningful latent                          𝒙𝒊 = 𝑓 (𝑾∗ 𝒉 + 𝒄)
+                                                                                ෝ
+  representations of the input
+➢ So of all the possible values of ℎ which values should be feed to the decoder to
+  meaningful latent representations of the input
+                                                                                                             19
+Autoencoders
+
+Limitations
+                                                                         𝑾∗
+➢ Ideally, we should only feed those values of ℎ
+  which are highly likely
+                                                                                         ෝ𝒊
+                                                                                         𝒙
+➢ In other words, we are interested in sampling from
+                                                                                     Reconstructed
+  𝑃(ℎ|𝑋) so that we pick only those ℎ’s which have                                      Input
+  a high probability                                          𝒉
+                                                           Hidden
+➢ But autoencoders learn a hidden representation ℎ      Representation
+
+➢ They do not learn a probability distribution 𝑃(ℎ|𝑋)
+                                                                 𝒙𝒊 = 𝑓 (𝑾∗ 𝒉 + 𝒄)
+                                                                 ෝ
+➢ Similarly the decoder is also deterministic and
+  does not learn a distribution over 𝑋 (given a ℎ we
+  can get a 𝑋 but not 𝑃(𝑋|ℎ) )
+
+                                                                                              20
+21
+       Part - III
+Variational Autoencoders
+
+
+
+
+                           22
+Variational Autoencoders (VAE)
+
+Introduction
+
+➢ VAE’s are encoder decoder models
+  which learn a distribution over latent
+  variables (𝑧) and the visible
+  variables (𝑋)                                                                            Reconstructed
+                                           Data    Encoder                    Decoder
+                                                                     𝑧
+➢ VAE’s use a neural network based          𝑋       𝑄𝜃 (𝑧|𝑋)                  𝑃𝜙 (𝑋|𝑧)          𝑋෠
+  encoder and decoder
+  ❑ Encoder of a VAE - learns a
+    distribution over the latent
+    variables [𝑄 𝑧 𝑋 ]
+  ❑ Decoder of a VAE - learns a                   𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+    distribution over the visible                 𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+    variables [𝑃 𝑋 𝑧 ]
+                                                                                           Paper Link 23
+Variational Autoencoders (VAE)
+
+Introduction
+
+➢ What do we mean when we say
+  we want to learn a distribution?
+
+                                     Data    Encoder                    Decoder      Reconstructed
+➢ We mean to learn the                                         𝑧
+  parameters of the distribution      𝑋       𝑄𝜃 (𝑧|𝑋)                  𝑃𝜙 (𝑋|𝑧)          𝑋෠
+
+
+
+
+                                            𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                            𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                                     Paper Link 24
+Variational Autoencoders (VAE)
+
+VAE Encoder                                                                  𝜇
+                                                     𝑄𝜃 (𝑧|𝑋)
+➢ Encoder learns a distribution over
+  the latent variables [𝑄 𝑧 𝑋 ] means
+  parameters of 𝑄 𝑧 𝑋 are learnt
+
+➢ In VAEs it is assumed that the          𝑿𝒊                                 𝛴         𝑧
+                                        Input Data
+  latent variables come from a
+  standard normal distribution
+                                                     Encoder
+  𝒩(0, 𝐼)
+
+➢ The encoder estimates the
+  parameters 𝜇 and 𝛴 of this                                   𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+  distribution                               𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                            𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                              Paper Link 25
+Variational Autoencoders (VAE)
+                                                                    𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                    𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+VAE Decoder                                                                        𝜇
+                                                        𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+
+➢ Decoder learns a distribution over
+  the visible variables 𝑃 𝑋 𝑧 means
+  it predicts a probability distribution
+  over 𝑋: 𝑃 𝑋 𝑧                                                                                        𝑧
+                                             𝑿𝒊                                                                                      ෡𝒊
+                                                                                                                                     𝑿
+                                                                                   𝛴          Sample
+                                                                                                                                Reconstructed
+➢ Assuming 𝑃 𝑋 𝑧 is a Gaussian             Input Data
+                                                                                                                                    Input
+
+  distribution with unit variance
+                                                        Encoder                                                            Decoder
+➢ Decoder would then predict the
+  mean of this distribution                                             𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+                                                                  𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                  𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                  𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                                                    Paper Link 26
+Variational Autoencoders (VAE)
+                                                                                                    𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                                                    𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+VAE Decoder                                                                                                        𝜇
+                                                                                        𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+
+➢ Objective function for Decoder : Given
+  training sample 𝑥𝑖 maximize 𝑃(𝑥𝑖 )
+         𝑃 𝑥𝑖 = න 𝑃 𝑧 𝑃 𝑥𝑖 𝑧 𝑑𝑧
+                                                                                                                                       𝑧                             ෡𝒊
+                                                                                                                                                                     𝑿
+  𝑐𝑜𝑚𝑝𝑢𝑡𝑖𝑛𝑔 𝑡ℎ𝑖𝑠 𝑖𝑛𝑡𝑒𝑔𝑟𝑎𝑙 𝑖𝑠 𝑖𝑛𝑡𝑟𝑎𝑐𝑡𝑎𝑏𝑙𝑒 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑧 𝑖𝑠 𝑎 𝑛 𝑑𝑖𝑚𝑒𝑛𝑠𝑖𝑜𝑛𝑎𝑙        𝑿𝒊                                    𝛴          Sample
+  𝑣𝑒𝑐𝑡𝑜𝑟 𝑎𝑛𝑑 𝑤𝑒 𝑤𝑜𝑢𝑙𝑑 ℎ𝑎𝑣𝑒 𝑡𝑜 𝑐𝑜𝑚𝑝𝑢𝑡𝑒 𝑡ℎ𝑒 𝑖𝑛𝑡𝑒𝑔𝑟𝑎𝑙 𝑜𝑓 𝑎𝑙𝑙 𝑡ℎ𝑒 𝑣𝑎𝑟𝑖𝑎𝑏𝑙𝑒𝑠.   Input Data                                                                           Reconstructed
+  𝑆𝑜 𝑤𝑒 𝑎𝑝𝑝𝑟𝑜𝑥𝑖𝑚𝑎𝑡𝑒 𝑡ℎ𝑒 𝑖𝑛𝑡𝑒𝑔𝑟𝑎𝑙 𝑤𝑖𝑡ℎ 𝑒𝑥𝑝𝑒𝑐𝑡𝑎𝑡𝑖𝑜𝑛 𝑜𝑓 𝑡ℎ𝑒 𝑠𝑎𝑚𝑝𝑙𝑒𝑠.                                                                                                   Input
+
+
+       𝑃 𝑥𝑖 = −𝔼𝑧~𝑄𝜃 𝑧 𝑥𝑖 [log 𝑃𝜙 (𝑥𝑖 |𝑧)] = (𝑙𝑖 (𝜃))
+                                                                                        Encoder                                                            Decoder
+➢ 𝑙𝑖 (𝜃) is the loss function for one data
+  point. Therefore,                                                                                     𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+                                          𝑚                                                       𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+         ∴ 𝑇𝑜𝑡𝑎𝑙 𝐿𝑜𝑠𝑠 𝐿 𝜃 = ෍ 𝑙𝑖 (𝜃)                                                              𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                         𝑖=1                                                      𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                                                                                    Paper Link 27
+Variational Autoencoders (VAE)
+                                                                        𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                        𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+VAE Decoder                                                                            𝜇
+                                                            𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+
+➢ In addition, we also want a constraint on
+  the distribution over the latent variables
+➢ Specifically, we had assumed 𝑃(𝑧) to
+  𝒩(0, 𝐼) and we want 𝑄 𝑧 𝑋 to be as                                                                       𝑧                             ෡𝒊
+                                                                                                                                         𝑿
+                                                 𝑿𝒊                                    𝛴          Sample
+  close to 𝑃(𝑧) as possible                    Input Data                                                                           Reconstructed
+                                                                                                                                        Input
+
+
+➢ Introduce KL Divergence term in loss
+  function as it captures the difference                    Encoder                                                            Decoder
+  (or distance) between 2 distributions
+                                                                            𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+➢ Therefore the loss function becomes
+                                                                      𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+    𝑙𝑖 𝜃, 𝜙 = −𝔼𝑧~𝑄𝜃 𝑧 𝑥𝑖 [log 𝑃𝜙 (𝑥𝑖 |𝑧)]                            𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                      𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+              + 𝐾𝐿[(𝑄𝜃 (𝑧|𝑥𝑖 )||𝑃 𝑧 ]                                                                                   Paper Link 28
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+  𝑙𝑖 𝜃, 𝜙 = −𝔼𝑧~𝑄𝜃 𝑧 𝑥𝑖 [log 𝑃𝜙 (𝑥𝑖 |𝑧)] + 𝐾𝐿[(𝑄𝜃 (𝑧|𝑥𝑖 )||𝑃 𝑧 ]
+
+                                                regularizer
+
+➢ The second term in the loss function can actually be
+  thought of as a regularizer making sure that the z also
+  comes from a normal distribution.
+
+➢ It ensures that the encoder does not cheat by mapping
+  each 𝑥𝑖 to a different point (a normal distribution with
+  very low variance) in the Euclidean space.
+
+➢ In the absence of the regularizer the encoder can learn
+  a unique mapping for each 𝑥𝑖 and the decoder can then
+  decode from this unique mapping.
+                                                                   Paper Link 29
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ But why a normal distribution?
+
+➢ The key insight here is that any distribution in 𝑑
+  dimensions can be generated as:
+  ❑ Step 1: Start with a set of 𝑑 variables that are
+    normally distributed (that’s exactly what we are
+    assuming for 𝑃(𝑧)).
+  ❑ Step 2: Map these variables through a sufficiently
+    complex function and create any arbitrary
+    distribution.
+➢ Here the complex function is a neural network because
+  a neural network can approximate any function
+               Universal Approximation Theorem            Paper Link 30
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ The input is 𝑧 that is normally distributed
+
+➢ The actual distribution is a complex function of this
+  distribution with parameters 𝜙
+
+➢ The initial layers of the neural network learns this
+  complex function 𝑓𝜙 (𝑧) and eventually the final
+  distribution would have come from a latent distribution
+  and not the normal distribution 𝑧
+
+➢ A non-linear neural network, such as the one used for
+  the decoder, could learn a complex mapping from 𝑧 to
+  𝑓𝜙 (𝑧) using its parameters 𝜙
+                                                            Paper Link 31
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ The initial layers of a non linear decoder could learn
+  their weights such that the output is 𝑓𝜙 (𝑧)
+
+➢ In other words, if we start with normally distributed
+  variables the initial layers of the decoder could learn
+  a complex transformation of these variables 𝑓𝜙 (𝑧) if
+  required
+
+➢ The objective function of the decoder will ensure that
+  an appropriate transformation of z is learnt to
+  reconstruct 𝑋
+
+
+                                                            Paper Link 32
+Variational Autoencoders (VAE)
+
+Graphical Model Perspective of VAE                                               𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                                 𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+➢ Consider 𝑧 and 𝑋 as random variables
+➢ We are then interested in the joint probability                                      𝜃             𝒛             𝜙
+  distribution 𝑃(𝑋, 𝑧) which factorizes as
+       𝑃(𝑋, 𝑧) = 𝑃(𝑧)𝑃(𝑋|𝑧)                                                           𝑄𝜃 (𝑧|𝑋)                   𝑃𝜙 (𝑋|𝑧)
+
+➢ Mathematically we want to find                                                                     𝑿
+                 𝑃(𝑧)𝑃(𝑋|𝑧)
+      𝑃 𝑧𝑋 =
+                    𝑃(𝑋)                                                                                 𝑁
+
+➢ This is hard to compute because P(X) is                                         𝐺𝑟𝑎𝑝ℎ𝑖𝑐𝑎𝑙 𝑝𝑒𝑟𝑠𝑝𝑒𝑐𝑡𝑖𝑣𝑒 𝑜𝑓 𝑉𝐴𝐸
+  intractable                                                              𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                           𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+      𝑃 𝑋 = න 𝑃 𝑋 𝑧 𝑃 𝑧 𝑑𝑧
+
+           = න න … න 𝑃 𝑋 𝑧1 , 𝑧2 , … , 𝑧𝑛 𝑃 𝑧1 , 𝑧2 , … , 𝑧𝑛 𝑑𝑧1 , 𝑧2 , … , 𝑧𝑛
+                                                                                                                        Paper Link 33
+Variational Autoencoders (VAE)
+
+Training Objective Function                             𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                        𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+➢ In VAE’s we assume that the posterior is given by
+  𝑄𝜃 (𝑧|𝑋)                                                                  𝒛             𝜙
+                                                               𝜃
+➢ Further, we assume that 𝑄𝜃 (𝑧|𝑋) is a Gaussian
+  whose parameters 𝜃 are determined by encoder               𝑄𝜃 (𝑧|𝑋)                   𝑃𝜙 (𝑋|𝑧)
+  neural network
+                                                                            𝑿
+➢ We assume that 𝑄𝜃 (𝑧|𝑋) is a Gaussian whose
+  parameters are determined by a neural network                                 𝑁
+  𝜇, Σ = 𝑔𝜃(𝑋)
+                                                         𝐺𝑟𝑎𝑝ℎ𝑖𝑐𝑎𝑙 𝑝𝑒𝑟𝑠𝑝𝑒𝑐𝑡𝑖𝑣𝑒 𝑜𝑓 𝑉𝐴𝐸
+➢ The parameters of the distribution are thus         𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                      𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+  determined by the parameters 𝜃 of a neural
+  network (Encoder parameters)
+                                                                                               Paper Link 34
+Variational Autoencoders (VAE)
+
+Training Objective Function                                  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                             𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+➢ What would be the objective function for this
+  encoder neural network                                                         𝒛             𝜙
+                                                                    𝜃
+➢ Now we will need the proposed distribution
+  𝑄𝜃 (𝑧|𝑋) to be as close to the true distribution                𝑄𝜃 (𝑧|𝑋)                   𝑃𝜙 (𝑋|𝑧)
+➢ This can be captured using the following                                       𝑿
+  objective function
+             𝑚𝑖𝑛𝑖𝑚𝑖𝑧𝑒 𝐾𝐿(𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋)                                            𝑁
+              because KL Divergence measures the              𝐺𝑟𝑎𝑝ℎ𝑖𝑐𝑎𝑙 𝑝𝑒𝑟𝑠𝑝𝑒𝑐𝑡𝑖𝑣𝑒 𝑜𝑓 𝑉𝐴𝐸
+        difference between two probability distributions
+                                                           𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                         𝑝(𝑥)              𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+          𝐾𝐿(𝑃| 𝑄 = න 𝑝 𝑥 𝑙𝑜𝑔
+                                         𝑞(𝑥)
+       where P and Q are two probablity distributions
+                                                                                                    Paper Link 35
+Variational Autoencoders (VAE)
+
+Training Objective Function
+➢ Expanding the KL Divergence using the definition of KL Divergence
+
+      𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋) = න 𝑄𝜃 𝑧 𝑋 log 𝑄𝜃 𝑧 𝑋 − න 𝑄𝜃 𝑧 𝑋 log 𝑃(𝑧|𝑋)
+
+                          = 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑄𝜃 𝑧 𝑋 − log 𝑃(𝑧|𝑋)
+
+                                   𝑃 𝑋 𝑧 𝑃(𝑧)
+            𝑆𝑢𝑏𝑠𝑡𝑖𝑡𝑢𝑡𝑖𝑛𝑔 𝑃 𝑧 𝑋 =              𝑤𝑒 𝑔𝑒𝑡
+                                      𝑃(𝑋)
+       𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋) = 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑄𝜃 𝑧 𝑋 − log 𝑃 𝑋 𝑧 − log 𝑃 𝑧 + log 𝑃(𝑋)
+
+      𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋) = 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑄𝜃 𝑧 𝑋 − log 𝑃 𝑧 − 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃 𝑋 𝑧 + log 𝑃(𝑋)
+
+       𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋) = 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧) − 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃 𝑋 𝑧 + log 𝑃(𝑋)
+
+       ∴ log 𝑃(𝑋) = 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃 𝑋 𝑧 − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧) − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋)
+                                                                                         Paper Link 36
+Variational Autoencoders (VAE)
+
+Training Objective Function
+➢ So we have
+       ∴ log 𝑃(𝑋) = 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃 𝑋 𝑧 − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧) − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧|𝑋)
+
+➢ We are interested in maximizing the log likelihood of data 𝑖. 𝑒. 𝑃(𝑋)
+➢ Since KL divergence (the red term) is always >= 0 we can say that,
+          𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃 𝑋 𝑧 − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧) ≤ log 𝑃(𝑋)
+
+            is a lower bound for the quantity that we want to maximize
+                    called Evidence Lower Bound (ELBO)
+
+➢ Maximizing this lower bound is the same as 𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑖𝑛𝑔 log 𝑃(𝑋) and hence objective
+  becomes
+                𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒 𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃 𝑋 𝑧 − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃(𝑧)
+
+➢ This method of learning parameters of probability distributions associated with graphical
+  models using optimization (by maximizing ELBO) is called variational inference
+                                                                                       Paper Link 37
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ Reintroducing the parameters 𝜃 and 𝜙
+   𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒   𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃𝜙 𝑋 𝑧     − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃𝜙 (𝑧)
+    𝜃, 𝜙
+
+➢ At training time, we are interested in learning the
+  parameters 𝜃 and 𝜙 which maximize the above for
+  every training example 𝑥𝑖 ∈ 𝑥𝑖 𝑁  𝑖=1
+
+➢ Therefore the total objective function is
+              𝑁
+ 𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒
+    𝜃     ෍ 𝔼𝑧~𝑄𝜃 𝑧 𝑋    log 𝑃𝜙 𝑥𝑖 𝑧    − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋 = 𝑥𝑖 )||𝑃𝜙 (𝑧)
+          𝑖=1
+
+                                           this term measures the difference
+    𝑤ℎ𝑒𝑟𝑒 𝑃 X = 𝑥𝑖 = 𝑃(𝑥𝑖 )                between two normal distributions
+                                                                               Paper Link 38
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ Assuming we use Stochastic Gradient Descent, we
+  will have only one of the terms in the summation
+  corresponding to the current training example
+
+➢ Therefore the total objective function is
+    𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒   𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃𝜙 𝑋 𝑧   − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃𝜙 (𝑧)
+     𝜃, 𝜙
+
+                                       this term measures the difference
+                                       between two normal distributions
+
+
+
+
+                                                                           Paper Link 39
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ Therefore the total objective function is
+   𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒   𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃𝜙 𝑋 𝑧   − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃𝜙 (𝑧)
+    𝜃, 𝜙
+
+
+➢ Step 1: Forward propagation through the encoder
+  using 𝑋𝑖 and compute 𝜇𝑧 (𝑋) and Σ𝑧 (𝑋)
+     𝜇𝑧 (𝑋) and Σ𝑧 𝑋 are the parameters of 𝑃(𝑧|𝑋)
+     because the encoder predicts 𝑃(𝑧|𝑋)
+
+➢ Step 2: The second term in the above objective
+  function is the difference between two normal
+  distributions 𝒩 𝜇 𝑋 , 𝛴 𝑋 𝑎𝑛𝑑 𝒩 0, 𝐼
+                                                             Paper Link 40
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ The KL divergence of two normal distributions is
+
+             𝐾𝐿 𝒩 𝜇 𝑋 , 𝛴 𝑋 ||𝒩 0, 𝐼                𝑐𝑙𝑜𝑠𝑒𝑑 𝑓𝑜𝑟𝑚 𝑠𝑜𝑙𝑢𝑡𝑖𝑜𝑛
+
+     1                       𝑇
+ =     𝑡𝑟 𝛴 𝑋    + 𝜇 𝑋           𝜇 𝑋 − 𝑘 − log 𝑑𝑒𝑡 𝛴 𝑋
+     2
+          𝑤ℎ𝑒𝑟𝑒 𝑘 𝑖𝑠 𝑡ℎ𝑒 𝑑𝑖𝑚𝑒𝑛𝑠𝑖𝑜𝑛𝑎𝑙𝑖𝑡𝑦 𝑜𝑓 𝑡ℎ𝑒 𝑙𝑎𝑡𝑒𝑛𝑡 𝑣𝑎𝑟𝑖𝑎𝑏𝑙𝑒𝑠
+
+                𝐾𝐿 𝒩 𝜇 𝑋 , 𝛴 𝑋 ||𝒩 0, 𝐼      𝑖𝑠 𝑎 𝑠𝑐𝑎𝑙𝑎𝑟
+
+
+➢ This term can be computed easily because 𝜇(𝑋) and
+  Σ(𝑋) is computed in the forward pass.
+
+                                                                           Paper Link 41
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ The total objective function is
+   𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒   𝔼𝑧~𝑄𝜃 𝑧 𝑋 log 𝑃𝜙 𝑋 𝑧   − 𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃𝜙 (𝑧)
+    𝜃, 𝜙
+
+
+➢ The first term in the objective function is again an
+  expectation and hence is intractable (integral over 𝑧)
+➢ Hence this term is approximated with a single 𝑧
+  sampled from 𝒩(𝜇 𝑋 , Σ 𝑋 )
+➢ Assuming 𝑃 𝑋 = 𝑥𝑖 𝑧) takes a Gaussian parametric
+  form with 𝜇 𝑧 and variance 𝐼 then
+                                1             2
+        log 𝑃 𝑋 = 𝑥𝑖 𝑧) = 𝐶 −     𝑋𝑖 − 𝜇𝑋 𝑧
+                                2
+                                                             Paper Link 42
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ We know that univariate gaussian distribution is:
+                           1      − 𝑥𝑖 −𝜇 2
+            𝑃(𝑋 = 𝑥𝑖 ) =         𝑒 2𝜎2
+                           2𝜋𝜎
+➢ For 𝒩(𝜇, 1) normal distribution:
+                           1     − 𝑥𝑖 −𝜇 2
+            𝑃(𝑋 = 𝑥𝑖 ) =        𝑒 2
+                           2𝜋
+➢ Taking log
+                                    1 − 𝑥𝑖 − 𝜇 2
+            log 𝑃(𝑋 = 𝑥𝑖 ) = log    +
+                                 2𝜋       2
+                                      − 𝑥𝑖 − 𝜇 2
+            log 𝑃(𝑋 = 𝑥𝑖 ) =      𝐶 +
+                                          2
+
+
+                                                      Paper Link 43
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ For multivariate gaussian distribution
+                                   1              2
+           log 𝑃 𝑋 = 𝑥𝑖 𝑧) = 𝐶 −     𝑋𝑖 − 𝜇𝑋 𝑧
+                                   2
+
+➢ 𝜇𝑋 𝑧 is the function of the parameters of the decoder:
+                                   1              2
+           log 𝑃 𝑋 = 𝑥𝑖 𝑧) = 𝐶 −     𝑋𝑖 − 𝑓𝜙 𝑧
+                                   2
+
+
+➢ Thus the effective objective function becomes:
+
+𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒   𝑁
+ 𝜃, 𝜙            1                       𝑇                                             2
+           ෍       𝑡𝑟 𝛴𝑧 𝑋𝑖   + 𝜇𝑧 𝑋𝑖        𝜇𝑧 𝑋𝑖 − 𝑘 − log 𝑑𝑒𝑡 𝛴𝑧 𝑋𝑖   + 𝑋𝑖 − 𝑓𝜙 𝑧
+                 2
+           𝑖=1                                                                             Paper Link 44
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ Loss/Objective function
+
+
+
+➢ The parameters 𝜃 of the encoder and 𝜙 of decoder can
+  be computed using backpropagation.
+
+➢ But is the entire network differentiable end to end?
+
+                        No !!
+
+➢ The output 𝑓𝜙 𝑧 is not an end to end differentiable
+  function of the input 𝑋.
+                                                         Paper Link 45
+Variational Autoencoders (VAE)
+
+Training Objective/Loss Function
+
+➢ After passing 𝑋 through the network we simply
+  compute 𝜇𝑧 𝑋𝑖 and 𝛴𝑧 𝑋𝑖 and then sample a 𝑧 to
+  be fed to the decoder.
+
+➢ This makes the entire process nondeterministic and
+  hence 𝑓𝜙 𝑧 is not a continuous function of the input
+  𝑋.
+
+➢ VAE’s use reparameterization trick to get around this
+  problem.
+
+
+
+                                                          Paper Link 46
+Variational Autoencoders (VAE)
+                                                                  𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                  𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+Training Objective/Loss Function                                                 𝜇
+                                                      𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+Reparameterization Trick
+➢ Reparameterization trick moves the
+  process of sampling to an input layer.                                                      +     𝑧
+                                               Data                                                                                ෡𝒊
+                                                                                                                                   𝑿
+➢ For 1 dimensional case, given 𝜇 and 𝜎        𝑿𝒊                                𝛴                                            Reconstructed
+  we can sample from 𝒩(𝜇, 𝜎) by first                                                         ∗                                   Input
+
+  sampling ∈ ~ 𝒩(0,1) and then
+                                                      Encoder                                                            Decoder
+  computing:
+                 𝑧 =𝜇+𝜎∗∈                                                               ∈ ~ 𝒩(0, 𝐼)
+   𝐹𝑜𝑟 𝑀𝑢𝑙𝑡𝑖𝑣𝑎𝑟𝑖𝑎𝑡𝑒 ∈ ~ 𝒩 0, 𝐼 𝑎𝑛𝑑 𝑧 = 𝜇 + 𝛴 ∗ ∈                      𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+➢ The randomness in 𝑓𝜙 𝑧 is now associated                      𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+  with ∈ and not 𝑋 or the parameters of the                     𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+  model.                                                                                                          Paper Link 47
+Variational Autoencoders (VAE)
+                                                             𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                             𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+Training a VAE                                                              𝜇
+                                                 𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+Typical Supervised ML Setup of VAE
+
+➢ Data : 𝑋𝑖 𝑁
+            𝑖=1                                                                          +     𝑧
+➢ Model : 𝑋෠ = 𝑓𝜙 𝜇𝑧 𝑋 + 𝛴𝑧 𝑋 ∗∈          Data                                                                                ෡𝒊
+                                                                                                                              𝑿
+                                          𝑿𝒊                                𝛴                                            Reconstructed
+
+➢ Parameters : 𝜃 , 𝜙                                                                     ∗                                   Input
+
+
+
+
+➢ Learning algorithm : Gradient Descent          Encoder                                                            Decoder
+                                                                                   ∈ ~ 𝒩(0, 𝐼)
+➢ Objective/Loss/Error function :                                𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+                                                           𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                           𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                           𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                                             Paper Link 48
+Variational Autoencoders (VAE)
+                                                                   𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                   𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+Testing                                                                           𝜇
+                                                       𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+At test time we are interested in
+
+➢ Abstraction : Computing a latent or                                                          +     𝑧
+  hidden representation 𝑧 given an
+  input 𝑋.                                  𝑿𝒊                                                                                      ෡𝒊
+                                                                                                                                    𝑿
+                                                                                  𝛴                                            Reconstructed
+                                          Input Data
+                                                                                               ∗                                   Input
+
+
+➢ Generation : Generating a new
+  sample 𝑋෠ ~ 𝑋 given a latent / hidden                Encoder                                                            Decoder
+  representation 𝑧.                                                                      ∈ ~ 𝒩(0, 𝐼)
+
+                                                                       𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+                                                                 𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                 𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                 𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                                                   Paper Link 49
+Variational Autoencoders (VAE)
+                                                                    𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                    𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+Testing - Abstraction                                                              𝜇
+                                                        𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+➢ Once the model parameters are learned,
+  a new input 𝑋 is fed to the encoder.
+➢ By doing a forward pass using the                                                             +     𝑧
+  learned parameters of the model 𝜇𝑧 𝑋
+                                             𝑿𝒊                                                                                      ෡𝒊
+                                                                                                                                     𝑿
+  and 𝛴𝑧 𝑋 can be computed.                                                        𝛴
+                                           Input Data                                                                           Reconstructed
+
+➢ Two ways by which 𝑧 can be sampled                                                            ∗                                   Input
+
+
+
+
+                                                        Encoder
+   ❑ Directly sample 𝑧 from the distribution
+     𝜇𝑧 𝑋 and 𝛴𝑧 𝑋 output of encoder. OR                                                                                   Decoder
+                                                                                          ∈ ~ 𝒩(0, 𝐼)
+   ❑ Use Reparameterization:                                            𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+      (1) Sample ∈ ~ 𝒩(0,1)                                       𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+      (2) Scale and shift by 𝛴𝑧 𝑋 and 𝜇𝑧 𝑋                        𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                  𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+          respectively to get 𝑧
+                                                                                                                    Paper Link 50
+                 𝑧=𝜇+𝛴∗∈
+Variational Autoencoders (VAE)
+                                                                   𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                   𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+Testing - Generation                                                              𝜇
+                                                       𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+➢ Once the model parameters are learned,
+  the encoder is removed and a z~ 𝒩(0, 𝐼) is
+  fed to the decoder.                                                                          +     𝑧
+➢ The decoder then predicts 𝑓𝜙 𝑧 and a      𝑿𝒊                                                                                      ෡𝒊
+                                                                                                                                    𝑿
+                                                                                  𝛴
+  X can be sampled or drawn from          Input Data                                                                           Reconstructed
+
+
+  X ~ 𝒩 𝑓𝜙 𝑧 , 𝐼 .
+                                                                                               ∗                                   Input
+
+
+
+
+➢ This X now is a new generated sample                 Encoder                                                            Decoder
+                                                                                         ∈ ~ 𝒩(0, 𝐼)
+  because the model was trained to minimize
+  𝐾𝐿 𝑄𝜃 (𝑧|𝑋)||𝑃𝜙 (𝑧) where 𝑃(𝑧) was ~ 𝒩(0, 𝐼).                        𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+                                                                 𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                 𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                 𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                                                   Paper Link 51
+Variational Autoencoders (VAE)
+                                                                     𝐸𝑛𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃 𝑧 𝑋
+                                                                     𝐷𝑒𝑐𝑜𝑑𝑒𝑟 𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑠 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑠 𝑜𝑓 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑃(𝑋|𝑧)
+Testing - Generation                                                                𝜇
+                                                         𝑄𝜃 (𝑧|𝑋)                                                𝑃𝜙 (𝑋|𝑧)
+➢ If the model is trained well then
+  𝑄𝜃 (𝑧|𝑋) should also become 𝒩 0, 𝐼 .
+                                                                                                 +     𝑧
+➢ Hence, if a latent vector z ~ 𝒩 0, 𝐼 is     𝑿𝒊                                                                                      ෡𝒊
+                                                                                                                                      𝑿
+                                                                                    𝛴
+  provided, it is almost equivalent to      Input Data                                                                           Reconstructed
+
+  sampling z ~ 𝑄𝜃 (𝑧|𝑋) and the decoder                                                          ∗                                   Input
+
+
+
+
+                                                         Encoder
+  has been trained to produce a good
+  𝑓𝜙 𝑧 from such a latent vectors 𝑧.                                                                                        Decoder
+                                                                                           ∈ ~ 𝒩(0, 𝐼)
+
+                                                                         𝑋 ∈ ℝ𝑛 ,   𝜇 ∈ ℝ𝑚 , 𝛴 ∈ ℝ𝑚x𝑚
+                                                                   𝜃: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑒𝑛𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                   𝜙: 𝑡ℎ𝑒 𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑜𝑑𝑒𝑟 𝑛𝑒𝑢𝑟𝑎𝑙 𝑛𝑒𝑡𝑤𝑜𝑟𝑘
+                                                                   𝜇 − 𝑚𝑒𝑎𝑛 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋 , 𝛴 − 𝑣𝑎𝑟𝑖𝑎𝑛𝑐𝑒 𝑜𝑓 𝑑𝑎𝑡𝑎 𝑋
+                                                                                                                     Paper Link 52
+53
+           Part - IV
+Generative Adversarial Networks
+
+
+
+
+                                  54
+Generative Adversarial Networks (GAN)
+
+Introduction
+
+➢ Generative : Learn a generative model.
+
+
+➢ Adversarial : Trained in an adversarial setting.
+
+
+➢ Networks : Use deep neural networks.
+
+
+
+
+                                                     Paper Link 55
+Generative Adversarial Networks (GAN)
+
+Introduction
+
+➢ GAN’s
+
+  (1) Sample from a simple tractable distribution (say 𝑧~𝒩(0, 𝐼)).
+  (2) Learns to make a series of complex transformation on 𝑧.
+  (3) Such that the output of the complex transformation looks as if it came from the training
+  distribution.
+
+
+
+
+                                                                                         Paper Link 56
+Generative Adversarial Networks (GAN)
+
+Components of a GAN
+
+
+➢ Noise vector                                Real World     sample
+                                                               𝒙
+                                               images
+                                                                             𝑭𝒂𝒌𝒆
+                                                                                     𝑫(𝑮 𝒛 )
+➢ Generator
+                                  𝒛                        Discriminator                    Loss
+                                                                 𝑫
+➢ Discriminator                                                                      𝑫(𝒙)
+                                                                             𝑹𝒆𝒂𝒍
+                                              Generator      sample
+                                                 𝑮            𝑮(𝒛)
+
+
+                                                                   𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                  𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                    Paper Link 57
+Generative Adversarial Networks (GAN)
+
+Components of a GAN – Noise vector (z)
+
+
+➢ Z is a random noise vector.                        Real World     sample
+                                                                      𝒙
+                                                      images
+                                                                                    𝑭𝒂𝒌𝒆
+           𝑧~𝒩(0, 𝐼)                                                                        𝑫(𝑮 𝒛 )
+
+                                         𝒛                        Discriminator                    Loss
+➢ Z can be thought of as the latent                                     𝑫
+  representation of the image.                                                              𝑫(𝒙)
+                                                                                    𝑹𝒆𝒂𝒍
+                                                     Generator      sample
+                                                        𝑮            𝑮(𝒛)
+
+
+                                                                          𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                         𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                           Paper Link 58
+Generative Adversarial Networks (GAN)
+
+Components of a GAN - Generator
+
+
+➢ Generate fake samples, tries to fool                   Real World     sample
+                                                                          𝒙
+                                                          images
+  the discriminator.                                                                    𝑭𝒂𝒌𝒆
+                                                                                                𝑫(𝑮 𝒛 )
+
+➢ 𝐺 𝑧; 𝜃𝑔 is the generator function that     𝒛                        Discriminator                    Loss
+  learns the generator’s distribution over                                  𝑫
+  training data where G is a MLP with                                                           𝑫(𝒙)
+                                                                                        𝑹𝒆𝒂𝒍
+  parameters 𝜃𝑔 .
+                                                         Generator      sample
+                                                            𝑮            𝑮(𝒛)
+➢ Generator is a Neural Network that
+  takes as input a noise vector 𝑧~𝒩 0, 𝐼                                      𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+  and produces G 𝑧 = X.                      𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                               Paper Link 59
+Generative Adversarial Networks (GAN)
+
+Components of a GAN - Discriminator
+
+
+➢ Gets better and better at                            Real World     sample
+                                                                        𝒙
+                                                        images
+  distinguishing between true images                                                  𝑭𝒂𝒌𝒆
+                                                                                              𝑫(𝑮 𝒛 )
+  and generated (fake) images.
+                                           𝒛                        Discriminator                    Loss
+➢ 𝐷 𝑥; 𝜃𝑑 is the discriminator function                                   𝑫
+  where D is a MLP with parameters 𝜃𝑑 .                                                       𝑫(𝒙)
+                                                                                      𝑹𝒆𝒂𝒍
+➢ Discriminator is a Neural Network that               Generator      sample
+  takes as input a real 𝑋 or a generated                  𝑮            𝑮(𝒛)
+  sample 𝑋 = 𝐺 𝑧 and classify the input
+  as real or fake.                                                          𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                           𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                             Paper Link 60
+Generative Adversarial Networks (GAN)
+
+Loss function / Objective Function - Generator
+
+➢ Given an image generated by the
+                                                           Real World     sample
+  generator as 𝐺 𝑧 the discriminator                        images          𝒙
+                                                                                          𝑭𝒂𝒌𝒆
+  assigns a score 𝐷 𝐺 𝑧 to it.                                                                    𝑫(𝑮 𝒛 )
+
+➢ This score will be between 0 and 1           𝒛                        Discriminator                    Loss
+  indicating the probability of the image                                     𝑫
+                                                                                                  𝑫(𝒙)
+  being real or fake.                                                                     𝑹𝒆𝒂𝒍
+                                                           Generator      sample
+➢ For a given 𝑧, the generator would want                     𝑮            𝑮(𝒛)
+  to:
+   𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒 𝑙𝑜𝑔 𝐷 𝐺 𝑧 or                                                        𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                               𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+   𝑚𝑖𝑛𝑖𝑚𝑖𝑧𝑒 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧
+w.r.t parameters of generator network (𝜃𝑔 ).                                                     Paper Link 61
+Generative Adversarial Networks (GAN)
+
+Loss function / Objective Function - Generator
+
+➢ For all possible continuous values of 𝑧,
+                                                         Real World     sample
+  the objective/loss function of generator                images          𝒙
+                                                                                        𝑭𝒂𝒌𝒆
+  is:                                                                                           𝑫(𝑮 𝒛 )
+
+       𝑚𝑖𝑛                                   𝒛                        Discriminator                    Loss
+         𝐺 න𝑝 𝑧     𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧
+                                                                            𝑫
+                                                                                                𝑫(𝒙)
+                       𝑜𝑟                                                               𝑹𝒆𝒂𝒍
+      𝑚𝑖𝑛                                                Generator      sample
+        𝐺 𝔼𝑧~𝑝(𝑧)   𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧
+                                                                         𝑮(𝒛)
+                                                            𝑮
+
+
+                                                                              𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                             𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                               Paper Link 62
+Generative Adversarial Networks (GAN)
+
+Loss function / Objective Function - Discriminator
+
+➢ Discriminator should assign a high
+                                                              Real World     sample
+  score to real images and a low score                         images          𝒙
+                                                                                             𝑭𝒂𝒌𝒆
+  to fake images for all possible real                                                               𝑫(𝑮 𝒛 )
+  images and all possible fake images.
+                                                  𝒛                        Discriminator                    Loss
+                                                                                 𝑫
+➢ So, the discriminator would want to
+                                                                                                     𝑫(𝒙)
+  𝑚𝑎𝑥𝑖𝑚𝑖𝑧𝑒:                                                                                  𝑹𝒆𝒂𝒍
+     𝔼𝑥~𝑝𝑑𝑎𝑡𝑎 𝑙𝑜𝑔 𝐷 𝑥                                         Generator      sample
+                                                                 𝑮            𝑮(𝒛)
+      + 𝔼𝑧~𝑝(𝑧) 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧
+                                                                                   𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+w.r.t parameters of discriminator network (𝜃𝑑 )   𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                                    Paper Link 63
+Generative Adversarial Networks (GAN)
+
+Loss function / Objective Function
+
+➢ The loss/objective function of GAN:
+                 𝑟𝑒𝑎𝑙                      𝑓𝑎𝑘𝑒
+𝑚𝑖𝑛 𝑚𝑎𝑥
+  𝐺   𝐷   𝔼𝒙~𝑝𝑑𝑎𝑡𝑎(𝒙) 𝑙𝑜𝑔 𝐷 𝒙 + 𝔼𝒛~𝑝(𝑧) 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝒛
+
+
+             w. r. t parameters       w. r. t parameters of
+             of discriminator     discriminator and generator
+
+➢ The discriminator wants to maximize the second term
+  whereas the generator wants to minimize it. Hence
+  Adversarial.
+
+
+
+                                                                Paper Link 64
+Generative Adversarial Networks (GAN)
+
+GAN Training - Generator
+
+➢ While training the generator the
+                                                         Real World     sample
+  weights of the discriminator are frozen.                images          𝒙
+                                                                                        𝑭𝒂𝒌𝒆
+                                                                                                𝑫(𝑮 𝒛 )
+                                                                      🔒
+                                             𝒛                        Discriminator                    Loss
+                                                                            𝑫
+                                                                                                𝑫(𝒙)
+                                                                                        𝑹𝒆𝒂𝒍
+                                                         Generator      sample
+                                                            𝑮            𝑮(𝒛)
+                                                                                        𝐵𝑎𝑐𝑘𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑒 𝑒𝑟𝑟𝑜𝑟 𝑡𝑜
+                                                                                       𝑢𝑝𝑑𝑎𝑡𝑒 𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑜𝑟 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                              𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                             𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                               Paper Link 65
+Generative Adversarial Networks (GAN)
+
+GAN Training - Discriminator
+
+➢ While training the discriminator the
+                                                     Real World     sample
+  weights of the generator are frozen.                images          𝒙
+                                                                                    𝑭𝒂𝒌𝒆
+                                                                                            𝑫(𝑮 𝒛 )
+
+                                         𝒛                        Discriminator                     Loss
+                                                                        𝑫
+                                                                                            𝑫(𝒙)
+                                                     🔒                              𝑹𝒆𝒂𝒍
+                                                     Generator      sample            𝐵𝑎𝑐𝑘𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑒 𝑒𝑟𝑟𝑜𝑟
+                                                        𝑮            𝑮(𝒛)                   𝑡𝑜 𝑢𝑝𝑑𝑎𝑡𝑒
+                                                                                      𝑑𝑖𝑠𝑐𝑟𝑖𝑚𝑖𝑛𝑎𝑡𝑜𝑟 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+
+                                                                          𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                         𝑧~𝑁(0, 𝐼)                           𝑀𝑜𝑑𝑢𝑙𝑒
+
+
+                                                                                           Paper Link 66
+Generative Adversarial Networks (GAN)
+
+GAN Training
+
+➢ The overall training proceeds by alternating between the following two steps:
+
+Step 1: Gradient Ascent on Discriminator
+
+    𝑚𝑎𝑥
+      𝐷   𝔼𝒙~𝑝𝑑𝑎𝑡𝑎(𝒙) 𝑙𝑜𝑔 𝐷 𝑥   + 𝔼𝒛~𝑝(𝑧) 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧
+
+
+
+Step 2: Gradient Ascent on Generator
+
+    𝑚𝑖𝑛
+      𝐺   𝔼𝒛~𝑝(𝑧) 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧
+
+
+
+
+                                                                                  Paper Link 67
+Generative Adversarial Networks (GAN)
+
+GAN Training - Algorithm
+ Algorithm: Minibatch stochastic gradient descent training of generative adversarial networks. 𝒌 is a hyperparameter
+
+ 𝒇𝒐𝒓 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑡𝑟𝑎𝑖𝑛𝑖𝑛𝑔 𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 𝒅𝒐
+    𝒇𝒐𝒓 𝑘 𝑠𝑡𝑒𝑝𝑠 𝒅𝒐
+       • 𝑆𝑎𝑚𝑝𝑙𝑒 𝑚𝑖𝑛𝑖𝑏𝑎𝑡𝑐ℎ 𝑜𝑓 𝑚 𝑛𝑜𝑖𝑠𝑒 𝑠𝑎𝑚𝑝𝑙𝑒𝑠 𝑧 (1) , … , 𝑧 (𝑚) 𝑓𝑟𝑜𝑚 𝑛𝑜𝑖𝑠𝑒 𝑝𝑟𝑖𝑜𝑟 𝑝𝑔 (𝑧)
+       • 𝑆𝑎𝑚𝑝𝑙𝑒 𝑚𝑖𝑛𝑖𝑏𝑎𝑡𝑐ℎ 𝑜𝑓 𝑚 𝑒𝑥𝑎𝑚𝑝𝑙𝑒𝑠 𝑥 (1) , … , 𝑥 (𝑚) 𝑓𝑟𝑜𝑚 𝑑𝑎𝑡𝑎 𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑖𝑛𝑔 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑝𝑑𝑎𝑡𝑎 (𝑥)
+                                                                                                        𝐷𝑖𝑠𝑐𝑟𝑖𝑚𝑖𝑛𝑎𝑡𝑜𝑟
+       • 𝑈𝑝𝑑𝑎𝑡𝑒 𝑡ℎ𝑒 𝑑𝑖𝑠𝑐𝑟𝑖𝑚𝑖𝑛𝑎𝑡𝑜𝑟 𝑏𝑦 𝑎𝑠𝑐𝑒𝑛𝑑𝑖𝑛𝑔 𝑖𝑡𝑠 𝑠𝑡𝑜𝑐𝑎𝑠𝑡𝑖𝑐 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡:                                     𝑢𝑝𝑑𝑎𝑡𝑒𝑠
+                            𝑚
+                       1
+                   𝛻𝜃𝑑   ෍ 𝑙𝑜𝑔 𝐷 𝑥 (𝑖) + 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧 (𝑖)
+                       𝑚
+                           𝑖=1
+     𝒆𝒏𝒅 𝒇𝒐𝒓
+     • 𝑆𝑎𝑚𝑝𝑙𝑒 𝑚𝑖𝑛𝑖𝑏𝑎𝑡𝑐ℎ 𝑜𝑓 𝑚 𝑛𝑜𝑖𝑠𝑒 𝑠𝑎𝑚𝑝𝑙𝑒𝑠 𝑧 (1) , … , 𝑧 (𝑚) 𝑓𝑟𝑜𝑚 𝑛𝑜𝑖𝑠𝑒 𝑝𝑟𝑖𝑜𝑟 𝑝𝑔 (𝑧)
+     • 𝑈𝑝𝑑𝑎𝑡𝑒 𝑡ℎ𝑒 𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑜𝑟 𝑏𝑦 𝑑𝑒𝑠𝑐𝑒𝑛𝑑𝑖𝑛𝑔 𝑖𝑡𝑠 𝑠𝑡𝑜𝑐𝑎𝑠𝑡𝑖𝑐 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡:                                         𝐺𝑒𝑛𝑒𝑟𝑎𝑡𝑜𝑟
+                            𝑚                                                                              𝑢𝑝𝑑𝑎𝑡𝑒𝑠
+                         1
+                   𝛻𝜃𝑔     ෍ 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝑧 (𝑖)
+                         𝑚
+                           𝑖=1
+ 𝒆𝒏𝒅 𝒇𝒐𝒓
+
+
+                                                                                                            Paper Link 68
+Generative Adversarial Networks (GAN)
+
+Limitations
+
+➢ Mode Collapse
+
+  ❑ Occurs when the generator produces a limited range of outputs, failing to model the full
+    diversity of the real data distribution.
+  ❑ Generated outputs lack variation and seem repetitive.
+
+
+➢ Causes of Mode Collapse
+
+  ❑ Generator becomes overly optimized for fooling the discriminator with a small set of
+    successful outputs rather than learning the entire data.
+
+  ❑ The generator gets struck to a few successful patterns that fool the discriminator.
+                                                                                          Paper Link 69
+70
+           Part - V
+Variants of GAN: Conditional GAN
+
+
+
+
+                                   71
+Variants of Generative Adversarial Networks (GAN)
+
+Conditional GAN
+
+➢ In vanilla GAN, there is no control on the modes of the data being generated.
+
+➢ Generator learns to map random noise 𝑧∼𝑝(𝑧) into samples 𝑥, but we have no control over
+  what kind of sample we get.
+
+➢ Conditional GAN Introduces conditioning information 𝑦 (e.g., class label, text, attributes).
+
+➢ In conditional GAN, both the generator and discriminator are conditioned on some extra
+  information 𝒚, by feeding 𝒚 into the both the discriminator and generator as additional input
+  layer.
+
+➢ 𝒚 could be any kind of auxiliary information, such as class labels or data from other
+  modalities.
+
+                                                                                          Paper Link 72
+Variants of Generative Adversarial Networks (GAN)
+
+Conditional GAN
+
+➢ In the generator, the prior input                  Real World           sample
+                                                                            𝒙
+                                                      images
+  noise 𝒛, and 𝒚 are combined in joint
+  hidden representation.                                                                           𝑫(𝑮 𝒛|𝒚 )
+
+                                            𝒛                        Discriminator                          Loss
+➢ In the discriminator, 𝒙 and 𝒚 are      𝑧~𝑁(0, 𝐼)                          𝑫
+                                                                                                   𝑫(𝒙|𝒚)
+  presented as inputs and to a                               𝒚
+  discriminative function.
+                                                                  𝑮 𝒛|𝒚
+                                                     Generator            sample
+➢ Generator and Discriminator are both                   𝑮                 𝑮(𝒛)
+  Multi Layered Perceptron Networks.
+                                                                                  𝐷𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑏𝑙𝑒
+                                                                                     𝑀𝑜𝑑𝑢𝑙𝑒
+                                             𝒚
+
+                                                                                                   Paper Link 73
+Variants of Generative Adversarial Networks (GAN)
+
+Conditional GAN
+
+➢ The loss/objective function of Conditional GAN:
+
+𝑚𝑖𝑛 𝑚𝑎𝑥
+  𝐺   𝐷   𝔼𝒙~𝑝𝑑𝑎𝑡𝑎(𝒙) 𝑙𝑜𝑔 𝐷 𝒙|𝒚 + 𝔼𝒛~𝑝(𝑧) 𝑙𝑜𝑔 1 − 𝐷 𝐺 𝒛|𝒚
+
+
+
+
+                                                            Paper Link 74
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Image to Image Translation is the task of translating one possible representation of a scene into
+  another.
+
+➢ e.g: translating the image of a horse into a zebra retaining the attributes of horse image as it is.
+
+
+
+
+                                                                                                    75
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Given training data from two different domains, these models learn to translate images from one
+  domain to the other.
+
+➢ Domain as a set of images sharing the same attribute value.
+
+➢ Attribute is a meaningful feature inherent in an image such as hair color, gender or age.
+
+➢ Attribute value as a particular value of an attribute, e.g., black/blond/brown for hair color or
+  male/female for gender.
+
+
+
+
+                                                                                                     76
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Domains, attributes and attribute values enable us to perform more interesting tasks, namely
+  multi-domain image-to-image translation, where we change images according to attributes from
+  multiple domains.
+
+
+
+
+                                                                                            77
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Image to Image Translation is the task of translating one possible representation of a scene into
+  another.
+
+➢ This can be done in two ways:
+
+     ❑ Paired Approach – requires paired
+       representation of the image in both the
+       domains e.g, Pix2pix.
+
+
+
+
+                                                                                                 78
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Image to Image Translation is the task of translating one possible representation of a scene into
+  another.
+
+➢ This can be done in two ways:
+
+     ❑ Paired Approach – requires paired
+       representation of the image in both the
+       domains e.g, Pix2pix.
+
+
+
+
+                                                                                                 79
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Image to Image Translation is the task of translating one possible representation of a scene into
+  another.
+
+➢ This can be done in two ways:
+
+     ❑ Paired Approach – requires paired
+       representation of the image in both the
+       domains e.g, Pix2pix.
+
+     ❑ Unpaired Approach – does not require
+       paired representation of the image in
+       both the domains e.g., CycleGAN.
+
+                                                                                                 80
+Variants of Generative Adversarial Networks (GAN)
+
+Image to Image Translation
+
+➢ Image to Image Translation is the task of translating one possible representation of a scene into
+  another.
+
+➢ This can be done in two ways:
+
+     ❑ Paired Approach – requires paired
+       representation of the image in both the
+       domains e.g, Pix2pix.
+
+     ❑ Unpaired Approach – does not require
+       paired representation of the image in
+       both the domains e.g., CycleGAN.
+
+                                                                                                 81
+Variants of Generative Adversarial Networks (GAN)
+
+Pix2Pix GAN - Image to Image Translation using Conditional GAN
+
+➢ Conditional GAN can be used to translated images from one domain to the other.
+
+➢ Conditional GAN learns a mapping from input image to output images.
+
+➢ Some examples include:
+
+     ❑ Synthesizing photos from label maps,
+
+     ❑ Generating colorized photos from
+       black and white images,
+     ❑ Turning Google Maps photos into
+       aerial images,
+
+                                                                                   Paper Link 82
+Variants of Generative Adversarial Networks (GAN)
+
+Pix2Pix GAN - Image to Image Translation using Conditional GAN
+
+➢ Conditional GAN can be used to translated images from one domain to the other.
+
+➢ Conditional GAN learns a mapping from input image to output images.
+
+
+
+
+                                                                                   Paper Link 83
+Variants of Generative Adversarial Networks (GAN)
+
+Pix2Pix GAN - Image to Image Translation using Conditional GAN
+
+➢ The objective/loss function of a conditional GAN for Image to Image Translation is:
+        𝑎𝑟𝑔 𝑚𝑖𝑛 𝑚𝑎𝑥 𝐿
+              𝐺   𝐷  𝑐𝐺𝐴𝑁 𝐺, 𝐷 + 𝜆𝐿𝐿1 𝐺
+
+
+         𝑤ℎ𝑒𝑟𝑒
+
+             𝐿𝑐𝐺𝐴𝑁 𝐺, 𝐷 = 𝔼𝒙,𝒚 𝑙𝑜𝑔 𝐷 𝒙, 𝒚 + 𝔼𝒙,𝒛 𝑙𝑜𝑔 1 − 𝐷 𝑥, 𝐺 𝒙, 𝒛
+
+                 𝐿𝐿1 𝐺 = 𝔼𝒙,𝒚,𝒛 𝑦 − 𝐺 𝒙, 𝒛   1
+
+
+
+
+                                                                                        Paper Link 84
+Variants of Generative Adversarial Networks (GAN)
+
+Pix2Pix GAN - Image to Image Translation using Conditional GAN
+
+➢ Some applications
+
+
+
+
+                                                                 Paper Link 85
+86
+        Part - VI
+Variants of GAN: Cycle GAN
+
+
+
+
+                             87
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The model contains
+
+   ➢ Two mapping functions (Neural Networks) 𝑮 ∶ 𝑿 → 𝒀 and 𝑭 ∶ 𝒀 → 𝑿
+         ❑ Generator 𝐺 ∶ 𝑋 → 𝑌.
+         ❑ Generator 𝐹 ∶ 𝑌 → 𝑋.
+
+   ➢ Two associated adversarial discriminators 𝑫𝒀 and 𝑫𝑿:
+         ❑ 𝐷𝑌 encourages 𝐺 to translate 𝑋 into outputs indistinguishable from 𝑑𝑜𝑚𝑎𝑖𝑛 𝑌.
+         ❑ 𝐷𝑋 encourages 𝐹 to translate 𝑋 into outputs indistinguishable from 𝑑𝑜𝑚𝑎𝑖𝑛 𝑋.
+
+
+                                                                                    Paper Link 88
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+
+
+                                         𝑋
+
+
+
+                                                  𝒀
+
+
+
+
+                                                      Paper Link 89
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The model contains two mapping functions 𝐺 ∶ 𝑋 → 𝑌 and 𝐹 ∶ 𝑌 → 𝑋, and associated
+  adversarial discriminators 𝐷𝑌 and 𝐷𝑋
+
+➢ Two “cycle consistency losses” further regularize these mappings.
+
+➢ The “cycle consistency losses” that capture the intuition that if translate from one domain to the
+  other and back again should arrive where started.
+
+   ❑ Forward Cycle Consistency loss: 𝑥 → 𝐺(𝑥) → 𝐹(𝐺(𝑥)) ≈ 𝑥ො
+
+   ❑ Backward Cycle Consistency loss: 𝑦 → 𝐹(𝑦) → 𝐺(𝐹(𝑦)) ≈ 𝑦ො
+
+                                                                                         Paper Link 90
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The model contains two mapping functions 𝐺 ∶ 𝑋 → 𝑌 and 𝐹 ∶ 𝑌 → 𝑋, and associated
+  adversarial discriminators 𝐷𝑌 and 𝐷𝑋
+
+➢ Two “cycle consistency losses” further regularize these mappings.
+
+➢ The “cycle consistency losses” that capture the intuition that if translate from one domain to the
+  other and back again should arrive where started.
+
+   ❑ Forward Cycle Consistency loss: 𝑥 → 𝐺(𝑥) → 𝐹(𝐺(𝑥)) ≈ 𝑥ො
+
+   ❑ Backward Cycle Consistency loss: 𝑦 → 𝐹(𝑦) → 𝐺(𝐹(𝑦)) ≈ 𝑦ො
+
+                                                                                         Paper Link 91
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ Forward Cycle Consistency loss :𝑥 → 𝐺(𝑥) → 𝐹(𝐺(𝑥)) ≈ 𝑥ො
+
+
+
+
+                                                            Paper Link 92
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ Forward Cycle Consistency loss : 𝑥 → 𝐺(𝑥) → 𝐹(𝐺(𝑥)) ≈ 𝑥ො
+
+                                                                                    𝑹𝒆𝒂𝒍 𝑰𝒎𝒂𝒈𝒆𝒔 𝒐𝒇 𝑨𝒑𝒑𝒍𝒆𝒔
+                                                                                          𝑫𝒐𝒎𝒂𝒊𝒏 𝒀
+
+
+                                                                       Discriminator
+                                                                            𝐷𝑦
+                                  𝒙              𝐃𝐨𝐦𝐚𝐢𝐧 𝐗 → 𝐃𝐨𝐦𝐚𝐢𝐧 𝐘          ෡
+                                                                              𝒀        𝐃𝐨𝐦𝐚𝐢𝐧 𝐘 → 𝐃𝐨𝐦𝐚𝐢𝐧 𝐗         ෝ
+                                                                                                                   𝒙
+
+                                                   Generator G                            Generator F
+                                                     𝑥 → 𝑌෠                                 𝑌෠ → 𝑥ො
+                               𝑰𝒏𝒑𝒖𝒕                                    𝑭𝒂𝒌𝒆 𝑰𝒎𝒂𝒈𝒆 𝑮(𝒙)                      𝑹𝒆𝒄𝒐𝒏𝒔𝒕𝒓𝒖𝒄𝒕𝒆𝒅
+                              𝑫𝒐𝒎𝒂𝒊𝒏 𝑿                                   𝑫𝒐𝒎𝒂𝒊𝒏 𝒀                                𝑰𝒏𝒑𝒖𝒕 𝑭(𝑮(𝒙))
+                                                                                                               𝑫𝒐𝒎𝒂𝒊𝒏 𝑿
+                                                                       𝑂𝑟𝑎𝑛𝑔𝑒 → 𝐴𝑝𝑝𝑙𝑒
+                                     𝐶𝑦𝑐𝑙𝑒 𝐶𝑜𝑛𝑠𝑖𝑠𝑡𝑒𝑛𝑐𝑦 𝐿𝑜𝑠𝑠
+                                                                                                             Paper Link 93
+                              𝐿1 𝑙𝑜𝑠𝑠 𝑖𝑠 𝑐𝑜𝑚𝑝𝑢𝑡𝑒𝑑 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝒙 𝑎𝑛𝑑 ෝ𝒙   𝑫𝒐𝒎𝒂𝒊𝒏 𝑿 → 𝑫𝒐𝒎𝒂𝒊𝒏 𝒀
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The model contains two mapping functions 𝐺 ∶ 𝑋 → 𝑌 and 𝐹 ∶ 𝑌 → 𝑋, and associated
+  adversarial discriminators 𝐷𝑌 and 𝐷𝑋
+
+➢ Two “cycle consistency losses” further regularize these mappings.
+
+➢ The “cycle consistency losses” that capture the intuition that if translate from one domain to the
+  other and back again should arrive where started.
+
+   ❑ Forward Cycle Consistency loss: 𝑥 → 𝐺(𝑥) → 𝐹(𝐺(𝑥)) ≈ 𝑥ො
+
+   ❑ Backward Cycle Consistency loss: 𝑦 → 𝐹(𝑦) → 𝐺(𝐹(𝑦)) ≈ 𝑦ො
+
+                                                                                         Paper Link 94
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ Backward Cycle Consistency loss : 𝑦 → 𝐹(𝑦) → 𝐺(𝐹(𝑦)) ≈ 𝑦ො
+
+
+
+
+                                                              Paper Link 95
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ Backward Cycle Consistency loss : 𝑦 → 𝐹(𝑦) → 𝐺(𝐹(𝑦)) ≈ 𝑦ො
+
+                                                                                   𝑹𝒆𝒂𝒍 𝑰𝒎𝒂𝒈𝒆𝒔 𝒐𝒇 𝑶𝒓𝒂𝒏𝒈𝒆𝒔
+                                                                                          𝑫𝒐𝒎𝒂𝒊𝒏 𝑿
+
+
+                                                                      Discriminator
+                                                                           𝐷𝑋
+                                  𝒚             𝐃𝐨𝐦𝐚𝐢𝐧 𝐘 → 𝐃𝐨𝐦𝐚𝐢𝐧 𝐗          ෡
+                                                                             𝑿        𝐃𝐨𝐦𝐚𝐢𝐧 𝐗 → 𝐃𝐨𝐦𝐚𝐢𝐧 𝐘         ෝ
+                                                                                                                  𝒚
+
+                                                   Generator F                           Generator G
+                                                     𝑦 → 𝑋෠                                𝑋෠ → 𝑦ො
+                               𝑰𝒏𝒑𝒖𝒕                                   𝑭𝒂𝒌𝒆 𝑰𝒎𝒂𝒈𝒆 𝑭(𝒚)                      𝑹𝒆𝒄𝒐𝒏𝒔𝒕𝒓𝒖𝒄𝒕𝒆𝒅
+                              𝑫𝒐𝒎𝒂𝒊𝒏 𝒀                                  𝑫𝒐𝒎𝒂𝒊𝒏 𝑿                                𝑰𝒏𝒑𝒖𝒕 𝑮(𝑭(𝒚))
+                                                                                                              𝑫𝒐𝒎𝒂𝒊𝒏 𝒀
+                                                                      𝐴𝑝𝑝𝑙𝑒 → 𝑂𝑟𝑎𝑛𝑔𝑒
+                                     𝐶𝑦𝑐𝑙𝑒 𝐶𝑜𝑛𝑠𝑖𝑠𝑡𝑒𝑛𝑐𝑦 𝐿𝑜𝑠𝑠
+                                                                                                            Paper Link 96
+                              𝐿1 𝑙𝑜𝑠𝑠 𝑖𝑠 𝑐𝑜𝑚𝑝𝑢𝑡𝑒𝑑 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 𝒚 𝑎𝑛𝑑 ෝ
+                                                                𝒚   𝑫𝒐𝒎𝒂𝒊𝒏 𝒀 → 𝑫𝒐𝒎𝒂𝒊𝒏 𝑿
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The objective/loss function for Cycle GAN is:
+        𝑎𝑟𝑔 𝑚𝑖𝑛       𝑚𝑎𝑥
+                               𝐿𝐺𝐴𝑁 𝐺, 𝐷𝑌 , 𝑋, 𝑌 + 𝐿𝐺𝐴𝑁 𝐺, 𝐷𝑋 , 𝑌, 𝑋 + 𝜆𝐿𝑐𝑦𝑐 𝐺, 𝐹
+              𝐺, 𝐹   𝐷𝑥 , 𝐷𝑦
+
+
+      𝑤ℎ𝑒𝑟𝑒
+              𝐿𝐺𝐴𝑁 → Adversarial Loss
+              𝐿𝑐𝑦𝑐 → Cycle Consistency Loss
+
+
+
+
+                                                                                    Paper Link 97
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The different loss functions used in CycleGAN objective function:
+
+      Adversarial Loss
+            For 𝐺 ∶ 𝑋 → 𝑌
+                𝐿𝐺𝐴𝑁 𝐺, 𝐷𝑌 , 𝑋, 𝑌 = 𝔼𝒚~𝒑𝒅𝒂𝒕𝒂 (𝒚) log 𝐷𝑌 (𝑦) + 𝔼𝒙~𝒑𝒅𝒂𝒕𝒂 (𝒙) log 1 − 𝐷𝑌 𝐺(𝑥
+
+
+            For 𝐹 ∶ 𝑌 → 𝑋
+                𝐿𝐺𝐴𝑁 𝐹, 𝐷𝑋 , 𝑌, 𝑋 = 𝔼𝒙~𝒑𝒅𝒂𝒕𝒂 (𝒙) log 𝐷𝑋 (𝑥) + 𝔼𝒚~𝒑𝒅𝒂𝒕𝒂 (𝒚) log 1 − 𝐷𝑋 𝐹(𝑦
+
+
+
+
+                                                                                            Paper Link 98
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+
+➢ The different loss functions used in CycleGAN objective function
+
+        Cycle Consistency Loss:
+             Forward cycle consistency :
+                                            𝑥 → 𝐺(𝑥) → 𝐹(𝐺(𝑥)) ≈ 𝑥ො
+
+             Backward cycle consistency :
+                                            𝑦 → 𝐹(𝑦) → 𝐺(𝐹(𝑦)) ≈ 𝑦ො
+
+                 𝐿𝑐𝑦𝑐 𝐺, 𝐹 = 𝔼𝒙~𝒑𝒅𝒂𝒕𝒂(𝒙) 𝐹(𝐺(𝑥) − 𝑥 1 + 𝔼𝒚~𝒑𝒅𝒂𝒕𝒂 (𝒚) 𝐺(𝐹(𝑦) − 𝑦 1
+
+
+                             Forward Cycle Consistency   Backward Cycle Consistency
+
+                                                                                      Paper Link 99
+Variants of Generative Adversarial Networks (GAN)
+
+Cycle GAN – Unpaired Image to Image Translation
+Limitations of CycleGAN
+➢ CycleGAN is capable of learning the relations between two different domains at a time.
+
+➢ Exhibit limited scalability in handling multiple domains since different models should be
+  trained for each pair of domains.
+
+➢ The figure alongside illustrates how twelve distinct generator
+  networks have to be trained to translate images among four
+  different domains (1,2,3,4).
+
+➢ This approach is ineffective because even though there exist
+  global features that can be learned from images of all
+  domains, each generator cannot fully utilize the entire training
+  data and only can learn from two domains out of 𝑘.
+                                                                                         Paper Link 100
+101
+       Part - VII
+Variants of GAN: Star GAN
+
+
+
+
+                            102
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+➢ StarGAN solves this problem as the network is capable of learning mappings among multiple
+  domains and hence used for efficient multi-domain image-to-image translation tasks.
+
+➢ The model takes in as inputs both image and domain information,
+  and learns to flexibly translate the input image into the
+  corresponding domain.
+
+➢ The figure alongside illustrates how StarGAN takes in training
+  data of multiple domains, and learns the mappings between
+  all available domains using only one generator.
+
+
+
+                                                                                   Paper Link 103
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+Training – Discriminator
+
+➢ Learns to distinguish between real and fake images and
+  classify the real images to its corresponding domain.
+    𝐷: 𝑥 → 𝐷𝑠𝑟𝑐 𝑥 , 𝐷𝑐𝑙𝑠 (𝑥)    𝑡ℎ𝑒 𝑠𝑜𝑢𝑟𝑐𝑒 𝑅𝑒𝑎𝑙 𝑜𝑟 𝐹𝑎𝑘𝑒
+                               𝑡ℎ𝑒 𝑐𝑙𝑎𝑠𝑠 𝑜𝑟 𝑡ℎ𝑒 𝑑𝑜𝑚𝑎𝑖𝑛 𝑙𝑎𝑏𝑒𝑙
+➢ Discriminator produces probability distributions
+  over both sources and domain labels.
+
+
+
+
+                                                               Paper Link 104
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+Training – Generator
+
+➢ Trains a single generator G that learns mappings among multiple domains.
+➢ Trains 𝐺 to translate an input image 𝑥 into an output image 𝑦 conditioned on the target domain
+  label 𝑐.
+                𝐺(𝑥, 𝑐) → 𝑦
+        𝑤ℎ𝑒𝑟𝑒
+           𝐺 → 𝑠𝑖𝑛𝑔𝑙𝑒 𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑜𝑟
+           𝑥 → 𝑖𝑛𝑝𝑢𝑡 𝑖𝑚𝑎𝑔𝑒
+           𝑦 → 𝑜𝑢𝑡𝑝𝑢𝑡 𝑖𝑚𝑎𝑔𝑒
+            𝑐 → 𝑡𝑎𝑟𝑔𝑒𝑡 𝑑𝑜𝑚𝑎𝑖𝑛 𝑙𝑎𝑏𝑒𝑙 𝑜𝑛𝑒 ℎ𝑜𝑡 𝑒𝑛𝑐𝑜𝑑𝑒𝑑 𝑏𝑎𝑠𝑒𝑑 𝑜𝑛 𝑡ℎ𝑒 𝑛𝑜. 𝑜𝑓 𝑎𝑡𝑡𝑟𝑖𝑏𝑢𝑡𝑒𝑠
+            𝐺 𝑥, 𝑐 → 𝐺𝑒𝑛𝑒𝑟𝑎𝑡𝑜𝑟 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛𝑒𝑑 𝑜𝑛 𝑡ℎ𝑒 𝑡𝑎𝑟𝑔𝑒𝑡 𝑑𝑜𝑚𝑎𝑖𝑛 𝑙𝑎𝑏𝑒𝑙 𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑒𝑑 𝑖𝑚𝑎𝑔𝑒   Paper Link 105
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+Training – Generator
+
+➢ 𝐺 takes in as input both the image and target domain label and generates an fake image.
+  The target domain label is spatially replicated and concatenated with the input image.
+
+
+
+
+                                                                                    Paper Link 106
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+Training – Generator
+
+➢ 𝐺 tries to reconstruct the original image from the fake image given the original domain label.
+
+
+
+
+                                                                                        Paper Link 107
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+Training – Generator
+
+➢ 𝐺 tries to generate images indistinguishable from real images and classifiable as target
+  domain by 𝐷.
+
+
+
+
+                                                                                        Paper Link 108
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+➢ The objective/loss function to optimize Discriminator of StarGAN is:
+                       𝐿𝐷 = − 𝐿𝑎𝑑𝑣 + 𝜆𝑐𝑙𝑠 𝐿𝑐𝑙𝑠 𝑟
+
+
+➢ The objective/loss function to optimize Generator of StarGAN is:
+                       𝐿𝐺 = 𝐿𝑎𝑑𝑣 + 𝜆𝑐𝑙𝑠 𝐿𝑐𝑙𝑠 𝑓 + 𝜆𝑟𝑒𝑐 𝐿𝑟𝑒𝑐
+       𝑤ℎ𝑒𝑟𝑒
+               𝐿𝑎𝑑𝑣 → 𝐴𝑑𝑣𝑒𝑟𝑠𝑎𝑟𝑖𝑎𝑙 𝐿𝑜𝑠𝑠
+               𝐿𝑐𝑙𝑠 𝑟 → 𝐷𝑜𝑚𝑎𝑖𝑛 𝐶𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑐𝑎𝑡𝑖𝑜𝑛 𝐿𝑜𝑠𝑠 𝑜𝑓 𝑟𝑒𝑎𝑙 𝑖𝑚𝑎𝑔𝑒𝑠 𝑢𝑠𝑒𝑑 𝑡𝑜 𝑜𝑝𝑡𝑖𝑚𝑖𝑧𝑒 𝑑𝑖𝑠𝑐𝑟𝑖𝑚𝑖𝑛𝑎𝑡𝑜𝑟 𝐷
+
+               𝐿𝑐𝑙𝑠 𝑓 → 𝐷𝑜𝑚𝑎𝑖𝑛 𝐶𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑐𝑎𝑡𝑖𝑜𝑛 𝐿𝑜𝑠𝑠 𝑜𝑓 𝑓𝑎𝑘𝑒 𝑖𝑚𝑎𝑔𝑒𝑠 𝑢𝑠𝑒𝑑 𝑡𝑜 𝑜𝑝𝑡𝑖𝑚𝑖𝑧𝑒 𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑜𝑟 𝐺
+               𝐿𝑟𝑒𝑐 → 𝑅𝑒𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛 𝐿𝑜𝑠𝑠
+                                                                                                 Paper Link 109
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+➢ The different loss functions are
+    𝐀𝐝𝐯𝐞𝐫𝐬𝐚𝐫𝐢𝐚𝐥 𝐋𝐨𝐬𝐬 (𝑳𝒂𝒅𝒗 ) – Makes the generated images indistinguishable from real images.
+
+             𝐿𝑎𝑑𝑣 = 𝔼𝒙 log 𝐷𝑠𝑟𝑐 (𝑥) + 𝔼𝒙,𝒄 log 1 − 𝐷𝑠𝑟𝑐 𝐺(𝑥, 𝑐)
+               𝑤ℎ𝑒𝑟𝑒
+                𝐷𝑠𝑟𝑐 𝑥 → 𝑝𝑟𝑜𝑏𝑎𝑏𝑖𝑙𝑖𝑡𝑦 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑜𝑣𝑒𝑟 𝑠𝑜𝑢𝑟𝑐𝑒𝑠 𝑔𝑖𝑣𝑒𝑛 𝑏𝑦 𝐷
+
+
+
+      ❑ G generates an image 𝐺(𝑥, 𝑐) conditioned on both the input image 𝑥 and the target
+        domain label 𝑐, while 𝐷 tries to distinguish between real and fake images.
+      ❑ The generator 𝐺 tries to minimize this objective, while the discriminator 𝐷 tries to maximize it.
+
+
+                                                                                                     Paper Link 110
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+➢ The different loss functions are
+
+     𝐃𝐨𝐦𝐚𝐢𝐧 𝐂𝐥𝐚𝐬𝐬𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐋𝐨𝐬𝐬 – Classifies the output image 𝑦 to the corresponding target domain 𝑐
+          Domain Classification Loss of real images – used to optimize discriminator 𝐷
+                𝐿𝑐𝑙𝑠 𝑟 = 𝔼𝒙,𝒄′ − log 𝐷𝑐𝑙𝑠 𝑐 ′ 𝑥) ,    𝐷𝑐𝑙𝑠 𝑐 ′ 𝑥) → 𝑝𝑟𝑜𝑏𝑎𝑏𝑖𝑙𝑖𝑡𝑦 𝑑𝑖𝑠𝑡𝑟𝑖𝑏𝑢𝑡𝑖𝑜𝑛 𝑜𝑣𝑒𝑟 𝑑𝑜𝑚𝑎𝑖𝑛 𝑙𝑎𝑏𝑒𝑙𝑠 𝑐𝑜𝑚𝑝𝑢𝑡𝑒𝑑 𝑏𝑦 𝐷
+
+               By minimizing this objective, D learns to classify a real image 𝑥 to its corresponding original
+               domain 𝑐′
+
+          Domain Classification Loss of fake images – used to optimize generator 𝐺
+
+                𝐿𝑐𝑙𝑠 𝑓 = 𝔼𝒙,𝒄 − log 𝐷𝑐𝑙𝑠 𝑐 𝐺(𝑥, 𝑐))
+               G tries to minimize this objective to generate images that can be classified as the target
+               domain 𝑐
+                                                                                                                   Paper Link 111
+Variants of Generative Adversarial Networks (GAN)
+
+StarGAN
+
+➢ The different loss functions are
+    𝐑𝐞𝐜𝐨𝐧𝐬𝐭𝐫𝐮𝐜𝐭𝐢𝐨𝐧 𝐋𝐨𝐬𝐬 (𝑳𝒓𝒆𝒄) – Preserves the content of its input images
+
+             𝐿𝑟𝑒𝑐 = 𝔼𝒙,𝒄,𝒄′ 𝑥 − 𝐺(𝐺 𝑥, 𝑐 , 𝑐 ′ 1
+
+
+     ❑ 𝐺 takes in the translated image 𝐺(𝑥, 𝑐) along with the original domain label 𝑐′ as
+       input and tries to reconstruct the original image 𝑥
+
+      ❑ The generator 𝐺 tries to minimize this objective, while the discriminator 𝐷 tries to maximize it
+
+
+
+
+                                                                                                     Paper Link 112
+113
+Summary
+➢ This chapter introduces various Generative Models like Variational Autoencoders, GAN’s and
+  its variants.
+➢ Some of the important points are as follows:
+  ❑ Autoencoders learn to compress data into a low-dimensional latent space and then
+    reconstruct it.
+  ❑ Variational Autoencoders (VAE) extend AEs by enforcing a probabilistic latent space.
+  ❑ Generative Adversarial Networks (GANs) consist of a generator that creates fake data and
+    a discriminator that distinguishes real from fake.
+  ❑ Conditional GANs (cGANs) add conditioning information (like labels or images) so the
+    generator produces outputs controlled by that condition.
+  ❑ CycleGANs enable image-to-image translation between two domains without paired data.
+  ❑ StarGAN enables multi-domain image-to-image translation using a single generator and
+    discriminator.
+                                                                                           114
+

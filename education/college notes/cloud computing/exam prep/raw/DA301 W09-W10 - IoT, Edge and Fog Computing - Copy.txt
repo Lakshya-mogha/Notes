@@ -1,0 +1,566 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+IoT, Edge and Fog Computing
+
+
+                         by
+
+               Dr. Manas Khatua
+
+    Dept. of Computer Science and Engineering
+     Indian Institute of Technology Guwahati
+        Guwahati, Assam – 781039, India.
+
+            Email: manaskhatua@iitg.ac.in
+Learning Objectives
+ 1) Fundamentals of IoT
+
+ 2) IoT Applications
+
+ 3) Components of IoT
+
+ 4) IoT Network Access Technologies
+
+ 5) Cloud-centric IoT Architecture
+
+ 6) IoT Platforms
+
+ 7) Fog Computing and Edge Computing
+
+ 8) Cloud vs Fog vs Edge
+
+                                       3
+    What is IoT
+▪ Internet of Things is the network of smart physical objects
+    •     physical objects (e.g. devices, vehicles, buildings, etc.) embedded with sensors, computation unit,
+          memory unit, power source, and network connectivity,
+    •     which enables the physical object to sense/collect and exchange data,
+    •     analyze the collected data to extract new insight and respond accordingly.
+
+▪   Goal of IoT is to “connect the unconnected”
+        ✓ “Things” or “objects” that were not supposed to be connected to
+                 the Internet are now connected with the Internet.
+
+                                                                              Application
+
+
+                      Connectivity
+
+
+
+
+        Sensor                                   Cloud
+
+
+
+
+                                                                                                                4
+             Image Source: https://en.wikipedia.org/wiki/Internet_of_things
+    What is IoT
+▪   “The Internet of Things (IoT) allows people and things to be connected Anytime, Anyplace, with Anything
+    and Anyone, ideally using Any path/network and Any service”
+                                                                                                                    – Cluster of European Research Projects
+
+
+▪   “The Internet of Things (IoT) is the network of physical objects that contain
+    embedded technology to communicate and sense or interact with their
+    internal states or the external environment.”
+                                                                      – Gartner Research*
+
+
+
+
+                                                                                                                                                              5
+       Image Source: https://www.smartrek.io/breaking-down-the-iot/       * https://www.gartner.com/en/information-technology/glossary/internet-of-things
+6
+    Brief History of Initial Phase of IoT
+▪   The term "Internet of Things" was likely coined by Kevin Ashton, who was Director of Auto-ID Center/Lab at
+    Massachusetts Institute of Technology (MIT), in 1999.
+           Kevin Ashton said –
+           “In 20th century, computers were brains without senses – they only knew what we told them.”
+           “Now in 21st century, computers are sensing things for themselves!”
+
+
+❖ The vision of a connected and smart world can be traced back to
+    pre-Internet era – WWW was invented in 1989 by Tim Berners-Lee.
+
+
+▪   Early 1980s, a group of students at the Carnegie Melon University
+    created a way to get their campus Coca-Cola vending machine to
+    report on its contents through a network in order to save them the
+    trek if the machine was out of Coke.
+
+                                                                                                                 7
+Brief History of Initial Phase of IoT
+▪   In 1990, John Romkey, developer of the first TCP/IP stack for IBM PC in 1983, connected
+    a toaster to the Internet for the first time.
+
+
+▪   In 1991, a group of students at the University of Cambridge
+    used a web camera to report on coffee available in their
+    computer labs coffee pot.
+
+▪   At the beginning of the 21st Century, LG Electronics
+    introduced the world’s first refrigerator connected to the
+    Internet
+
+▪   The popularity of IoT, however, did not accelerate until
+    2010/2011, and reached the mass market from 2013-14.
+                                                                                              8
+    Benefits of IoT
+▪   Real-Time Monitoring
+      ✓ IoT sensors can monitor equipment and processes in real-time, providing valuable sensed data that can be used to
+          streamline operations, reduce waste, and increase output.
+
+
+▪   Automation of Processes
+      ✓ Machines can assemble parts with more precision and speed, resulting in fewer errors during assembly
+      ✓ Robots can very rapidly detect faults that may not be detected by the human eye
+
+
+▪   Improved Efficiency or Productivity
+      ✓ IoT helps to enhance productivity by streamlining processes, automating
+          tasks, and providing real-time data insights.
+
+
+▪   Predictive Maintenance
+      ✓ Continuous monitoring of systems and processes to identify key
+          indicators of problems before they result in downtime or system failure
+
+                                                                                                                           9
+    Benefits of IoT
+▪   Improved or New Insights
+      ▪   IoT generates vast amounts of data that can be analyzed to identify trends, inefficiencies, and areas for improvement.
+          Organizations can leverage these insights to enhance productivity and operational effectiveness.
+
+▪   Optimized Work Environments
+      ▪   IoT technology can help create more comfortable and efficient workspaces
+
+
+▪   Cost Reduction
+      ▪   When an organization can improve system uptime, automate processes,
+          reduce the risk of failure and gain insights that support better decision
+          making, and reduce resource usage, the result is efficiency and cost savings
+
+
+▪   Adaptability
+      ▪   The ability to adapt to new business requirements, customer needs, and
+          changing conditions, or scale the deployment in response to business
+          growth or customer requirements
+
+                                                                                                                               10
+11
+Global IoT Market Forecast
+
+
+      Predicted by IOT ANALYTICS on Sep’2024
+
+
+
+
+Note: IoT devices excluding PC, Laptop, Smartphone, Tablet, and using one directional technology like RFID, NFC.
+                                                                                                                   12
+      Image Source: https://iot-analytics.com/number-connected-iot-devices/
+Few IoT Applications
+
+
+
+
+                                                  13
+  Image Source: https://sl.bing.net/jncHHWgAj36
+Few IoT Applications
+
+
+
+
+                                                  14
+  Image Source: https://sl.bing.net/jncHHWgAj36
+15
+Components of IoT
+▪   The components needed to sense, collect, process, and analyze data from IoT devices,
+    enabling smart applications and services.
+
+✓ IoT Core
+    ◦ Sensors & Actuators, microcontrollers, internet
+      connectivity, service platform including security
+
+
+✓ IoT Gateway
+    ◦ It ensure bidirectional communication between IoT
+      networks and other networks
+
+
+
+
+                                                                                           16
+Components of IoT
+▪   The components needed to sense, collect, process, and analyze data from IoT devices,
+    enabling smart applications and services.
+
+✓ IoT Core                                                ✓ User Interface / Visualization
+    ◦ Sensors & Actuators, microcontrollers, internet       ◦ Design sleek, visually appealing, interactive, and
+      connectivity, service platform including security       ease-of-use graphical user interface (GUI)
+
+
+✓ IoT Gateway                                             ✓ Cloud
+    ◦ It ensure bidirectional communication between IoT     ◦ Accepts, accumulates, maintains, stores, and
+      networks and other networks                             process data of an application
+
+
+
+
+                                                                                                                   17
+Components of IoT
+▪   The components needed to sense, collect, process, and analyze data from IoT devices,
+    enabling smart applications and services.
+
+✓ IoT Core                                                          ✓ User Interface / Visualization
+    ◦ Sensors & Actuators, microcontrollers, internet                  ◦ Design sleek, visually appealing, interactive, and
+      connectivity, service platform including security                  ease-of-use graphical user interface (GUI)
+
+
+✓ IoT Gateway                                                       ✓ Cloud
+    ◦ It ensure bidirectional communication between IoT                ◦ Accepts, accumulates, maintains, stores, and
+      networks and other networks                                        process data of an application
+
+
+       ✓ Analytics
+         ◦ It indulges in conversion and analysis of data which results in
+           recommendations and future decision making
+
+
+       ✓ IoT Architectures
+         ◦ Graphical structure of the designed IoT-based solutions and products
+            ◦ 3 or 4-layer architecture, IoT-WF, oneM2M, etc.                                                                 18
+4-Layer View of IoT Architecture
+                                                                                       ▪      IoT architecture defines how different components
+                                                                                              of an IoT system interact to enable data collection,
+                                                                                              transmission, processing, and ultimately the delivery
+                                                                                              of services.
+
+
+
+
+                                                                                                                                                                                                19
+  Image Source: Sikder et al., “A Survey on Sensor-based Threats to Internet-of-Things (IoT) Devices and Applications” IEEE Communications Surveys & Tutorials, 23(2), pp. 1125 - 1159, 2021.
+20
+IoT Network Access Technologies
+▪   Basic attributes to classify different Access Technologies:
+     ▪   Range
+                                            ▪   Constrained devices
+          ✓   Short Range
+                                                  ✓   Low Resources
+          ✓   Medium Range
+                                                  ✓   Average Resources
+          ✓   Long Range
+                                                  ✓   High Resources
+
+     ▪   Frequency bands
+                                            ▪   Constrained networks
+          ✓   Licensed
+                                                  ✓   Low-Power Networks
+          ✓   Unlicensed (i.e. ISM)
+                                                  ✓   General (high-power) Networks
+
+     ▪   Power consumptions
+          ✓   Low
+          ✓   High
+
+     ▪   Topology
+          ✓   Mesh
+          ✓   Star
+          ✓   Tree                                                                    21
+IoT Network Access Technologies
+
+
+
+
+                                  22
+23
+Cloud-Centric IoT
+IoT Applications predominantly follow the Cloud-centric Model.
+
+
+
+
+                                                         Cloud
+                                                                   User
+                                                                 Application
+
+
+
+
+                                                 IoT
+                                               Network
+    Smart Home Application                                                     24
+   Layers in Cloud-Centric IoT
+                                                                               ▪   The cloud layer primarily deals with the
+                                                                                   storage and processing of the sensed data,
+Cloud Layer                                                                        which is acquired through the gateway.
+                                                                       Cloud
+
+
+
+                                                                               ▪   For application level data exchange from
+Connectivity                                                                       gateway to the cloud and also between IoT
+Layer                                                                              devise, protocols such as HTTP, MQTT,
+                                                                                   CoAP, XMPP, AMQP are used.
+
+Smart                                                                          ▪   For analyzing the collected IoT data, different
+Device                                                                             statistical analysis tools are employed in cloud.
+Layer
+
+                                                                               ▪   Sensor data analytics can also involve
+                                                                                   machine learning and deep learning models.
+
+
+                                                                                                                                   25
+         Image Source: https://www.zibtek.com/blog/iot-architecture/
+Cloud
+
+
+
+
+        26
+Cloud-hosted IoT Platforms
+▪   Consider an example of a transport and warehouse company
+      ▪   Tracking, configuring, and managing the sensors located at various locations of warehouses, vehicles, and
+          other supply chain entities are essential.
+
+      It is an extremely complex task and challenging for IoT developer.
+
+                 Solution: Cloud-hosted IoT Platforms
+▪   IoT Platform offers
+      ▪   Solutions to perform automated task for device discovery, managing
+          connectivity and configuration, software patch updates, and data
+          management for millions of devices on the fly with minimal human
+          interaction.
+
+▪   IoT Platform mainly provide middleware and infrastructure that
+    enables end-user to interact with smart objects seamlessly.
+
+▪   Normally IoT Platforms are offered by generic cloud providers such
+    as Amazon, Google, Microsoft, etc.
+                                                                                                                      27
+    Main Features of IoT Platforms
+▪   Device Control and Management
+     ✓ Primary goal is to manage the life cycle of the devices securely and reliably from the cloud platform.
+
+     ✓ Features like registration, identification, modeling, offloading tasks, remote administration, management,
+         troubleshooting, diagnostics, and software patch updating of devices along with authentication of cloud.
+
+
+▪   Network Management
+     ✓ It is the fundamental feature of the IoT platform
+
+     ✓ It provides a secure and persistent connectivity between IoT
+         devices and the cloud platform.
+
+     ✓ It includes the interoperate communication protocol such as
+         REST API, HTTP, MQTT, and CoAP.
+
+     ✓ The network layer is an enabler for the data acquisition, remote
+         management and control of devices by maintaining reliability,
+         security, and trustworthiness. It also provides multi-network
+         connections.
+                                                                                                                    28
+    Main Features of IoT Platforms
+▪   Data Analysis and Routing
+      ✓ It focuses on architectural components for handling data-related operations such as storage, executing,
+          controlling, delivering, routing, and enhancing the value of information using AI/ML/DL.
+
+      ✓ IoT data management has transitioned from traditional relational data management to heterogeneous and
+          geographically dispersed real-time data processing
+
+
+▪   Data Visualization, Alerts, and Notifications
+      ✓ It helps to create customizable dashboards and renders the IoT data
+          in real-time to the end user
+
+      ✓ It helps decision-makers to explore the insights easily using
+          visualization dashboard.
+
+      ✓ Alert and notifications feature provides an opportunity to inform the
+          end user or other entities to alert and send notifications through
+          email or messaging platform.
+
+
+                                                                                                                  29
+30
+    Types of IoT Platforms
+▪   IoT Platforms are classified into several categories based on the type of services provided mainly
+▪   Example:
+      ✓ In environment monitoring application, the goal is to collect the data, bring it into clouds, and process it.
+      ✓ In industrial automation, the focus is on controlling the devices and analyzing the data for change of control.
+
+Few Types:
+▪ IoT Application Enablement Platform (AEP)
+      ✓ provide tools and services to build, deploy and manage IoT
+          applications
+      ✓   Focuses on all services like device controlling, automated network
+          management, data analytics, visualization, alert, and notifications
+      ✓   AEP tolls are typically function as software-as-a-service (SaaS)
+
+▪   IoT Device Management Platform (DMP)
+      ✓   provision and configure new IoT devices on a network,
+      ✓   authenticate devices,
+      ✓   monitor the health and performance of devices,
+      ✓   deliver firmware and security updates over the air.
+                                                                                                                          31
+    Types of IoT Platforms
+▪   IoT Analytics and Visualization Platforms
+      ✓   focus on processing, analyzing, and presenting the massive amounts of data generated by IoT devices.
+      ✓   provides customizable dashboards for data visualization,
+      ✓   uses machine learning (ML) and artificial intelligence (AI) for predictive analytics
+      ✓   performs real-time data processing
+
+▪   IoT Cloud Platforms
+      ✓ provide users with the infrastructure required to create a IoT system.
+      ✓ provides a central location for all of the backend processes and data
+          to exist and operate
+      ✓   cloud platforms provide scalability
+
+       ❑ Few existing IoT Platforms:
+              •   AWS IoT Core; AWS IoT Greengrass; AWS IoT Analytics
+              •   Azure IoT Hub; Azure IoT Edge; Azure RTOS
+              •   Oracle IoT
+              •   ThingsBoard IoT Cloud
+              •   ThingWorx IIoT
+              •   Kaa IoT Cloud
+                                                                                                                 32
+33
+Limitations of Cloud-centric IoT
+▪   In CIoT architecture, all data needs to be sent to the cloud over the Internet, which puts heavy load on the network,
+    and also security & privacy is a big concern
+
+▪   After processing of those data, the control signals need to be traversed back to the device, which causes high latency
+
+
+                          ▪   Modern jet engines are fitted with thousands of sensors
+                              that generate a whopping 10GB data per second
+
+                          ▪   A twin-engine aircraft with these engines operating on
+                              average 8 hours a day will generate over 500TB data
+                              daily, and this is just the data from the engines!
+
+Commercial Jet Engine
+
+
+▪   A self-driving car generates gigabytes of
+    data per second containing information
+    about its route, speed, operating condition,
+    traffic situation, surrounding environment,
+    weather, video streaming, etc.
+                                                          Self-Driving Vehicle                                               34
+Edge and Fog Computing
+▪   To address the limitations of Cloud Computing in IoT applications, Edge and Fog Computing
+    have emerged.
+
+▪   Objective is to use the proximal computational resources for processing the sensor data.
+
+
+▪   Fog and Edge Computing:
+      ▪   Push the computation to as low as possible in terms of the CIoT
+          hierarchy, so that the latency and privacy requirements of the IoT
+          applications can be satisfied.
+
+      ▪   Edge computing processes data directly on or near the device
+          that generates it, while fog computing uses an intermediate layer
+          of "fog nodes" in a local network to process data closer to the
+          edge.
+
+
+
+
+                                                                                                35
+Fog Computing
+▪   In fog computing, intermediate nodes often referred to as fog nodes are situated within the LAN.
+▪   These nodes are including industrial controllers, network gateways, and connected devices.
+▪   They preprocess, reduce, and analyze data locally, sending only the necessary information to the
+    cloud or central data centers for further processing or long-term storage.
+
+                                                                                 ▪     This near-source data processing capability of fog
+                                                                                       computing makes it particularly suited for IoT.
+
+
+
+
+❖ Example: A practical example of fog computing in action is in
+  smart traffic light systems.
+                                                                                                                                            36
+     Image Source: https://eastgate-software.com/edge-fog-and-cloud-computing-key-comparisons/
+Edge Computing
+▪   Edge computing operates by processing data near the source of data generation, effectively at the
+    “edge” of the network.
+
+▪   This method contrasts with cloud computing’s centralized data processing and fog computing’s
+    intermediate processing points.
+
+▪   It is particularly advantageous for applications requiring
+    fast decision-making, such as autonomous vehicles,
+    industrial automation, augmented reality, smart sensors,
+    and other applications where real-time processing is
+    critical.
+
+Advantages:                          Disadvantages:
+✓ Reduced Latency                    ✓ Low Processing Power
+✓ Increased Security                 ✓ Increased Cost
+✓ Greater Bandwidth Efficiency       ✓ Increased Complexity
+
+                                                                                                        37
+Cloud vs Fog vs Edge Computing
+▪     Few key differences between cloud, fog, and edge computing
+
+    Features                Cloud                  Fog                  Edge
+    Data Processing         Central cloud server   Fog nodes in LAN     On the device or
+    Location                                                            sensor itself
+    Processing Power and    High                   Medium               Low
+    Storage Capability
+    Internet Connectivity   Needs 24/7 internet    Not required         Not required
+    Requirement             access
+    Data Security           Less secured as all    Secured as data is   Highly secure as
+                            data need to bring     distributed among    data stays on the
+                            into cloud             fog nodes in LAN     device
+    Installation and        Easy-to-implement      More overhead        More overhead and
+    Management              and cost-efficient     and cost             cost
+
+
+                                                                                            38
+Summary of Learnings
+▪   Fundamentals of IoT                       ▪   Fog Computing and Edge Computing
+     ✓   What is IoT, Brief History of IoT         ✓   Limitations of Cloud-centric IoT
+     ✓   Benefits of IoT, Global IoT Market        ✓   Use of Fog and Edge Computing
+
+
+▪   IoT Applications                          ▪   Cloud vs Fog vs Edge Computing
+
+▪   Components of IoT
+     ✓   IoT Architecture
+     ✓   IoT Network Access Technologies
+
+
+▪   Cloud-centric IoT Architecture
+
+▪   IoT Platforms
+     ▪   Main features of IoT Platforms
+     ▪   Main types of IoT Platforms
+
+
+
+                                                                                          39
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                40
+

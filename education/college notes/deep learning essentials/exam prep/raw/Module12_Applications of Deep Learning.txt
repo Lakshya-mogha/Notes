@@ -1,0 +1,2580 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                              Module 12
+
+                  Applications of Deep Learning
+Learning objective of Module 12
+
+
+
+➢ To understand and analyze real-world applications of deep learning
+  across various domains such as Recognition,             Detection,
+  Segmentation, restoration or enhancement.
+
+
+
+
+                                                                   2
+Parts
+➢ Emotion Classification
+
+➢ Image Deepfake Detection
+
+➢ Medical Image Analysis
+
+➢ Moving Object Segmentation
+
+➢ Multi-weather Image Restoration
+
+➢ Underwater Image Enhancement
+
+                                    3
+4
+       Part - I
+Emotion Classification
+
+
+
+
+                         5
+What is Emotion Classification
+
+➢ Emotion classification of images is the process of automatically identifying the emotional state or
+  feeling expressed in an image, usually through facial expressions or visual cues.
+
+➢ The model analyzes features such as facial muscle movements, eye expressions, posture,
+  and context within the image.
+
+➢ The goal is to assign each image to an emotion category — for example: Happy, Sad, Angry,
+  Fearful, Disgusted, Surprised, Neutral
+
+➢ Understanding emotions plays a vital role in human–computer interaction, mental health
+  analysis, customer experience, and social robotics.
+
+
+
+
+                                                                                                   6
+What is Emotion Classification
+
+➢ Emotion classification of images is the process of automatically identifying the emotional state or
+  feeling expressed in an image, usually through facial expressions or visual cues.
+
+➢ The model analyzes features such as facial muscle movements, eye expressions, posture,
+  and context within the image.
+
+
+
+                                                                          Happy
+                                                  Model                   Sad
+                                      Feature
+                                                          Classifier      Excitement
+                                     Extraction
+                                                                          Anger
+
+             Input Image                                                 Surprise
+
+                                                                         Output
+                                                                                                   7
+Why Emotion Classification
+
+Driver Monitoring Systems – fatigue or anger           Human Computer Interaction to build
+   detection of driver to prevent accidents               emotional aware assistants
+
+
+
+
+                                 Marketing Analytics
+
+
+
+
+                                                                                             8
+                  Emotion Classification
+
+
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+                                           IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 29, 2020
+
+
+
+
+                                                                             Paper link           9
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Proposed Method
+
+➢ The proposed method consists of
+     ❑ A dynamic imaging based deep network (LEARNet) to identify the emotion class for micro
+       expressions.
+
+     ❑ LEARNet: Lateral Accretive Hybrid network to spot the micro level involuntary changes in an
+       expression sequence and classify them according to basic emotion classes.
+
+
+
+
+                           Dynamic Image
+                                                                 LEARNet            Output
+                             Generation
+
+                                              Dynamic Image
+          Input Frames
+
+                                                                                      Paper link     10
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Proposed Method
+
+➢ The proposed method consists of
+      ❑ A dynamic imaging based deep network (LEARNet) to identify the emotion class for micro
+        expressions.
+
+      ❑ LEARNet: Lateral Accretive Hybrid network to spot the micro level involuntary changes in an
+        expression sequence and classify them according to basic emotion classes.
+
+
+➢ Dynamic imaging is used to transform the video sequences into one frame instance by
+  conserving spatio-temporal information.
+
+➢ These dynamic images are processed through the LEARNet which learns the dynamic-aware
+  features to interpret the class of micro expression.
+
+                                                                                       Paper link     11
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Proposed Method
+
+➢ Dynamic Image
+      ❑ Dynamic images are a compact representation of temporal information in a video sequence or
+        series of frames.
+
+      ❑ Instead of processing every frame individually, a dynamic image captures the motion and
+        appearance changes over time in a single image.
+
+➢ Dynamic image is a standard RGB image that holds the spatial and temporal information of a
+  whole video sequence in a single instance.
+
+
+
+
+                                                                                      Paper link   12
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Proposed Method
+
+➢ Dynamic Image Generation
+     ❑ A video is represented by its frames 𝐹1, 𝐹2 , … , 𝐹𝑇.
+     ❑ Each frame 𝐹𝑇 ​ is converted into a feature vector 𝜎 𝐹𝑡 ∈ ℝ𝑑 , representing RGB features
+       extracted from each individual frame 𝐹𝑡.                                     𝑡
+                                                                                 1
+     ❑ The time average (𝜙𝑡) of available feature vector is computed using 𝜙𝑡 = ෍ 𝜎 𝐹𝑇
+                                                                                                                   𝑡
+                                                                                                                       𝑇=1
+      ❑ Then the ranking function calculates a score associated with time 𝑡 by using
+                                                       𝜓 𝑡 𝑑 = < 𝑑, 𝜙𝑡 >
+                     𝑑
+               𝑑 ∈ ℝ represents a vector which computes the frame scores in a video and < . > represents the dot product
+                        Higher ranks are assigned to the frames at time 𝑙 i. e. (𝑙 >𝑡) ⇒ 𝛹 𝑙 𝑑 >𝛹 𝑡 𝑑 .
+      ❑ 𝑑 is computed by employing RankSVM
+                            𝛿         2
+                  𝐸 𝐷 =       𝑑 2+          ∗ ෍ max 0,1 − 𝛹 𝑙 𝑑 + 𝛹 𝑡 𝑑
+                            2      𝑇(𝑇 − 1)    𝑙>𝑡
+
+                            𝑑 ∗ = 𝜂 𝐹1, 𝐹2 , … , 𝐹𝑇; 𝜎 = 𝑎𝑟𝑔𝑚𝑖𝑛(𝐸 𝐷 )                                                  Paper link   13
+                         𝑑 ∗ has cumulative information of all the frames and can be used as a video descriptor.
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Proposed Method
+
+➢ LEARNet Architecture
+
+
+
+
+                                                          Paper link   14
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Datasets
+
+➢ CASME-I , CASME-II , CAS(ME) 2 and SMIC
+
+ ❑ CASME-I – contains 195 spontaneous micro-expression clips recorder at 60fps (frames
+   per second) from 35 participants, captured under controlled emotional elicitation settings
+
+          https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6553799
+
+
+
+ ❑ CASME-II – includes about 247 micro-expression samples from 26 people, recorded at
+   200fps with high resolution facial regions
+
+
+          https://pmc.ncbi.nlm.nih.gov/articles/PMC3903513/
+
+
+                                                                                    Paper link   15
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Datasets
+
+➢ CASME-I , CASME-II , CAS(ME) 2 and SMIC
+
+ ❑ CAS(ME) 2 – contains 206 spontaneous sequences (97 macro and 109 micro expressions)
+   from 22 subjects, recorded at 30fps in natural, spontaneous conditions.
+
+          https://www.researchgate.net/publication/304107896_CASME2_A_Database_of_Sp
+          ontaneous_Macro-expressions_and_Micro-expressions
+
+ ❑ SMIC – comprises 164 high speed clips (100fps) in the HS subset along with VS(normal
+   visual) and NIR(near infrared) at 25fps collected from 16 participants showing spontaneous
+   emotions
+          https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6553717
+
+
+                                                                                  Paper link    16
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Results
+
+
+ Visual comparison of existing model and LEARNEet over different expression of four datasets a)
+      CASME-I: Tension b) CASME-II: Happy c) CAS(ME)2 : Anger and d) SMIC: surprise.
+
+
+
+
+                                                                                  Paper link   17
+LEARNet: Dynamic Imaging Network for Micro Expression Recognition
+
+➢ Results
+
+
+                Recognition Accuracy                Computational Complexity Analysis
+    Method         CASME-I   CASME-II   CAS(ME) 𝟐    Network      #Layers    #Params
+                                                                             (millions)
+  LBP-TOP-SVM       64.07      57.16        -
+                                                      VGG-16         16         138
+  LBP-TOP-ELM       73.82        -          -
+                                                      VGG-19         19         144
+   MDMO-SVM         68.86      67.37        -
+                                                     GoogleNet       22          7
+   CNN-LSTN           -        60.98        -
+                                                      ResNet         18          11
+    VGG-16          36.59      44.29      44.29
+                                                      LEARNet        14          1.8
+    VGG-19          36.59      44.29      44.28
+    ResNet          76.39      74.49      74.48
+    LEARNet         80.62      76.57      76.33
+
+
+                                                                            Paper link    18
+Emotion Classification
+
+➢ Summary
+
+ ❑ Bridges Human Emotion and Artificial Intelligence
+
+  ❑ Powered by Deep Learning
+
+  ❑ Supported by Realistic Datasets
+
+ ❑ Wide Real-World Impact
+
+
+
+
+                                                       Paper link   19
+20
+        Part - II
+Image Deepfake Detection
+
+
+
+
+                           21
+What is deepfake?
+
+
+➢ A deepfake is a type of synthetic media created using deep learning techniques like generative models
+  to produce highly realistic fake content.
+
+➢ Content: Text, Audio, and Image/video
+
+
+
+
+                                                                                                       22
+                                                                                          Paper Link
+Visual deepfake
+
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Example: replacing a person’s face in an image or video with someone else’s face
+
+
+
+
+                                                                                                    23
+Visual deepfake generation
+
+
+
+
+                             Typical pipeline for Visual Deepfake Generation
+
+
+
+
+                                                                               24
+Visual deepfake generation
+
+
+
+
+                             Typical pipeline for Visual Deepfake Generation
+
+
+
+
+                                                                               25
+Visual deepfake generation
+
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+➢ Face swapping: involves replacing a person’s face in an image or video with someone else’s face
+
+
+
+
+                                                                                                    26
+Visual deepfake generation
+
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Face generation: involves generating new photorealistic facial images that do not exist in reality and do
+  not represent existing identities
+
+
+
+
+                                                DALL·E 2. Accessed: Oct. 17, 2023. [Online]. Available: https://openai.com/dall-e-2
+                                                                                                                              27
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Face generation: involves generating new photorealistic facial images that do not exist in reality and do
+  not represent existing identities
+
+
+➢ Face generation: To create realistic images, deep learning models are trained on vast datasets of
+  human faces to learn patterns and characteristics
+
+
+
+
+                                                DALL·E 2. Accessed: Oct. 17, 2023. [Online]. Available: https://openai.com/dall-e-2
+                                                                                                                              28
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Face generation: involves generating new photorealistic facial images that do not exist in reality and do
+  not represent existing identities
+
+
+➢ Face generation: To create realistic images, deep learning models are trained on vast datasets of
+  human faces to learn patterns and characteristics
+
+
+➢ Face generation: DALL-E2 generate face with provided texts. For example, ‘‘generates a face for a 30-
+  year-old Asian male with a moustache’’
+
+
+
+
+                                                DALL·E 2. Accessed: Oct. 17, 2023. [Online]. Available: https://openai.com/dall-e-2
+                                                                                                                              29
+Visual deepfake generation
+
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Face generation: involves generating new photorealistic facial images that do not exist in reality and do
+  not represent existing identities
+
+
+
+
+                                                DALL·E 2. Accessed: Oct. 17, 2023. [Online]. Available: https://openai.com/dall-e-2
+                                                                                                                              30
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Lip-syncing: Manipulating a person’s lip movements in a video to synchronise them with different
+  audio clips creates an illusion of accurate speech alignment.
+
+
+
+
+                                                                                                    31
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+
+➢ Lip-syncing: Manipulating a person’s lip movements in a video to synchronise them with different
+  audio clips creates an illusion of accurate speech alignment.
+
+
+
+
+                                                                                                    32
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+➢ Lip-syncing: Manipulating a person’s lip movements in a video to synchronise them with different
+  audio clips creates an illusion of accurate speech alignment.
+
+
+➢ Lip-syncing: This is a challenging process because the appearance and movement of the lower face,
+  specifically the lip region, are essential for the formation of realistic lip synthesis
+
+
+
+
+                                                                                                    33
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+➢ Reenactment: involves animating a target face or body in a video by replicating the facial
+  expressions or body movements of a source.
+
+
+
+
+                                                                                                    34
+Visual deepfake generation
+
+➢ Visual deepfakes involve manipulating or synthesizing images and videos using DL-based techniques
+  to alter facial expressions, gestures, lip movements, and even entire body movements of individuals.
+
+➢ Reenactment: involves animating a target face or body in a video by replicating the facial
+  expressions or body movements of a source.
+
+
+➢ Reenactment: generates realistic and coordinated movements throughout the video sequence,
+  ensuring temporal coherence and natural actions.
+
+
+
+
+                                                                                                    35
+Visual deepfake datasets
+
+
+Celeb-DF-v2:
+
+      ➢ 590 original videos covering 62 celebrities and 5639 manipulated videos generated by
+        swapping faces for each pair of the 62 subjects.
+      ➢ https://cse.buffalo.edu/~siweilyu/celeb-deepfakeforensics.html
+      ➢ https://arxiv.org/pdf/1909.12962.pdf
+
+
+
+
+                                                                                               36
+Visual deepfake datasets
+
+
+FaceForensics++:
+
+      ➢ Contains 28 subjects, with 1000 original videos and 3000 manipulated videos.
+      ➢ https://github.com/ondyari/FaceForensics
+      ➢ https://arxiv.org/pdf/1901.08971.pdf
+
+
+
+
+                                                                                       37
+Visual deepfake datasets
+
+
+DeeperForensics:
+
+      ➢ 60,000 (50k: original and 10k manipulated) high-quality videos.
+      ➢ https://github.com/EndlessSora/DeeperForensics-1.0
+      ➢ https://arxiv.org/pdf/2001.03024.pdf
+
+
+
+
+                                                                          38
+Visual deepfake detection
+
+➢ Can you determine which are real and which are fake?
+
+
+
+
+                                                         39
+Visual deepfake detection
+
+➢ Can you determine which are real and which are fake?
+
+
+
+
+         Real
+
+
+
+
+        Fake
+
+
+
+
+                                                         40
+Visual deepfake detection
+
+➢ Can you determine which are real and which are fake?
+
+
+
+
+                                                         41
+Visual deepfake detection
+
+➢ Face forgery detection methods achieve high accuracy under the within-database scenario where training
+  and testing forgeries are synthesized by the same algorithm.
+
+
+
+
+                                                                                                           42
+Visual deepfake detection
+
+➢ Face forgery detection methods achieve high accuracy under the within-database scenario where training
+  and testing forgeries are synthesized by the same algorithm.
+
+
+
+
+                                                                                                           43
+Visual deepfake detection
+
+➢ Face forgery detection methods achieve high accuracy under the within-database scenario where training
+  and testing forgeries are synthesized by the same algorithm.
+➢ In general, gaining satisfying performance under the cross-database scenario where training and testing
+  forgeries are synthesized by different algorithms is very important.
+
+
+
+
+                                                                                                            44
+Visual deepfake detection
+
+➢ Face forgery detection methods achieve high accuracy under the within-database scenario where training
+  and testing forgeries are synthesized by the same algorithm.
+➢ In general, gaining satisfying performance under the cross-database scenario where training and testing
+  forgeries are synthesized by different algorithms is very important.
+
+
+
+
+                                                                                                            45
+                      Visual Deepfake Detection
+
+
+MTD-Net: Learning to Detect Deepfakes Images by Multi-Scale Texture Difference,
+                                                  IEEE Transactions On Information Forensics And Security, Vol. 16, 2021
+
+
+
+
+                                                                                                                  46
+                                                                                                      Paper link
+Visual Deepfake Detection
+
+➢ Proposed Approach
+
+➢ They find multi-scale texture difference information plays an important role in face forgery detection.
+
+
+         ❑ Multi-scale Texture Difference
+           model
+         ❑ Central difference convolution
+
+         ❑ Spatial pyramid pooling
+
+
+
+
+                                                                                                            47
+                                                                                                  Paper link
+Visual Deepfake Detection
+
+➢ Proposed Approach
+
+
+
+
+                                  48
+                            Paper link
+Visual Deepfake Detection
+
+➢ Proposed Approach
+
+
+▪ k: kernel size
+▪ n: number of channels
+▪ s: stride size,
+▪ d: dilation rate
+▪ cdc: central difference
+   convolution.
+
+
+
+
+                                  49
+                            Paper link
+Visual Deepfake Detection
+
+➢ Proposed Module: Central Difference Convolution
+
+
+
+
+                                    Central Difference Convolution
+
+
+
+
+                                                                           50
+                                                                     Paper link
+Visual Deepfake Detection
+
+➢ Proposed Module: Central Difference Convolution
+
+
+
+
+                                    Central Difference Convolution
+
+
+
+
+                                                                           51
+                                                                     Paper link
+Visual Deepfake Detection
+
+➢ Proposed Module: Central Difference Convolution
+
+
+
+
+       The visual image obtained using the method in [52]. We can clearly see that the extracted features are different. From left to right
+      are the fake image, the features extracted by CDC, and the features extracted by VC. (a) Full face. (b) Edge of scarf (real area). (c)
+                                                              Eyes (fake area).
+
+
+                                                                                                                                               52
+                                                                                                                                        Paper link
+Visual Deepfake Detection
+
+➢ Proposed Approach
+
+
+▪ k: kernel size
+▪ n: number of channels
+▪ s: stride size,
+▪ d: dilation rate
+▪ cdc: central difference
+   convolution.
+
+
+
+
+                                 block1 in texture
+                            difference feature module
+
+
+                                                              53
+                                                        Paper link
+Visual Deepfake Detection
+
+➢ Proposed Approach
+
+
+▪ k: kernel size
+▪ n: number of channels
+▪ s: stride size,
+▪ d: dilation rate
+▪ cdc: central difference
+   convolution.
+
+
+
+
+                                 block1 in texture           block2 in texture
+                            difference feature module   difference feature module
+
+
+                                                                                          54
+                                                                                    Paper link
+Visual Deepfake Detection
+
+➢ Proposed Approach
+
+
+▪ k: kernel size
+▪ n: number of channels
+▪ s: stride size,
+▪ d: dilation rate
+▪ cdc: central difference
+   convolution.
+
+
+
+
+                                 block1 in texture           block2 in texture      atrous spatial pyramid pooling
+                            difference feature module   difference feature module
+
+
+                                                                                                                 55
+                                                                                                       Paper link
+Visual Deepfake Detection
+
+➢ Databases
+
+   1. Faceforensics++: For 1,000 videos in each sub-database, they used 720 videos for training, 140
+      videos for validation, and 140 videos for testing.
+
+   2. DeeperForensics-1.0: For 1000 videos in each sub-database, they split into training, validation,
+      and testing with 7: 1: 2.
+
+   3. Celeb-DF: They use the test set provided by the database itself. For training, randomly select
+      15% of the videos as validation set, with the remaining 85% for training.
+
+   4. DFDC: They split DFDC database according to its folder structure. The first 35 folders for training,
+      folders from 36 to 40 for validation and the last 10 folders for testing.
+
+
+
+
+                                                                                                       56
+                                                                                                Paper link
+Visual Deepfake Detection
+
+➢ Training
+
+     ❑ Major aims to train a proposed network Yfake/real = P(xface), which gives an accurate prediction
+       whether the input face image real or fake.
+
+
+     ❑ The networks are optimized via Adam. We set the base learning rate as 0.001 and use
+       Cosine learning rate schedule
+
+
+     ❑ The batch size is set as 64 for about 50 epochs training. For the loss function, we choose the
+       cross-entropy function, which is often used as the loss of binary classification task functions
+
+
+
+
+                                                                                                          57
+                                                                                                 Paper link
+Visual Deepfake Detection
+
+➢ Evaluation Measures
+
+    ❑ Accuracy for Faceforensics++ and DeeperForensics-1.0.
+                                              𝑠𝑡𝑝
+                                    𝐴𝑐𝑐 =
+                                            𝐴𝐿𝐿𝑡𝑒𝑠𝑡
+
+
+                  ❑ Stp is the number of images classified correctly,
+                  ❑ ALLtest is the number of pictures participating in the test
+
+
+
+    ❑ AUC is used as another evaluation metric for Celeb-DF and DFDC.
+
+
+
+
+                                                                                        58
+                                                                                  Paper link
+Visual Deepfake Detection
+
+➢ Results Analysis
+        Comparative analysis of detection performance with the other recent methods. Each detection method in the
+                              table is trained and tested under the condition of face images
+
+
+
+
+                                                                                                                      59
+                                                                                                                Paper link
+Visual Deepfake Detection
+
+➢ Results Analysis
+                            Benefits of multi-scale information
+
+
+
+
+                                                                        60
+                                                                  Paper link
+Visual Deepfake Detection
+
+➢ Results Analysis
+                             Benefits of multi-scale information
+
+
+
+
+                            Benefits of texture difference features
+
+
+
+
+                                                                            61
+                                                                      Paper link
+Visual Deepfake Detection
+
+➢ Results Analysis
+              Comparative analysis of cross-databases experiment. Each detection method in the table is
+                               trained and tested under the condition of face images
+
+
+
+
+                                                                                                                62
+                                                                                                          Paper link
+Visual Deepfake Detection
+
+➢ Summary
+
+
+  ❑ Identifies Manipulated Visual Content
+
+  ❑ Analyzes Subtle Visual Artifacts
+
+  ❑ Utilizes Deep Learning Models
+
+  ❑ Ensures Media Trust and Security
+
+
+
+
+                                                  63
+                                            Paper link
+64
+      Part - III
+Medical Image Analysis
+
+
+
+
+                         65
+What is Medical Image Analysis
+
+➢ Medical Image Analysis is the process of extracting meaningful information from medical images
+  using computational technique
+
+➢ Tasks in Medical Image Analysis using Deep Learning
+
+
+                                          Medical Image
+                                          Classification
+
+                             Disease                       Object Detection
+                           Progression                         / Lesion
+                            Prediction                        Detection
+                                          Medical Image
+                                          Analysis Using
+                                          Deep Learning
+                          Medical Image                    Medical Image
+                          Enhancement /                    Segmentation
+                           Restoration
+                                          Medical Image
+                                             Super
+                                           Resolution
+                                                                                             66
+Why Medical Image Analysis
+
+
+         Disease Detection   Robotic Surgery - Real-Time Surgical
+                                    Scene Understanding
+
+
+
+
+                                                                    67
+What is Medical Image Analysis
+
+➢ Medical Image Analysis is the process of extracting meaningful information from medical images
+  using computational technique
+
+➢ Tasks in Medical Image Analysis Using Deep Learning
+
+➢ Image Classification
+
+
+                                                              Tumor
+                                        Medical Image
+                                        Classification
+                                           Model               No Tumor
+
+                                                                Output
+                   Input Image
+
+
+                                                                                             68
+What is Medical Image Analysis
+
+➢ Medical Image Analysis is the process of extracting meaningful information from medical images
+  using computational technique
+
+➢ Tasks in Medical Image Analysis Using Deep Learning
+
+➢ Image Enhancement
+
+
+
+
+                                        Medical Image
+                                        Enhancement
+                                           Model
+
+
+
+                Degraded Input                                   Enhanced Output
+                    Image                                            Image
+                                                                                             69
+What is Medical Image Analysis
+
+➢ Medical Image Analysis is the process of extracting meaningful information from medical images
+  using computational technique
+
+➢ Tasks in Medical Image Analysis Using Deep Learning
+
+➢ Image Segmentation
+
+
+
+
+                                        Medical Image
+                                        Enhancement
+                                           Model
+
+
+
+                 Input Image                                   Segmentation Output
+
+                                                                                             70
+What is Medical Image Analysis
+
+➢ Medical Image Analysis is the process of extracting meaningful information from medical images
+  using computational technique
+
+➢ Tasks in Medical Image Analysis Using Deep Learning
+
+➢ Image Super-Resolution
+
+
+
+
+                                        Medical Image
+                                       Super-Resolution
+                                           Model
+
+
+                 Low Resolution
+                  Input Image                                     High Resolution
+                                                                   Output Image
+                                                                                             71
+           Medical Image Super-Resolution
+
+
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+                                         IEEE International Conference on Multimedia and Expo (ICME), 2023
+
+
+
+
+                                                                                   Paper link          72
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Model Architecture
+
+➢ The proposed method consists of two sub-networks
+     ❑ Super-Resolution (SR) Network – generates high-resolution medical images.
+     ❑ Diagnosis Network – classifies the generated high-resolution images.
+
+
+
+
+                                                                                   Paper link   73
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Model Architecture
+
+➢ The proposed method consists of two sub-networks
+     ❑ Super-Resolution (SR) Network – generates high-resolution medical images.
+     ❑ Diagnosis Network – classifies the generated high-resolution images.
+     ❑ Diagnosis-guided Attention – designed so that the SR network would focus more on the
+       important regions relevant to diagnosis
+
+
+
+
+                                                                                    Paper link   74
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Model Architecture
+
+➢ The proposed method consists of two sub-networks
+     ❑ Super-Resolution (SR) Network
+        ❑ Based on ResNet architecture for feature extraction.
+        ❑ Uses deformable convolution to capture irregular-shaped ROIs common in medical images.
+        ❑ Generates weighted feature maps using spatial attention (𝑊𝑠𝑟).
+
+
+
+
+                                                                                   Paper link   75
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Model Architecture
+
+➢ The proposed method consists of two sub-networks
+     ❑ Diagnosis Network
+        ❑ Uses ResNet50 as the backbone for image classification.
+        ❑ Applies diagnosis-guided attention (𝑊𝑑𝑖𝑎𝑔) on early feature maps to emphasize disease-
+          relevant regions.
+        ❑ Classifies SR images into diagnostic categories
+
+
+
+
+                                                                                      Paper link   76
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Model Architecture
+
+➢ The proposed method consists of two sub-networks
+     ❑ Diagnosis-guided Attention
+        ❑ Computes spatial attention maps using both average and max pooling across
+          channels.
+        ❑ Enforces similarity between the two attention maps with:
+                                                        2
+                                𝐿𝑎𝑡𝑡𝑛 =   𝑊𝑠𝑟 − 𝑊𝑑𝑖𝑎𝑔
+                                                        𝐹
+
+
+
+
+                                                                                      Paper link   77
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Loss Function
+
+➢ The total loss function contains the SR loss, the diagnosis loss, and the diagnosis-guided
+  attention loss.
+      ❑ SR Network
+        ❑ Pixel-wise loss between the SR image 𝐼𝑠𝑟 and the ground truth high-resolution
+          images 𝐼𝑔𝑡
+                                         𝑁
+                                     1   (𝑖)   (𝑖)
+                                𝐿𝑆𝑅 = ෍ 𝐼𝑠𝑟 − 𝐼𝑔𝑡
+                                     𝑁             1
+                                        𝑖=1
+        ❑ Where
+                   (𝑖)   (𝑖)
+                  𝐼𝑠𝑟 , 𝐼𝑔𝑡 are the SR image and the ground truth high-resolution
+                  image of the 𝑖𝑡ℎ image in the training set, respectively.
+                  𝑁 is the number of images in the training set.
+                                                                                          Paper link   78
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Loss Function
+
+➢ The total loss function contains the SR loss, the diagnosis loss, and the diagnosis-guided
+  attention loss.
+      ❑ Diagnosis Network
+        ❑ Uses cross-entropy loss between the predicted label (denoted as 𝑦ො𝑖𝑐 ) and the
+          ground truth label (denoted as 𝑦𝑖𝑐 ), where 𝑖 denotes the 𝑖𝑡ℎ image and 𝑐 denotes
+          the 𝑐𝑡ℎ class and 𝑀 denotes the number of classes of the data set.
+                                           𝑁   𝑀
+                                      1
+                               𝐿𝐷𝑖𝑎𝑔 = ෍ ෍ 𝑦𝑖𝑐 log 𝑦ො𝑖𝑐
+                                      𝑁
+                                           𝑖=1 𝑐=1
+
+      ❑ Total Loss Function
+
+                              𝐿 𝑇𝑜𝑡𝑎𝑙 = 𝐿𝑆𝑅 + 𝜆1 𝐿𝐷𝑖𝑎𝑔 + 𝜆2 𝐿𝐴𝑡𝑡𝑛
+
+                                                                                        Paper link   79
+                          𝜆1 and 𝜆2 are two balancing hyperparameters
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Datasets
+
+   ❑ ADNI-MRI: 3D MRI brain scans (from ADNI (Alzheimer’s Disease Neuroimaging Initiative))
+
+   ❑ ADNI-PET: 3D PET brain scans (from ADNI)
+
+   ❑ Demented-MRI: 2D MRI images (from Haywhale Community)
+
+
+➢ Preprocessing
+
+   ❑ 3D MRI and PET images sliced into 2D images (axial plane, 0.01 mm intervals)
+   ❑ Randomly split the data into Training : Validation : Testing = 8 ∶ 1 ∶ 1
+
+
+
+
+                                                                                Paper link   80
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Evaluation Measures
+
+➢ PSNR (Peak Signal to Noise Ratio)
+
+  ❑ PSNR measures the reconstruction quality of an image by comparing it to the ground truth
+    image
+                                               𝑀𝐴𝑋𝐼2
+                             𝑃𝑆𝑁𝑅 = 10 𝑙𝑜𝑔10
+                                               𝑀𝑆𝐸
+
+
+  ❑ 𝑀𝐴𝑋𝐼 is the maximum possible pixel value (eg. 255 for 8 bit image)
+
+  ❑ A higher PSNR means the reconstructed image is closer to the ground truth.
+
+  ❑ PSNR captures pixel-level fidelity not perceptual similarity
+
+                                                                                 Paper link    81
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Evaluation Measures
+
+➢ SSIM (Structural Similarity Index)
+
+  ❑ SSIM measures the perceptual similarity between two images by considering luminance,
+    contrast and structure of the image with ground truth, instead of just the pixel differences.
+                                                         2𝜇𝑥 𝜇𝑦 + 𝐶1 2𝜎𝑥𝑦 + 𝐶2
+                                        𝑆𝑆𝐼𝑀 =
+                                                     𝜇𝑥2 + 𝜇𝑦2 + 𝐶1 𝜎𝑥2 + 𝜎𝑦2 + 𝐶2
+            𝜇𝑥 𝑎𝑛𝑑 𝜇𝑦 : mean intensity,
+            𝜎𝑥 𝑎𝑛𝑑 𝜎𝑦 : variance,
+            𝜎𝑥𝑦 : Covariance between images
+            𝐶1 : stabilization constant for luminance term (i.e mean 𝜇𝑥 𝑎𝑛𝑑 𝜇𝑦 )
+            𝐶2 : stabilization constant for contrast and structure term (i.e variance and covariance term 𝜎𝑥 , 𝜎𝑦 𝑎𝑛𝑑 𝜎𝑥𝑦
+
+
+  ❑ SSIM =1 implies images are identical, SSIM=0 implies images are very different
+
+  ❑ SSIM better reflects human visual perception than PSNR
+                                                                                                                            Paper link   82
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Results
+
+➢ Ablation Study
+
+                 Methods      ADNI-MRI         ADNI-PET       Demented-MRI
+
+                            PSNR    SSIM     PSNR    SSIM     PSNR    SSIM
+
+            SR              32.42   0.9290   33.12   0.9444   30.14   0.9525
+            SR+DConv        35.56   0.9321   33.16   0.9449   30.34   0.9540
+            SR+Dconv+Diag   34.17   0.9491   33.19   0.9452   30.44   0.9547
+            SR+Dconv+Diag   35.56   0.9595   33.89   0.9487   30.69   0.9567
+            +Attn
+
+
+
+                                                                               Paper link   83
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Results
+
+
+   Quantitative comparisons (Avg PSNR and
+    SSIM) with State-of-the-art SR methods   Test Accuracy for Diagnosis task
+
+
+
+
+                                                                     Paper link   84
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Results
+
+Qualitative comparison on ADNI-PET data set   Qualitative comparison on Demented-MRI data
+            (Avg PSNR and SSIM)                         set (Avg PSNR and SSIM)
+
+
+
+
+                                                                           Paper link   85
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Results
+
+            Qualitative comparison on ADNI-MRI data set (Avg PSNR and SSIM)
+
+
+
+
+                                                                              Paper link   86
+Medical Image Super-Resolution via Diagnosis-Guided Attention
+
+➢ Summary
+
+  ❑ Disease Detection and Classification
+
+  ❑ Medical Image Segmentation
+
+  ❑ Image Enhancement and Restoration
+
+  ❑ Clinical Decision Support
+
+
+
+
+                                                           Paper link   87
+88
+        Part - IV
+Moving Object Segmentation
+
+
+
+
+                             89
+Moving Object Segmentation
+
+➢ Why we need moving object segmentation?
+
+
+
+
+   ❑ Automated video surveillance system.               ❑ Automated traffic monitoring.
+
+
+
+                                                               ➢ Expects clean data as input
+
+                                                               ➢ Heavily depends on sub-tasks
+
+
+
+                                                                                               90
+                      ❑ Automated driving assistance system.
+Moving Object Segmentation
+
+➢ Introduction
+
+
+
+
+                             91
+Moving Object Segmentation
+
+➢ Experimental Databases
+
+
+➢ CDnet-2014 Database [1]
+
+       ▪ Total 53 videos
+
+       ▪ Bad Weather, Night videos, shadow type videos
+         are covered.
+
+       ▪ Size of frame 360x240.
+
+       ▪ Number of frames are varying from 1000 to 10000.
+
+
+
+
+[1]. Wang et al., “CDnet 2014: An Expanded Change Detection Benchmark Datasets”, CVPR-2014
+                                                                                             92
+Moving Object Segmentation
+
+➢ Experimental Databases
+
+
+➢ DAVIS-2016 Database [1]
+
+
+      • Total 50 videos
+      • 50 to 200 frames per video.
+
+      • Size of frame 854x480
+
+
+
+
+[1]. Perazzi et al., “A benchmark dataset and evaluation methodology for video object segmentation,” CVPR, 2016.
+                                                                                                                   93
+Moving Object Segmentation
+
+➢ Evaluation Measures
+
+➢ The average {Precision, Recall and F-measure} are the evaluation measures for MOS.
+➢ These parameters are measured in terms of True positive, True negative, False positive, False
+  negative.
+
+
+
+
+                                                                                                  94
+Moving Object Segmentation
+
+➢ Evaluation Measures
+
+➢ The average {Precision, Recall and F-measure} are the evaluation measures for MOS.
+➢ These parameters are measured in terms of True positive, True negative, False positive, False
+  negative.
+
+                              True Positive
+        Pr ecision =
+                       True Positive + False Positive
+
+                            True Positive
+        Re call =
+                    True Positive + False Negative
+
+
+                           2  Precision  Recall
+        F − measure =
+                             Precision + Recall
+
+
+                                                                                                  95
+Moving Object Segmentation
+
+➢ Evaluation Measures
+
+➢ The average {Precision, Recall and F-measure} are the evaluation measures for MOS.
+➢ These parameters are measured in terms of True positive, True negative, False positive, False
+  negative.
+                                                                           False negative
+                            True Positive
+        Pr ecision =
+                     True Positive + False Positive                         False positive
+
+
+
+                            True Positive
+        Re call =
+                    True Positive + False Negative                                   True negative
+
+
+                          2  Precision  Recall                  Estimated Output                   Groundtruth
+        F − measure =
+                            Precision + Recall                                True positive
+
+
+
+                                                                                                                   96
+Moving Object Segmentation
+
+
+
+
+     A Deep Convolutional Neural Network for Video Sequence Background
+                             Subtraction (PR-2017)
+
+
+
+
+                                                                Paper link   97
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+➢ Step-I: Background Estimation
+   ❑ Novel background subtraction from video sequences algorithm that uses a deep CNN to perform
+     the segmentation.
+
+   ❑ Background pixel at location ( x, y ) and at color channel k is defined by BK(x, y, k ), whose value
+     is calculated using following equation:
+
+
+
+
+                                                                                          Paper link   98
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+➢ Step-I: Background Estimation
+   ❑ Novel background subtraction from video sequences algorithm that uses a deep CNN to perform
+     the segmentation.
+
+   ❑ Background pixel at location ( x, y ) and at color channel k is defined by BK(x, y, k ), whose value
+     is calculated using following equation:
+
+
+                     bm
+
+                     BL( x, y, k , i)
+   BK ( x, y, k ) = i =1                 ,   k = {R, G , B}
+                           bm
+
+                                                                                          Estimated Background
+
+
+
+
+                                                                                          Paper link        99
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+➢ Step-II: Foreground Segmentation
+   ❑ Input frame along with the corresponding background image are patch-wise processed.
+
+
+
+
+                                                                                           Paper link 100
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+➢ Step-II: Foreground Segmentation
+   ❑ Input frame along with the corresponding background image are patch-wise processed.
+
+
+
+
+                                                          Foreground
+                                             CNN         Segmentation
+
+
+
+
+                                                                                           Paper link 101
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+➢ Step-II: Foreground Segmentation
+   ❑ Input frame along with the corresponding background image are patch-wise processed.
+
+
+
+
+                                                           Foreground
+                                               CNN        Segmentation
+
+
+
+
+   ➢ Time consuming process due to patch-wise approach.
+                                                                                           Paper link 102
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+➢ Training and Testing Overview
+
+
+
+
+                                  Paper link 103
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+
+
+
+                             Paper link 104
+Moving Object Segmentation
+
+➢ Proposed Approach
+
+
+
+
+➢ Binary Cross Entropy is calculated between the network outputs and the corresponding vectorized
+  ground truth patches.
+
+                                                                                       Paper link 105
+Moving Object Segmentation
+
+➢ Result Analysis
+
+
+    F-measure metric comparison of different background subtraction algorithms over the 6 categories of
+       the CDnet2014, namely 1) Baseline (BSL), Dynamic background (DBG), Camera jitter (CJT),
+                    Intermittent object motion (IOM), Shadow (SHD), Thermal (THM).
+
+
+
+
+                                                                                                Paper Link
+                                                                                        Paper link 106
+Moving Object Segmentation
+
+➢ Result Analysis
+
+
+  F-measure metric comparison of different background subtraction algorithms over the 5 categories of
+  the CDnet2014, namely Bad weather (BDW), Low framerate (LFM), Night videos (NVD), PTZ (PTZ),
+                                          Turbulence (TBL).
+
+
+
+
+                                                                                        Paper link 107
+Moving Object Segmentation
+
+➢ Result Analysis
+
+
+
+
+                Input frame Ground-truth   CNN   SuBSENSE   PBAS   GMM
+                                                                         Paper link 108
+Moving Object Segmentation
+
+➢ Summary
+
+  ❑ Automated Video Surveillance
+
+  ❑ Traffic Flow and Violation Analysis
+
+  ❑ Autonomous Driving and Navigation
+
+  ❑ Human Activity and Gesture Recognition
+
+
+
+
+                                             109
+110
+           Part - V
+Multi-weather Image Restoration
+
+
+
+
+                                  111
+Multi-weather Image Restoration
+
+
+
+
+                                                                       112
+                         Limitation of Object Detection/Segmentation
+Multi-weather Image Restoration
+
+
+
+
+          ?                                 ?
+                                                                       ?
+
+
+
+
+                                                                           113
+                         Limitation of Object Detection/Segmentation
+Multi-weather Image Restoration
+
+➢ Incident due to bad weather
+
+
+
+
+                                  114
+Multi-weather Image Restoration
+
+➢ Incident due to bad weather
+
+
+
+
+                                  115
+Multi-weather Image Restoration
+➢ Hazy Weather Conditions
+
+        Day-time                                        Night-time
+
+
+
+
+                            Day-time                                  Night-time
+
+
+
+
+                                                                                   116
+                            Various Real World Weather Degradations
+Multi-weather Image Restoration
+
+➢ Rainy Weather Conditions
+
+        Day-time                                         Night-time
+
+
+
+
+                             Day-time                                  Night-time
+
+
+
+
+                                                                                    117
+                             Various Real World Weather Degradations
+Multi-weather Image Restoration
+
+➢ Snowy Weather Conditions
+
+        Day-time                                     Night-time
+
+
+
+
+                        Day-time                                   Night-time
+
+
+
+
+                                                                                118
+                         Various Real World Weather Degradations
+Multi-weather Image Restoration
+➢ Discussion on some existing methods
+  ❑ Prior based models.
+
+
+
+
+                                        119
+Multi-weather Image Restoration
+➢ Discussion on some existing methods
+   ❑ Prior based models.
+   ❑ Weather specific models
+
+
+
+
+                                        120
+Multi-weather Image Restoration
+➢ Discussion on some existing methods
+
+  ❑ Prior based models.
+  ❑ Weather specific models
+
+
+
+
+                                        121
+Multi-weather Image Restoration
+➢ Discussion on some existing methods
+   ❑ Prior based models.
+   ❑ Weather specific models.
+   ❑ Sequential degradation learning
+   ❑ Computational complexity.
+   ❑ Limited video based algorithms.
+
+
+
+
+                                        122
+Multi-weather Image Restoration
+➢ Brief Overview
+
+
+
+
+                                  De-snowing
+                                   De-raining
+                                   De-hazing
+                                   Algorithm
+
+
+
+
+               Input Image                      Output Image
+
+
+
+
+                                                               123
+Multi-weather Image Restoration
+➢ Brief Overview
+
+
+
+
+                     De-hazing    De-raining   De-snowing
+                     Algorithm    Algorithm     Algorithm
+
+
+
+     Input Image        Computational Complexity ?          Output Image
+
+
+                        Training data requirement ??
+                   Sequential degradation learning ???
+                                                                           124
+Multi-weather Image Restoration
+➢ Why synthetic data generation?
+
+
+
+
+   Input Images
+
+
+
+
+   Clean Images   ?                ?   ?
+                                           125
+Multi-weather Image Restoration
+➢ Why synthetic data generation?
+  ❑ Synthetic Hazy Image Generation
+
+
+
+
+                                      126
+Multi-weather Image Restoration
+➢ Why synthetic data generation?
+  ❑ Synthetic Rainy Image Generation
+
+
+
+
+       Input Image          Transmission Map   Rain Streaks   Rainy Image
+Multi-weather Image Restoration
+➢ Why synthetic data generation?
+  ❑ Synthetic Snowy Image Generation
+
+
+
+                            Snow
+                            Mask
+
+
+
+
+                            Snow
+                            Mask
+
+
+
+
+                                                                        128
+        Input Image                    Transmission Map   Snowy Image
+Multi-weather Image Restoration
+➢ Synthetic and Real data
+
+
+
+
+    Synthetic Images
+
+
+
+
+    Real-world Images
+
+                                  129
+Multi-weather Image Restoration
+➢ Major Contributions
+
+➢ A novel unified architecture for multi-weather image restoration is proposed. It
+  utilizes a single trainable model to restore all weather degradations.
+
+
+➢ A domain-translation with multi-attentive feature learning to achieve unified
+  model’s generalizability on various real-world degradations.
+
+
+➢ A progressive multi-domain deformable alignment with cascaded multi-head
+  attention modules are proposed for multi-weather image restoration.
+
+
+
+                                                                                     130
+                                                                        Paper link
+Multi-weather Image Restoration
+➢ Proposed Solution
+                   𝑫𝑻                                                  Restoration Generator (Gr)
+                            𝑰𝔻𝟑     𝑪𝟏                                                                                     De3
+         𝐼                                                                                                     De2
+                   𝝓𝟑                      ℱ1𝔻3    ℱ2𝔻3      ℱ3𝔻3       ⊗ Concatenation D          e1
+
+                   𝝓𝟐       𝑰𝔻𝟐     𝑪𝟏
+
+                                                                                                    CMA              CMA         CMA
+                                                                               𝑫𝑪𝟑
+                                           ℱ1𝔻2    ℱ2𝔻2      ℱ3𝔻2
+                   𝝓1                                                          𝑫𝑪𝟑
+                                                                               𝑫𝑪𝟑
+                            𝑰𝔻𝟏     𝑪𝟏
+Input Image                                ℱ1𝔻1    ℱ2𝔻1      ℱ3𝔻1             De-convolution 𝜉3
+                                𝐼   𝑪𝟏                                         with stride 2                    𝜉2                     Restored Image (Ig)
+DT : Domain Translation                                                                                                     𝜉1
+                                           ℱ1𝐼    ℱ2𝐼       ℱ3𝐼
+          Multi-receptive                                              𝑫𝑪𝟑      3 x 3 Deformable Convolution
+      Multi-scale Convolution
+             𝑰𝔻𝟏                                  ℱ1𝔻3                 ℱ2𝔻3                 ℱ3𝔻3                              CMA followed by De-
+                           𝐼𝔻2            𝑰𝔻3
+                                                  ℱ1𝔻2                 ℱ2𝔻2                 ℱ3𝔻2                            convolution with stride 2
+                                                  ℱ1𝔻1    PMDA    𝜉1   ℱ2𝔻1     PMDA        ℱ3𝔻1        PMDA    𝜉3
+                                                                                       𝜉2
+                                                                                                                           𝑪𝟏     1 x 1 Convolution
+                                                  ℱ1𝐼                  ℱ2𝐼                  ℱ3𝐼
+
+
+Overview of the proposed multi-weather image restoration algorithm. Initially, the weather degraded image is translated to
+ different domains. Next, these translated and input images are processed through separate encoders and aligned using
+            proposed progressive multi-domain feature alignment with cascaded multi-head attention module             131
+                                                                                                                                   Paper link
+Multi-weather Image Restoration
+➢ Proposed Domain Translation
+                                                                 MFE
+                                                    𝜓1                                                                                 𝜓1,
+                                                                𝜓2
+                                                                             MFE                                             𝜓2,
+                                                                             𝜓3
+                                                                                      MFE
+                                                                                                                 𝜓3,
+                                                                                          𝜓4
+                                                                                                MFE
+                                                                                                         𝜓4,
+
+                                                  En_1        En_2       En_3      En_4               De_4     De_3        De_2     De_1
+
+
+                                                                                               𝝓
+
+                          nxn Convolution→                                                𝒙𝑴𝑹
+                                                                                           𝑮𝟏         𝒙𝑴𝑹                         𝑪𝟏 𝑫𝟏          Multi-attentive
+              𝑪𝒏 𝑫𝒌                                                                                    𝑮𝟏
+
+                                                                                                                                             ʘ
+                          kxk depth-wise conv                                                                                                      Feature
+                𝑘 = 2×𝑖 −1                               𝑥 𝑀𝑅            S
+                                                                                                      𝒙𝑴𝑺             𝒙𝟏          𝑪𝟏 𝑫𝟏      𝜍
+                                                                                                                                                  Extraction
+                𝝇 GELU Activation                                                                      𝑮𝟏                                            (MFE)
+                                                  Multi Receptive                         𝒙𝑴𝑹
+                                                                                           𝑮𝟒
+                                                     Features                                                         𝒙𝟐
+                                                                                                                                                            𝑪𝟏
+                                             𝜓𝑙          S   Feature
+                                                                                                                                                                   𝜓′𝑙
+                                                                                                                      𝒙𝟑
+                                                             Splitting                    𝒙𝑴𝑺
+                                                                                           𝑮𝟏
+              𝒙𝒊𝝐(𝟏,𝟒),      Merged Groups
+                                                                                                      𝒙𝑴𝑹
+                                                                                                       𝑮𝟒                         𝑪𝟏 𝑫𝟕
+
+              ʘ                                              𝑥 𝑀𝑆 S
+                                                                                                                                             ʘ
+                  Element-wise
+                  multiplication
+                  → 1x1 convolution                      Multi-Scale                      𝒙𝑴𝑺         𝒙𝑴𝑺             𝒙𝟒           𝑪𝟏 𝑫𝟕
+                  Concatenatio
+                                                          Features
+                                                                                           𝑮𝟒
+                                                                                                       𝑮𝟒
+                                                                                                                                             𝜍
+                  n
+                                                                                                                                                                         132
+   Overview of the proposed domain translation architecture with multi-attentive feature extraction (MFE) module.
+Multi-weather Image Restoration
+➢ Ablation with and without MFE in DT
+
+
+
+
+                                                                  Rain Degradation Generation Snow Degradation Generation
+                     Input              Without
+                                                  With MFE
+                    Image                MFE
+
+
+
+
+                     Input              Without
+                                                  With MFE                                                                  133
+                    Image                MFE
+                                                             Paper link
+Multi-weather Image Restoration
+➢ Proposed Domain Translation
+                         Hazy domain           Hazy domain
+
+
+          Image          Rainy domain   haze   Rainy domain
+
+
+                        Snowy domain           Snowy domain
+
+
+
+
+                         Hazy domain           Hazy domain
+
+
+          rain           Rainy domain   snow   Rainy domain
+
+
+                        Snowy domain           Snowy domain
+
+
+
+
+                                                                           134
+                                                              Paper link
+Multi-weather Image Restoration
+➢ Sample Results of Domain Translation
+
+
+
+          Hazy Image
+
+
+
+                        Input Image   Hazy Domain   Rainy Domain   Snowy Domain
+
+
+
+          Rainy Image
+
+
+                        Input Image   Hazy Domain   Rainy Domain   Snowy Domain
+
+
+
+          Snowy Image
+
+                                                                                  135
+                        Input Image   Hazy Domain   Rainy Domain   Snowy Domain
+Multi-weather Image Restoration
+➢ Proposed Solution
+                  𝑫𝑻                                                   Restoration Generator (Gr)
+                            𝑰𝔻𝟑     𝑪𝟏                                                                                     De3
+         𝐼 𝐼                                                                                                   De2
+                  𝝓𝟑                       ℱ1𝔻3    ℱ2𝔻3      ℱ3𝔻3       ⊗ Concatenation D          e1
+
+                  𝝓𝟐        𝑰𝔻𝟐     𝑪𝟏
+
+                                                                                                    CMA              CMA         CMA
+                                                                               𝑫𝑪𝟑
+                                           ℱ1𝔻2    ℱ2𝔻2      ℱ3𝔻2
+                  𝝓1                                                           𝑫𝑪𝟑
+                                                                               𝑫𝑪𝟑
+                            𝑰𝔻𝟏     𝑪𝟏
+ Input Image                               ℱ1𝔻1    ℱ2𝔻1      ℱ3𝔻1             De-convolution 𝜉3
+                                𝐼   𝑪𝟏                                         with stride 2                    𝜉2                     Restored Image (Ig)
+DT : Domain Translation                                                                                                     𝜉1
+                                           ℱ1𝐼    ℱ2𝐼       ℱ3𝐼
+          Multi-receptive                                              𝑫𝑪𝟑      3 x 3 Deformable Convolution
+      Multi-scale Convolution
+          𝑰𝔻𝟏                                     ℱ1𝔻3                 ℱ2𝔻3                 ℱ3𝔻3                              CMA followed by De-
+                           𝐼𝔻2            𝑰𝔻3
+                                                  ℱ1𝔻2                 ℱ2𝔻2                 ℱ3𝔻2                            convolution with stride 2
+                                                  ℱ1𝔻1    PMDA    𝜉1   ℱ2𝔻1     PMDA        ℱ3𝔻1        PMDA    𝜉3
+                                                                                       𝜉2
+                                                                                                                           𝑪𝟏     1 x 1 Convolution
+                                                  ℱ1𝐼                  ℱ2𝐼                  ℱ3𝐼
+
+
+Overview of the proposed multi-weather image restoration algorithm. Initially, the weather degraded image is translated to
+ different domains. Next, these translated and input images are processed through separate encoders and aligned using
+            proposed progressive multi-domain feature alignment with cascaded multi-head attention module             136
+                                                                                                                                   Paper link
+Multi-weather Image Restoration
+➢ Proposed Restoration Modules
+
+
+
+
+                                                                                                                137
+  Overview of the proposed progressive multi-domain deformable alignment module for effective feature aggregation
+Multi-weather Image Restoration
+➢ Ablation on Alignment Orders
+
+
+
+
+     Input Image                 SHR   RSH    HRS
+
+
+
+
+                                                          138
+                                             Paper link
+Multi-weather Image Restoration
+➢ Proposed Restoration Modules
+
+
+
+
+                                                                                                    139
+               Overview of the proposed cascaded multi-head attention module for feature merging.
+Multi-weather Image Restoration
+➢ Training Details
+
+➢ Domain Translation:
+   ❑ Domain translation network is trained separately for each considered domain like haze, rain with
+     veil, snow with veil.
+
+   ❑ 7500 paired images (any degraded image and required domain) are generated synthetically for
+     training each domain separately.
+
+
+➢ Restoration:
+   ❑ SOTS, Outdoor rain and CSD databases are used combinedly with domain translation for training
+     of the proposed restoration network.
+
+   ❑ Along with synthetic database test splits, three real world degraded databases are used for
+     experimental analysis.
+
+                                                                                                   140
+                                                                                      Paper link
+Multi-weather Image Restoration
+➢ Ablation Study Analysis
+
+
+
+      Ablation study on the proposed modules with outdoor rain database (IL: Independent Learning, PMDA:
+                  Progressive Multidomain Alignment and CMA: Cascaded Multi-head Attention)
+
+                 Database →                      ORD                    SOTS                 CSD
+                  Module ↓               PSNR          SSIM    PSNR        SSIM      PSNR          SSIM
+
+                  Baseline               26.49         0.887    28.63      0.921     28.32         0.879
+
+                Baseline + IL            27.89         0.905    33.23      0.934     29.01         0.899
+
+            Baseline + IL + PMDA         29.53         0.942    35.46      0.978     31.76         0.932
+
+        Baseline + IL + PMDA + CMA       31.24         0.951    36.26      0.987     32.95         0.940
+
+
+
+
+                                                                                                                  141
+                                                                                                     Paper link
+Multi-weather Image Restoration
+➢ Result Analysis
+              Subjective results on real-world weather degraded images for de-hazing, de-raining
+                                      with veil and snow with veil removal.
+                 Database        Methods      Pub-Year        NIQE        Entropy     BRISQUE
+                                  UMVR         TMM-22         5.009        7.221        28.625
+                                   KD         CVPR-22         4.996        7.297        26.837
+                    RTTS
+                                   TW         CVPR-22         5.703        7.263        29.874
+                                  Ours         ICCV-23        4.859        7.505        27.761
+                                  UMVR         TMM-22         6.604        7.486        24.296
+                                   KD         CVPR-22         6.943        7.459        24.841
+                    RID
+                                   TW         CVPR-22         7.496        7.393        24.165
+                                  Ours         ICCV-23        7.625        7.492        23.931
+                                  UMVR         TMM-22         4.296        7.354        23.761
+                                   KD         CVPR-22         6.643        7.459        24.841
+               Snow_Realistic
+                                   TW         CVPR-22         5.628        7.331        25.377
+                                  Ours         ICCV-23        4.196        7.575        21.884                  142
+                                                                                                   Paper link
+Multi-weather Image Restoration
+➢ Result Analysis
+
+               Quantitative results analysis for de-hazing (SOTS), deraining with veil (ORD) and snow with
+                                    veil (CSD) removal in terms of average PSNR/SSIM.
+
+
+                           Methods                    SOTS                      CSD                       ORD
+
+                          UMVR [1]                 33.41/0.980              28.65/0.900               22.99/0.830
+
+                            KD [2]                 34.64/0.985              31.35/0.950               29.05/0.916
+
+                            TW [3]                 32.45/0.955              29.76/0.940               27.96/0.950
+
+                             Ours                  36.26/0.987              32.95/0.942               31.24/0.951
+
+
+
+
+[1]. Kulkarni et al., “Unified multi-weather visibility restoration”, IEEE Transactions on Multimedia, 2022
+[2]. Chen et al., “Learning multiple adverse weather removal via two-stage knowledge learning and multi-contrastive regularization: Toward a unified
+model”, CVPR, 2022
+[3]. Valanarasu et al., “Transweather: Transformer-based restoration of images degraded by adverse weather conditions”, CVPR 2022                143
+                                                                                                                               Paper link
+Multi-weather Image Restoration
+➢ Results           De-hazing     De-raining   De-snowing
+
+            Input
+
+
+
+
+            UMVR
+
+
+
+
+            KD
+
+
+
+
+            TW
+
+
+
+
+            Ours
+                                                            144
+Multi-weather Image Restoration
+➢ Cross-scene Visual Results
+
+
+
+
+     Input Image         UMVR      KD   TW    Ours
+
+
+
+
+    Input Image         UMVR      KD    TW   Ours
+
+
+
+
+                                                     145
+     Input Image         UMVR      KD   TW    Ours
+Multi-weather Image Restoration
+➢ Applications of the Proposed Work
+
+
+
+
+    Input Image         UMVR          KD   TW      Ours
+
+
+
+
+    Input Image         UMVR          KD   TW      Ours
+                                                             146
+                                                Paper link
+Multi-weather Image Restoration
+➢ Applications of the Proposed Work
+
+
+
+
+    Input Image          UMVR         KD   TW      Ours
+    Input Image          UMVR         KD   TW      Ours
+
+
+
+
+    Input Image          UMVR         KD   TW      Ours
+                                                             147
+                                                Paper link
+Multi-weather Image Restoration
+➢ Summary
+
+  ❑ Handles Diverse Degradations
+
+  ❑ Improves Visual Clarity and Consistency
+
+  ❑ Boosts Robustness of Vision Systems
+
+  ❑ Achieves Cross-Domain Generalization
+
+
+
+
+                                              148
+149
+         Part - VI
+Underwater Image Enhancement
+
+
+
+
+                               150
+Underwater Image Enhancement
+
+➢ What is Underwater Image Enhancement
+
+➢ Underwater Image Enhancement (UIE) refers to the process of improving the visual quality of
+  underwater images that suffer from degradation due to light absorption and scattering in water.
+
+➢ It restores or enhances images to make them clearer, more natural, and color-balanced for
+  better visibility and further processing (e.g., detection, mapping, or recognition).
+
+
+
+                                        Underwater Image
+                                       Enhancement Model
+
+
+
+              Degraded Input                                         Enhanced Output
+                  Image                                                  Image
+                                   Underwater Image Enhancement
+
+                                                                                               151
+Underwater Image Enhancement
+
+➢ Why Underwater Image Enhancement
+
+Marine Biology and Marine Ecosystem
+             Monitoring               Underwater Robotics and Navigation
+
+
+
+
+                                                                           152
+Underwater Image Enhancement
+
+➢ Datasets
+
+➢ UIEB (Underwater Image Enhancement Benchmark)
+
+     ➢ Contains 950 real underwater images, including 890 images with reference ground truth
+       generated by expert manual selection and fusion for supervised learning and evaluation, and
+       60 images without ground truth for qualitative assessment; it covers diverse real-world
+       underwater conditions such as color cast, turbidity, illumination, and depth variations
+
+     ➢ https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8917818
+
+
+
+
+                                                                                                 153
+                     Underwater Image Enhancement
+
+
+Twin Adversarial Contrastive Learning for Underwater Image Enhancement and Beyond
+                                                   IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 31, 2022
+
+
+
+
+                                                                                     Paper link 154
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+
+➢ The framework includes:
+     ❑ Twin Adversarial and Contrastive Enhancement Module
+     ❑ Contrastive Prior
+     ❑ Task-Aware Feedback Module
+
+
+
+
+                                                             Paper link 155
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+➢ The framework includes:
+     ❑ Twin Adversarial and Contrastive Enhancement Module
+          ❑ Consists of two closed-loop mappings, each of which is composed of a forward
+            enhancement path and a backward degradation path
+          ❑ Forward Path - aims to learn the translation map between two domains
+                                   𝐹∶ 𝑿→𝒀
+                     𝑿 𝑖𝑠 𝑢𝑛𝑑𝑒𝑟𝑤𝑎𝑡𝑒𝑟 𝑖𝑚𝑎𝑔𝑒 𝑎𝑛𝑑 𝒀 𝑖𝑠 𝑡ℎ𝑒 𝑖𝑛 𝑎𝑖𝑟 𝑖𝑚𝑎𝑔𝑒
+
+
+          ❑ Backward Path - utilizes the clear image 𝒀 to render the underwater image
+                                   𝐵∶ 𝒀→𝑿
+                     𝑿 𝑖𝑠 𝑢𝑛𝑑𝑒𝑟𝑤𝑎𝑡𝑒𝑟 𝑖𝑚𝑎𝑔𝑒 𝑎𝑛𝑑 𝒀 𝑖𝑠 𝑡ℎ𝑒 𝑖𝑛 𝑎𝑖𝑟 𝑖𝑚𝑎𝑔𝑒
+
+          ❑ Allows the network to simulate degradation and enhancement simultaneously,
+            improving resilience to real-world variations.
+
+                                                                                 Paper link 156
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+➢ The framework includes:
+     ❑ Twin Adversarial and Contrastive Enhancement Module
+
+     ❑ Forward Generation Process
+              ෩=𝐺 𝒀
+              𝑿    ෩ = 𝐺𝐵 𝐺𝐹 (𝑿)
+                 𝐵
+
+        where GB . and GF . are the mapping functions
+                    of F and B respectively
+
+     ❑ First translate the underwater
+       image 𝑿 to the in-air domain, and
+       then utilizes the constructed in-air
+       image 𝒀                           ෩
+               ෩ to the degraded version 𝑿
+       again.
+
+
+                                                             Paper link 157
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+
+➢ The framework includes:
+     ❑ Twin Adversarial and Contrastive Enhancement Module
+
+     ❑ Backward Generation Process
+              ෩=𝐺 ෩
+              𝒀  𝐹 𝑿 = 𝐺𝐹 𝐺𝐵 (𝒀)
+
+        where GB . and GF . are the mapping functions
+                    of F and B respectively
+
+     ❑ The real-world clear image 𝒀 is fed
+       into the backward degradation
+       network to generate the synthetic
+       degraded image 𝑿 ෩ after which the
+       forward enhancement network
+       recovers the clear image 𝒀෩
+
+                                                             Paper link 158
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+
+➢ The framework includes:
+    ❑ Twin Adversarial and Contrastive Enhancement Module
+
+    ❑ Two discriminators 𝐷𝐹 and 𝐷𝐵 are
+      introduced in each closed-loop
+        ❑ 𝐷𝐹 targets to distinguish the
+          image 𝒀෩ , with the real-world
+          clear image 𝒀
+        ❑ 𝐷𝐵 targets to distinguish the
+          image 𝑿෩ , with the real-world
+          clear image 𝑿
+
+
+
+                                                            Paper link 159
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+
+➢ The framework includes:
+     ❑ Contrastive Prior
+       ❑ Forces the enhanced images to be closer to positives and farther from negatives in
+         perceptual feature space (extracted via VGG-19).
+       ❑ Defines positive samples as in-air clear images and negative samples as underwater
+         images.            𝑛
+                                      𝑉𝑖 𝒀 − 𝑉𝑖 𝐺𝐹 (𝑿)   1       𝑉𝑖 𝑿 − 𝑉𝑖 𝐺𝐵 (𝒀)   1
+                       𝐿𝑐𝑝 = ෍ 𝜌𝑖 .                          +
+                                      𝑉𝑖 𝑿 − 𝑉𝑖 𝐺𝐹 (𝑿)   1       𝑉𝑖 𝒀 − 𝑉𝑖 𝐺𝐵 (𝒀)   1
+                             𝑖=1
+
+       where 𝑖 denotes the features from 𝑖𝑡ℎ layer and 𝜌𝑖 means the weight parameter.
+
+
+
+
+                                                                                        Paper link 160
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Proposed Method
+
+➢ The framework includes:
+     ❑ Task-Aware Feedback Module
+       ❑ Bridges the gap between visual-friendly enhancement and detection-favorable results.
+       ❑ Feedback from the detector guides the enhancement module to focus on object-relevant
+         features, improving detection accuracy.
+                        𝐿𝑑𝑒𝑡 = 𝐿𝑐𝑜𝑛𝑓 + 𝐿𝑙𝑜𝑐
+
+       𝐿𝑐𝑜𝑛𝑓 measures the classification deviation over multiple classes confidences
+       𝐿𝑙𝑜𝑐 measures the regression between the predicted and the ground truth box
+
+
+
+
+                                                                                       Paper link 161
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Objective function
+
+➢ Adversarial loss
+
+       For 𝐹 ∶ 𝑿 → 𝒀
+               𝐿𝑎𝑑𝑣 𝐺𝐹 , 𝐷𝐹 , 𝑿, 𝒀 = 𝔼𝒀~𝑝𝑑𝑎𝑡𝑎(𝒀) log 𝐷𝐹 𝒀 + 𝔼𝒀~𝑝𝑑𝑎𝑡𝑎 (𝑿) log( 1 − 𝐷𝐹 𝐺𝐹 (𝑿))
+
+       For 𝐵: 𝒀 → 𝑿
+               𝐿𝑎𝑑𝑣 𝐺𝐵 , 𝐷𝐵 , 𝒀, 𝑿 = 𝔼𝑿~𝑝𝑑𝑎𝑡𝑎(𝑿) log 𝐷𝐵 𝑿 + 𝔼𝒀~𝑝𝑑𝑎𝑡𝑎 (𝒀) log( 1 − 𝐷𝐵 𝐺𝐵 (𝒀))
+
+➢ Consistency loss
+
+                𝐿𝑐𝑜𝑛 = 𝔼𝑿~𝑝𝑑𝑎𝑡𝑎(𝑿)   𝐺𝐵 𝐺𝐹 𝑿    − 𝑿 1 + 𝔼𝒀~𝑝𝑑𝑎𝑡𝑎 (𝒀)    𝐺𝐹 𝐺𝐵 𝒀    −𝒀 1
+
+
+
+
+                                                                                               Paper link 162
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Objective function
+
+➢ Twin enhancement module objective function
+
+                    𝐿𝑒𝑛 = 𝐿𝑎𝑑𝑣 + 𝜆1 𝐿𝑐𝑜𝑛 + 𝜆2 𝐿𝑐𝑝
+
+
+➢ Twin adversarial contrastive learning objective function
+
+                    𝐿𝑡𝑜𝑡𝑎𝑙 = 𝐿𝑎𝑑𝑣 + 𝜆1 𝐿𝑐𝑜𝑛 + 𝜆2 𝐿𝑐𝑝 + 𝜆3 𝐿𝑑𝑒𝑡
+
+
+
+
+                                                                 Paper link 163
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Datasets
+
+➢ UIEBD, UCCS, SQUID and U45
+
+   ❑ UIEBD - contains 177 testing image pairs with the corresponding reference images derived
+     from prolific methods
+          https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8917818
+
+   ❑ UCCS - captured during underwater catching, has 400 real-world underwater images
+          https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8949763
+
+   ❑ SQUID and U45 - collect 57 and 45 underwater raw images, respectively, in which color
+     casts, low contrast, and haze-like effects of underwater degradation
+          https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9020130
+
+
+                                                                                Paper link 164
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Datasets
+
+➢ RUIE and Aquarium to assess the improvement of the enhanced under water images on
+  detection accuracy.
+
+   ❑ RUIE - largest underwater detection dataset with annotation information, consists of
+     2070 training and 676 testing images
+
+   ❑ Aquarium- contains 448 training and 63 testing data captured from two aquariums
+     and are also labeled for object detection, including fish, jellyfish, penguins, sharks,
+     puffins, stingrays, and starfish.
+
+
+
+
+                                                                                      Paper link 165
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Results
+
+    Quantitative comparison of the enhancement effect with Underwater Image Enhancement
+                   Methods on UIEBD, UCCS, SQUID and U45 Benchmarks
+
+
+
+
+                                                                              Paper link 166
+Twin Adversarial Contrastive Learning for UIE and Beyond
+
+➢ Results
+
+
+
+
+            Input    Ground     EUIVF   OCM     UDCP        TSA
+                      Truth
+
+
+
+
+            UWCNN   Water-Net   FGAN    DLIFM   DLPP   Twin Adv Contrastive
+                                                             Learning
+
+
+
+                                                                              Paper link 167
+Underwater Image Enhancement
+
+➢ Summary
+
+  ❑ Restores Visual Quality
+
+  ❑ Improves Perceptual Visibility
+
+  ❑ Supports Downstream Tasks
+
+  ❑ Enables Real-World Robustness
+
+
+
+
+                                     168
+169
+Summary
+➢ This chapter introduces various applications of Deep Learning.
+
+➢ Some of the important points are as follows:
+  ❑ Emotion Classification: learn discriminative facial features to classify human emotions from
+    visual cues.
+  ❑ Deepfake Detection: detect subtle spatial and temporal inconsistencies between real and
+    manipulated faces.
+  ❑ Medical Image Analysis: extract anatomical and pathological patterns for disease detection,
+    segmentation, and diagnosis support.
+  ❑ Moving Object Segmentation: perform pixel-wise motion separation to distinguish dynamic
+    foregrounds from static backgrounds in videos.
+  ❑ Multi-Weather Image Restoration: remove weather-induced degradations (rain, haze,
+    snow) for clear scene reconstruction.
+  ❑ Underwater Image Enhancement: color correction and dehazing networks restore natural
+    tones and visibility in underwater imagery.
+                                                                                             170
+

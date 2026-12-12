@@ -1,0 +1,892 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+       Virtualization
+
+
+                     by
+
+           Dr. Manas Khatua
+
+Dept. of Computer Science and Engineering
+ Indian Institute of Technology Guwahati
+    Guwahati, Assam – 781039, India.
+
+        Email: manaskhatua@iitg.ac.in
+Learning Objectives
+1) What is Virtualization?
+
+2) Advantages of Virtualization
+
+3) What can be virtualized?
+
+4) Different Virtualization Techniques
+
+
+
+
+                                         3
+Introduction
+▪   Virtualization plays a fundamental role in building cloud computing infrastructure and services
+▪   Virtualization refers to the representation of physical computing resources in virtual form having
+    made through the software.
+▪   Common attribute of all kinds of virtualization:
+      ✓ the ability to provide the illusion of a real environment by using some kind of emulation or abstraction layer
+      ✓ Emulation replicates the behavior of a system by recreating its hardware or software environment.
+
+
+
+
+                                                                                                                         4
+              Image Source: “Cloud Computing” by Sandeep Bhowmik, 1st Ed, Cambridge University Press, 2017.
+Virtualization in Cloud Computing
+▪   Primarily it is the process of creating virtual versions of physical computing resources
+      •   like servers, storage, and networks,
+      •   allowing multiple virtual machines (VMs) to run on a single physical machine.
+
+
+
+
+                                                                                                              5
+              Image Source: “Cloud Computing” by Sandeep Bhowmik, 1st Ed, Cambridge University Press, 2017.
+Virtualization in Cloud Computing
+▪   Primarily it is the process of creating virtual versions of physical computing resources
+      •   like servers, storage, and networks,
+      •   allowing multiple virtual machines (VMs) to run on a single physical machine.
+
+
+▪   Driving forces behind Virtualization:
+      ❖ Underutilized Hardware and Software Resources
+      ❖ Increased Capacity of a System
+      ❖ Continuous Need for Additional Capacity
+      ❖ Greening Initiatives
+      ❖ Rise of Administrative Costs
+            ✓    e.g. Cooling cost, Energy cost, Maintenance cost
+
+
+
+
+                                                                                               6
+7
+Components of Virtualized Environments
+▪   A virtualized environment has three major components:
+      ✓ Guest, Virtualization layer, Host
+
+
+➢ Guest – represents the system component that
+    interacts with the virtualization layer rather than
+    with the host
+
+➢ Virtualization layer – responsible for recreating
+    the environment where the guest will operate
+
+➢ Host – represents the original physical
+    environment
+
+
+
+
+                                                                                                               8
+              Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+    Examples of Virtualized Environments
+In case of Virtual Hardware –
+▪   Guest is a system image comprising of OS and installed application
+▪   Virtualization layer, also called Virtual Machine Manager (VMM), controls & manages virtual hardware
+▪   Host is the physical hardware, and sometimes OS, that define the environment where the VMM is running
+
+
+
+
+                                                                                                            9
+    Examples of Virtualized Environments
+In case of Virtual Hardware –
+▪   Guest is a system image comprising of OS and installed application
+▪   Virtualization layer, control & manage virtual hardware, is also called Virtual Machine Manager (VMM).
+▪   Host is the physical hardware, and sometimes OS, that define the environment where the VMM is running
+
+
+
+
+In case of Virtual Storage –                      In case of Virtual Networking –
+
+▪   Guest is the client application or user       ▪   Guest is the client application or user
+
+▪   Virtualization layer is the virtual storage   ▪   Virtualization layer is the virtual network such as
+    management software.                              VPN (virtual private network) managed by VPN client.
+
+▪   Host is the real storage system               ▪   Host is the real network and VPN server
+
+
+
+                                                                                                             10
+Key Advantages of Virtualization
+▪    Managed Execution and Isolation
+    ✓ Controllable computing environment
+    ✓ Allocation and Fine tuning of resources
+    ✓ Configured environment as a Sandbox
+
+
+▪    Improved Resource Utilization
+    ✓ Maximizing hardware usage
+    ✓ Dynamic resource allocation
+
+
+▪    Increased Flexibility and Scalability
+    ✓ Portability and Migration
+    ✓ Rapid provisioning
+    ✓ Scalability
+
+
+
+                                                11
+Key Advantages of Virtualization
+▪    Improved Security
+    ✓ Workspace isolation brings security
+    ✓ Centralized control
+
+
+▪    Cost Savings
+    ✓   Reduced on-premise hardware needs
+    ✓   Lower energy consumption
+    ✓   Decreased data center space
+    ✓   Simplified IT management
+
+
+
+
+                                            12
+Other Side of the Coin: Disadvantages
+▪    Performance Degradation
+    ✓ Increased Latency and Delay experienced by Guest
+    ✓ Overhead introduced to run Virtualization layer
+    ✓ Overhead introduced by the activities supported by virtualization
+        o Maintaining status of virtual processor
+        o Support paging in VMs, console function, etc.
+        o Support of privileged instructions
+
+
+▪    Security Holes and New Threats
+    ✓ Opens the door to new and unexpected attacks
+    ✓ Malicious program can be preloaded before OS
+       o E.g. BluePill and SubVirt malwares designed in 2006
+
+
+
+
+                                                                          13
+14
+Virtualization Techniques
+▪   Virtualization covers a wide range of emulation techniques
+▪   We classify them based on the entity that is being emulated
+
+
+
+
+                                                                  15
+    Virtualization of Execution Environments
+▪    Aim is to emulate an separate execution environment on top of the actual one
+     for the execution of programs such as OS, binary file of a program, application, etc.
+
+
+▪    It can be categorized by considering the type of host they need
+
+    ❖ Process-level techniques are implemented on top of an existing OS,
+       which has full control of the hardware
+
+    ❖ System-level techniques are implemented directly on hardware and
+       do not require or require a minimum of support from an existing OS.
+       It is also called Hardware-level techniques.
+
+
+
+
+                                                                                             16
+    Abstraction Levels in Modern Computer
+▪   Abstraction is the process of hiding the complex and non-essential characteristics of a system.
+
+
+
+                                                                                                                ▪   API (Application Programming Interface)
+                                                                         Application Layer                      ▪   ABI (Application Binary Interface)
+                                                                                                                ▪   ISA (Instruction Set Architecture)
+
+
+
+                                                                         OS Layer
+
+
+                                                                         Hardware Layer
+
+
+
+
+                                                                                                                                                          17
+               Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+Abstraction Levels in Modern Computer
+                                                                                                                               ▪    Abstraction is the process of hiding the
+                                                                                                                                    complex and non-essential characteristics
+                                                                                                                                    of a system.
+
+                                                                                                                                ▪   API (Application Programming Interface)
+                                                                                                                                ▪   ABI (Application Binary Interface)
+                                                                                                                                ▪   ISA (Instruction Set Architecture)
+
+
+
+
+•   ISA defines instruction set for the processor,                                                   •        The ABI separates the OS layer from the applications
+    registers, memory, and interrupt management                                                               and libraries, which are managed by the OS.
+      •   User ISA: user directly manage the                                                         •        ABI defines system calls, low-level data types, and
+          underlying hardware from the application                                                            format for executable programs
+      •   System ISA: used by the OS to manage
+          the underlying hardware
+
+                 •        API interfaces Applications to the Libraries and/or the underlying OS.
+                                                                                                                                                                           18
+             Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+    Advantages of Layered Approach
+•    Highest level of abstraction is represented by API
+•    Application developer requires limited knowledge of the entire computing stack
+
+
+•    Provides ways to implement a minimal security model for
+     managing and accessing shared resources
+       ✓ For example, privileged and nonprivileged instructions.
+
+       ✓ Privileged: instructions that are executed under specific restrictions
+              ✓ E.g. instruction for I/O and CPU registers
+       ✓   Nonprivileged: instructions that can be used without interfering with
+           other tasks
+              ✓ E.g. all the floating, fixed-point, and arithmetic instructions
+
+
+
+
+                                                                                      19
+        Ring-based Security
+    •    Few architecture features more than one privileged class and implement a finer control.
+    •    One approach:
+           ➢ hierarchy of privileges in the form of Ring
+
+                                                                                 •       Ring 0 is in the most privileged level and Ring 3 in the least
+                                                                                         privileged level
+                                                                                     ✓ Ring 0 is used by the kernel of the OS,
+                                                                                     ✓ Rings 1 and 2 are used by the OS-level services like device drivers,
+                                                                                     ✓ Ring 3 is used by the user applications.
+
+
+
+
+•       All system supports at least two execution modes:
+          ✓ Kernel / Supervisor mode can access any type of instructions
+          ✓ User mode can only access the nonprivileged instructions
+                                                                                                                                                              20
+                    Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+21
+ Hardware-Level Virtualization
+• It provides an abstract execution environment in terms of computer hardware on top of which
+  a guest OS can be run.
+
+• Primary element of hardware virtualization is the hypervisor, or virtual machine manager (VMM)
+     ✓ Two major types: Type-1 (i.e. native VM) and Type-2 (i.e. hosted VM)
+
+
+
+
+        Type-2 or Hosted VM                                           Type-1 or Native VM
+
+
+        ABI (Application Binary Interface); ISA (Instruction Set Architecture)
+                                                                                                         22
+        Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+ Hardware-Level Virtualization
+• It provides an abstract execution environment in terms of computer hardware on top of which
+  a guest OS can be run.
+
+• Primary element of hardware virtualization is the hypervisor, or virtual machine manager (VMM)
+     ✓ Two major types: Type-1 (i.e. native VM) and Type-2 (i.e. hosted VM)
+
+
+➢ Type-1 hypervisors are commonly used in enterprise data centers
+    and cloud environments
+      • Examples: VMware vSphere/ESXi, Microsoft Hyper-V, and KVM
+        (Kernel-based VM)
+
+
+➢ Type-2 hypervisors are typically used for desktop or development
+    environments
+      • Examples: Oracle VirtualBox, VMware Workstation, and Parallel
+        Desktop
+
+                                                                                                   23
+ Merits and Demerits of Type-1 and Type-2
+         Type 1: Bare-Metal Virtualization
+
+❖ Benefits:
+   • Since the bare metal hypervisor can directly access the hardware
+     resources in most of the cases, it provides better performance in
+     comparison to the hosted hypervisor
+   • Administrators get more control over the host environment.
+
+
+
+
+ ❖ Drawbacks:
+     • As any hypervisor usually have limited set of device drivers built
+       into it, the bare metal hypervisors have limited hardware support
+     • It cannot run on a wide variety of hardware platform.
+
+
+                                                                            24
+Merits and Demerits of Type-1 and Type-2
+       Type 2: Hosted Virtualization
+
+❖ Benefits:
+  • As the host OS supplies the hardware drivers for the underlying physical
+    resources, it eases the installation and configuration of the hypervisor.
+  • Type-2 hypervisors are compatible for a wide variety of hardware platform.
+
+
+
+
+❖ Drawbacks:
+   • A hosted hypervisor does not have direct access to the hardware
+     resources, and hence, all of the requests from VMs must go through
+     the host OS.
+   • This may degrade the performance of the VMs.
+
+                                                                                 25
+26
+Hardware Virtualization Techniques
+❑ Three types of techniques:
+  ▪ Full Virtualization
+  ▪ Paravirtualization or OS-assisted Virtualization
+  ▪ Hardware-assisted Virtualization
+
+
+
+
+                                                       27
+  Full Virtualization
+• The hypervisor presents a virtualized hardware environment
+  to the guest OS, emulating the underlying physical
+  hardware.
+
+• The guest OS is unaware that it is being virtualized
+• The guest OS runs under ring 1.
+• Any attempt that requires a higher privilege level to perform
+  (ring 0) will produce an interrupt (trap) and be handled by
+  Hypervisor.
+
+• Hypervisor translates kernel-level code to replace non-
+  virtualizable instructions on-the-fly using binary translation.
+• But, user-level code is directly executed on the processor
+
+• Example: VMware ESXi, Microsoft Hyper-V, and KVM
+
+
+                                                                    28
+  Full Virtualization
+Advantages                                                   Disadvantages
+• Unmodified OS Compatibility                                • Performance Overhead
+      ✓ allows for the deployment of standard, unmodified         ✓ The need for the hypervisor to intercept and translate
+        OS                                                          guest OS instructions introduces overhead, leading
+                                                                    to a decrease in speed and performance
+• High Isolation
+      ✓ It creates isolated environments for each VM,        • Complexity and Management
+        preventing resource conflicts                             ✓ the initial setup and ongoing administration of a
+                                                                    virtualized environment can be complex
+• Portability or Migration
+      ✓ Since the guest OS is unmodified and the hardware    • Security Risks
+        is emulated, VMs can be easily migrated and run on        ✓ The hypervisor itself becomes a potential point of
+        different physical systems without modification.            attack, and a breach in this layer could compromise
+                                                                    all VMs running on it. .
+• Efficient Hardware Utilization
+• Cost Savings
+
+                                                                                                                             29
+30
+  Paravirtualization / OS-assisted Virtualization
+• It improves performance by enabling the guest OS to
+  recognize the presence of a hypervisor.
+• The guest OS interacts with the hypervisor through
+  hypercalls for non-virtualizable instructions.
+
+• Admins must modify the guest OS kernel to implement
+  an API capable of exchanging hypercalls with the
+  hypervisor.
+• It eliminates the need for hardware emulation, resulting
+  in lower overhead and improved performance.
+
+• Example: Xen hypervisor with Xen-aware guest OS.
+
+ ❖ As paravirtualization cannot support unmodified OS, its
+   compatibility and portability is a big issue.
+ ❖ It introduces significant maintainability issues in production
+   environments as it requires OS kernel modifications
+ ❖ Reduced isolation between VMs
+                                                                    31
+  Hardware-assisted Virtualization
+• (Software-based) Full virtualization imposes another layer of software used to manage resources and
+  handle the binary translation between logical and physical resources.
+
+• Computer hardware designers quickly realized that issue and added specific microprocessor instructions
+  to aid the virtualization of hardware. They also added Root / Non-root Operation Modes.
+
+• The hypervisor runs in Root Operation mode,
+  possessing the highest privilege.
+• Guest OS runs in Non-Root Operation mode,
+  which allows them to operate at Ring 0 without
+  having actual hardware privileges.
+
+• These hardware extensions allow a virtual context
+  to be setup so that the guest OS can execute
+  privileged instructions directly on the processer,
+  even though it is virtualized.
+
+• Example: Intel’s Intel VT and AMD’s AMD-V
+                                                                                                           32
+  Hardware-assisted Virtualization
+Advantages                                                       Disadvantages
+• Improved Performance                                           • Hardware Dependency
+     ✓ It offloads virtualization tasks to the CPU, reducing          ✓ It requires specific hardware support (like Intel VT-x
+       the hypervisor's overhead                                        or AMD-V) on the host CPU
+
+
+• Enhanced Efficiency                                            • Increased Complexity
+     ✓ Direct access to hardware resources by VMs                     ✓ The initial setup, resource management, and
+       improves overall efficiency.                                     troubleshooting of a virtualized environment can be
+                                                                        complex
+• Support for Advanced Features
+     ✓ It enables features like nested virtualization and live   • Risk of VM Traps
+       migration.                                                     ✓ a large number of VM traps (when a VM requires the
+                                                                        hypervisor to perform a privileged operation) can still
+                                                                        create a performance bottleneck.
+
+
+
+
+                                                                                                                                  33
+34
+    Virtualization of Execution Environments
+▪   So far we have discussed the system-level techniques
+    for virtualization of execution environments.
+      ✓ Hardware-level Virtualization
+            ✓   Full Virtualization
+            ✓   Paravirtualization
+            ✓   Hardware-assisted Virtualization
+
+
+
+
+▪   Now, we will discuss few process-level techniques
+    for virtualization of execution environments.
+      ✓ OS-level Virtualization
+      ✓ Programming Language-level Virtualization
+      ✓ Application-level Virtualization
+
+
+                                                           35
+ OS-Level Virtualization
+• Unlike hardware virtualization, there is no VMM or hypervisor in OS-level virtualization
+• The virtualization is done within a single OS, where the OS kernel facilitates the creation of multiple
+  logically-distinct user-space instances, called containers, rather than creating complete VMs.
+• A user space instance in general contains a proper view of the file system, which is completely
+  isolated, and separate IP addresses, software configurations and access to devices.
+
+
+
+
+               Hypervisor
+
+
+
+
+        Hardware Virtualization    OS-level Virtualization
+                                                                                                            36
+ OS-Level Virtualization Features
+• OS-level virtualization provides multiple isolated user-space instances for running applications.
+• It is also known as Containerization as multiple containers run on a single OS kernel.
+• This technique is an efficient solution for server consolidation scenarios in which multiple application
+  servers share the same technology: OS, application server framework, and other components.
+
+
+
+• Advantages:
+   ✓ There is no need for hardware emulation
+   ✓ Very little or no overhead as applications can directly use
+     OS system calls
+   ✓ No modification in OS is needed for applications to run
+   ✓ No need to modify any specific hardware, as in the case of
+     hardware-assisted virtualization
+
+
+
+                                                                                                             37
+ OS-Level Virtualization Features
+• OS-level virtualization provides multiple isolated user-space instances for running applications.
+• It is also known as Containerization as multiple containers run on a single OS kernel.
+• This technique is an efficient solution for server consolidation scenarios in which multiple application
+  servers share the same technology: OS, application server framework, and other components.
+
+
+
+• Disadvantages:
+    ✓ Expose lesser flexibility than hardware virtualization, since all
+      the user space instances must share the same OS
+    ✓ Containers share the same kernel, so a security breach in one
+      container could potentially affect others
+
+
+• Examples: FreeBSD Jails, IBM Logical Partition (LPAR), OpenVZ,
+  FreeVPS, SolarisZones and Containers, iCore Virtual Accounts, etc.
+
+
+                                                                                                             38
+39
+ Programming Language-level Virtualization
+• It refers to the creation of virtual environments within a programming language runtime.
+• It allows developers to write code that can run in a virtualized environment, independent of the underlying hardware or OS.
+• It is achieved by using virtual machine (VM) that execute bytecode of a program.
+• Bytecode is an intermediate, low-level, platform-independent representation of source code, created by a compiler for a VM
+  to execute. Unlike machine code, which is specific to a particular CPU and OS, bytecode can run on any platform that has a
+  compatible VM. The VM then interprets or just-in-time (JIT) compiles the bytecode into native machine code for execution.
+
+Example: Java Virtual Machine (JVM), .NET Common
+Language Infrastructure (CLI)
+
+
+
+
+                                                                                                                                40
+Programming Language-level Virtualization
+Advantages:
+• Platform Independence: Ability to provide a uniform execution environment across different platforms, as the
+    virtualized environment abstracts platform-specific details.
+• Isolation: Code runs in a controlled environment, preventing interference with other processes or the host system.
+• Security: Sandboxing ensures enhanced security as malicious or faulty code cannot harm the host system.
+• Portability: Applications can be easily moved across different systems without modification.
+• Efficiency: It can achieve ease of deployment and improved efficiency by using method cache for storing and
+    reusing of compiled machine code of methods
+
+
+Disadvantages:
+•    Implementation complexity
+
+
+
+
+                                                                                                                       41
+42
+  Application-Level Virtualization
+• Application virtualization is the process of abstracting (or separating) an application from the
+  underlying computer hardware it is stored on.
+• One does not require to virtualize the complete environment of the platform.
+• It allows applications to run on runtime environments which do not natively support all the features
+  required by such applications.
+
+• It allows users to access and use an application from a
+  separate computer than the one on which the application is
+  installed.
+• In general, these techniques are mostly concerned with
+  partial file systems, libraries, and OS component emulation.
+
+
+Example:
+• Wine: It allows Unix-like OS to execute programs
+  written for Microsoft Windows platform
+• Technologies like Remote Desktop, Application
+  Streaming, Desktop Virtualization
+                                                                                                                43
+                 Image Source: https://docs.flexera.com/adminstudio2022/Content/helplibrary/ISR_AboutVirt.htm
+ Application-Level Virtualization v/s Others
+• Application-Level v/s Hardware-Level Virtualization
+   • Application-level: It allows the execution of a program compiled against a
+     different hardware
+   • Hardware-level: It emulates a complete hardware environment where an entire
+     OS can be installed
+
+
+• Application-Level v/s OS-Level Virtualization
+   • Application-level: Users don’t have to install the application on their devices
+   • OS-level: The OS kernel creates multiple logically-distinct user-space instances
+
+
+• Application-Level v/s Programming Language-Level Virtualization
+   • Application-level: It works for a specific environment and all the applications that
+     run on top of that environment
+   • Programming-level: It works across all the applications developed for that VM
+
+                                                                                            44
+45
+ Other Types of Virtualization
+• Other than execution virtualization, few other types of virtualization provide an abstract environment
+  to interact with.
+• They mainly cover storage, networking, and desktop.
+
+
+
+
+                                                                                                           46
+ Storage Virtualization
+• Storage virtualization is the pooling of physical storage from multiple storage devices
+• Pooled storages appears to be a single storage device that can be used in a virtual environment by VMs
+
+• Example: Network based storage virtualization by means of Storage Area Networks (SANs).
+
+
+
+
+                     Storage Area Network
+
+
+
+
+               Storage Virtualization
+                                                                                                           47
+ Desktop Virtualization
+• Desktop virtualization creates a software-based or virtual version of an end user’s desktop environment
+  and OS that is decoupled from the end user’s computing device or client.
+• This enables the user to access his/her desktop from any computing device.
+
+For example:
+• Remote Desktop virtualization implementations operate in a
+  client/server computing environment.
+• Application execution takes place on a remote OS which
+  communicates with the local client device over a network using
+  a remote display protocol through which the user interacts with
+  applications.
+
+
+• A common implementation of this approach involves hosting
+  multiple desktop OS instances on a server hardware platform
+  running a hypervisor.
+• This technology is referred as VDI (Virtual Desktop
+  Infrastructure)
+                                                                                                                        48
+                                                                          Image Source: https://www.eduhk.hk/ocio/vdi
+49
+ Network Virtualization
+• Network Virtualization (NV) refers to abstracting network resources that were traditionally delivered in
+  hardware to software.
+• It can combine multiple physical networks to one virtual, software-based network.
+• It can also divide one physical network into separate, independent virtual networks.
+
+• Different Types of Network Virtualization
+    • Virtual LANs (VLANs): It is a Layer 2 technology that segments a physical
+      network into logical networks to improve performance and security.
+    • Overlay Networks: Builds virtual networks over physical ones using
+      technologies like VXLAN, GRE, or GENEVE. Overlay networks
+      encapsulate Layer 2 frames within Layer 3 packets.
+    • Virtual Private Networks (VPNs): Creates secure communication
+      channels over the internet using encryption and tunneling protocols.
+    • Network Function Virtualization (NFV): Virtualizes network services like
+      firewalls and load balancers to reduce dependency on hardware.
+
+                                                                                                             50
+Network Virtualization
+
+
+
+
+      Virtual LAN (VLAN)   Overlay Network
+
+
+
+
+                                             51
+Network Virtualization
+
+
+
+
+ Virtual Private Network (VPN)   Network Function Virtualization (NFV)
+
+
+
+
+                                                                         52
+   Summary of Virtualization Techniques
+                               Which entity is
+                                emulated?
+
+
+
+
+It encompasses
+several different
+techniques
+
+
+
+
+                                                                                                               53
+              Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+54
+ Industrial Examples for Virtualization
+• Xen: Paravirtualization
+• VMware: Full Virtualization
+     ✓ End-User (Desktop) Virtualization
+     ✓ Server Virtualization
+     ✓ Cloud Computing Solutions
+
+
+
+
+                                           55
+Xen: Paravirtualization
+• Xen is an open-source initiative for implementing a virtualization platform
+• Xen is the most popular implementation of paravirtualization
+• Xen-based technology is used for desktop virtualization and server virtualization
+• It is also used to provide cloud computing solutions by means of Xen Cloud Platform (XCP).
+
+• The basis of all these solutions is the Xen Hypervisor,
+  which runs in the highest privilege mode and controls
+  the access of guest OS to the underlying hardware.
+• Guest OS are executed within domains
+• Any specific control software which has privileged
+  access to the host is executed in a special domain
+  called Domain 0. Otherwise, it is executed in Domain U.
+
+
+
+
+                                                                                               56
+  Xen: Paravirtualization
+• Xen hypervisor is executed in Ring 0
+   Domain 0.
+• User applications are run in Ring 3, and it
+   uses unchanged application binary
+   interface (ABI).
+• The Guest OS runs in Ring 1 Domain U.
+
+• If any code execution requires Ring 0 privilege (Kernel
+  mode) for the guest OS, it will generate “trap”, and thus
+  preventing the normal operations of guest OS
+• To avoid this situation, guest OS needs to be changed in
+  their implementation, and the sensitive system calls need
+  to be reimplemented with hypercalls.
+• With the use of hypercalls, the Xen hypervisor is able to
+  catch the execution of all the sensitive instructions,
+  manage them, and return the control to the guest OS.                                                             Xen Architecture for Paravirtualization on x86 Architecture
+
+                                                                                                                                                                          57
+                  Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+58
+VMware: Full Virtualization
+                                                                                                        • VMware implements full virtualization
+                                                                                                          either in the desktop environment, by
+                                                                                                          means of Type II hypervisors, or in the
+                                                                                                          server environment, by means of Type I
+                                                                                                          hypervisors.
+
+
+                                                                                                        • In both cases, full virtualization is made
+                                                                                                          possible by means of direct execution (for
+                                                                                                          non-sensitive instructions) and binary
+                                                                                                          translation (for sensitive instructions)
+
+
+                                                                                                        • VMware is well known for the capability
+                                                                                                          to virtualize x86 architectures
+    Full Virtualization Reference Model
+                                                                                                                                                       59
+       Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+VMware: Desktop Virtualization
+                                                                                                                • VMware supports virtualization of OS
+                                                                                                                  environments on end user computers.
+                                                                                                                • Specific VMware software – Vmware
+                                                                                                                  Workstation, for Windows OS, and
+                                                                                                                  VMware Fusion, for Mac OS X
+                                                                                                                  environments – is installed in the host OS
+                                                                                                                  to create VMs and manage their execution.
+
+
+                                                                                                                • Instructions that can be directly executed
+                                                                                                                  are managed by the VMM, which takes
+                                                                                                                  control of the CPU and the memory, and
+         VMware workstation architecture                                                                          alternates its activity with the host OS.
+
+•   Few other products – VMware Player (lighter version of                                                      • The intervention of the VMware application
+    VMware workstation), VMware ACE (secure corporate                                                             is required only for instructions, such as
+    version), and VMware ThinApp (for application virtualization)                                                 device I/O, that require Binary Translation
+                                                                                                                                                                60
+               Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+VMware: Server Virtualization
+                                                                                                      • Initial support for server
+                                                                                                        virtualization was provided by
+                                                                                                        VMware GSX server
+                                                                                                      • This architecture is mostly
+                                                                                                        designed to serve the
+                                                                                                        virtualization of Web servers
+
+
+                                                                                                      • Modern solutions: VMware
+                                                                                                        ESX Server, VMWare ESXi
+                                                                                                        Server
+
+             VMware GSX server architecture                                                           • VMware ESX/ESXi can be
+                                                                                                        installed on bare metal servers
+
+
+                                                                                                                                         61
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+62
+  VMware: Cloud Computing Solutions
+• VMware provides a set of products
+  covering the entire stack of cloud
+  computing.
+• vSphare: a pool of virtualized servers is
+  tied together and remotely managed by
+  VMware vSphare
+• vCenter: provides centralized
+  administration and management of
+  vSphere installations in a data center
+  environment
+• vCloud: a collection of virtualized data
+  centers are turned into a IaaS cloud by
+  VMware vCloud
+• vFabric: a collection of components for
+  application monitoring, scalable data
+  management, scalable execution, etc.
+                                                                      VMware Cloud Solution stack
+• Zimbra: solution for office automation,
+  messaging, collaboration, etc.                                                                                                               63
+                                              Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+ Summary of Learnings
+• Introduction to Virtualization in Cloud Computing   • Virtualization Techniques
+
+• Components of Virtualized Environment                    ✓ Hardware-Level Virtualization
+
+                                                                 o Full Virtualization
+• Merits and Demerits of Virtualization
+                                                                 o Paravirtualization or OS-assisted Virtualization
+• Abstraction Layers in Modern Computer
+                                                                 o Hardware-assisted Virtualization
+• Ring-based Security
+                                                           ✓ Process-Level Virtualization
+• Virtualizing Entity                                            o OS-Level Virtualization
+      ✓ Execution Environment                                    o Programming Language-Level Virtualization
+
+      ✓ Storage                                                  o Application-Level Virtualization
+
+      ✓ Network                                            ✓ Storage Virtualization, Network Virtualization
+
+• Types of Hypervisors or VMMs                        • Few Industrial Implementations of Virtualization
+
+                                                                                                                      64
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                65
+

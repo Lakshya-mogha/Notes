@@ -1,0 +1,2636 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 2
+
+                 Foundation of Neural Networks
+Learning objective
+
+
+
+
+➢ Understand the foundational concepts of McCulloch-Pitts (MP) Neuron,
+  Perceptron with single and multi-layers and Sigmoid neurons.
+
+
+
+
+                                                                    2
+Parts
+➢ McCulloch Pitts Neuron
+
+➢ Perceptron
+
+➢ Perceptron learning
+
+➢ Proof of Perceptron learning
+
+➢ Network of Perceptron's
+
+➢ Sigmoid Neuron
+
+➢ Learning Parameters: (Infeasible) Guess Work
+
+                                                 3
+4
+       Part - I
+McCulloch Pitts Neuron
+
+
+
+
+                         5
+McCulloch Pitts (MP) Neuron
+
+➢ MP Neuron is a simplified mathematical model of a biological neuron. It receives binary inputs (0
+  or 1) and produces a binary output (0 or 1).
+
+➢ Mathematical Model of a MP Neuron:
+                                                              𝑛
+
+                                    𝑔 𝑥1 , 𝑥2 , … , 𝑥𝑛 = 𝑔 𝑥 = ෍ 𝑥𝑖
+                                                             𝑖=1
+
+     ❑ “g” aggregates the inputs and the function “ f ” takes a decision based on this aggregation.
+     ❑ Inputs can be excitatory or inhibitory.
+     ❑ The output is determined by a threshold function:
+
+                                                   1    𝑖𝑓 𝑔 𝑥 ≥ 𝜃
+                                   𝑦=𝑓 𝑔 𝑥       =ቊ
+                                                   0    𝑖𝑓 𝑔 𝑥 < 𝜃
+
+
+                                                                                                 6
+Some Boolean functions using McCulloch Pitts Neuron
+
+
+       𝑦 𝜖 0,1             𝑦 𝜖 0,1             𝑦 𝜖 0,1                       𝑦 𝜖 0,1
+
+
+                                                                                         inhibitory
+
+
+                             3                   1                             1
+
+
+
+                 𝑥3   𝑥1     𝑥2      𝑥3   𝑥1      𝑥2      𝑥3            𝑥1              𝑥2
+  𝑥1      𝑥2
+
+
+   MP Neuron          AND Function        OR Function                   AND Function
+
+                                                                                                 7
+                                               Click here for more details about Digital Gates
+Geometric Representation of Boolean functions
+
+           𝑦 𝜖 0,1
+
+
+                                          (0,1)    (1,1)
+
+             1
+
+
+
+      𝑥1               𝑥2
+                                          (0,0)
+       OR Function                                (1,0)
+
+                 2
+
+      𝑥1 + 𝑥2 = ෍ 𝑥𝑖 ≥ 1
+                 𝑖=1
+
+                                                           8
+Geometric Representation of Boolean functions
+
+           𝑦 𝜖 0,1
+
+
+                                          (0,1)    (1,1)
+
+             1
+
+
+
+      𝑥1               𝑥2
+                                          (0,0)
+       OR Function                                (1,0)
+
+                 2
+
+      𝑥1 + 𝑥2 = ෍ 𝑥𝑖 ≥ 1
+                 𝑖=1
+
+                                                           9
+Geometric Representation of Boolean functions
+
+           𝑦 𝜖 0,1
+
+
+                                          (0,1)    (1,1)
+
+             2
+
+
+
+      𝑥1               𝑥2
+                                          (0,0)
+       AND Function                               (1,0)
+
+                 2
+
+      𝑥1 + 𝑥2 = ෍ 𝑥𝑖 ≥ 2
+                 𝑖=1
+
+                                                           10
+Geometric Representation of Boolean functions
+
+
+
+
+                       (0,1)         (1,1)
+
+
+
+
+                       (0,0)
+                                    (1,0)
+
+
+
+
+                                                11
+Geometric Representation of Boolean functions
+                                                                         (1,1,0)
+            𝑦 𝜖 0,1                            (0,1,0)
+
+
+
+
+              3                      (0,1,1)
+                                                                   (1,1,1)
+
+                                                         (0,0,0)               (1,0,0)
+       𝑥1     𝑥2         𝑥3
+
+
+       AND Function
+                   3
+
+   𝑥1 + 𝑥2 + 𝑥3 = ෍ 𝑥𝑖 ≥ 3          (0,0,1)
+                                                                    (1,0,1)
+                   𝑖=1
+
+                                                                                         12
+Geometric Representation of Boolean functions
+                                                                         (1,1,0)
+            𝑦 𝜖 0,1                            (0,1,0)
+
+
+
+
+              3                      (0,1,1)
+                                                                   (1,1,1)
+
+                                                         (0,0,0)               (1,0,0)
+       𝑥1     𝑥2         𝑥3
+
+
+       AND Function
+                   3
+
+   𝑥1 + 𝑥2 + 𝑥3 = ෍ 𝑥𝑖 ≥ 3          (0,0,1)
+                                                                    (1,0,1)
+                   𝑖=1
+
+                                                                                         13
+Limitations of McCulloch Pitts Neuron
+
+
+➢ Restriction to Binary Inputs
+
+➢ Fixed Threshold Requirement
+
+➢ Equal Input Influence
+
+➢ Inability to Handle Non-Linearly Separable Problems
+
+
+
+
+                                                        14
+15
+ Part - II
+Perceptron
+
+
+
+
+             16
+Perceptron
+
+➢ A perceptron is the simplest type of artificial neural network and a fundamental building block
+  of deep learning.
+➢ Introduced by Frank Rosenblatt in 1958, it is a binary classifier that learns to separate data
+  into two classes using a linear decision boundary.
+
+➢ We know the mathematical model of a MP neuron is,                         𝑦
+
+
+
+                               𝑛
+
+                        1   𝑖𝑓 ෍ 𝑥𝑖 ≥ 𝜃
+                              𝑖=1
+                  𝑦=           𝑛
+
+                        0   𝑖𝑓 ෍ 𝑥𝑖 < 𝜃
+                              𝑖=1
+                                                                                        𝑥𝑛
+                                                                 𝑥1
+                                                                      𝑥2           ..
+                                                                            𝑥3
+                                                                                                17
+Perceptron
+
+➢ A perceptron is the simplest type of artificial neural network and a fundamental building block
+  of deep learning.
+➢ Introduced by Frank Rosenblatt in 1958, it is a binary classifier that learns to separate data
+  into two classes using a linear decision boundary.
+
+➢ The mathematical model of a perceptron is defined as,                          𝑦
+
+
+
+                               𝑛
+
+                        1   𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 𝜃
+                              𝑖=1
+                  𝑦=           𝑛
+
+                        0   𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 𝜃                          𝑤1
+                                                                           𝑤2              𝑤𝑛
+                              𝑖=1                                                     ..
+                                                                                𝑤3              𝑥𝑛
+                                                                 𝑥1
+                                                                       𝑥2                  ..
+                                                                                 𝑥3
+                                                                                                     18
+Perceptron
+                                                                 𝑦
+
+➢ Mathematical Model of a Perceptron,
+                             𝑛
+
+                        1 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 𝜃
+                             𝑖=1
+                𝑦=            𝑛
+
+                        0 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 𝜃            𝑤1
+                                                           𝑤2              𝑤𝑛
+                             𝑖=1
+                                                                𝑤3    ..
+                                                                                𝑥𝑛
+                                                 𝑥1
+➢ Rewriting the above                                  𝑥2                  ..
+                                                                 𝑥3
+                              𝑛
+
+                        1 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 − 𝜃 ≥ 0
+                             𝑖=1
+                 𝑦=           𝑛
+
+                        0 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 − 𝜃 < 0
+                             𝑖=1
+
+                                                                                     19
+Perceptron
+                                                              𝑦
+
+➢ Mathematical Model of a Perceptron,
+                          𝑛
+
+                    1 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 − 𝜃 ≥ 0
+                          𝑖=1
+              𝑦=           𝑛
+                                                   𝑤1                                             𝑦
+                    0 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 − 𝜃 < 0                              𝑤𝑛
+                         𝑖=1                            𝑤2
+                                                             𝑤3    ..
+                                                                             𝑥𝑛
+                                              𝑥1
+➢ More precise representation of perceptron         𝑥2                  ..
+                                                              𝑥3
+                                 𝑛
+
+                        1 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0                                        𝑤0 = −𝜃
+                                𝑖=0                                                                              𝑤𝑛
+                   𝑦=            𝑛                                                          𝑤1              ..
+                                                                                                 𝑤2    𝑤3               𝑥𝑛
+                        0 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0                                   𝑥0 = 1                               ..
+                                𝑖=0                                                    𝑥1
+                                                                                                  𝑥2        𝑥3
+                 where 𝑥0 = 1 and 𝑤0 = −𝜃 (bias term)                                                                  20
+McCulloch Pitts Neuron and Perceptron
+            McCulloch Pitts Neuron                              Perceptron
+                         𝑛                                          𝑛
+
+                   1 𝑖𝑓 ෍ 𝑥𝑖 ≥ 0                              1 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0
+                         𝑖=1                                       𝑖=0
+              𝑦=          𝑛                             𝑦=          𝑛
+
+                   0 𝑖𝑓 ෍ 𝑥𝑖 < 0                              0 𝑖𝑓 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0
+                        𝑖=1                                        𝑖=0
+
+➢ From the equations, it should be clear that even a perceptron separates the input space into
+  two halves.
+➢ All inputs which produce a 1, lie on one side and all inputs which produce a 0, lie on the other
+  side.
+➢ In other words, a single perceptron can only be used to implement linearly separable functions.
+➢ Then what is the difference?
+     ❑ The weights (including threshold) can be learned, and the inputs can be real valued.
+                                                                                                     21
+Perceptron
+
+➢ We will now try to answer the following questions:
+
+ ❑ Why do we need weights?                    ❑ Why is 𝑤0 = −𝜃 called the bias?
+
+
+
+
+                                                                                  22
+Boolean function with Perceptron
+
+                𝑥1   𝑥2
+                0    0
+                1    0
+                0    1
+                1    1
+
+
+
+
+                                   23
+Boolean function with Perceptron
+
+                𝑥1   𝑥2   OR
+                0    0    0
+                1    0    1
+                0    1    1
+                1    1    1
+
+
+
+
+                                   24
+Boolean function with Perceptron
+
+                𝑥1     𝑥2   OR           Conditions
+                0      0    0      𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0
+                1      0    1      𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0
+                0      1    1      𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0
+                1      1    1      𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 ≥ 0
+
+
+
+
+                     𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0 ⇒ 𝑤0 < 0
+                     𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤2 ≥ −𝑤0
+                     𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0 ⇒ 𝑤1 ≥ −𝑤0
+                     𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤1 + 𝑤2 ≥ −𝑤0   System of linear
+                                                                  inequalities
+                                                                                   25
+Boolean function with Perceptron
+
+➢ One possible solution to this set of inequalities is w0​=−1, w1​=1.1, w2​=1.1 (and various other solutions
+  are possible)
+                                               𝑥2
+
+
+
+                                               (0, 1)          (1, 1)
+
+
+
+
+                                                                        𝑥1
+                                               (0, 0)          (1, 0)
+
+
+
+
+                                                                                                           26
+Boolean function with Perceptron
+
+➢ One possible solution to this set of inequalities is w0​=−1, w1​=1.1, w2​=1.1 (and various other solutions
+  are possible)
+                                               𝑥2
+
+
+
+                                               (0, 1)          (1, 1)
+
+
+
+
+                                                                        𝑥1
+                                               (0, 0)          (1, 0)
+
+
+
+➢ Whether same solution is possible with MP Neuron?
+                                                                                                           27
+Error and Error Surfaces
+
+                                                                               𝑥2
+                                                    −𝟏 + 𝟏. 𝟏𝒙𝟏 + 𝟏. 𝟏𝒙𝟐 = 𝟎
+➢ Case 1: w0​=−1, w1​=1.1, w2​=1.1
+                                                                               (0, 1)   (1, 1)
+
+
+
+
+                                                                               (0, 0)   (1, 0)   𝑥1
+
+
+
+
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0 ⇒ 𝑤0 < 0
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤2 ≥ −𝑤0
+             𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0 ⇒ 𝑤1 ≥ −𝑤0
+                                                                                                 28
+             𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤1 + 𝑤2 ≥ −𝑤0
+Error and Error Surfaces
+
+                                                                               𝑥2
+                                                    −𝟏 + 𝟏. 𝟏𝒙𝟏 + 𝟏. 𝟏𝒙𝟐 = 𝟎
+➢ Case 1: w0​=−1, w1​=1.1, w2​=1.1
+                                                                               (0, 1)   (1, 1)
+
+➢ Case 2: w0​=−1, w1​=-1, w2​=-1
+
+
+
+
+                                                                               (0, 0)   (1, 0)   𝑥1
+
+
+
+
+                                                        −𝟏 + (−𝟏)𝒙𝟏 + (−𝟏)𝒙𝟐 = 𝟎
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0 ⇒ 𝑤0 < 0
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤2 ≥ −𝑤0
+             𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0 ⇒ 𝑤1 ≥ −𝑤0
+                                                                                                 29
+             𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤1 + 𝑤2 ≥ −𝑤0
+Error and Error Surfaces
+
+                                                                                𝑥2
+                                                     −𝟏 + 𝟏. 𝟏𝒙𝟏 + 𝟏. 𝟏𝒙𝟐 = 𝟎
+➢ Case 1: w0​=−1, w1​=1.1, w2​=1.1
+                                                                                (0, 1)          (1, 1)
+
+➢ Case 2: w0​=−1, w1​=-1, w2​=-1
+
+
+➢ Case 3: w0​=−1, w1​=1.5, w2​= 0
+
+
+                                                                                (0, 0)          (1, 0)     𝑥1
+
+
+
+
+                                                         −𝟏 + (−𝟏)𝒙𝟏 + (−𝟏)𝒙𝟐 = 𝟎
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0 ⇒ 𝑤0 < 0
+                                                                                         −𝟏 + 𝟏. 𝟓𝒙𝟏 + 𝟎𝒙𝟐 = 𝟎
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤2 ≥ −𝑤0
+              𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0 ⇒ 𝑤1 ≥ −𝑤0
+                                                                                                           30
+              𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤1 + 𝑤2 ≥ −𝑤0
+Error and Error Surfaces
+                                                                                         −𝟏 + 𝟎. 𝟒𝟓𝒙𝟏 + 𝟎. 𝟒𝟓𝒙𝟐 = 𝟎
+
+                                                                                𝑥2
+                                                     −𝟏 + 𝟏. 𝟏𝒙𝟏 + 𝟏. 𝟏𝒙𝟐 = 𝟎
+➢ Case 1: w0​=−1, w1​=1.1, w2​=1.1
+                                                                                (0, 1)              (1, 1)
+
+➢ Case 2: w0​=−1, w1​=-1, w2​=-1
+
+
+➢ Case 3: w0​=−1, w1​=1.5, w2​= 0
+
+                                                                                                              𝑥1
+➢ Case 4: w0​=−1, w1​=0.45, w2​= 0.45                                           (0, 0)              (1, 0)
+
+
+
+                                                         −𝟏 + (−𝟏)𝒙𝟏 + (−𝟏)𝒙𝟐 = 𝟎
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0 ⇒ 𝑤0 < 0
+                                                                                            −𝟏 + 𝟏. 𝟓𝒙𝟏 + 𝟎𝒙𝟐 = 𝟎
+              𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤2 ≥ −𝑤0
+              𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0 ⇒ 𝑤1 ≥ −𝑤0
+                                                                                                               31
+              𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤1 + 𝑤2 ≥ −𝑤0
+Error and Error Surfaces
+
+
+
+
+                           𝑤1
+
+                      𝑤2
+
+
+
+                                32
+33
+     Part - III
+Perceptron Learning
+
+
+
+
+                      34
+Perceptron Learning
+
+➢ We will now see a more principled approach for learning these weights and threshold.
+
+
+
+
+                                                                                         35
+Perceptron Learning
+
+➢ Suppose we are given a list of m movies and a label (class) associated with each movie
+  indicating whether the user liked this movie or not: binary decision
+
+
+
+
+                                                                                           36
+Perceptron Learning
+
+➢ Suppose we are given a list of m movies and a label (class) associated with each movie
+  indicating whether the user liked this movie or not: binary decision
+                                                                                 𝑦
+
+
+
+
+                                                               𝑤0 = −𝜃                          𝑤𝑛
+                                                                           𝑤1              ..
+                                                                                𝑤2    𝑤3              𝑥𝑛
+                                                           𝑥0 = 1                                ..
+                                                                      𝑥1                   𝑥3
+                                                                                 𝑥2
+                                                        𝑥1 = 𝑖𝑠 𝐴𝑐𝑡𝑜𝑟, 𝑥2 = 𝑖𝑠 𝐺𝑒𝑛𝑟𝑒, 𝑥3 = 𝑖𝑠 𝐷𝑖𝑟𝑒𝑐𝑡𝑜𝑟
+
+
+                                                                                                           37
+Perceptron Learning
+
+➢ Suppose we are given a list of m movies and a label (class) associated with each movie
+  indicating whether the user liked this movie or not: binary decision
+                                                                                 𝑦
+
+
+
+
+                                                               𝑤0 = −𝜃                          𝑤𝑛
+                                                                           𝑤1              ..
+                                                                                𝑤2    𝑤3              𝑥𝑛
+                                                           𝑥0 = 1                                ..
+                                                                      𝑥1                   𝑥3
+                                                                                 𝑥2
+                                                        𝑥1 = 𝑖𝑠 𝐴𝑐𝑡𝑜𝑟, 𝑥2 = 𝑖𝑠 𝐺𝑒𝑛𝑟𝑒, 𝑥3 = 𝑖𝑠 𝐷𝑖𝑟𝑒𝑐𝑡𝑜𝑟
+                                                          𝑥4 = 𝑖𝑚𝑑𝑏𝑅𝑎𝑡𝑖𝑛𝑔, … , 𝑥𝑛 = 𝑐𝑟𝑖𝑡𝑖𝑐𝑠 𝑟𝑎𝑡𝑖𝑛𝑔
+                                                         𝑆𝑜𝑚𝑒 𝑓𝑒𝑎𝑡𝑢𝑟𝑒𝑠 𝑎𝑟𝑒 𝑠𝑐𝑎𝑙𝑒𝑑 𝑏𝑒𝑡𝑤𝑒𝑒𝑛 0 𝑎𝑛𝑑 1
+                                                                                                           38
+Perceptron Learning
+                                             𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Consider, two vectors w and x           𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                                          𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+   ❑ w = [w0 ,w1 ,w2 ,...,wn ]            𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+   ❑ x = [x0, x1 ,x2 ,...,xn ]            𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                                             𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒙 ∈ 𝑃 ∪ 𝑁;
+                                                         𝑛
+
+➢ Mathematical Model of a Perceptron        𝒊𝒇 𝒙 ∈ 𝑃 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0 𝒕𝒉𝒆𝒏
+                           𝒏                            𝑖=0
+                                               𝒘 = 𝒘 + 𝒙;
+           𝒘. 𝒙 = 𝒘𝑻 𝒙 = ෍ 𝑤𝑖 𝑥𝑖
+                                            𝑒𝑛𝑑          𝑛
+                          𝒊=𝟎
+                                            𝒊𝒇 𝒙 ∈ 𝑁 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0 𝒕𝒉𝒆𝒏
+                                                         𝑖=0
+➢ We can rewrite the Perceptron Rule as        𝒘 = 𝒘 − 𝒙;
+                                            𝑒𝑛𝑑
+                1 𝑖𝑓 𝒘𝑇 𝒙 ≥ 0             𝑒𝑛𝑑
+            𝑦= ൝
+                0 𝑖𝑓 𝒘𝑇 𝒙 < 0              𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                              𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦     39
+Perceptron Learning
+
+➢ We are interested in finding the line wTx = 0 which divides the input space into two halves
+
+➢ Every point (x) on this line satisfies the equation wTx = 0
+
+
+
+
+                                                                                                40
+Perceptron Learning
+
+➢ What can you tell about the angle (α) between w and any point (x) which lies on this line?
+
+
+
+
+                                   𝒘𝑇 𝒙
+➢ The angle is 90°     (∵ 𝑐𝑜𝑠𝛼 =
+                                   𝒘   𝒙
+                                           = 0)
+
+
+
+➢ Since the vector w is perpendicular to every point on the line, it is perpendicular to the line
+  itself
+
+
+
+
+                                                                                                    41
+Perceptron Learning
+                                                                x2
+➢ Consider some points (vectors) which lie in the
+  positive half space of this line (i.e., 𝒘𝑇 𝒙 ≥ 𝟎 ).                                   w
+➢ What will be the angle between any such vector
+                                                                          p2
+  and w?
+                                                                                             p3
+         ❑ Obviously, less than 90°
+                                                         p1
+➢ Consider some points (vectors) which lie in the
+  negative half space of this line (i.e., 𝒘𝑇 𝒙 < 𝟎 ).
+➢ What will be the angle between any such vector
+  and w?                                                                                          x1
+                                                        n1
+         ❑ Obviously, greater than 90°
+                           𝒘𝑇 𝒙
+             (∵ 𝑐𝑜𝑠𝛼 =             = 0)
+                          𝒘    𝒙                                     n2           n3
+
+                                                                                       𝒘𝑇 𝒙 = 𝟎   42
+                                                              Decision boundary
+Perceptron Learning
+                                                     𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ For x ∈ P if 𝒘𝑇 𝒙 < 𝟎 then it means that the    𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+  angle (α) between this x and the current w is   𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+  greater than 90°.                               𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                                  𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+➢ But we want it to be lesser than 90°               𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒙 ∈ 𝑃 ∪ 𝑁;
+                                                                 𝑛
+
+                                                    𝒊𝒇 𝒙 ∈ 𝑃 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                                𝑖=0
+                                                       𝒘 = 𝒘 + 𝒙;
+                                                    𝑒𝑛𝑑          𝑛
+
+                                                    𝒊𝒇 𝒙 ∈ 𝑁 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0 𝒕𝒉𝒆𝒏
+                                                                 𝑖=0
+                                                       𝒘 = 𝒘 − 𝒙;
+                                                    𝑒𝑛𝑑
+                                                  𝑒𝑛𝑑
+                                                   𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                      𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦     43
+Perceptron Learning
+                                                          𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ For x ∈ P if 𝒘𝑇 𝒙 < 𝟎 then it means that the         𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+  angle (α) between this x and the current w is        𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+  greater than 90°.                                    𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                                       𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+➢ But we want it to be lesser than 90°                    𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒙 ∈ 𝑃 ∪ 𝑁;
+                                                                      𝑛
+
+            cos 𝛼𝑛𝑒𝑤 ∝ (𝒘𝑛𝑒𝑤 )𝑇 𝒙                        𝒊𝒇 𝒙 ∈ 𝑃 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0 𝒕𝒉𝒆𝒏
+                     ∝ 𝒘 + 𝒙 𝑻𝒙                                      𝑖=0
+                     ∝ 𝒘𝑇 𝒙 + 𝒙𝑻 𝒙                          𝒘 = 𝒘 + 𝒙;
+                     ∝ 𝑐𝑜𝑠𝛼 + 𝒙𝑻 𝒙                       𝑒𝑛𝑑          𝑛
+
+                                        𝒘𝑇 𝒙             𝒊𝒇 𝒙 ∈ 𝑁 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0 𝒕𝒉𝒆𝒏
+          cos 𝛼𝑛𝑒𝑤 > 𝑐𝑜𝑠𝛼    ( 𝑐𝑜𝑠𝛼 =           )                     𝑖=0
+                                        𝒘   𝒙
+                                                            𝒘 = 𝒘 − 𝒙;
+                                                         𝑒𝑛𝑑
+➢ Thus, αnew will be less than α and this is exactly
+                                                       𝑒𝑛𝑑
+  what we want
+                                                        𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                           𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦     44
+Perceptron Learning
+                                                     𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ For x ∈ N if 𝒘𝑇 𝒙 ≥ 𝟎 then it means that the    𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+  angle (α) between this x and the current w is   𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+  less than 90°.                                  𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                                  𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+➢ But we want it to be greater than 90°              𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒙 ∈ 𝑃 ∪ 𝑁;
+                                                                 𝑛
+
+                                                    𝒊𝒇 𝒙 ∈ 𝑃 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                                𝑖=0
+                                                       𝒘 = 𝒘 + 𝒙;
+                                                    𝑒𝑛𝑑          𝑛
+
+                                                    𝒊𝒇 𝒙 ∈ 𝑁 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0 𝒕𝒉𝒆𝒏
+                                                                 𝑖=0
+                                                       𝒘 = 𝒘 − 𝒙;
+                                                    𝑒𝑛𝑑
+                                                  𝑒𝑛𝑑
+                                                   𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                      𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦     45
+Perceptron Learning
+                                                       𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ For x ∈ N if 𝒘𝑇 𝒙 ≥ 𝟎 then it means that the      𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+  angle (α) between this x and the current w is     𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+  less than 90°.                                    𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                                    𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+➢ But we want it to be greater than 90°                𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒙 ∈ 𝑃 ∪ 𝑁;
+                                                                   𝑛
+
+            cos 𝛼𝑛𝑒𝑤 ∝ (𝒘𝑛𝑒𝑤 )𝑇 𝒙                     𝒊𝒇 𝒙 ∈ 𝑃 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0 𝒕𝒉𝒆𝒏
+                     ∝ 𝒘 − 𝒙 𝑻𝒙                                   𝑖=0
+                     ∝ 𝒘𝑇 𝒙 − 𝒙𝑻 𝒙                       𝒘 = 𝒘 + 𝒙;
+                     ∝ 𝑐𝑜𝑠𝛼 − 𝒙𝑻 𝒙                    𝑒𝑛𝑑          𝑛
+
+                                        𝒘𝑇 𝒙          𝒊𝒇 𝒙 ∈ 𝑁 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0 𝒕𝒉𝒆𝒏
+          cos 𝛼𝑛𝑒𝑤 < 𝑐𝑜𝑠𝛼    ( 𝑐𝑜𝑠𝛼 =           )                  𝑖=0
+                                        𝒘   𝒙
+                                                         𝒘 = 𝒘 − 𝒙;
+                                                      𝑒𝑛𝑑
+➢ Thus, αnew will be greater than α and this is
+                                                    𝑒𝑛𝑑
+  exactly what we want
+                                                     𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                        𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦     46
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p1 ), apply correction
+  w = w+x (∵ w⋅x < 0)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                   w        n2        n3
+                                           Randomly picked
+                                               vector                                           47
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p1 ), apply correction
+  w = w+x (∵ w⋅x < 0)
+
+                                                                                                x1
+                                                             n1
+
+
+                                       Corrected vector
+                                        after applying             w        n2        n3
+                                       correction (w+x)
+                                                                                                48
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p2 ), apply correction
+  w = w+x (∵ w⋅x < 0)
+
+                                                                                                x1
+                                                             n1
+
+
+                                       Corrected vector
+                                        after applying                      n2        n3
+                                       correction (w+x)
+                                                                                                49
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p2 ), apply correction
+  w = w+x (∵ w⋅x < 0)
+
+                                              On the                                            x1
+                                            Correct side     n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                50
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n1 ), apply correction
+  w = w-x (∵ w⋅x ≥ 0)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                51
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n1 ), apply correction
+  w = w-x (∵ w⋅x ≥ 0)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                52
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n3 ),
+
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                53
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n3 ), no correction
+  required
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                54
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n2 ),
+
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                55
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n2 ), no correction
+  required
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                56
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p3 ), apply
+  correction w = w+x (∵ w⋅x < 0)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                57
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p3 ), apply
+  correction w = w+x (∵ w⋅x < 0)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                58
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p1 ), no correction
+  required (∵ w⋅x > 0 for p1)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                59
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, p2 ), no correction
+  required (∵ w⋅x > 0 for p2)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                60
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n1 ), no correction
+  required (∵ w⋅x < 0 for n1)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                61
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n2 ), no correction
+  required (∵ w⋅x < 0 for n2)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                62
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n3 ), no correction
+  required (∵ w⋅x < 0 for n3)
+
+                                                                                                x1
+                                                             n1
+
+
+
+                                                                            n2        n3
+
+                                                                                                63
+Perceptron Learning
+                                                                       x2
+➢ We initialized w to a random value
+➢ We observe that currently, w⋅x < 0 (∵ angle α > 90° for all
+  the positive points) and w⋅x ≥ 0 (∵ angle α < 90° for all the
+                                                                                 p2
+  negative points). The situation is exactly opposite of what
+  we want it to be.                                                                        p3
+                                                                  p1
+➢ Randomly pick a point (say, n3 ), no correction
+  required (∵ w⋅x < 0 for n3)
+
+                                                                                                x1
+➢ Since no further corrections are required for any of       n1
+  the points, this indicates that the algorithm has
+  converged!!
+                                                                            n2        n3
+
+                                                                                                64
+65
+         Part - IV
+Proof of Perceptron Learning
+
+
+
+
+                               66
+Perceptron Learning
+
+➢ Now that we have some faith and intuition about why the algorithm works, we will see a more
+  formal proof of convergence.
+
+
+➢ Definition: Two sets P and N of points in an n-dimensional space are absolutely linearly
+  separable if n+1 real numbers 𝑤0 , 𝑤1 , … , 𝑤𝑛 exist such that:
+
+          Every point 𝑥0 , 𝑥1 , … , 𝑥𝑛 ∈ P satisfies σ𝑛𝑖=1 𝑤𝑖 . 𝑥𝑖 ≥ 𝑤0
+          Every point 𝑥0 , 𝑥1 , … , 𝑥𝑛 ∈ N satisfies σ𝑛𝑖=1 𝑤𝑖 . 𝑥𝑖 < 𝑤0
+
+
+
+➢ Proposition: If the sets P and N are finite and linearly separable, the perceptron learning
+  algorithm updates the weight vector w a finite number of times. In other words: if the vectors in
+  P and N are tested cyclically one after the other, a weight vector w is found after a finite number
+  of steps t which can separate the two sets.
+                                                                                                  67
+Proof of Perceptron Learning
+                                                    𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Setup                                          𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                                                 𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+                                                 𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+   ❑ If x ∈ N then −𝑥 ∈ P (𝑤 𝑇 𝑥 < 0 ⇒           𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+      𝑤 𝑇 −𝑥 ≥ 0)                                   𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒙 ∈ 𝑃 ∪ 𝑁;
+                                                                𝑛
+   ❑ We can consider a single set 𝑝` = 𝑃 ∪ 𝑁 −
+     and for every element p' = P ensure that      𝒊𝒇 𝒙 ∈ 𝑃 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 < 0 𝒕𝒉𝒆𝒏
+                    𝑤𝑇𝑝 ≥ 0                                    𝑖=0
+                                                      𝒘 = 𝒘 + 𝒙;
+   ❑ Normalize all vectors p                       𝑒𝑛𝑑          𝑛
+
+                                                   𝒊𝒇 𝒙 ∈ 𝑁 𝑎𝑛𝑑 ෍ 𝑤𝑖 ∗ 𝑥𝑖 ≥ 0 𝒕𝒉𝒆𝒏
+   ❑ Let, w∗ be the normalized solution
+                                                                𝑖=0
+     vector (we know one exists as the                𝒘 = 𝒘 − 𝒙;
+     data is linearly separable)                   𝑒𝑛𝑑
+                                                 𝑒𝑛𝑑
+                                                  𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                     𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦     68
+Proof of Perceptron Learning
+                                                    𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Setup                                          𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                                                 𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+                                                 𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+   ❑ If x ∈ N then −𝑥 ∈ P (𝑤 𝑇 𝑥 < 0 ⇒
+                                                 𝑃′ ← 𝑃 ∪ 𝑁 − ;
+      𝑤 𝑇 −𝑥 ≥ 0)                                𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+   ❑ We can consider a single set 𝑝` = 𝑃 ∪ 𝑁 −   𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+     and for every element p' = P ensure that       𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                    𝑤𝑇𝑝 ≥ 0
+                                                          𝑛
+
+   ❑ Normalize all vectors p.                      𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                         𝑖=0
+   ❑ Let, w∗ be the normalized solution               𝒘 = 𝒘 + 𝒑;
+     vector (we know one exists as the             𝑒𝑛𝑑
+     data is linearly separable).                𝑒𝑛𝑑
+                                                  𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                     𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                  Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                      𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+                                                                                                                           69
+Proof of Perceptron Learning
+                                                     𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ w∗ is some optimal solution which exists but   𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+  we don’t know what it is?                      𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+                                                 𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+➢ Now suppose at time step t we inspected        𝑃′ ← 𝑃 ∪ 𝑁 − ;
+  the point Pi and found that 𝑤 𝑇 𝑃𝑖 −𝑥 < 0      𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                                 𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+➢ We make correction as 𝑤𝑡+1 = 𝑤𝑡 + 𝑃𝑖
+                                                    𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                                                          𝑝
+➢ Let, β be the angle between w* and wt+1:          𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                                                          𝑝
+                                                           𝑛
+                       𝑤 ∗ . 𝑤𝑡+1
+              𝑐𝑜𝑠𝛽 =                                𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                         𝑤𝑡+1
+                                                         𝑖=0
+                                                       𝒘 = 𝒘 + 𝒑;
+                                                   𝑒𝑛𝑑
+                                                 𝑒𝑛𝑑
+                                                 𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                     𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                                                                                            70
+                                                   Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                       𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+                                                 𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Let, β be the angle between w* and wt+1:   𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                       𝑤 ∗ . 𝑤𝑡+1            𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+              𝑐𝑜𝑠𝛽 =
+                         𝑤𝑡+1
+                                             𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+                                             𝑃′ ← 𝑃 ∪ 𝑁 − ;
+                                             𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                             𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                                                𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                                                      𝑝
+                                                𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                                                      𝑝
+                                                       𝑛
+
+                                                𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                     𝑖=0
+                                                   𝒘 = 𝒘 + 𝒑;
+                                               𝑒𝑛𝑑
+                                             𝑒𝑛𝑑
+                                             𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                 𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                                                                                        71
+                                               Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                   𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+                                                       𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Let, β be the angle between w* and wt+1:         𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                       𝑤 ∗ . 𝑤𝑡+1                  𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+              𝑐𝑜𝑠𝛽 =
+                         𝑤𝑡+1
+                                                   𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )   𝑃′ ← 𝑃 ∪ 𝑁 − ;
+                                                   𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                                                   𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                                                      𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                                                            𝑝
+                                                      𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                                                            𝑝
+                                                             𝑛
+
+                                                      𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                           𝑖=0
+                                                         𝒘 = 𝒘 + 𝒑;
+                                                     𝑒𝑛𝑑
+                                                   𝑒𝑛𝑑
+                                                   𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                       𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                                                                                              72
+                                                     Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                         𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+                                                            𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Let, β be the angle between w* and wt+1:              𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                        𝑤 ∗ . 𝑤𝑡+1                      𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+               𝑐𝑜𝑠𝛽 =
+                          𝑤𝑡+1
+                                                        𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )        𝑃′ ← 𝑃 ∪ 𝑁 − ;
+                                                        𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )
+                                                        𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                 = 𝑤 ∗ . 𝑤𝑡 + 𝑤 ∗ . 𝑝𝑖
+                ≥ 𝑤 ∗ . 𝑤𝑡 + 𝛿 (𝛿 = min 𝑤 ∗ . 𝑝𝑖 ∀𝑖 )      𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                                                                 𝑝
+                ≥ 𝑤 ∗ . (𝑤𝑡−1 +𝑝𝑗 ) + 𝛿                    𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                ≥ 𝑤 ∗ . 𝑤𝑡−1 + 𝑤 ∗ . 𝑝𝑗 + 𝛿                      𝑝
+                                                                  𝑛
+                ≥ 𝑤 ∗ . 𝑤𝑡−1 + 2𝛿                          𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                                𝑖=0
+                                                              𝒘 = 𝒘 + 𝒑;
+                                                          𝑒𝑛𝑑
+                                                        𝑒𝑛𝑑
+                                                        𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                            𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                                                                                                   73
+                                                          Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                              𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+                                                            𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Let, β be the angle between w* and wt+1:              𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                        𝑤 ∗ . 𝑤𝑡+1                      𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+               𝑐𝑜𝑠𝛽 =
+                          𝑤𝑡+1
+                                                        𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )        𝑃′ ← 𝑃 ∪ 𝑁 − ;
+                                                        𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )
+                                                        𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                 = 𝑤 ∗ . 𝑤𝑡 + 𝑤 ∗ . 𝑝𝑖
+                ≥ 𝑤 ∗ . 𝑤𝑡 + 𝛿 (𝛿 = min 𝑤 ∗ . 𝑝𝑖 ∀𝑖 )      𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                                                                 𝑝
+                ≥ 𝑤 ∗ . (𝑤𝑡−1 +𝑝𝑗 ) + 𝛿                    𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                ≥ 𝑤 ∗ . 𝑤𝑡−1 + 𝑤 ∗ . 𝑝𝑗 + 𝛿                      𝑝
+                                                                  𝑛
+                ≥ 𝑤 ∗ . 𝑤𝑡−1 + 2𝛿                          𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                                𝑖=0
+➢ So, at time-step t we would have made                       𝒘 = 𝒘 + 𝒑;
+  only k(≤ t)corrections                                  𝑒𝑛𝑑
+                                                        𝑒𝑛𝑑
+                                                        𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                            𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                                                                                                   74
+                                                          Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                              𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+                                                            𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ Let, β be the angle between w* and wt+1:              𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                        𝑤 ∗ . 𝑤𝑡+1                      𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+               𝑐𝑜𝑠𝛽 =
+                          𝑤𝑡+1
+                                                        𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )        𝑃′ ← 𝑃 ∪ 𝑁 − ;
+                                                        𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+       𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 = 𝑤 ∗ . 𝑤𝑡+1 = 𝑤 ∗ . (𝑤𝑡 + 𝑝𝑖 )
+                                                        𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                 = 𝑤 ∗ . 𝑤𝑡 + 𝑤 ∗ . 𝑝𝑖
+                ≥ 𝑤 ∗ . 𝑤𝑡 + 𝛿 (𝛿 = min 𝑤 ∗ . 𝑝𝑖 ∀𝑖 )      𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                                                                 𝑝
+                ≥ 𝑤 ∗ . (𝑤𝑡−1 +𝑝𝑗 ) + 𝛿                    𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                ≥ 𝑤 ∗ . 𝑤𝑡−1 + 𝑤 ∗ . 𝑝𝑗 + 𝛿                      𝑝
+                                                                  𝑛
+                ≥ 𝑤 ∗ . 𝑤𝑡−1 + 2𝛿                          𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                                                                𝑖=0
+➢ So, at time-step t we would have made                       𝒘 = 𝒘 + 𝒑;
+  only k(≤ t)corrections                                  𝑒𝑛𝑑
+➢ Every time we make a correction a quantity δ          𝑒𝑛𝑑
+  gets added to the numerator                           𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                            𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+          𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 ≥ 𝑤 ∗ . 𝑤0 + (𝑘)𝛿                                                                                              75
+                                                          Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                              𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+                                                             𝑷𝒆𝒓𝒄𝒆𝒑𝒕𝒓𝒐𝒏 𝑳𝒆𝒂𝒓𝒏𝒊𝒏𝒈 𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎
+➢ So far we have made corrections for 𝑤 𝑇 𝑃𝑖 < 0         𝑃 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 1;
+                        𝑤 ∗ . 𝑤𝑡+1                       𝑁 ← 𝑖𝑛𝑝𝑢𝑡𝑠 𝑤𝑖𝑡ℎ 𝑙𝑎𝑏𝑒𝑙 0;
+               𝑐𝑜𝑠𝛽 =
+                          𝑤𝑡+1
+                                                         𝑁 − ← 𝑛𝑒𝑔𝑎𝑡𝑖𝑜𝑛𝑠 𝑜𝑓 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑁;
+     𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 ≥ 𝑤 ∗ . 𝑤0 + (𝑘)𝛿                         𝑃′ ← 𝑃 ∪ 𝑁 − ;
+    𝐷𝑒𝑛𝑜𝑚𝑖𝑛𝑎𝑡𝑜𝑟 2 = 𝑤𝑡+1 2                               𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝒘 𝑟𝑎𝑛𝑑𝑜𝑚𝑙𝑦;
+                  = (𝑤𝑡 +𝑝𝑖 ) . (𝑤𝑡 + 𝑝𝑖 )               𝒘𝒉𝒊𝒍𝒆 ! 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑛𝑐𝑒 𝒅𝒐
+                  = 𝑤𝑡 2 + 2𝑤𝑡 . 𝑝𝑖 + 𝑝𝑖 2                  𝑃𝑖𝑐𝑘 𝑟𝑎𝑛𝑑𝑜𝑚 𝒑 ∈ 𝑃′
+                  < 𝑤𝑡 2 + 𝑝𝑖 2            ∵ 𝑤𝑡 𝑝𝑖 ≤ 0            𝑝
+                        2                                   𝑝←      (𝑠𝑜 𝑛𝑜𝑤 𝑝 = 1)
+                  < 𝑤𝑡 + 1               ∵ 𝑝𝑖 2 = 1               𝑝
+                                                                   𝑛
+                 < 𝑤𝑡−1 2 + 1 + 1)
+                 < 𝑤𝑡−1 2 + 2                               𝒊𝒇 ෍ 𝑤𝑖 ∗ 𝑝𝑖 < 0 𝒕𝒉𝒆𝒏
+                 < 𝑤0 2 + (𝑘)                                    𝑖=0
+                                                               𝒘 = 𝒘 + 𝒑;
+                                                           𝑒𝑛𝑑
+                                                         𝑒𝑛𝑑
+                                                         𝑇ℎ𝑒 𝑎𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚 𝑐𝑜𝑛𝑣𝑒𝑟𝑔𝑒𝑠 𝑤ℎ𝑒𝑛 𝑎𝑙𝑙 𝑡ℎ𝑒
+                                                             𝑖𝑛𝑝𝑢𝑡𝑠 𝑎𝑟𝑒 𝑐𝑙𝑎𝑠𝑠𝑖𝑓𝑖𝑒𝑑 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑙𝑦
+                                                                                                                                    76
+                                                           Note: 𝑤𝑒 𝑑𝑜 𝑛𝑜𝑡 𝑛𝑒𝑒𝑑 𝑡ℎ𝑒 𝑜𝑡ℎ𝑒𝑟 𝒊𝒇 𝑐𝑜𝑛𝑑𝑖𝑡𝑖𝑜𝑛 𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝑏𝑦 𝑐𝑜𝑛𝑠𝑡𝑟𝑢𝑐𝑡𝑖𝑜𝑛
+                                                               𝑤𝑒 𝑤𝑎𝑛𝑡 𝑎𝑙𝑙 𝑝𝑜𝑖𝑛𝑡𝑠 𝑃′ 𝑡𝑜 𝑙𝑖𝑒 𝑜𝑛 𝑡ℎ𝑒 𝑟𝑖𝑔ℎ𝑡 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑏𝑜𝑢𝑛𝑑𝑎𝑟𝑦
+Proof of Perceptron Learning
+
+➢ So far we have made corrections for 𝑤 𝑇 𝑃𝑖 < 0
+                                                      𝑤 ∗ . 𝑤𝑡+1
+                                             𝑐𝑜𝑠𝛽 =
+                                                        𝑤𝑡+1
+
+                                 𝑁𝑢𝑚𝑒𝑟𝑎𝑡𝑜𝑟 ≥ 𝑤 ∗ . 𝑤0 + 𝑘 𝛿        (𝑃𝑟𝑜𝑣𝑒𝑑)
+
+               𝐷𝑒𝑛𝑜𝑚𝑖𝑛𝑎𝑡𝑜𝑟 2 <   𝑤0 2 + (𝑘    (𝐵𝑦 𝑠𝑎𝑚𝑒 𝑜𝑏𝑠𝑒𝑟𝑣𝑎𝑡𝑖𝑜𝑛 𝑡ℎ𝑎𝑡 𝑤𝑒 𝑚𝑎𝑑𝑒 𝑎𝑏𝑜𝑢𝑡 𝛿)
+
+                                                   𝑤 ∗ . 𝑤0 + 𝑘𝛿
+                                          𝑐𝑜𝑠𝛽 ≥
+                                                       𝑤0 2 + 𝑘
+
+➢ cos β this grows proportional to 𝑘
+➢ As, 𝑘 (number of corrections) increases cos β can become arbitrarily large
+➢ But since cos β ≤ 1, 𝑘 must be bounded by a maximum number
+➢ This, there can only be a finite number of corrections (𝑘) to w and the algorithm will converge!!
+
+                                                                                                  77
+Perceptron
+
+➢ What about non-Boolean (say, real) inputs?
+    ❑ Real valued inputs are allowed in perceptron.
+
+➢ Do we always need to hand code the threshold?
+    ❑ No, the threshold is learnable.
+
+➢ Are all inputs equal? What is we want to assign more weight (importance) to some inputs?
+    ❑ A perceptron allows weights to be assigned to inputs.
+
+➢ What about functions which are not linearly separable?
+    ❑ The nonlinearly separable functions cannot be handled by a single perceptron.
+
+
+
+                                                                                             78
+79
+       Part - V
+Network of Perceptron's
+
+
+
+
+                          80
+Non-linearly Separable Functions
+
+➢ What is Non-linear?
+
+  ❑ Most real-world data are not linearly separable
+    and will always contain some outliers.
+
+  ❑ In fact, sometimes there may not be any outliers but still
+    the data may not be linearly separable.
+
+  ❑ While a single perceptron cannot deal with such data, we
+    will show that a network of perceptron's can indeed deal
+    with such data.
+
+
+
+
+                                                                 81
+Non-linearly Separable Boolean Functions
+      𝑥1   𝑥2   XOR   Condition
+
+      0    0
+
+
+      1    0
+
+
+      0    1
+
+
+      1    1
+
+
+
+
+                                           82
+Non-linearly Separable Boolean Functions
+         𝑥1    𝑥2   XOR    Condition
+                                   2
+         0     0      0     𝑤0 + ෍ 𝑤𝑖 𝑥𝑖 < 0
+                                  𝑖=1
+                                   2
+                                                     𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 0 < 0 ⇒ 𝑤0 < 0
+         1     0      1     𝑤0 + ෍ 𝑤𝑖 𝑥𝑖 ≥ 0        𝑤0 + 𝑤1 ∗ 0 + 𝑤2 ∗ 1 ≥ 0 ⇒ 𝑤2 ≥ −𝑤0
+                                  𝑖=1
+                                   2                 𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 0 ≥ 0 ⇒ 𝑤1 ≥ −𝑤0
+         0     1      1     𝑤0 + ෍ 𝑤𝑖 𝑥𝑖 ≥ 0       𝑤0 + 𝑤1 ∗ 1 + 𝑤2 ∗ 1 < 0 ⇒ 𝑤1 + 𝑤2 < −𝑤0
+                                  𝑖=1
+                                   2
+         1     1      0     𝑤0 + ෍ 𝑤𝑖 𝑥𝑖 < 0
+                                  𝑖=1
+
+➢ The fourth condition contradicts conditions 2 and 3.
+➢ Hence, we cannot have a solution to this set of inequalities.
+                                                                                              83
+Non-linearly Separable Boolean Functions
+
+➢ Before seeing how a network of perceptron's can deal with linearly inseparable data, we will
+  discuss Boolean functions in some more detail.
+
+
+
+
+➢ How many Boolean functions can you design from 2 inputs?
+
+
+
+
+                                                                                                 84
+Non-linearly Separable Boolean Functions
+
+
+   𝑥1   𝑥2
+
+    0   0
+
+    1   0
+
+    0   1
+
+    1   1
+
+
+
+
+                                           85
+Non-linearly Separable Boolean Functions
+
+
+   𝑥1   𝑥2   𝑓1                            𝑓2
+    0   0    0                              1
+
+    1   0    0                              1
+
+    0   1    0                              1
+
+    1   1    0                              1
+
+
+
+
+                                                86
+Non-linearly Separable Boolean Functions
+
+
+   𝑥1   𝑥2   𝑓1   𝑓2   𝑓3   𝑓4   𝑓5   𝑓6   𝑓7   𝑓8   𝑓9   𝑓10   𝑓11   𝑓12   𝑓13   𝑓14   𝑓15   𝑓16
+    0   0    0    0    0    0    1                                                             1
+
+    1   0    0    0    0    1    0                                                             1
+
+    0   1    0    0    1    0    0                                                             1
+
+    1   1    0    1    0    0    0                                                             1
+
+
+
+
+                                                                                                    87
+Non-linearly Separable Boolean Functions
+
+
+   𝑥1   𝑥2   𝑓1   𝑓2   𝑓3   𝑓4   𝑓5   𝑓6   𝑓7   𝑓8   𝑓9   𝑓10   𝑓11   𝑓12   𝑓13   𝑓14   𝑓15   𝑓16
+    0   0    0    0    0    0    1    0    0    1    1    1     0                              1
+
+    1   0    0    0    0    1    0    0    1    0    0    1     1                              1
+
+    0   1    0    0    1    0    0    1    0    0    1    0     1                              1
+
+    1   1    0    1    0    0    0    1    1    1    0    0     0                              1
+
+
+
+
+                                                                                                    88
+Non-linearly Separable Boolean Functions
+
+
+     𝑥1   𝑥2   𝑓1   𝑓2       𝑓3   𝑓4   𝑓5   𝑓6   𝑓7   𝑓8   𝑓9   𝑓10   𝑓11   𝑓12   𝑓13   𝑓14   𝑓15   𝑓16
+      0    0    0    0       0    0    1    0    0    1    1    1     0      1     1     1    0      1
+
+      1    0    0    0       0    1    0    0    1    0    0    1     1      1     1     0    1      1
+
+      0    1    0    0       1    0    0    1    0    0    1    0     1      1     0     1    1      1
+
+      1    1    0    1       0    0    0    1    1    1    0    0     0      0     1     1    1      1
+
+
+➢ How many are linearly separable ? (turns out all except XOR and !XOR - feel free to verify)
+➢ In general, how many Boolean functions can you have for n inputs?
+                         𝑛
+➢ How many of these 22 functions are not linearly separable?
+
+
+                                                                                                          89
+Network of Perceptron's
+
+➢ We will now see how to implement any Boolean function using a network of perceptron’s.
+
+
+
+
+                                                                                           90
+Network of Perceptron's
+
+➢ Consider 2 inputs and 4 perceptron's
+➢ For this discussion, we will assume True = +1
+  and False = -1
+
+
+
+
+                                                  𝑥1   𝑥2
+
+
+
+                                                            91
+Network of Perceptron's
+
+➢ Consider 2 inputs and 4 perceptron's
+➢ For this discussion, we will assume True = +1
+  and False = -1
+➢ Each input is connected to all the 4 perceptron's
+  with specific weights
+
+
+
+
+                                                        𝑥1           𝑥2
+
+
+                                                       red edge indicates w = -1
+                                                                                   92
+                                                      blue edge indicates w = +1
+Network of Perceptron's
+
+➢ Consider 2 inputs and 4 perceptron's
+➢ For this discussion, we will assume True = +1
+  and False = -1
+➢ Each input is connected to all the 4 perceptron's
+  with specific weights
+➢ The bias (w0 ) of each perceptron is −2 (i.e.,
+  each perceptron will fire only if the weighted
+  sum of its input is ≥ 2)
+
+                                                      𝑤0 = −2
+
+                                                                  𝑥1           𝑥2
+
+
+                                                                 red edge indicates w = -1
+                                                                                             93
+                                                                blue edge indicates w = +1
+Network of Perceptron's
+                                                                        𝑦
+➢ Consider 2 inputs and 4 perceptron's
+➢ For this discussion, we will assume True = +1
+  and False = -1
+➢ Each input is connected to all the 4 perceptron's         𝑤1
+  with specific weights                                            𝑤2             𝑤4
+                                                                            𝑤3
+➢ The bias (w0 ) of each perceptron is −2 (i.e.,
+  each perceptron will fire only if the weighted
+  sum of its input is ≥ 2)
+➢ Each of these perceptron's is connected to an
+                                                      𝑤0 = −2
+  output perceptron by weights (which need to
+  be learned)                                                      𝑥1            𝑥2
+
+
+                                                                  red edge indicates w = -1
+                                                                                              94
+                                                                 blue edge indicates w = +1
+Network of Perceptron's
+                                                                         𝑦
+➢ Terminology
+
+   ❑ The layer containing the inputs (x1 , x2 ) is
+     called the input layer.
+                                                             𝑤1
+                                                                    𝑤2             𝑤4
+                                                                             𝑤3
+   ❑ The middle layer containing the 4 perceptron's
+     is called the hidden layer.
+
+   ❑ The final layer containing one output neuron is
+     called the output layer.                          𝑤0 = −2
+
+                                                                    𝑥1            𝑥2
+
+
+                                                                   red edge indicates w = -1
+                                                                                               95
+                                                                  blue edge indicates w = +1
+Network of Perceptron's
+                                                                           𝑦
+➢ Terminology
+
+   ❑ The layer containing the inputs (x1 , x2 ) is
+     called the input layer.
+                                                            𝑤1
+                                                                      𝑤2             𝑤4
+                                                                               𝑤3
+   ❑ The middle layer containing the 4 perceptron's
+     is called the hidden layer.                    ℎ1           ℎ2            ℎ3         ℎ4
+
+
+   ❑ The final layer containing one output neuron
+     is called the output layer.                      𝑤0 = −2
+
+                                                                      𝑥1            𝑥2
+   ❑ The outputs of the 4 perceptron's in the
+     hidden layer are denoted by h1 , h2 , h3 , h4.
+                                                                   red edge indicates w = -1
+                                                                                               96
+                                                                  blue edge indicates w = +1
+Network of Perceptron's
+                                                                              𝑦
+➢ We claim that this network can be used to
+  implement any Boolean function (linearly
+  separable or not) !
+
+                                                               𝑤1
+                                                                         𝑤2             𝑤4
+➢ In other words, we can find w1 , w2 , w3 , w4 such                              𝑤3
+  that the truth table of any Boolean function can be
+  represented by this network.                          ℎ1          ℎ2            ℎ3         ℎ4
+
+
+
+                                                         𝑤0 = −2
+
+                                                                         𝑥1            𝑥2
+
+
+                                                                      red edge indicates w = -1
+                                                                                                  97
+                                                                     blue edge indicates w = +1
+Network of Perceptron's
+                                                                                   𝑦
+➢ Conditions when perceptron fires.
+
+
+
+                                                                   𝑤1
+                                                                             𝑤2               𝑤4
+➢ In other words, we can find w1 , w2 , w3 , w4 such                                   𝑤3
+  that the truth table of any Boolean function can be
+  represented by this network.                          ℎ1 -1,-1        ℎ2 -1, 1       ℎ3   1,-1   ℎ4   1, 1
+
+
+
+
+                                                         𝑤0 = −2
+
+                                                                            𝑥1              𝑥2
+
+
+                                                                          red edge indicates w = -1
+                                                                                                           98
+                                                                         blue edge indicates w = +1
+Network of Perceptron's
+                                                                              𝑦
+➢ Let us see why this network works by taking
+  an example of the XOR function.
+
+
+                                                              𝑤1
+                                                                        𝑤2               𝑤4
+➢ Let w0 be the bias of the output neuron (i.e.,                                  𝑤3
+  it will fire if
+                                                   ℎ1 -1,-1        ℎ2 -1, 1       ℎ3   1,-1   ℎ4   1, 1
+            4
+
+           ෍ 𝑤𝑖 ℎ𝑖 ≥ 𝑤0
+           𝑖=1
+                                                    𝑤0 = −2
+
+                                                                       𝑥1              𝑥2
+
+
+                                                                     red edge indicates w = -1
+                                                                                                      99
+                                                                    blue edge indicates w = +1
+Network of Perceptron's
+                                                                                    𝑦
+➢ Let w0 be the bias of the output neuron (i.e.,
+  it will fire if 4
+                   ෍ 𝑤𝑖 ℎ𝑖 ≥ 𝑤0
+                   𝑖=1
+                                            4                       𝑤1
+     𝑥1   𝑥2   XOR       ℎ1 ℎ2    ℎ3   ℎ4                                     𝑤2               𝑤4
+                                            ෍ 𝑤𝑖 ℎ𝑖                                     𝑤3
+                                            𝑖=1
+                                                         ℎ1 -1,-1        ℎ2 -1, 1       ℎ3   1,-1   ℎ4   1, 1
+     0    0    0         1   0    0    0     𝑤1
+
+     0    1    1         0   1    0    0     𝑤2
+
+     1    0    1         0   0    1    0     𝑤3           𝑤0 = −2
+
+     1    1    0         0   0    0    1     𝑤4                              𝑥1              𝑥2
+
+➢ This results in the following four conditions to
+  implement XOR: w1 < w0 , w2 ≥ w0 , w3 ≥ w0 , w4 < w0                     red edge indicates w = -1
+                                                                                                           100
+                                                                          blue edge indicates w = +1
+Network of Perceptron's
+                                                                                 𝑦
+➢ Let w0 be the bias of the output neuron (i.e.,
+  it will fire if 4
+                ෍ 𝑤𝑖 ℎ𝑖 ≥ 𝑤0
+                𝑖=1
+                                                                 𝑤1
+➢ This results in the following four conditions to                         𝑤2               𝑤4
+                                                                                     𝑤3
+  implement XOR: w1 < w0 , w2 ≥ w0 , w3 ≥ w0
+  w4< w0.                                             ℎ1 -1,-1        ℎ2 -1, 1       ℎ3   1,-1   ℎ4   1, 1
+
+
+➢ Essentially each wi is now responsible for one of the
+  4 possible inputs and can be adjusted to get the      𝑤0 = −2
+  desired output for that input.
+                                                                          𝑥1              𝑥2
+
+
+                                                                        red edge indicates w = -1
+                                                                                                        101
+                                                                       blue edge indicates w = +1
+Network of Perceptron's
+
+➢ It should be clear that the same network can be used to represent the remaining 15 Boolean
+  functions also.
+
+
+
+
+➢ Each Boolean function will result in a different set of non-contradicting inequalities which
+  can be satisfied by appropriately setting: w1 , w2 , w3 , w4
+
+
+
+
+                                                                                                 102
+Network of Perceptron's
+
+➢ What happens with three inputs?
+
+
+
+
+                                    103
+Network of Perceptron's
+                                                                               𝑦
+➢ What happens with three inputs?
+
+
+➢ Again, each of the 8 perceptron's will fire                      𝑤1
+  only for one of the 8 inputs.                                         𝑤3     𝑤5    𝑤7
+                                                             𝑤2                            𝑤8
+                                                                         𝑤4         𝑤6
+
+
+
+
+➢ Each of the 8 weights in the second layer is
+  responsible for one of the 8 inputs and can    𝑏𝑖𝑎𝑠 = −3
+  be adjusted to produce the desired output
+  for that input.                                                 𝑥1                            𝑥3
+                                                                               𝑥2
+
+                                                                         red edge indicates w = -1
+                                                                                                     104
+                                                                        blue edge indicates w = +1
+Network of Perceptron's
+
+➢ Any Boolean function of n inputs can be represented exactly by a network of perceptron's
+  containing 1 hidden layer with 2n perceptron's and one output layer containing 1 perceptron.
+
+
+
+
+                                                                                                 105
+Network of Perceptron's
+
+➢ Any Boolean function of n inputs can be represented exactly by a network of perceptron's
+  containing 1 hidden layer with 2n perceptron's and one output layer containing 1 perceptron.
+
+
+
+
+➢ A network of 2n+1 perceptron's is not necessary but sufficient. For example, we already saw
+  how to represent AND function with just 1 perceptron.
+
+
+
+
+                                                                                                 106
+Network of Perceptron's
+
+➢ Again, why do we care about Boolean functions?
+
+
+
+
+➢ How does this help us with our original problem: which was to predict whether we like a movie
+  or not? Let us see!
+
+
+
+
+                                                                                              107
+Network of Perceptron's
+                                                                                      𝑦
+➢ Recall, last class movie example.
+
+
+➢ The data may or may not be linearly
+  separable
+                                                               𝑤1   𝑤2        𝑤3   𝑤4 𝑤5 𝑤6 𝑤7 𝑤8
+
+
+  Positive   𝑝1 𝑥11   𝑥12    …   𝑥1𝑛     𝑦1 = 1
+  points     𝑝2 𝑥21   𝑥22    …   𝑥2𝑛     𝑦2 = 1
+              ⋮ ⋮        ⋮   ⋱   ⋮          ⋮
+ Negative    𝑛1 𝑥𝑘1   𝑥𝑘2    …   𝑥𝑘𝑛     𝑦𝑘 = 0
+                      𝑥𝑗2    …   𝑥𝑗𝑛                    𝑏𝑖𝑎𝑠 = −3
+ points      𝑛2 𝑥𝑗1                      𝑦𝑗 = 0
+              ⋮ ⋮        ⋮   ⋱   ⋮          ⋮
+                                                                         𝑥1           𝑥2              𝑥3
+                      features             Labels
+                                       (like/dislike)
+                                                                                red edge indicates w = -1
+                                                                                                            108
+                                                                               blue edge indicates w = +1
+Network of Perceptron's
+
+➢ Networks of the form that we just saw (containing, an input, output and one or more hidden
+  layers) are called Multilayer Perceptron's (MLP, in short).
+
+➢ More appropriate terminology "Multilayered Network of Perceptron’s”.
+
+➢ The theorem that we just saw gives us the representation power of a MLP with a single hidden
+  layer.
+
+➢ Specifically, it tells us that a MLP with a single hidden layer can represent any Boolean
+  function.
+
+
+
+
+                                                                                               109
+Network of Perceptron's
+
+➢ What about arbitrary function of the form y = f(x) where x ∈ 𝑹𝑛 (instead of (0,1)n) and y ∈ 𝑹𝑛
+  (instead of {0,1}).
+
+
+
+
+                                                                                                   110
+Network of Perceptron's
+
+➢ What about arbitrary function of the form y = f(x) where x ∈ 𝑹𝑛 (instead of (0,1)n) and y ∈ 𝑹𝑛
+  (instead of {0,1}).
+
+
+➢ Can we have a network which can (approximately) represent such functions?
+
+
+➢ Before answering the above question, we will have to graduate first from perceptron's to sigmoid
+  neurons.
+
+
+
+
+                                                                                                   111
+112
+  Part - VI
+Sigmoid Neuron
+
+
+
+
+                 113
+Sigmoid Neuron
+
+➢ Why do we need Sigmoid Neuron? How is a Sigmoid Neuron different from Perceptron?
+
+  ❑ A perceptron will fire if the weighted sum of its inputs is greater than the threshold (−w0)
+  ❑ The thresholding logic used by a perceptron is very harsh !
+                                                                                       𝑦
+  ❑ Recall, last movie like or dislike problem
+  ❑ Consider that we base our decision only on one
+    input x1 = criticsRating∈(0,1)
+                                                                   𝑏𝑖𝑎𝑠 = −𝑤0 = 0.5
+
+
+                                                                                      𝑤1
+
+                                                                                       𝑥1
+
+                                                                                                   114
+Sigmoid Neuron
+
+➢ Why do we need Sigmoid Neuron? How is a Sigmoid Neuron different from Perceptron?
+
+    ❑ Suppose, threshold is w0 = 0.5 and w1 = 1
+
+   ❑ What about a movie with criticsRating = 0.49                           𝑦
+
+
+   ❑ What about a movie with criticsRating = 0.51
+
+   ❑ It seems harsh that we would like a movie with     𝑏𝑖𝑎𝑠 = −𝑤0 = 0.5
+     rating 0.51 but not one with a rating of 0.49
+                                                                           𝑤1
+
+                                                                            𝑥1
+
+                                                                                 115
+Sigmoid Neuron
+
+➢ This behaviour is not a characteristic of the
+  specific problem we chose or the specific weight
+  and threshold that we chose
+
+➢ It is a characteristic of the perceptron function
+  itself which behaves like a step function.
+
+➢ There will always be this sudden change in the
+  decision (from 0 to 1) when function crosses the
+  threshold −w0.
+                                                          𝑛
+➢ For most real-world applications, we would expect   𝑧 = ෍ 𝑤𝑖 𝑥𝑖
+  a smoother decision function which gradually           𝑖=1
+  changes from 0 to 1.
+
+
+                                                                    116
+Sigmoid Neuron
+
+➢ Introducing sigmoid neurons where the output                            𝑦
+  function is much smoother than the step function
+➢ Here is one form of the sigmoid function
+  called the logistic function
+
+➢ We no longer see a sharp transition around the
+  threshold                                           𝑤0 = −𝜃                   𝑤𝑛
+                                                                  𝑤1 𝑤        𝑤3 . .
+                                                                      2
+➢ Also, the output y is no longer binary but a real                                          𝑥𝑛
+                                                      𝑥0 = 1                            ..
+  value between 0 and 1 which can be interpreted                 𝑥1
+                                                                        𝑥2         𝑥3
+  as a probability.
+
+                                                                           1
+                                                        𝑦=
+                                                               1 + exp(−(𝑤0 + σ𝑛𝑖=1 𝑤𝑖 𝑥𝑖 ))
+
+                                                                                                  117
+Sigmoid Neuron
+                           𝑦                                               𝑦
+
+
+        Perceptron                                 Sigmoid Neuron
+
+
+
+         𝑤0 = −𝜃                 𝑤𝑛
+                   𝑤1 𝑤                                  𝑤0 = −𝜃                 𝑤𝑛
+                               𝑤3 . .                              𝑤1 𝑤
+                       2
+                                              𝑥𝑛                       2       𝑤3 . .
+                                                                                              𝑥𝑛
+        𝑥0 = 1                           ..
+                   𝑥1                                   𝑥0 = 1                           ..
+                        𝑥2          𝑥3                             𝑥1               𝑥3
+                                                                         𝑥2
+                         𝑛
+
+                    1 𝑖𝑓 ෍ 𝑤𝑖 𝑥𝑖 ≥ 0
+                                                                    1                     1
+                        𝑖=1                        𝑦=                                =
+            𝑦=           𝑛                              1 + exp(−(𝑤0 + σ𝑛𝑖=1 𝑤𝑖 𝑥𝑖 )) 1 + 𝑒 −𝑤 𝑇 𝑥
+                    0 𝑖𝑓 ෍ 𝑤𝑖 𝑥𝑖 < 0
+                        𝑖=1                                                                        118
+Sigmoid Neuron
+
+
+
+
+               Not smooth            Is smooth
+              Not continuous       Is continuous
+             Not differentiable   Is differentiable
+
+
+                                                      119
+Sigmoid Neuron
+
+➢ Well, just as we had an algorithm for learning the                     𝑦
+  weights of a perceptron, we also need a way of
+  learning the weights of a sigmoid neuron.
+
+➢ Before we see such an algorithm, we will revisit
+  the concept of error
+                                                       𝑤0 = −𝜃                 𝑤𝑛
+                                                                 𝑤1 𝑤        𝑤3 . .
+                                                                     2
+                                                                                            𝑥𝑛
+                                                       𝑥0 = 1                          ..
+                                                                 𝑥1               𝑥3
+                                                                      𝑥2
+
+
+
+
+                                                                                                 120
+Sigmoid Neuron
+
+➢ Earlier we mentioned that a single perceptron cannot
+  deal with these data because it is not linearly separable
+
+
+➢ What does “cannot deal with” mean?
+
+
+➢ What would happen if we use a perceptron
+  model to classify these data ?
+
+
+
+
+                                                              121
+Sigmoid Neuron
+
+➢ We would probably end up with lines like these
+
+
+
+
+                                                   122
+Sigmoid Neuron
+
+➢ We would probably end up with lines like these.
+
+
+
+
+➢ From now on, we will accept that it is hard to drive the
+  error to 0 in most cases and will instead aim to reach
+  the minimum possible error.
+
+
+
+
+                                                             123
+Sigmoid Neuron
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+   ❑ Data :
+   ❑ Model :
+
+
+
+   ❑ Parameters :
+
+   ❑ Learning algorithm :
+
+   ❑ Objective/Loss/Error function :
+
+
+
+
+                                                                  124
+Sigmoid Neuron
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+   ❑ Data : 𝑥𝑖 , 𝑦𝑖 𝑛 𝑖=1
+   ❑ Model : Approximation of the relation between x and y
+                                                    1
+                                         𝑦ො =           𝑇
+                                                1 + 𝑒 −𝑤 𝑥
+   ❑ Parameters : In all the above cases, w is a parameter which needs to be learned from data.
+
+   ❑ Learning algorithm : An algorithm for learning the parameters w of the model (gradient
+     descent)
+   ❑ Objective/Loss/Error function : To guide the learning algorithm
+                                                   𝑛
+
+                                        ℒ(𝑤) = ෍(𝑦ො𝑖 − 𝑦𝑖 )2
+                                                  𝑖=1
+➢ The learning algorithm should aim to find a 𝒘 that minimizes the above loss function
+  (Mean Squared Error between 𝒚 ෝ and y)                                                      125
+126
+                 Part - VII
+Learning Parameters: (Infeasible) Guess Work
+
+
+
+
+                                               127
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron                           𝑦
+
+❑ With supervised ML setup, we will now focus on this model and discuss
+  an algorithm for learning the parameters of this model from some
+  given data using an appropriate objective function.
+
+❑ For ease of explanation, we will consider a very simplified version
+  of the model having just 1 input                                      𝑤0 = −𝜃                 𝑤𝑛
+                                                                                  𝑤1 𝑤        𝑤3 . .
+                                                                                      2
+                                                                                                             𝑥𝑛
+                                                                        𝑥0 = 1                          ..
+                                                                                  𝑥1               𝑥3
+                                                                                         𝑥2
+
+                                                                                              1
+                                                                             𝑓(𝑥) =
+                                                                                       1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                                                                                                        128
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+                                                                                      𝑦ො = 𝑓(𝑥)
+❑ With supervised ML setup, we will now focus on this model and discuss
+  an algorithm for learning the parameters of this model from some
+  given data using an appropriate objective function.
+
+❑ For ease of explanation, we will consider a very simplified version
+  of the model having just 1 input.
+
+❑ Further to be consistent with the literature, from now on, we will refer             𝑤
+  to 𝑤0 𝑎𝑠 𝑏 (bias).
+
+                                                                               1         𝑥
+                                                                                             1
+                                                                             𝑓(𝑥) =
+                                                                                      1 + 𝑒 −(𝑤𝑥+𝑏)
+                                                                                                  129
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+                                                                                            𝑦ො = 𝑓(𝑥)
+❑ With supervised ML setup, we will now focus on this model and discuss
+  an algorithm for learning the parameters of this model from some
+  given data using an appropriate objective function.
+
+❑ For ease of explanation, we will consider a very simplified version
+  of the model having just 1 input.
+
+❑ Further to be consistent with the literature, from now on, we will refer                   𝑤
+  to 𝑤0 𝑎𝑠 𝑏 (bias).
+
+❑ Lastly, instead of considering the problem of predicting like/dislike, we will     1         𝑥
+  assume that we want to predict 𝒄𝒓𝒊𝒕𝒊𝒄𝒔𝑹𝒂𝒕𝒊𝒏𝒈 𝑦 𝑔𝑖𝑣𝑒𝑛 𝒊𝒎𝒅𝒃𝑹𝒂𝒕𝒊𝒏𝒈(𝑥)                               1
+  where both of them take real values.                                             𝑓(𝑥) =
+                                                                                            1 + 𝑒 −(𝑤𝑥+𝑏)
+                                                                                                        130
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+                                                                           𝑦ො = 𝑓(𝑥)
+➢ Input for training
+
+         𝑥𝑖 , 𝑦𝑖 𝑛 𝑖=1    N samples with (x, y) pair
+
+
+
+
+➢ Training objective                                                        𝑤
+                            𝑁
+                          1
+           min 𝐿 𝑤, 𝑏 =     ෍(𝑦𝑖 − 𝑓 𝑥𝑖 )2
+          (𝑤,𝑏)∈𝑅         𝑁                                         1         𝑥
+                           𝑖=1
+                                                                                  1
+                                                                  𝑓(𝑥) =
+                                                                           1 + 𝑒 −(𝑤𝑥+𝑏)
+                                                                                       131
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network
+
+   ❑ Suppose we train the network with (𝑥, 𝑦) = (0.5, 0.2) 𝑎𝑛𝑑 (2.5, 0.9)
+
+
+
+
+                                                                            132
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network
+
+   ❑ Suppose we train the network with (𝑥, 𝑦) = (0.5, 0.2) 𝑎𝑛𝑑 (2.5, 0.9)                 1
+                                                                            𝑓(𝑥) =
+                                                                                     1 + 𝑒 −(𝑤𝑥+𝑏)
+   ❑   At the end of training, we expect to find w∗, b∗ such
+       that:
+
+       ❑ 𝑓 0.5 → 0.2 𝑎𝑛𝑑 𝑓 2.5 → 0.9
+
+
+
+
+                                                                                                133
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network
+
+   ❑ Suppose we train the network with (𝑥, 𝑦) = (0.5, 0.2) 𝑎𝑛𝑑 (2.5, 0.9)                 1
+                                                                            𝑓(𝑥) =
+                                                                                     1 + 𝑒 −(𝑤𝑥+𝑏)
+   ❑   At the end of training, we expect to find w∗, b∗ such
+       that:
+
+       ❑ 𝑓 0.5 → 0.2 𝑎𝑛𝑑 𝑓 2.5 → 0.9
+
+   ❑ We hope to find a sigmoid function such that (0.5, 0.2)
+     and (2.5, 0.9) lie on this sigmoid
+
+
+
+                                                                                                134
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ Let us start with a Random Guess: 𝑤 = 0.30, 𝑏 = 0.30                       1
+                                                                  𝑓(𝑥) =
+                                                                           1 + 𝑒 −(𝑤𝑥+𝑏)
+
+
+
+
+                                                                                      135
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ Let us start with a Random Guess: 𝑤 = 0.30, 𝑏 = 0.30                       1
+                                                                  𝑓(𝑥) =
+                                                                           1 + 𝑒 −(𝑤𝑥+𝑏)
+   ❑ Clearly bad, but how bad it is?
+
+
+
+
+                                                                                      136
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ Let us start with a Random Guess: 𝑤 = 0.30, 𝑏 = 0.30                       1
+                                                                  𝑓(𝑥) =
+                                                                           1 + 𝑒 −(𝑤𝑥+𝑏)
+   ❑ Clearly bad, but how bad it is?
+
+   ❑ Let's revisit loss function
+                         𝑁
+                  1
+          𝐿 𝑤, 𝑏 = ෍(𝑦𝑖 − 𝑓 𝑥𝑖 )2
+                  𝑁
+                         𝑖=1
+                    1
+                =       × [(𝑦1 − 𝑓 𝑥1 )2 +(𝑦2 − 𝑓 𝑥2 )2]
+                    2
+
+                 = 0.5 × [(0.9 − 𝑓 2.5 )2 + (0.2 − 𝑓 0.5 )2 ]
+                 = 0.5 × [(0.9 − 0.7408)2 + (0.2 − 0.6106)2 ]
+                                                                                      137
+                 = 0.09697
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ We want 𝐿(𝑤, 𝑏) to be as close to zero as possible                              1
+                                                                       𝑓(𝑥) =
+   ❑ Let us try some other values for (𝑤, 𝑏) by changing the sliders            1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                   𝑤              𝑏      Loss
+            0.30           0.30          0.09699
+
+
+
+
+                                                                                           138
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ We want 𝐿(𝑤, 𝑏) to be as close to zero as possible                              1
+                                                                       𝑓(𝑥) =
+   ❑ Let us try some other values for (𝑤, 𝑏) by changing the sliders            1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                   𝑤               𝑏     Loss
+            0.30           0.30          0.09699
+            0.75           -0.50         0.04131
+
+
+
+
+                                                                                           139
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ We want 𝐿(𝑤, 𝑏) to be as close to zero as possible                              1
+                                                                       𝑓(𝑥) =
+   ❑ Let us try some other values for (𝑤, 𝑏) by changing the sliders            1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                   𝑤               𝑏     Loss
+            0.30           0.30          0.09699
+            0.75           -0.50         0.04131
+            1.80           -3.00         0.00753
+
+
+
+
+                                                                                           140
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ We want 𝐿(𝑤, 𝑏) to be as close to zero as possible                              1
+                                                                       𝑓(𝑥) =
+   ❑ Let us try some other values for (𝑤, 𝑏) by changing the sliders            1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                   𝑤               𝑏     Loss
+            0.30           0.30          0.09699
+            0.75           -0.50         0.04131
+            1.80           -3.00         0.00753
+            1.20           -1.50         0.00736
+
+
+
+                                                                                           141
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ We want 𝐿(𝑤, 𝑏) to be as close to zero as possible                              1
+                                                                       𝑓(𝑥) =
+   ❑ Let us try some other values for (𝑤, 𝑏) by changing the sliders            1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                   𝑤               𝑏     Loss
+            0.30           0.30          0.09699
+            0.75           -0.50         0.04131
+            1.80           -3.00         0.00753
+            1.20           -1.50         0.00736
+            2.00           -2.60         0.00065
+
+                                                                                           142
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ We want 𝐿(𝑤, 𝑏) to be as close to zero as possible                              1
+                                                                       𝑓(𝑥) =
+   ❑ Let us try some other values for (𝑤, 𝑏) by changing the sliders            1 + 𝑒 −(𝑤𝑥+𝑏)
+
+                   𝑤               𝑏     Loss
+            0.30           0.30          0.09699
+            0.75           -0.50         0.04131
+            1.80           -3.00         0.00753
+            1.20           -1.50         0.00736
+            2.00           -2.60         0.00065
+            1.78           -2.27         0.00000
+                                                                                           143
+Sigmoid Neuron with Guess Work
+
+➢ Typical supervised machine learning setup of a Sigmoid Neuron
+
+➢ Training the network: Finding w* and b* manually
+
+   ❑ With some guess work, we can find out the optimal values for 𝑤 and 𝑏.                 1
+                                                                             𝑓(𝑥) =
+                                                                                      1 + 𝑒 −(𝑤𝑥+𝑏)
+            𝑤             𝑏     Loss
+     0.30         0.30          0.09699
+     0.75         -0.50         0.04131
+     1.80         -3.00         0.00753
+     1.20         -1.50         0.00736
+     2.00         -2.60         0.00065
+     1.78         -2.27         0.00000
+                                                                                                 144
+Error Surface for guess work
+
+➢ Since we have only 2 data points and 2 parameters 𝑤, 𝑏 , we can easily plot 𝐿(𝑤, 𝑏) for different
+  values of (𝑤, 𝑏) within a range (say (−6, +6)) and pick the one where 𝐿(𝑤, 𝑏) is minimum
+
+
+➢ In the loss landscape:
+  ❑ Blue region indicates low error
+  ❑ Dark Blue region indicates the least error
+  ❑ Red region indicates high error
+  ❑ Dark Red region indicates highest error
+
+
+
+
+                                                                                               145
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          146
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          147
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          148
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          149
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          150
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          151
+Error Surface for guess work
+
+➢ Geometric interpretation of our “guess work” algorithm in terms of this error surface
+
+
+
+
+                                                                                          152
+Error Surface for guess work
+
+➢ Since we have only 2 data points and 2 parameters (𝑤, 𝑏) we can easily plot 𝐿(𝑤, 𝑏) for different
+  values of (𝑤, 𝑏) within a range (say (−6, +6)) and pick the one where 𝐿(𝑤, 𝑏) is minimum
+➢ But of course, this becomes intractable once you have many more data points and many
+  more parameters !!
+➢ Further, even here we have plotted the error
+  surface only for a small range of (w, b) [from
+  (−6, +6) and not from (−∞,+∞)]
+
+
+
+
+                                                                                                153
+Error Surface for guess work
+
+➢ Is there a more efficient and principled way of finding a better way of traversing the error
+  surface so that we can reach the minimum value quickly without resorting to brute force search
+  or guess work?
+
+➢ Yes!
+
+
+                                Gradient Descent Algorithm!!
+
+
+
+
+                                                                                              154
+155
+Summary
+➢ McCulloch-Pitts Neuron: A foundational binary model of a neuron that computes a weighted
+  sum of inputs, applies a threshold, and produces a binary output.
+➢ Perceptron: An extension of the MP neuron model with adjustable weights, enabling supervised
+  learning for linearly separable problems.
+➢ Perceptron Learning: A training algorithm that updates weights based on prediction errors,
+  converging to a solution if the data is linearly separable.
+➢ Proof of Perceptron Learning: algorithm will converge in a finite number of steps for any
+  linearly separable dataset.
+➢ Network of Perceptrons: An interconnected structure of perceptrons arranged in layers,
+  enabling non-linear mappings.
+➢ Sigmoid Neuron: A neuron model that replaces the hard threshold with a smooth sigmoid
+  function, allowing differentiability for enabling gradient-based learning.
+➢ Learning Parameters: (Infeasible) Guess Work: An early approach where network
+  parameters were manually chosen or guessed, highlighting the inefficiency.
+                                                                                          156
+

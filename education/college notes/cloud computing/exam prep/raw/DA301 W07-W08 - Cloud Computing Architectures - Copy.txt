@@ -1,0 +1,883 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+Cloud Computing Architectures
+
+
+                          by
+
+                Dr. Manas Khatua
+
+     Dept. of Computer Science and Engineering
+      Indian Institute of Technology Guwahati
+         Guwahati, Assam – 781039, India.
+
+             Email: manaskhatua@iitg.ac.in
+Learning Objectives
+ 1) Layered View of Cloud Computing Architecture
+
+ 2) Cloud Computing Reference Architecture
+
+ 3) Actors in Cloud Computing and Their Primary Role
+
+ 4) Reference Models for
+      •   IaaS, PaaS, SaaS
+
+
+ 5) Types of Clouds
+      •   Public Cloud, Private Cloud, Hybrid Cloud, Community Cloud
+
+ 6) Economics of the Cloud
+
+ 7) Architectural Challenges
+
+
+                                                                       3
+    Recap
+▪   Cloud computing is a utility-oriented and Internet-centric way of delivering IT services on demand
+
+▪   These services cover the entire computing stack:
+      ✓ from the hardware infrastructure packaged as a set of virtual machines (VMs)
+      ✓ to software services such as development platforms, runtime environment and distributed applications.
+
+▪   Any cloud service can be implemented using a datacenter, a collection of clusters, or a heterogeneous
+    distributed system composed of desktop PCs, workstations, and servers.
+      ✓ Commonly, clouds are built by relying on one or more datacenters.
+
+▪   This distributed infrastructure can be owned by the service
+    provider or rented from a third party
+▪   Cloud Computing vision is expressed by the XaaS acronym:
+    everything as a service
+▪   Primary Enablers:
+      ✓ Internet and Web, Distributed Systems, Virtualization, Service
+          Oriented Architecture (SOA), Utility Oriented Computing
+
+                                                                                                                4
+    Datacentre and Cluster Server
+▪   A data center is a physical facility (a building or room) that houses IT infrastructure for developing,
+    running and delivering applications and services.
+▪   It also stores and manages the data associated with those applications and services.
+
+▪   The term “cluster” refers to the logical group of interconnected computers
+    (servers or nodes) that work together as a single system to provide
+    services like parallel processing or fault tolerance.
+▪   Typically they works together under one IP address.
+▪   In essence, a cluster is a software and network construct that can exist
+    within datacenters, enabling scalability by sharing resources
+
+
+
+
+         Datacenter                                       Cluster Server                                      5
+                             Image Source: Google Image
+6
+Layered View of Architecture
+▪   The concrete realizations of cloud computing architecture into a layered view covering the entire
+    stack from hardware appliances to software systems
+
+
+
+
+                                                                                                              7
+             Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+ Layered View of Architecture
+
+
+
+
+       IaaS (M)
+IaaS
+
+
+
+
+                                                                                                                   8
+                  Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+ Layered View of Architecture
+
+
+
+
+Pure
+PaaS
+
+
+
+
+       PaaS
+
+IaaS
+
+
+
+
+                                                                                                               9
+              Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+ Layered View of Architecture
+ ▪     These layers are implemented using a datacenter.
+ ▪     Cloud infrastructure can be heterogeneous in nature because a variety of resources.
+
+
+Pure
+SaaS
+
+
+
+
+                                                                                                                                           Autonomic Cloud Economy
+Pure
+
+
+
+
+                                                                                                                     Adaptive Management
+PaaS
+
+
+             SaaS
+
+
+
+IaaS
+
+
+
+
+                                                                                                                                                                     10
+                    Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+11
+Cloud Computing Service Classifications
+Category   Characteristics                    Product Type           Few Vendors and Products
+
+SaaS       Customers are provided with        Web applications and   SalesForce.com (CRM);
+           applications that are accessible   services (Web 2.0)     Clarizen.com (project
+           anytime and from anywhere.                                management);
+                                                                     Google Apps;
+                                                                     ………
+
+
+
+
+                                                                                                12
+Cloud Computing Service Classifications
+Category   Characteristics                     Product Type           Few Vendors and Products
+
+SaaS       Customers are provided with         Web applications and   SalesForce.com (CRM);
+           applications that are accessible    services (Web 2.0)     Clarizen.com (project
+           anytime and from anywhere.                                 management);
+                                                                      Google Apps;
+                                                                      ………
+PaaS       Customers are provided with a       Programming APIs and   Google AppEngine;
+           platform for developing             frameworks;            Microsoft Azure;
+           applications hosted in the cloud.   Deployment systems     Manjrasoft Aneka;
+                                                                      Data Synapse;
+                                                                      …………
+
+
+
+
+                                                                                                 13
+Cloud Computing Service Classifications
+Category   Characteristics                     Product Type           Few Vendors and Products
+
+SaaS       Customers are provided with         Web applications and   SalesForce.com (CRM);
+           applications that are accessible    services (Web 2.0)     Clarizen.com (project
+           anytime and from anywhere.                                 management);
+                                                                      Google Apps;
+                                                                      ………
+PaaS       Customers are provided with a       Programming APIs and   Google AppEngine;
+           platform for developing             frameworks;            Microsoft Azure;
+           applications hosted in the cloud.   Deployment systems     Manjrasoft Aneka;
+                                                                      Data Synapse;
+                                                                      …………
+IaaS       Customers are provided with         VM Management          Amazon Elastic Compute
+           virtualized hardware and storage    infrastructure;        Cloud (EC2) and Simple
+           on top of which they can build      Storage management;    Storage Service (S3);
+           their infrastructure.               Network management     GoGrid;
+                                                                      Nirvanix;
+                                                                      ………..
+                                                                                                 14
+15
+    Cloud Computing Reference Architecture
+▪   The reference architecture of cloud was published in September 2011,
+    by NIST (National Institute of Standards and Technology)
+
+▪   The aim was to develop a neutral architectural model.
+
+▪   It focusses on ‘what’ cloud services need to provide to the customer
+    but not ‘how to’ do that.
+
+
+
+
+                                                                           16
+    Cloud Computing Reference Architecture
+▪   Service Orchestration: It is the composition
+    of system components to support the cloud
+    providers’ activities in arrangement,
+    coordination and management of
+    computing resources
+
+▪   Physical Resource Layer: This layer houses all of
+    the physical computing resources
+
+▪   Resource Abstraction and Control Layer: At this
+    layer, the abstraction of physical resources are
+    implemented (through the software).
+
+▪   Service Layer: Here, cloud provider puts
+    interfaces that enables the service consumers to
+    access various computing services.
+
+
+                                                                                                                 17
+                 Image Source: “Cloud Computing” by Sandeep Bhowmik, 1st Ed, Cambridge University Press, 2017.
+    Cloud Computing Reference Architecture
+                                                                                                                 Cloud Provider
+▪   Service Orchestration: It is the composition
+    of system components to support the cloud
+    providers’ activities in arrangement,
+    coordination and management of
+    computing resources
+
+▪   Physical Resource Layer: This layer houses all of
+    the physical computing resources
+
+▪   Resource Abstraction and Control Layer: At this
+    layer, the abstraction of physical resources are
+    implemented (through the software).
+
+▪   Service Layer: Here, cloud provider puts
+    interfaces that enables the service consumers to
+    access various computing services.
+
+
+                                                                                                                                  18
+                 Image Source: “Cloud Computing” by Sandeep Bhowmik, 1st Ed, Cambridge University Press, 2017.
+    Cloud Computing Reference Architecture
+▪   Major actors:
+    cloud provider,
+    cloud consumer,
+    cloud auditor,
+    cloud broker,
+    cloud carrier.
+
+▪   Each actor in the
+    reference model
+    is actually an
+    entity; that is,
+    either a person or
+    an organization.
+
+                                                                                                               19
+               Image Source: “Cloud Computing” by Sandeep Bhowmik, 1st Ed, Cambridge University Press, 2017.
+    The Actors and Their Primary Role
+▪   Cloud Consumer: The cloud consumer uses cloud service and may be billed for the service by the provider.
+
+▪   Cloud Provider: This entity is responsible for making a service available to interested parties. A Cloud
+    Provider acquires and manages the computing infrastructure required for providing the services.
+
+▪   Cloud Auditor: Cloud services must comply to some pre-agreed policies and regulations in terms of
+    performance, security etc. The cloud auditor can conduct independent assessment of cloud services
+    and report it accordingly.
+
+▪   Cloud Broker: Consumers may not be aware about all of the available services and their performances.
+    Cloud broker establishes and eases the interaction between consumers and providers.
+
+▪   Cloud Carrier: Cloud computing services are delivered from cloud provider to cloud consumer either
+    directly or via some cloud broker. Cloud carrier entities provide the connectivity and transport facility of
+    services through their network.
+
+                                                                                                                   20
+21
+IaaS Reference Model
+
+                                                                                                      ▪   Three principal layers
+                                                                                                           ✓ Physical infrastructure,
+                                                                                                           ✓ Infrastructure management,
+                                                                                                           ✓ User interface.
+
+
+
+
+                                                                                                                                          22
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+IaaS Reference Model
+
+                                                                                                      ▪   Three principal layers
+                                                                                                            ✓ Physical infrastructure,
+                                                                                                            ✓ Infrastructure management,
+                                                                                                            ✓ User interface.
+
+                                                                                                      ▪   The user interface provides
+                                                                                                          access to the services
+                                                                                                          exposed by the infrastructure
+                                                                                                          management software
+
+                                                                                                      ▪   The core features of an IaaS
+                                                                                                          solution are implemented in
+                                                                                                          the infrastructure management
+                                                                                                          software layer.
+
+
+                                                                                                                                           23
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+IaaS Reference Model
+
+                                                                                                      ▪   Three principal layers
+                                                                                                            ✓ Physical infrastructure,
+                                                                                                            ✓ Infrastructure management,
+                                                                                                            ✓ User interface.
+
+                                                                                                      ▪   The user interface provides
+                                                                                                          access to the services
+                                                                                                          exposed by the infrastructure
+                                                                                                          management software
+
+                                                                                                      ▪   The core features of an IaaS
+                                                                                                          solution are implemented in
+                                                                                                          the infrastructure management
+                                                                                                          software layer.
+
+
+                                                                                                                                           24
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+    IaaS Solution Models
+▪   A cloud service provider generally uses a massive datacenter
+▪   A cloud infrastructure developed in house, in SMEs, or in university, mostly rely on a clusters
+
+▪   Case 1: In case of complete IaaS solutions, all three levels are offered as service.
+
+      ✓ Example: Public clouds vendors such as Amazon, Google, GoGrid, Joyent, Rightscale,
+          Terremark, Rackspace, ElasticHosts, and Flexiscale, which own large datacenters and
+          give access to their computing infrastructures using an IaaS approach
+
+
+▪   Case 2: Other solutions instead cover only the upper two layers.
+      ✓ They need to provide credentials either to access third-party IaaS
+          providers or to own a private infrastructure in which the management
+          software is installed.
+
+      ✓ Example: Eucalyptus, OpenNebula, Enomaly, Elastra, and specific
+          IaaS (M) solutions from VMware, IBM, and Microsoft.
+
+                                                                                                      25
+26
+    IaaS – Advantages and Disadvantages
+Advantages:
+
+▪   Flexibility: Users can browse an extensive variety of VM sizes, storage options, and
+    networking configurations designs
+
+▪   Scalability: Organizations can easily increase their infrastructure resources up or
+    down in view of interest
+
+▪   Cost Efficiency: Organizations can stay away from the upfront capital costs
+
+▪   Rapid Provisioning: Self-service provisioning capacities empower the organizations
+    to quickly provision and deploy infrastructure resources on-demand.
+
+▪   Security: IaaS providers carry out exhaustive safety efforts to protect infrastructure
+    resources and data
+
+
+
+
+                                                                                             27
+    IaaS – Advantages and Disadvantages
+Disadvantages:
+
+▪   Management Complexity: Managing infrastructure in the cloud requires mastery in
+    cloud technologies and architectures
+
+▪   Dependency on Internet Connectivity: IaaS depends on internet availability to access
+    and manage resources
+
+▪   Vendor Lock-In: Moving infrastructure and applications to a particular IaaS provider
+    can bring about vendor lock-in, making it difficult or costly to switch to another provider
+
+▪   Security Concerns: Organizations need to execute robust security measures, including
+    encryption, access controls, and consistence frameworks, to protect their data and
+    infrastructure from cyber threats and breaks.
+
+▪   Cost Management: Without proper cost management practices, organizations might
+    cause unnecessary costs, for example, overprovisioning resources or leaving unused
+    resources running.
+
+
+                                                                                                  28
+IaaS Providers
+Some of the top IaaS providers in the cloud computing industry include:
+
+• Amazon Web Services (AWS): Offers a large number of IaaS solutions, including
+      ✓ virtual servers (EC2 i.e. Elastic Compute Cloud),
+      ✓ storage (S3 i.e. Simple Storage Service, EBS i.e. Elastic Block Storage),
+      ✓ networking (VPC i.e. Virtual Private Cloud),
+      ✓ databases (RDS i.e. Relational Database Service)
+
+• Microsoft Azure: Microsoft’s IaaS offerings, like
+      ✓ virtual machines (Azure VMs),
+      ✓ storage (Azure Blob Storage, Azure Disk Storage),
+      ✓ networking (Azure Virtual Network), and
+      ✓ databases (Azure SQL Database, Azure Cosmos DB).
+
+• Google Cloud Platform (GCP): GCP offers
+      ✓ virtual machines (Compute Engine),
+      ✓ storage (Cloud storage),
+      ✓ networking (Virtual Private Cloud), and
+      ✓ database (Cloud SQL, Firestore).
+
+
+                                                                                    29
+IaaS Providers
+• IBM Cloud: IBM Cloud provides
+      ✓ virtual servers (IBM Virtual Servers),
+      ✓ storage (IBM Cloud Object Storage, IBM Cloud Block Storage),
+      ✓ networking (IBM Cloud Virtual Private Cloud), and
+      ✓ databases (IBM Cloud Databases)
+
+• Oracle Cloud Infrastructure (OCI): OCI offers
+      ✓ virtual machines (Compute Instances),
+      ✓ storage (Object storage, Block Volumes),
+      ✓ networking (Virtual Cloud Network), and
+      ✓ database (Oracle Autonomous Database).
+
+• Alibaba Cloud: Alibaba Cloud is a main cloud provider in Asia, offers
+      ✓ virtual machines (Elastic Compute Services),
+      ✓ storage (Object storage services),
+      ✓ networking (Virtual Private Cloud), and
+      ✓ databases (ApsaraDB for RDS)
+
+
+
+
+                                                                          30
+31
+PaaS Reference Model
+
+
+
+
+                                                                                                      32
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+PaaS Reference Model
+                                                                                                      ▪   It provides a development and
+                                                                                                          deployment platform for running
+                                                                                                          applications in the cloud
+
+                                                                                                      ▪   They constitute middleware on top
+                                                                                                          of which applications are built.
+
+                                                                                                      ▪   Core middleware is in charge of
+                                                                                                            ✓ managing the resources,
+                                                                                                            ✓ provisioning and configuring
+                                                                                                               supporting technologies such as
+                                                                                                               load balancers and databases,
+                                                                                                            ✓ scaling applications on demand
+                                                                                                               or automatically based on
+                                                                                                               policies set by the user.
+
+                                                                                                                                               33
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+    Essential Characteristics of PaaS
+▪   Runtime framework: This framework represents the “software stack” of PaaS model.
+
+▪   Abstraction: PaaS solutions are distinguished by the higher level of abstraction that
+    they provide.
+       ✓ The IaaS solution focuses on delivering “raw” access to virtual or physical
+           infrastructure, whereas the PaaS solution focuses on the applications the cloud
+           must support.
+       ✓ PaaS solutions offer a way to deploy and manage applications on the cloud
+           rather than a bunch of VMs on top of which the IT infrastructure is configured.
+
+▪   Automation: PaaS environments automate the process of deploying applications to
+    the infrastructure, scaling them by provisioning additional resources when needed
+
+▪   Cloud services: PaaS offerings provide developers and architects with services and
+    APIs, helping them to simplify the creation and delivery of elastic and highly available
+    cloud applications.
+
+▪   Third-party integration: PaaS has the ability to integrate third-party cloud services
+    offered from other vendors by leveraging service-oriented architecture (SOA)
+                                                                                               34
+35
+PaaS Implementations
+▪   A classification of the most popular PaaS implementations
+
+Category     Description                                            Product Type       Few Vendors and
+                                                                                       Products
+PaaS-I       Runtime environment with Web-hosted application        Middleware +       1) Force.com by Salesforce
+             development platform. Rapid application prototyping.   Infrastructure     2) Heroku
+                                                                                       3) AWS Elastic Beanstalk
+
+
+                                                               ▪ Key Types of Web-Hosted Platforms
+•   Web-hosted application development platform
+    is a collection of tools, services, and hosting
+    solutions that enable developers to build,                 1) Low-Code / No-Code (LCNC) Platforms
+    deploy, and manage applications over the                         •     E.g. Bubble, Microsoft Power Platform, N8N
+
+    internet, often using cloud infrastructure.
+                                                               2) Cloud-Based Platforms
+                                                                     •     E.g. AWS, Microsoft Azure, Google Cloud Platform
+
+
+                                                               3) Full-Stack Developer Frameworks
+                                                                     •     E.g. NodeJS, Django, Angular, React, Spring Boot
+
+
+                                                                                                                              36
+    PaaS Implementations
+    Category        Description                                               Product Type     Few Vendors and
+                                                                                               Products
+    PaaS-I          Runtime environment with Web-hosted application           Middleware +     1) Force.com by Salesforce
+                    development platform. Rapid application prototyping.      Infrastructure   2) Heroku
+                                                                                               3) AWS Elastic Beanstalk
+    PaaS-II         Runtime environment for scaling Web applications.         Middleware +     1) Google AppEngine
+                                                                              Infrastructure   2) Heroku
+                    The runtime could be enhanced by additional                                3) Engine Yard
+                    components that provide scaling capabilities.
+                                                                              Middleware       1) GigaSpaces XAP
+
+
+•     Scaling web applications is the process of designing application to
+      handle increased user demand and data loads by efficiently using
+      resources,
+         ✓     either by increasing the power of existing servers (vertical scaling)
+         ✓     or by adding more servers to distribute the work (horizontal scaling).
+
+
+                                                                                                                            37
+PaaS Implementations
+Category   Description                                              Product Type     Few Vendors and
+                                                                                     Products
+PaaS-I     Runtime environment with Web-hosted application          Middleware +     1) Force.com by Salesforce
+           development platform. Rapid application prototyping.     Infrastructure   2) Heroku
+                                                                                     3) AWS Elastic Beanstalk
+PaaS-II    Runtime environment for scaling Web applications.        Middleware +     1) Google AppEngine
+                                                                    Infrastructure   2) Heroku
+           The runtime could be enhanced by additional                               3) Engine Yard
+           components that provide scaling capabilities.
+                                                                    Middleware       1) GigaSpaces XAP
+PaaS-III   Middleware and programming model for developing          Middleware +     1) Microsoft Azure
+           distributed applications in the cloud. This is for any   Infrastructure
+           kind of application, not only Web applications.                           1) Cloud IQ
+                                                                    Middleware       2) DataSynapse
+                                                                                     3) Apprenda SaaSGrid
+                                                                                     4) GigaSpaces DataGrid
+                                                                                     5) Manjrasoft Aneka
+
+
+
+                                                                                                                  38
+    PaaS – Advantages and Disadvantages
+Advantages:
+
+▪   Faster time-to-market: A ready-to-use development platform with pre-coded
+    application components, workflows, and tools, accelerates the application
+    development lifecycle.
+
+▪   Cost-effectiveness: It eliminates the capital expense of buying and managing
+    hardware and software licenses
+
+▪   Built-in scalability: It automatically handle load balancing and scaling of resources
+
+▪   Enhanced collaboration: Since the development environment is cloud-based and
+    accessible over the internet, geographically dispersed teams can work together
+
+▪   Simplified operations: PaaS provider manages the underlying operating systems,
+    middleware, and infrastructure. So, developers to focus on code and innovation.
+
+▪   Access to sophisticated tools: It provides access to advanced development tools,
+    business intelligence, and analytics that might be too expensive for individual user
+                                                                                            39
+    PaaS – Advantages and Disadvantages
+Disadvantages:
+
+▪   Vendor lock-in: Migrating an application from one PaaS provider to another can be
+    challenging and costly, as platforms often use proprietary tools and APIs
+
+▪   Limited control: Users have less control over the OS and other system-level settings
+
+▪   Potential security and compliance risks: Relying on a third-party provider for data
+    storage and management raises concerns about data privacy and security
+
+▪   Performance limitations: In a multi-tenant PaaS environment, performance can
+    sometimes be inconsistent during peak usage due to shared resources.
+
+▪   Integration challenges: Integrating a PaaS solution with existing legacy systems or on-
+    premises applications can be complex and may require extensive migration work
+
+▪   Dependence on the vendor: Your business's ability to operate is dependent on the
+    PaaS provider's stability. Any outages on their end could disrupt your workflow.
+
+
+                                                                                              40
+41
+    SaaS Reference Model
+▪   SaaS is a software delivery model that provides access to applications through the Internet as a
+    Web-based service.
+
+▪   SaaS adoption has been steadily growing over the last few years with more and more businesses
+    opting for this type of software distribution model.
+
+
+
+
+                                                                                                       42
+    Core Features of SaaS
+▪   Multi-Tenancy: It is a software model where one instance of an application serves multiple customer
+    groups, or "tenants," who share computing resources but maintain isolated data and configurations
+         ✓   Shared physical & virtual Infrastructure
+         ✓   Data Isolation for each tenant
+         ✓   Single Software Instance
+         ✓   Customization of user interface or specific features
+
+
+
+
+                                                                                                          43
+               Image Source: https://www.velvetech.com/blog/saas-architecture/
+    Core Features of SaaS
+▪   Multi-Tenancy: It is a software model where one instance of an application serves multiple customer
+    groups, or "tenants," who share computing resources but maintain isolated data and configurations
+
+▪   Cloud-Based Delivery: Applications are hosted on cloud servers and accessed via a web browser
+
+
+▪   Subscription Model: Users typically pay a recurring fee to
+    access and use the service, rather than purchasing the
+    software outright.
+
+▪   Scalability & Elasticity: The architecture must be able to scale
+    up or down to add or remove users, storage, or features as
+    business needs change.
+
+
+
+
+                                                                                                          44
+Few other Features of SaaS
+▪   Automatic Updates: The provider handles software updates, security patches, and maintenance,
+    which are often deployed automatically
+
+▪   Data & Application Security: Strong security protocols, such as encryption, regular backups, and
+    threat detection, protect customer data and prevent unauthorized access.
+
+▪   Integration Capabilities: SaaS platforms often feature APIs or
+    built-in connectors to integrate with other applications
+
+▪   Reliability & High Availability: Vendors aim for high uptime (e.g.,
+    99% or 99.9%) ensuring consistent access to the application.
+
+▪   User-Friendly Interface: An intuitive and simple interface is
+    crucial for adoption and effective use by non-technical users
+
+▪   Mobile Accessibility: SaaS applications are mobile-responsive
+    or offer dedicated mobile apps for access on the go
+                                                                                                       45
+46
+    SaaS – Advantages and Disadvantages
+Advantages:
+
+▪   Lower Upfront Costs: Compared to traditional on-premises software, SaaS typically
+    has lower initial costs.
+
+▪   Scalability: SaaS solutions can easily scale up or down to meet changing business
+    needs, allowing companies to add or remove users and features as required.
+
+▪   Accessibility: Users can access SaaS applications from any internet-connected
+    device, providing flexibility and supporting remote work and mobility.
+
+▪   Faster Deployment: SaaS applications can be deployed and implemented quickly, as
+    there's no need for complex installation on local servers.
+
+▪   Automatic Updates & Maintenance: The SaaS provider handles software updates,
+    security patches, and maintenance, reducing the burden on the user's
+
+▪   Cost Predictability: Subscription-based pricing allows for better planning of software
+    expenses.
+                                                                                             47
+    SaaS – Advantages and Disadvantages
+Disadvantages:
+
+▪   Internet Dependency: SaaS applications require a stable and reliable internet
+    connection to function, which can be a drawback in areas with poor connectivity.
+
+▪   Data Security Concerns: Storing sensitive data on external servers raises concerns
+    about data privacy, security breaches, and compliance.
+
+▪   Limited Control & Customization: Users have limited control over the software's
+    development, features, and customization options
+
+▪   Long-Term Costs: While upfront costs are lower, ongoing subscription fees can
+    accumulate over time, and long-term costs may exceed those of traditional software.
+
+▪   Vendor Lock-in: Businesses can become dependent on a specific SaaS provider,
+    making it difficult and costly to switch to a different vendor in the future
+
+▪   Downtime: Service outages or downtimes experienced by the provider can
+    temporarily disrupt access to the application, impacting business operations.
+                                                                                          48
+    Few SaaS Applications and Providers
+▪   Customer Relationship Management (CRM) provides by Salesforce,
+    Microsoft Dynamics 365, HubSpot, Zoho, ….
+
+▪   Enterprise Resource Planning (ERP) provides by Oracle NetSuite,
+    Microsoft Dynamics 365, SAP S/4HANA Cloud, Odoo ERP, ….
+
+▪   Productivity & Collaboration (Applications like email clients, word
+    processors, and project management tools) provided by SendGrid,
+    HubSpot, ActiveCampaign, ….
+
+▪   E-commerce & Content Management provide by Shopify, Adobe
+    Commerce, BigCommerce, ….
+
+▪   Security provided by Palo Alto Networks, Zscaler, Microsoft Defender,
+    McAfee, Symantec, Cisco, Proofpoint, Check Point, ….
+
+▪   Social networking provided by LinkedIn, X, Facebook, Instagram, …       49
+50
+    Types of Clouds
+    What is Cloud?
+    ▪     Clouds are a type of parallel and distributed system harnessing physical and virtual computers
+          presented as a unified computing resource.
+    ▪     Clouds build the infrastructure on top of which services are implemented and delivered to customers.
+
+Cloud Types:
+▪       Public clouds: The cloud is open to the wider public.
+▪       Private clouds. The cloud is implemented within the private premises
+        of an institution and generally made accessible to the members of
+        the institution or a subset of them.
+
+            Issues in Public Cloud:
+            ▪   Loss of control by user
+            ▪   Privacy and security risk
+                                                                                                                 51
+Private Clouds
+
+                                                                                                        Issues in Private Cloud:
+                                                                                                        ▪   Inability to scale on demand
+                                                                                                        ▪   Inability to address peak loads
+
+
+
+
+    Private clouds hardware and software stack
+                                                                                                                                              52
+       Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+    Types of Clouds
+▪       Hybrid or heterogeneous clouds. It is a combination of public and private cloud solutions
+
+        ✓ Cloud-bursting: Hybrid clouds address scalability issues by leveraging external resources for
+           exceeding capacity demand. These resources or services are temporarily leased for the time
+           required and then released.
+
+▪       Community clouds: It is characterized by a multi-administrative domain
+        involving different deployment models (public, private, hybrid).
+          ✓ In this case, the infrastructure is shared by several organizations and
+                supports a specific community that has shared concerns (e.g., mission,
+                security requirements, policy, and compliance considerations).
+
+
+    ▪    Few Sectors for Community Cloud:
+            ✓     Media industry
+            ✓     Healthcare industry
+            ✓     Energy and other core industries
+            ✓     Scientific research                                                                     53
+54
+    Economics of the Clouds
+▪   The biggest benefit of cloud computing is financial: the pay-as-you-go model offered by
+    cloud providers.
+
+
+▪   Cloud computing allows:
+
+     ✓ Reducing the capital costs associated to the IT infrastructure
+
+     ✓ Eliminating the depreciation or lifetime costs associated with IT
+        capital assets
+
+     ✓ Replacing software licensing cost with subscriptions
+
+     ✓ Cutting the maintenance and administrative costs of IT
+        resources
+
+
+
+                                                                                              55
+    Pricing Models
+Broad types of Pricing Models:
+▪    Tiered pricing: Cloud services are offered in several tiers, each of which offers a fixed computing
+     specification and SLA at a specific price per unit of time.
+       ▪   E.g. Amazon uses this for pricing the EC2 service
+
+▪    Per-unit pricing: It is more suitable to cases where the principal source
+     of revenue for the cloud provider is determined in terms of units of
+     specific services, such as data transfer and memory allocation.
+       ▪   GoGrid makes customers pay according to RAM/hour units for the servers
+           they use
+
+
+▪    Subscription-based pricing: This is the model used mostly by SaaS
+     providers in which users pay a periodic subscription fee for use of the
+     software or the specific component services that have integrated in
+     their applications
+                                                                                                           56
+57
+Architectural Challenges
+Few challenges for Cloud Computing Architectures:
+
+▪   Cloud Interoperability: This issue stem from a lack of standardized, open protocols and diverse,
+    proprietary architectures used by different cloud providers
+
+▪   Fault Tolerance: This issue stem from its basic feature of seamless
+    scalability, and inherently complex, dynamic, and distributed nature
+    of services, leading to challenges in detecting, isolating, and
+    recovering from failures
+
+▪   Security and Privacy: This issues include data breaches, data loss,
+    account hijacking, misconfigurations, insider threats, insecure APIs,
+    and lack of regulatory compliance and visibility.
+
+▪   Multi-Cloud and Hybrid Cloud Complexity: Architecting systems to
+    operate seamlessly across multiple public clouds or hybrid clouds
+    introduces significant interoperability and management complexities.
+                                                                                                       58
+Summary of Learnings
+ ▪   Layered View of Cloud Computing Architecture
+
+ ▪   Cloud Computing Reference Architecture
+      ✓   Actors in Cloud Computing and Their Primary Role
+
+
+ ▪   Reference Models for
+      ✓   IaaS, PaaS, SaaS
+      ✓   Pros & Cons of each model
+      ✓   Few popular vendors and their corresponding products
+
+
+ ▪   Types of Clouds
+      ✓   Public Cloud, Private Cloud, Hybrid Cloud, Community Cloud
+
+ ▪   Economics of the Cloud
+      ✓   Pricing model: Tiered pricing, Per-unit pricing, Subscription-based pricing
+
+
+ ▪   Architectural Challenges in Cloud Computing
+                                                                                        59
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                60
+

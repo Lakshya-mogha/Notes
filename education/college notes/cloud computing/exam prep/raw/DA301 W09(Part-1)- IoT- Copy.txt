@@ -1,0 +1,190 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+IoT, Edge and Fog Computing
+
+
+                         by
+
+               Dr. Manas Khatua
+
+    Dept. of Computer Science and Engineering
+     Indian Institute of Technology Guwahati
+        Guwahati, Assam – 781039, India.
+
+            Email: manaskhatua@iitg.ac.in
+Learning Objectives
+ 1) Fundamentals of IoT
+
+ 2) IoT Applications
+
+ 3) Components of IoT
+
+ 4) IoT Network Access Technologies
+
+ 5) Cloud-centric IoT Architecture
+
+ 6) IoT Platforms
+
+ 7) Fog Computing and Edge Computing
+
+ 8) Cloud vs Fog vs Edge
+
+                                       3
+    What is IoT
+▪ Internet of Things is the network of smart physical objects
+    •     physical objects (e.g. devices, vehicles, buildings, etc.) embedded with sensors, computation unit,
+          memory unit, power source, and network connectivity,
+    •     which enables the physical object to sense/collect and exchange data,
+    •     analyze the collected data to extract new insight and respond accordingly.
+
+▪   Goal of IoT is to “connect the unconnected”
+        ✓ “Things” or “objects” that were not supposed to be connected to
+                 the Internet are now connected with the Internet.
+
+                                                                              Application
+
+
+                      Connectivity
+
+
+
+
+        Sensor                                   Cloud
+
+
+
+
+                                                                                                                4
+             Image Source: https://en.wikipedia.org/wiki/Internet_of_things
+    What is IoT
+▪   “The Internet of Things (IoT) allows people and things to be connected Anytime, Anyplace, with Anything
+    and Anyone, ideally using Any path/network and Any service”
+                                                                                                                    – Cluster of European Research Projects
+
+
+▪   “The Internet of Things (IoT) is the network of physical objects that contain
+    embedded technology to communicate and sense or interact with their
+    internal states or the external environment.”
+                                                                      – Gartner Research*
+
+
+
+
+                                                                                                                                                              5
+       Image Source: https://www.smartrek.io/breaking-down-the-iot/       * https://www.gartner.com/en/information-technology/glossary/internet-of-things
+6
+    Brief History of Initial Phase of IoT
+▪   The term "Internet of Things" was likely coined by Kevin Ashton, who was Director of Auto-ID Center/Lab at
+    Massachusetts Institute of Technology (MIT), in 1999.
+           Kevin Ashton said –
+           “In 20th century, computers were brains without senses – they only knew what we told them.”
+           “Now in 21st century, computers are sensing things for themselves!”
+
+
+❖ The vision of a connected and smart world can be traced back to
+    pre-Internet era – WWW was invented in 1989 by Tim Berners-Lee.
+
+
+▪   Early 1980s, a group of students at the Carnegie Melon University
+    created a way to get their campus Coca-Cola vending machine to
+    report on its contents through a network in order to save them the
+    trek if the machine was out of Coke.
+
+                                                                                                                 7
+Brief History of Initial Phase of IoT
+▪   In 1990, John Romkey, developer of the first TCP/IP stack for IBM PC in 1983, connected
+    a toaster to the Internet for the first time.
+
+
+▪   In 1991, a group of students at the University of Cambridge
+    used a web camera to report on coffee available in their
+    computer labs coffee pot.
+
+▪   At the beginning of the 21st Century, LG Electronics
+    introduced the world’s first refrigerator connected to the
+    Internet
+
+▪   The popularity of IoT, however, did not accelerate until
+    2010/2011, and reached the mass market from 2013-14.
+                                                                                              8
+    Benefits of IoT
+▪   Real-Time Monitoring
+      ✓ IoT sensors can monitor equipment and processes in real-time, providing valuable sensed data that can be used to
+          streamline operations, reduce waste, and increase output.
+
+
+▪   Automation of Processes
+      ✓ Machines can assemble parts with more precision and speed, resulting in fewer errors during assembly
+      ✓ Robots can very rapidly detect faults that may not be detected by the human eye
+
+
+▪   Improved Efficiency or Productivity
+      ✓ IoT helps to enhance productivity by streamlining processes, automating
+          tasks, and providing real-time data insights.
+
+
+▪   Predictive Maintenance
+      ✓ Continuous monitoring of systems and processes to identify key
+          indicators of problems before they result in downtime or system failure
+
+                                                                                                                           9
+    Benefits of IoT
+▪   Improved or New Insights
+      ▪   IoT generates vast amounts of data that can be analyzed to identify trends, inefficiencies, and areas for improvement.
+          Organizations can leverage these insights to enhance productivity and operational effectiveness.
+
+▪   Optimized Work Environments
+      ▪   IoT technology can help create more comfortable and efficient workspaces
+
+
+▪   Cost Reduction
+      ▪   When an organization can improve system uptime, automate processes,
+          reduce the risk of failure and gain insights that support better decision
+          making, and reduce resource usage, the result is efficiency and cost savings
+
+
+▪   Adaptability
+      ▪   The ability to adapt to new business requirements, customer needs, and
+          changing conditions, or scale the deployment in response to business
+          growth or customer requirements
+
+                                                                                                                               10
+11
+Global IoT Market Forecast
+
+
+      Predicted by IOT ANALYTICS on Sep’2024
+
+
+
+
+Note: IoT devices excluding PC, Laptop, Smartphone, Tablet, and using one directional technology like RFID, NFC.
+                                                                                                                   12
+      Image Source: https://iot-analytics.com/number-connected-iot-devices/
+Few IoT Applications
+
+
+
+
+                                                  13
+  Image Source: https://sl.bing.net/jncHHWgAj36
+Few IoT Applications
+
+
+
+
+                                                  14
+  Image Source: https://sl.bing.net/jncHHWgAj36
+15
+

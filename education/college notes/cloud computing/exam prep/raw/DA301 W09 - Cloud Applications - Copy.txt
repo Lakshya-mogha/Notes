@@ -1,0 +1,323 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+ Cloud Applications
+
+
+                     by
+
+           Dr. Manas Khatua
+
+Dept. of Computer Science and Engineering
+ Indian Institute of Technology Guwahati
+    Guwahati, Assam – 781039, India.
+
+        Email: manaskhatua@iitg.ac.in
+Learning Objectives
+
+ 1) Different Cloud Computing Applications
+
+ 2) Traditional Architecture of those Applications
+
+ 3) What Cloud Technologies are Leveraged
+
+
+
+
+                                                     3
+    Recap
+▪   Cloud computing is a utility-oriented and Internet-centric way of delivering IT services on demand
+
+▪   These services cover the entire computing stack:
+      ✓ from the hardware infrastructure packaged as a set of virtual machines (VMs)
+      ✓ to software services such as development platforms, runtime environment and application software.
+
+▪   Cloud Computing Service Models
+      ✓ SaaS, PaaS, IaaS
+
+
+▪   Cloud Deployment Models
+      ✓ Public Cloud, Private Cloud, Hybrid Cloud, Community Cloud
+
+
+▪   Pricing Models for Cloud-based Services
+      ✓ Tiered Pricing, Per-unit Pricing, Subscription-based Pricing
+
+
+
+                                                                                                            4
+   Introduction
+▪ Cloud computing has gained huge popularity in industry
+     ✓ due to its ability to host applications
+     ✓ for which the services can be delivered to consumers rapidly at minimal cost.
+
+
+❖ Different cloud applications leveraged various cloud technologies
+     ▪   Scientific and Engineering Applications mainly interested on the infinite
+         availability of computing and storage resources at sustainable prices.
+
+
+     ▪   Business Applications mainly leverages the opportunity to transform capital
+         costs into operational costs for IT-centric services
+
+
+     ▪   Consumer Applications demands ubiquitous access of data and services
+         for end users
+
+
+
+
+                                                                                       5
+6
+    Types of Scientific and Engg. Applications
+▪   High Performance Computing (HPC)
+     ✓ It demands large computing power to execute compute intensive tasks in a short period of time.
+     ✓ It generally leverages distributed computing facility.
+     ✓ Clusters and Supercomputers are specifically designed to support HPC requirements.
+     ✓ Common metric to evaluate the performance: FLOPS/Tera-FLOPS/Peta-FLOPS (i.e. number of floating point
+         operations that a computing system can perform. Tera: 1012; Peta: 1015)
+
+
+
+▪   High Throughput Computing (HTC)
+     ✓ It demands large computing power over a long period of time
+     ✓ Example: scientific simulations or statistical analyses
+     ✓ Traditionally, computing grids composed of heterogeneous resources
+         (clusters, workstations, desktop) are used to support
+     ✓ Common metric to evaluate performance: jobs completed per month
+
+
+                                                                                                               7
+    Types of Scientific and Engg. Applications
+▪   Data-Intensive Computing
+     ✓ Focuses to deal with a large amount of data
+     ✓ Large amount of data needs to be efficiently stored, made accessible, indexed, and analyzed
+     ✓ Very often it exhibits the need of compute-intensive properties
+     ✓ Examples: Scientific simulations, Earthquake simulations, Telescope mapping of sky, Social Networking, Gaming
+
+     ✓ High performance Distributed File System, Storage Cloud, Data intensive
+         programming platform like MapReduce are the traditional solution approaches
+
+
+
+                ❖ Alternate Solution Approach
+                      ✓ Infrastructure-as-a-service (IaaS)
+                      ✓ Platform-as-a-Service (PaaS)
+
+
+
+
+                                                                                                                       8
+9
+Healthcare: ECG Analysis in the Cloud
+                                                                                                      ▪   ECG is the electrical manifestation of the
+                                                                                                          contractile activity of the heart’s myocardium.
+                                                                                                      ▪   Wearable computing devices equipped with
+                                                                                                          ECG sensors can sense patient’s heartbeat.
+
+                                                                                                      ▪   A patient at risk can be constantly monitored
+                                                                                                          without going to a hospital for ECG analysis.
+                                                                                                      ▪   Cloud computing technologies allow the
+                                                                                                            ✓ remote monitoring of a patient’s heartbeat,
+                                                                                                            ✓ data analysis in minimal time, and
+                                                                                                            ✓ the notification to nurse and doctors if these
+                                                                                                                data reveal potentially dangerous conditions.
+
+
+                                                                                                      ▪   Advantages: Elasticity, Low CapEx, Ubiquity,
+                                                                                                          minimum or no downtime, Cost saving to run.
+                                                                                                                                                               10
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+Geoscience: Satellite Image Processing
+                                                                                                      ▪   Geographic information system (GIS) is a major
+                                                                                                          element of geoscience applications
+
+                                                                                                      ▪   GIS applications capture, store, manipulate, analyze,
+                                                                                                          manage, and present all types of geographically
+                                                                                                          referenced data, such as
+                                                                                                            ✓ Advanced farming data
+                                                                                                            ✓ Civil security data
+                                                                                                            ✓ Natural resource management data
+
+                                                                                                      ▪   Satellite Remote Sensing generates hundreds of
+                                                                                                          gigabytes of raw images for different GIS products
+
+
+                                                                                                      ▪   A SaaS application provides services like geocode
+                                                                                                          generation and data visualization.
+
+                                                                                        ▪       In PaaS level, the middleware like Aneka controls the importing
+                                                                                                of data, dynamic resource provisioning for image processing
+                                                                                                tasks that produces outcome from satellite images.
+                                                                                                                                                               11
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+12
+    Business and Consumer Applications
+▪   This sector is the one that probably benefits the most from cloud computing technologies.
+
+▪   CRM and ERP applications in the cloud can reduce or even eliminate maintenance costs due to
+    hardware management, system administration, and software upgrades.
+      ✓ They can also become ubiquitous and accessible from any device and anywhere.
+
+
+▪   Productivity applications such as office automation can make your
+    document not only accessible but also modifiable from anywhere.
+
+▪   Multimedia applications such as video encoding can offload lengthy
+    and compute-intensive encoding tasks onto the cloud.
+
+▪   Social networks such as facebook application can leverage the
+    capability of continuously adding capacity without major service
+    disruptions and by maintaining expected performance levels.
+
+
+
+                                                                                                  13
+Business Application: CRM
+                                                                                                      ▪   CRM is a system for managing all interactions
+                                                                                                          of a company with its customers.
+
+                                                                                                      ▪   CRM technology helps companies stay
+                                                                                                          connected to customers, streamline
+                                                                                                          processes, and improve profitability,
+                                                                                                            ✓    spanning departments like marketing, sales,
+                                                                                                                 digital commerce, and customer service
+                                                                                                                 interactions.
+
+
+                                                                                                      ▪   Salesforce.com is probably the most popular
+                                                                                                          and developed CRM solution available today.
+
+                                                                                                      ▪   The application provides customizable CRM
+                                                                                                          solutions that can be integrated with
+                                                                                                          additional features developed by third parties.
+
+                                                                                                      ▪   Salesforce.com is based on the Force.com
+                                                                                                          cloud development platform.
+                                                                                                                                                           14
+     Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+15
+Productivity Application: Dropbox
+▪   One of the core features of cloud computing is availability anywhere, at any time, and from any
+    Internet-connected device.
+
+                                                                                                                ▪   One most popular solution for online document
+                                                                                                                    storage is Dropbox
+
+                                                                                                                ▪   With the development of cloud technologies, online
+                                                                                                                    storage solutions have turned into SaaS applications
+
+                                                                                                                ▪   Dropbox provides users with a free amount of storage
+                                                                                                                    that is accessible through the abstraction of a folder
+
+                                                                                                                ▪   Users can either access their Dropbox folder through
+                                                                                                                    a browser or by installing a Dropbox client.
+
+
+
+    ▪   The key advantage of Dropbox is its availability on different platforms (Windows, Mac, Linux, and mobile) and the
+        capability to work seamlessly and transparently across all of them.
+
+                                                                                                                                                                        16
+               Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+Productivity Application: Google Doc, M365
+                                                                 ▪      Google Docs / M365 are SaaS applications that delivers the basic office
+                                                                        automation capabilities with support for collaborative editing over the Web.
+
+                                                                 ▪      They offer plenty of cloud space on GoogleDrive or OneDrive, respectively.
+
+                                                                 ▪      The applications are executed on top of distributed computing infrastructure,
+                                                                        which allows the system to dynamically scale according to the number of
+                                                                        users using the service.
+
+                                                                 ▪      It supports collaborative editing over the Web for most of the applications
+                                                                        included in the suite.
+                                                                 ▪      The suite allows users to work offline if Internet connectivity is not available.
+
+                                                                 ▪      Google Docs / M365 are the good examples of what cloud computing can
+                                                                        deliver to end users:
+                                                                            ✓      ubiquitous access to resources, elasticity, absence of installation and maintenance
+                                                                                   costs, and delivery of core functionalities as a service.
+
+
+
+
+                                                                                                                                                                     17
+   Image Source: https://www.thewindowsclub.com/microsoft-365-faq; https://analyticstraininghub.com/google-docs-introducion-features/
+18
+Social Networking Application: Facebook
+▪   Social networking applications have grown very fast and become the most active sites on the Web.
+
+▪   To sustain their traffic and serve millions of users seamlessly, services such as Twitter and Facebook
+    have leveraged cloud computing technologies.
+
+                                                                  ▪   Facebook is one of the most evident and interesting
+                                                                      environments in social networking. With more than 3 billion
+                                                                      active users, it has become one of the largest Websites in
+                                                                      the world.
+
+                                                                  ▪   The social networks are backed by multiple data centers
+                                                                      that have been built and optimized to reduce costs
+
+                                                                  ▪   On top of this highly efficient infrastructure, many other
+                                                                      technologies are deployed which constitute a powerful
+                                                                      platform for developing cloud applications.
+
+                                                                  ▪   The reference stack serving Facebook is based on LAMP
+                                                                      (Linux, Apache, MySQL, and PHP).
+                                                                                                                                   19
+       Image Source: https://en.wikipedia.org/wiki/Social_media
+Media Application: Animoto
+                                                                                                   ▪     Media applications have taken a considerable
+                                                                                                         advantage from leveraging cloud computing
+                                                                                                         technologies.
+
+                                                                                                   ▪     Video-processing operations, such as encoding,
+                                                                                                         transcoding, composition, and rendering, are good
+                                                                                                         candidates for a cloud-based environment
+
+                                                                                                   ▪     Animoto2 is one of the most popular examples of
+                                                                                                         media applications on the cloud.
+
+
+   ▪   The Website provides users with a very straightforward interface for quickly creating videos
+       out of images, music, and video fragments submitted by users.
+
+   ▪   Users select a specific theme for a video, upload the photos and videos and order them in
+       the sequence they want to appear, select the song for the music, and render the video.
+                                                                                                                                                           20
+        Image Source: “Mastering Cloud Computing” by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+Summary of Learnings
+▪   Different Cloud Applications
+
+▪   Types of Scientific and Engineering Applications
+     ▪   HPC: High Performance Computing
+     ▪   HTC: High Throughout Computing
+     ▪   DIC: Data Intensive Computing
+
+▪   Healthcare: ECG Analysis in the Cloud
+▪   Geoscience: Satellite Image Processing
+
+▪   Business Application: CRM
+
+▪   Productivity Application: Dropbox, Google Doc, M365
+
+▪   Social Networking Application: Facebook
+▪   Media Application: Animoto
+
+                                                          21
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                22
+

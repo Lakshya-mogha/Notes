@@ -1,0 +1,435 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+          Basics of
+Computer Networks and Internet
+
+                            by
+                  Dr. Manas Khatua
+         Computer Science and Engineering
+       Indian Institute of Technology Guwahati
+               Guwahati, Assam, India
+             Email: manaskhatua@iitg.ac.in
+What is Computer Network?
+•   A computer network is a system of interconnected computing devices, like computers
+    and servers, that can share resources and communicate with each other.
+
+
+
+
+                                                                                         3
+                                Image Source: https://techterms.com/definition/network
+Objectives of a Computer Network
+•   Communication: provide data communication for businesses,
+    education, research, and personal
+
+•   Resource Sharing: provide sharable resources available to everyone
+    in the network
+
+•   High Reliability: achieved by replicating files in two or more machines
+
+•   Remote Access: enabling access to remote resources
+
+•   System Performance: provided means to increase system
+    performance when the work load increases
+
+•   Security: only authorized user can access resource
+
+
+
+                                                                              4
+5
+Network Topology
+Network topology is the layout or structure of a network
+• defining how various nodes (like computers, routers, and switches) are
+  interconnected and how data flows between them.
+
+
+
+Two main types of network topology:
+
+• Physical topology: it describes the actual physical layout of the network
+
+• Logical topology: it outlines how data is transmitted across the network
+  regardless of its physical layout.
+
+
+
+
+                                                                              6
+Physical Topology
+
+
+
+
+                                                                                  7
+                Image Source: https://techterms.com/definition/network_topology
+Network Types
+ ❖ Local Area Networks (LAN)
+
+
+
+
+ ❖ Wide Area Networks (WAN)
+
+                                                                    Internet is arguably the
+                                                                    largest WAN ever created
+                                                                    by mankind.
+
+
+
+
+                                                                                               8
+                       Image Source: https://www.bing.com/images/
+ Internet
+                                                                              Internet
+ Mesh of Core Routers belongs to                                                         Cloud
+ multiple ISPs form the Internet.
+
+
+
+
+                 Institutional
+Institute’s         router
+
+Network
+
+
+                                      Institutional link
+                                            to ISP
+
+
+
+
+                                                                                                 9
+                                 Image Source: https://www.bing.com/images/
+Internet – Infrastructure View
+▪   Internet is an infrastructure that provides services to applications
+
+▪   End-system uses API to communicate with Internet and Applications
+
+▪   API (Application Programming Interface) specifies – how a program
+    running on one end-system asks the infrastructure to deliver data to a
+    specific destination program running on another end-system.
+
+▪   Internet API is a set of rules that the sending process must follow so
+    that Internet Protocol can deliver the data to the destination process.
+
+
+
+
+                                                                              10
+11
+Communication in Computer Network
+What is data communication?
+•   exchange of data between two devices via some form of
+    transmission medium
+
+
+Components of Data Communication:
+•   Message or Data
+•   Sender and Receiver
+•   Transmission Medium
+•   Set of rules (Protocols)
+
+Fundamental characteristics:
+•   Delivery: deliver data to the correct destination
+•   Accuracy: deliver data accurately
+•   Timeliness: deliver data in a timely manner
+                                                            12
+Switching in Data Communication
+▪   Switching is the process of transferring data packets from one device to
+    another in a network using specific devices called switches.
+
+▪   Commonly, we have two types of switching methods:
+     ✓ Circuit Switching
+     ✓ Packet Switching
+
+
+
+
+                                                                                                                 13
+                           Image Source: https://findtodaysnotes.wordpress.com/switching-in-computer-networks/
+Switching Methods
+(1) Circuit Switching Approach:
+•       A dedicated connection or circuit is established between source and destination before communication.
+
+•       Data can be transmitted without any delays once the circuit is established
+
+
+
+
+    Advantages:                        Disadvantages:
+    •     Guaranteed bandwidth         •   Inefficient use of bandwidth
+    •     Low latency                  •   Limited scalability
+                                                                                                                14
+Switching Methods
+(2) Packet Switching Approach:
+•   Data is divided into packets, each containing address information and data, and then independently
+    routed across a network.
+•   These packets can take same or different paths to reach their destination, and may or may not
+    arrive in the same order they were sent.
+
+
+
+
+    Advantages:                         Disadvantages:
+    •   Efficient use of bandwidth      •   Higher latency
+    •   Flexible data rates             •   Packet loss
+    •   Scalable                                                                                         15
+Packet Switching: Datagram Approach
+Datagram approach
+•   Connectionless Service: each packet is treated independently
+•   Packet Forwarding: decision is based on destination address
+•   Arrival Order: may not arrive in the same order they were sent
+
+
+
+
+                                                                     16
+    Packet Switching: Virtual-circuit Approach
+Virtual-circuit approach
+•    Connection-Oriented Service: exists relationship among all packets belonging to a message
+•    Packet Forwarding: decision is based on label of the packet
+•    Arrival Order: arrive in the same order they were sent
+
+
+
+
+                                                                                             17
+18
+How to define Network Operations?
+
+       •   Ans: by designing Protocol
+
+
+▪   Protocol defines rules that both the sender and receiver and all
+    intermediate devices need to follow to be able to communicate
+    effectively.
+
+▪   Protocol controls the sending and receiving of information
+    within the Internet
+
+    ❖ For simple communication (between two computers):
+      One unified protocol is enough
+
+    ❖ For complex communication (between multiple
+      computers): Modularization / Layering is essential
+                                                                       19
+Protocol Layering
+▪   ISO (International Organization for Standardization) designed OSI (Open Systems
+    Interconnection) model
+     •   How different computer systems communicate over a network.
+
+▪   TCP/IP protocol suite was designed in 1970s by DARPA scientists - Vinton Cerf and Robert Kahn,
+    persons most often called the fathers of the Internet
+
+
+
+
+                                                                                                     20
+Application Layer Functions
+•     Application layer provides functionality to send and receive data from users.
+
+•     It takes services from Transport layer.                                         Data / Message
+
+
+•     Several application-layer protocols have been standardized and documented
+      by the Internet authority.
+        ✓    e.g. HTTP, FTP, SMTP, TELNET, DHCP, DNS
+
+
+    ❖ The application layer, however, is somewhat different from
+       other layers.
+
+    ❖ The protocols can be removed from this layer easily
+         ✓    as they only receives services from Transport layer,
+         ✓    but does not provide service to that layer.
+
+    ❖ The protocols used in the bottom four layers of the TCP/IP
+       suite need to be standardized and documented.
+         ✓    So, normally comes with Operating Systems (OS).
+
+                                                                                                       21
+22
+Transport Layer Functions
+                                                                                                                                     Data / Message
+1.    End-to-End Communication                                              5.       Reliable Data Delivery
+                                                                                                                                  Data3     Data2   Data1
+2.    Multiplexing and Demultiplexing                                       6.       Flow Control
+                                                                                                                                          Trn Hdr   Data1
+3.    Connection Establishment                                              7.       Congestion Control
+                                                                                                                                              Segment
+4.    Connection Termination                                                8.       Quality of Service (QoS)
+
+
+
+
+                192.168.2.2 /24                                               192.168.3.7 /24
+
+
+
+
+                                                                                                                                                            23
+     Image source: https://www.myreadingroom.co.in/notes-and-studymaterial/68-dcn/847-process-to-process-delivery-concepts.html
+24
+ Network Layer Functions
+1.   Logical Addressing                                                5.      Forwarding                                                      Trn Hdr   Data1
+
+                                                                       6.      Routing                                                             Segment
+2.   Host-to-Host Delivery
+                                                                                                                                  Net Hdr           Payload
+3.   Packetizing                                                       7.      Logical Subnetting
+                                                                                                                                            Datagram
+4.   Fragmentation & Reassembly                                        8.      Network Address Translation
+
+
+
+
+                192.168.2.2 /24                                               192.168.3.7 /24
+
+
+
+
+                                                                                                                                                                 25
+     Image source: https://www.myreadingroom.co.in/notes-and-studymaterial/68-dcn/847-process-to-process-delivery-concepts.html
+26
+Datalink Layer Functions
+  1.   Framing                                    Datagram
+
+                                              Net Hdr        Payload
+  2.   Node-to-Node Communication
+
+  3.   Physical Addressing
+                                    Mac Hdr             Payload        Tlr
+
+  4.   Channel Access                          Frame
+
+
+  5.   Flow Control
+
+  6.   Error Control
+
+  7.   Acknowledged Delivery
+
+  8.   Access Control
+
+
+
+
+                                                                             27
+Physical Layer Functions
+  1.   Bit-by-Bit Transmission        4.   Transmission Modes (Simplex, Duplex)
+
+  2.   Signal Encoding and Decoding   5.   Data Rate Control
+
+  4.   Modulation and Demodulation    6.   Synchronization
+
+
+
+
+                                                                                  28
+29
+Data Delivery in TCP/IP Networks
+
+
+
+
+                                   30
+31
+Network Performance Metrics
+
+   ▪   Bandwidth
+
+   ▪   Throughput
+
+   ▪   Data Rate
+
+   ▪   Latency (delay)
+
+
+
+
+                              32
+Bandwidth
+For Analog Signal:
+▪   Difference between the highest and lowest frequencies contained
+    in that signal. (Unit: Hertz)
+
+
+
+
+For Digital Signal:
+▪   Number of bits transmitted in a fixed amount of time (Unit: bps)
+
+
+
+
+                                                                       33
+Data Rate and Throughput
+▪   Data Rate (in bps) in a Chanel:
+     ✓   how fast we can send data over a channel.
+
+     ✓   It depends on: Available bandwidth, Level of signals used for
+         encoding, Quality of the channel, etc.
+
+
+
+▪   Throughput (in bps) of a System / Network:
+     ✓   how fast we can actually send data through a network.
+
+     ✓   A link may have a bandwidth of B bps, but at this moment we
+         can only send at a rate T bps through this link with T < B.
+
+
+
+
+                                                                         34
+35
+Latency or Delay
+▪   Delay means how long it takes for an entire message to arrive at the
+    destination from the time the first bit is sent out from the source.
+
+▪   Latency or Delay = transmission time + propagation time + queuing time
+                      (+ processing time)
+
+    ✓ Transmission delay = Message size / Data Rate
+    ✓ Processing delay = time needed to process the message
+
+    ✓ Queuing delay = the time needed for each intermediate
+      device to hold the message before it can be processed
+    ✓ Propagation delay = Distance / Travel Speed
+
+    ✓ Round Trip Time: Starting of transmission to the receiving
+       time of acknowledgement.
+                                                                             36
+Summary of Learning
+                                                Text Book for this:
+▪   What is Computer Network
+
+▪   Traditional Network Topologies
+
+▪   LAN, WAN, and Internet
+
+▪   Packet Switching in Computer Network
+
+▪   TCP/IP Protocol Layers and their Services
+
+▪   Network Performance Metrics
+
+                                                                      37
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                38
+

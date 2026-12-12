@@ -1,0 +1,2594 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 4
+
+              Backpropagation in Neural Networks
+Learning objective of Module 4
+
+
+
+➢ Understand the foundational concepts of Backpropagation in Neural
+  Networks.
+
+
+
+
+                                                                  2
+Parts
+➢ Introduction to Forward Pass
+
+➢ Parameter Update w.r.t Output Layer
+
+➢ Parameter Update w.r.t Hidden Layer
+
+➢ Backpropagation Intuition for Complex Neural Networks
+
+➢ Backpropagation – Computing Gradients w.r.t Output Units
+
+➢ Backpropagation – Computing Gradients w.r.t Hidden Units
+
+➢ Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Backpropagation Pseudo Code
+
+                                                             3
+          Part - I
+Introduction to Forward Pass
+
+
+
+
+                               5
+What is Backpropagation?
+
+➢ Backpropagation was originally in the seminal 1986 paper by Rumelhart, Hinton, and Williams
+  entitled “𝐿𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑒𝑝𝑟𝑒𝑠𝑒𝑛𝑡𝑎𝑡𝑖𝑜𝑛𝑠 𝑏𝑦 𝑏𝑎𝑐𝑘𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑛𝑔 𝑒𝑟𝑟𝑜𝑟𝑠” as a learning procedure for
+  network of neurone-like units.
+➢ As stated in the paper,
+    ❑ The procedure repeatedly adjusts the weights of the connections in the network so as
+      to minimize a measure of the difference between the actual output vector of the net and
+      the desired output vector.
+    ❑ As a result of the weight adjustments, internal ‘hidden’ units which are not part of the
+      input or output come to represent important features of the task domain, and the
+      regularities in the task are captured by the interactions of these units.
+
+    ❑ The ability to create useful new features distinguishes back-propagation from earlier,
+      simpler methods such as the perceptron-convergence procedure
+
+                                                                                                                    6
+                                    𝑅𝑢𝑚𝑒𝑙ℎ𝑎𝑟𝑡 et al., 𝐿𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑒𝑝𝑟𝑒𝑠𝑒𝑛𝑡𝑎𝑡𝑖𝑜𝑛𝑠 𝑏𝑦 𝑏𝑎𝑐𝑘−𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑛𝑔 𝑒𝑟𝑟𝑜𝑟𝑠. 𝑁𝑎𝑡𝑢𝑟𝑒
+Backpropagation
+
+➢ How to compute 𝛻𝜃 which is composed of:
+
+                   𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                   𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+
+
+
+
+                                                               7
+Backpropagation
+
+➢ Every Hidden and output node has 2 values:
+
+  ❑ Net value or Pre-activation (z)
+
+  ❑ Out value or Post-activation (a)
+
+
+                                                                    𝐴𝑐𝑡𝑖𝑣𝑎𝑡𝑖𝑜𝑛 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛
+                                                                  1
+                      𝑖1      𝑤1                         a=             (𝑆𝑖𝑔𝑚𝑜𝑖𝑑 𝑜𝑟 tanh 𝑜𝑟 𝑅𝑒𝑙𝑢)
+                                         𝑛𝑒𝑡
+                                                               1 + 𝑒 −𝑧
+                                                         𝑜𝑢𝑡
+
+
+              𝐼𝑛𝑝𝑢𝑡𝑠 𝑖2     𝑤2                                                     𝑦      𝑂𝑢𝑡𝑝𝑢𝑡
+                                           𝑧         𝑎
+
+                              𝑏
+                                   𝑧 = 𝑤1 . 𝑖1 + 𝑤2 . 𝑖2 + 𝑏
+
+                                                                                                    8
+Backpropagation
+
+➢ We are going to use a neural network with:
+
+  ❑ Two inputs
+
+  ❑ Two hidden neurons
+
+  ❑ Two output neurons
+
+  ❑ Additionally, the hidden and output neurons will include a bias
+
+
+
+
+                                                                      9
+Backpropagation
+
+➢ Basic Structure of a Neural Network
+                                                       Input layer              Hidden Layer                         Output Layer
+
+                                                                                Weights
+
+                                                                                𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+                                                                           𝒘𝟏
+                                                                 𝑖1                     ℎ1
+
+                                        Input values
+                                                                      𝒘𝟐                             𝒘𝟓 𝑛𝑒𝑡𝑜1
+                                                                                                                 𝑜𝑢𝑡𝑜1
+
+                                                                                             𝒘𝟔                𝑜1
+                                                                      𝒘𝟑                      𝒘𝟕
+
+                                                                                                                               Targets
+                                                                 𝑖2                     ℎ2
+                                                                       𝒘𝟒                      𝒘𝟖        𝑛𝑒𝑡𝑜2      𝑜𝑢𝑡𝑜2
+
+
+                                                                                                               𝑜2
+                                                                 𝑏                      𝑏
+                                                                       𝑏1                       𝑏2
+
+
+                                                                                                                              10
+Backpropagation
+
+➢ Basic Structure of a Neural Network
+                                                   Input layer                     Hidden Layer                        Output Layer
+   ❑ Here are the initial weights, the
+                                                                                   Weights
+     biases, training inputs and targets.
+                                                           𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+                                                                        𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                𝑖1                       ℎ1
+
+                                            Input values
+                                                                                                             𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+                                                                 𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                             𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                 𝑜1
+                                                           𝑖2 = 0.10
+
+
+
+                                                                                                                                 Targets
+                                                                𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                         ℎ2
+                                                                                                𝒘𝟖 = 𝟎. 𝟓𝟓   𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+                                                                                                                 𝑜2
+                                                                1                        1
+                                                                       𝑏1 = 0.35                 𝑏2 = 0.60
+
+
+
+
+                                                                                                                                11
+Backpropagation
+
+➢ Basic Structure of a Neural Network
+
+   ❑ Here are the initial weights, the
+     biases, training inputs and targets.   Input layer               Hidden Layer                  Output Layer
+                                            𝑖1 = 0.05                   𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+                                                           𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                   𝑖1                       ℎ1
+                                                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1   𝑂𝑢𝑡𝑝𝑢𝑡𝑠   𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                   𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                    𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                      𝑜1                       0.01
+                                            𝑖2 = 0.10                   𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+
+
+                                                   𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                            ℎ2
+                                                                                      𝒘𝟖 = 𝟎. 𝟓𝟓
+                                                                                                   𝑛𝑒𝑡𝑜2   𝑜𝑢𝑡𝑜2
+
+
+                                                                                                      𝑜2                       0.99
+
+
+                                                   1                            1
+                                                          𝑏1 = 0.35                    𝑏2 = 0.60
+
+
+
+
+                                                                                                                                12
+Backpropagation
+
+➢ Forward Pass
+
+   ❑ Lets see what the neural network currently predicts given the weights and biases above
+     and inputs of 0.05 and 0.10.
+                                                             𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+   ❑ Output for hidden layer with sigmoid activation:             𝑖1
+                                                                          𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                           ℎ1
+                                                                                                                 𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+     𝒏𝒆𝒕𝒉𝟏 = 𝒘𝟏 ∗ 𝒊𝟏 + 𝒘𝟑 ∗ 𝒊𝟐 + 𝒃𝟏 ∗ 𝟏                           𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                               𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                     𝑜1
+                                                             𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+
+
+                                                                  𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                           ℎ2
+                   𝟏                                                                              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+     𝒐𝒖𝒕𝒉𝟏 =                 (𝒔𝒊𝒈𝒎𝒐𝒊𝒅 𝑎𝑐𝑡𝑖𝑣𝑎𝑡𝑖𝑜𝑛 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛)
+               𝟏 + 𝒆−𝒏𝒆𝒕𝒉𝟏                                                                                           𝑜2
+                                                                  1                        1
+                                                                         𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                  13
+Backpropagation
+
+➢ Forward Pass
+
+   ❑ Lets see what the neural network currently predicts given the weights and biases above
+     and inputs of 0.05 and 0.10.
+                                                             𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+   ❑ Output for hidden layer with sigmoid activation:             𝑖1
+                                                                          𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                           ℎ1
+                                                                                                                 𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+     𝒏𝒆𝒕𝒉𝟏 = 𝒘𝟏 ∗ 𝒊𝟏 + 𝒘𝟑 ∗ 𝒊𝟐 + 𝒃𝟏 ∗ 𝟏                           𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                               𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                     𝑜1
+                                                             𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+    𝑛𝑒𝑡ℎ1 = 0.15 ∗ 0.05 + 0.20 ∗ 0.10 + 0.35 ∗ 1 ⇒ 𝟎. 𝟑𝟕𝟕𝟓
+                                                                  𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                           ℎ2
+                  𝟏                                                                               𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+     𝒐𝒖𝒕𝒉𝟏 =              (𝒔𝒊𝒈𝒎𝒐𝒊𝒅 𝑎𝑐𝑡𝑖𝑣𝑎𝑡𝑖𝑜𝑛 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛)
+            𝟏 + 𝒆−𝒏𝒆𝒕𝒉𝟏                                                                                              𝑜2
+                  1
+    𝑜𝑢𝑡ℎ1 =               ⇒ 0.5933
+            1 + 𝑒 −0.3775                                         1                        1
+                                                                         𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+   ❑ Similarly,
+        𝑛𝑒𝑡ℎ2 = 𝟎. 𝟑𝟗𝟕𝟓           𝑜𝑢𝑡ℎ2 = 𝟎. 𝟓𝟗𝟖𝟏
+                                                                                                                                  14
+Backpropagation
+
+➢ Forward Pass
+
+   ❑ Repeat above process for the output layer neurons, using the output from the hidden layer
+     neurons as inputs.
+                                                                  𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+   ❑ Output for output layer with sigmoid activation:                  𝑖1
+                                                                               𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                                ℎ1
+                                                                                                                      𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+     𝒏𝒆𝒕𝒐𝟏 = 𝒘𝟓 ∗ 𝒐𝒖𝒕𝒉𝟏 + 𝒘𝟕 ∗ 𝒐𝒖𝒕𝒉𝟐 + 𝒃𝟐 ∗ 𝟏                          𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                                    𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                          𝑜1
+                                                                  𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+
+
+                                                                       𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                ℎ2
+                        𝟏                                                                              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+     𝒐𝒖𝒕𝒐𝟏 = 𝒐𝟏 =                 (𝒔𝒊𝒈𝒎𝒐𝒊𝒅 𝑎𝑐𝑡𝑖𝑣𝑎𝑡𝑖𝑜𝑛 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛)
+                    𝟏 + 𝒆−𝒏𝒆𝒕𝒐𝟏                                                                                           𝑜2
+                                                                       1                        1
+                                                                              𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                       15
+Backpropagation
+
+➢ Forward Pass
+
+   ❑ Repeat above process for the output layer neurons, using the output from the hidden layer
+     neurons as inputs.
+                                                                        𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+   ❑ Output for output layer with sigmoid activation:                        𝑖1
+                                                                                     𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                                      ℎ1
+                                                                                                                            𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+     𝒏𝒆𝒕𝒐𝟏 = 𝒘𝟓 ∗ 𝒐𝒖𝒕𝒉𝟏 + 𝒘𝟕 ∗ 𝒐𝒖𝒕𝒉𝟐 + 𝒃𝟐 ∗ 𝟏                                𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                                          𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                𝑜1
+                                                                        𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2                                0.7569
+   𝑛𝑒𝑡𝑜1 = 0.40 ∗ 0.5933 + 0.50 ∗ 0.5981 + 0.60 ∗ 1 ⇒ 𝟏. 𝟏𝟑𝟔𝟒
+                                                                             𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                      ℎ2
+                              𝟏                                                                              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+     𝒐𝒖𝒕𝒐𝟏 = 𝒐𝟏 =                    (𝒔𝒊𝒈𝒎𝒐𝒊𝒅 𝑎𝑐𝑡𝑖𝑣𝑎𝑡𝑖𝑜𝑛 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛)
+                       𝟏 + 𝒆−𝒏𝒆𝒕𝒐𝟏                                                                                              𝑜2
+                   1                                                                                                                         0.7677
+    𝑜𝑢𝑡𝑜1 =                   ⇒ 𝟎. 𝟕𝟓𝟕𝟎   (𝑏𝑢𝑡 𝑡𝑎𝑟𝑔𝑒𝑡 𝑓𝑜𝑟 𝑜1 𝑖𝑠 0.01)        1                        1
+              1 + 𝑒 −1.1364                                                         𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+   ❑ Similarly,
+         𝑛𝑒𝑡𝑜2 = 𝟏. 𝟏𝟗𝟓𝟗             𝑜𝑢𝑡𝑜2 = 𝑜2 = 𝟎. 𝟕𝟔𝟕𝟖   (𝑏𝑢𝑡 𝑡𝑎𝑟𝑔𝑒𝑡 𝑓𝑜𝑟 𝑜2 𝑖𝑠 0.99)                                                           16
+Backpropagation
+
+➢ Total Error
+
+   ❑ We can now calculate the error for each output neuron using the squared error function
+     and sum them to get the total error:
+                                                             𝑖1 = 0.05             𝑛𝑒𝑡ℎ1
+                   𝑁   𝑀                                                                        𝑜𝑢𝑡ℎ1
+             1                             2                              𝒘𝟏 = 𝟎. 𝟏𝟓
+   𝐸𝑡𝑜𝑡𝑎𝑙 =      ෍ ෍ 𝑡𝑎𝑟𝑔𝑒𝑡𝑗𝑖 − 𝑜𝑢𝑡𝑝𝑢𝑡𝑗𝑖                          𝑖1                       ℎ1
+            𝑀𝑁                                                    𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                                                 𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+                 𝑗=1 𝑖=1 (here M is the number of outputs)                                     𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                     𝑜1
+               2                                                                       𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+            1                                                𝑖2 = 0.10
+   𝐸𝑡𝑜𝑡𝑎𝑙 = ෍ 𝑡𝑎𝑟𝑔𝑒𝑡𝑖 − 𝑜𝑢𝑡𝑝𝑢𝑡𝑖 2                                                                                         𝐸𝑜1
+            2                                                     𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                           ℎ2
+             𝑖=1                                                                                  𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+   𝐸𝑡𝑜𝑡𝑎𝑙 = 𝐸𝑜1 + 𝐸𝑜2
+                                                                                                                     𝑜2
+                1                                                                                                           𝐸𝑜2
+          𝐸𝑜1 = [ 0.01 − 0.756959 2 ] ⇒ 0.2790                                             1
+                2                                                 1      𝑏1 = 0.35                   𝑏2 = 0.60
+                 1
+           𝐸𝑜2 = [ 0.99 − 0.7677 2 ] ⇒ 0.0247
+                 2
+   𝑬𝒕𝒐𝒕𝒂𝒍 = 𝟎. 𝟑𝟎𝟑𝟕                                                                                                               17
+             Part - II
+Parameter Update w.r.t Output Layer
+
+
+
+
+                                      19
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒘𝟓𝒏𝒆𝒘 = 𝒘𝟓 − 𝜼
+                       𝝏𝒘𝟓
+    𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙
+           =                             𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+     𝜕𝑤5     𝜕𝑜𝑢𝑡𝑜1                                   𝒘𝟏 = 𝟎. 𝟏𝟓
+                                              𝑖1                       ℎ1
+                                                                                             𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                              𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                           𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                 𝑜1                 0.01
+       𝒘𝟓                                𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                      𝐸𝑜1
+      𝒘𝟕      𝑛𝑒𝑡𝑜1    𝑜𝑢𝑡𝑜1    𝐸𝑇𝑜𝑡𝑎𝑙        𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                       ℎ2
+                                                                              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝑏2
+                      𝑜1                                                                         𝑜2                0.99
+
+                                                                                                        𝐸𝑜2
+                                              1                        1
+                                                     𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                     20
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒘𝟓𝒏𝒆𝒘 = 𝒘𝟓 − 𝜼
+                       𝝏𝒘𝟓
+
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1              𝑢𝑠𝑖𝑛𝑔 𝑐ℎ𝑎𝑖𝑛 𝑟𝑢𝑙𝑒 𝑜𝑓 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑡𝑖𝑜𝑛
+            =       .                                                          𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+      𝜕𝑤5     𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1                                                                 𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                    𝑖1                       ℎ1
+                                                                                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                    𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                                 𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                       𝑜1                 0.01
+       𝒘𝟓                                                                      𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                                            𝐸𝑜1
+      𝒘𝟕      𝑛𝑒𝑡𝑜1    𝑜𝑢𝑡𝑜1    𝐸𝑇𝑜𝑡𝑎𝑙                                              𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                             ℎ2
+                                                                                                                    𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝑏2
+                      𝑜1                                                                                                               𝑜2                0.99
+
+                                                                                                                                              𝐸𝑜2
+                                                                                    1                        1
+                                                                                           𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                                           21
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒘𝟓𝒏𝒆𝒘 = 𝒘𝟓 − 𝜼
+                       𝝏𝒘𝟓
+
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1       𝑢𝑠𝑖𝑛𝑔 𝑐ℎ𝑎𝑖𝑛 𝑟𝑢𝑙𝑒 𝑜𝑓 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑡𝑖𝑜𝑛
+            =       .      .                                                   𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+      𝜕𝑤5     𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑤5                                                             𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                    𝑖1                       ℎ1
+                                                                                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                    𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                                 𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                       𝑜1                 0.01
+       𝒘𝟓                                                                      𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                                            𝐸𝑜1
+      𝒘𝟕      𝑛𝑒𝑡𝑜1    𝑜𝑢𝑡𝑜1    𝐸𝑇𝑜𝑡𝑎𝑙                                              𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                             ℎ2
+                                                                                                                    𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝑏2
+                      𝑜1                                                                                                               𝑜2                0.99
+
+                                                                                                                                              𝐸𝑜2
+                                                                                    1                        1
+                                                                                           𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                                           22
+Backpropagation
+                                                      𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+➢ Parameter Update w.r.t Output Layer                        =       .      .
+                                                       𝜕𝑤5     𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑤5
+               1                 2 1                 2
+    𝐸𝑇𝑜𝑡𝑎𝑙 =     𝑡𝑎𝑟𝑔𝑒𝑡𝑜1 − 𝑜𝑢𝑡𝑜1 + 𝑡𝑎𝑟𝑔𝑒𝑡𝑜2 − 𝑜𝑢𝑡𝑜2
+               2                   2
+      𝑃𝑎𝑟𝑡𝑖𝑎𝑙 𝐷𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒 𝑤𝑟𝑡 𝑜𝑢𝑡𝑜1
+                                                                     𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+    𝝏𝑬𝑻𝒐𝒕𝒂𝒍                                                                       𝒘𝟏 = 𝟎. 𝟏𝟓
+            = − 𝑡𝑎𝑟𝑔𝑒𝑡𝑜1 − 𝑜𝑢𝑡𝑜1 + 0 = 𝟎. 𝟕𝟒𝟕𝟎                            𝑖1                       ℎ1
+    𝝏𝒐𝒖𝒕𝒐𝟏                                                                𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                                                         𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                                                                          𝐸𝑇𝑜𝑡𝑎𝑙
+
+                 1
+                                                                                                       𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                             𝑜1                 0.01
+                                                                     𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+    𝑜𝑢𝑡𝑜1 =                                                                                                                       𝐸𝑜1
+            1 + 𝑒 −𝑛𝑒𝑡𝑜1                                                  𝑖2                       ℎ2
+                                                                                  𝒘𝟒 = 𝟎. 𝟑𝟓              𝒘𝟖 = 𝟎. 𝟓𝟓
+     𝝏𝒐𝒖𝒕𝒐𝟏                                                                                                              𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+            = 𝑜𝑢𝑡𝑜1 1 − 𝑜𝑢𝑡𝑜1 = 𝟎. 𝟏𝟖𝟑𝟗
+     𝝏𝒏𝒆𝒕𝒐𝟏                                                                                                                  𝑜2                0.99
+
+                                                                                                                                    𝐸𝑜2
+    𝑛𝑒𝑡𝑜1 = 𝑤5 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤7 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏2 ∗ 1                              1                        1
+                                                                                 𝑏1 = 0.35                   𝑏2 = 0.60
+
+   𝝏𝒏𝒆𝒕𝒐𝟏
+          = 𝑜𝑢𝑡ℎ1 = 𝟎. 𝟓𝟗𝟑𝟑
+    𝝏𝒘𝟓
+                                               𝐶𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠 𝑎𝑟𝑒 𝑑𝑒𝑝𝑖𝑐𝑡𝑒𝑑 𝑖𝑛 𝑟𝑒𝑑                                                                     23
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+      𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+             =       .      .
+       𝜕𝑤5     𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑤5
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙                                                   𝑖1 = 0.05
+             = 𝟎. 𝟎𝟖𝟏𝟓                                                               𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+      𝜕𝑤5                                                           𝑖1
+                                                                            𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                             ℎ1                                         𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+                                                                                                                                    𝐸𝑇𝑜𝑡𝑎𝑙
+     𝑈𝑝𝑑𝑎𝑡𝑖𝑛𝑔 𝑡ℎ𝑒 𝑤𝑒𝑖𝑔ℎ𝑡 𝑤5 𝑢𝑠𝑖𝑛𝑔 𝐺𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝐷𝑒𝑠𝑐𝑒𝑛𝑡 𝐴𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚        𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                                 𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                       𝑜1                 0.01
+                                                               𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍                                                                                               𝐸𝑜1
+     𝒘𝟓𝒏𝒆𝒘 = 𝒘𝟓 − 𝜼                                                 𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                             ℎ2
+                       𝝏𝒘𝟓                                                                          𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+     η 𝑖𝑠 𝑡ℎ𝑒 𝑙𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑎𝑡𝑒 𝑎𝑛𝑑 𝑖𝑠 𝑡𝑎𝑘𝑒𝑛 𝑡𝑜 𝑏𝑒 0.5                                                                     𝑜2                0.99
+
+                                                                                                                              𝐸𝑜2
+      𝒘𝟓𝒏𝒆𝒘 = 0.40 − 0.5 ∗ 𝟎. 𝟎𝟖𝟏𝟓 = 𝟎. 𝟑𝟓𝟗𝟐                        1                        1
+                                                                           𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                           24
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+   𝑤5 𝑖𝑠 𝑛𝑜𝑤 𝑢𝑝𝑑𝑎𝑡𝑒𝑑 𝑡𝑜 𝑤5𝑛𝑒𝑤 𝑢𝑠𝑖𝑛𝑔 𝐺𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝐷𝑒𝑠𝑐𝑒𝑛𝑡 𝐴𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚
+   𝐼𝑛 𝑡ℎ𝑒 𝑛𝑒𝑥𝑡 𝑓𝑜𝑟𝑤𝑎𝑟𝑑 𝑝𝑎𝑠𝑠, 𝑤5𝑛𝑒𝑤 𝑖𝑠 𝑢𝑠𝑒𝑑 𝑖𝑛𝑠𝑡𝑒𝑎𝑑 𝑜𝑓 𝑤5 𝑓𝑜𝑟 𝑐𝑜𝑚𝑝𝑢𝑡𝑎𝑡𝑖𝑜𝑛𝑠
+                                                                     𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+  ❑ Updated weights of 𝑤6, 𝑤7, 𝑤8 are calculated using                    𝑖1
+                                                                                  𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                                   ℎ1
+                                                                                                                         𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+    the same procedure                                                    𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                       𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                             𝑜1                 0.01
+                                                                     𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+        𝑤6𝑛𝑒𝑤 = 0.4617                                                                                                            𝐸𝑜1
+                                                                          𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                   ℎ2
+                                                                                                          𝒘𝟖 = 𝟎. 𝟓𝟓
+        𝑤7𝑛𝑒𝑤 = 0.4589                                                                                                   𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+        𝑤8𝑛𝑒𝑤 = 0.5618                                                                                                       𝑜2                0.99
+
+                                                                                                                                    𝐸𝑜2
+                                                                          1                        1
+                                                                                 𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+   ∗Remember new values only considered in next Forward pass after complete updation of weights.
+                                                                                                                                                 25
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒃𝟐𝒏𝒆𝒘 = 𝒃𝟐 − 𝜼
+                       𝝏𝒃𝟐
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+       =       .      .                                         𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+ 𝜕𝑏21    𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑏21                                                  𝒘𝟏 = 𝟎. 𝟏𝟓
+                                𝒘𝟓                                   𝑖1                       ℎ1
+                                                                                                                    𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                     𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                𝒘𝟕    𝑛𝑒𝑡𝑜1    𝑜𝑢𝑡𝑜1   𝐸𝑇𝑜𝑡𝑎𝑙                                     𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                        𝑜1                 0.01
+                                                                𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                𝑏21                                                                                          𝐸𝑜1
+                                              𝑜1                     𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                              ℎ2
+                                                                                                     𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2
+       =       .      .                                                                                                 𝑜2                0.99
+ 𝜕𝑏22    𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑏2                                                                                                     𝐸𝑜2
+                                                                     1                        1
+                                                                            𝑏1 = 0.35                   𝑏2 = 0.60
+                                 𝒘𝟔
+                                𝒘𝟖    𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2   𝐸𝑇𝑜𝑡𝑎𝑙
+                                𝑏22                                                                                                         26
+                                              𝑜2
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒃𝟐𝒏𝒆𝒘 = 𝒃𝟐 − 𝜼
+                       𝝏𝒃𝟐
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+       =       .      .                 𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+ 𝜕𝑏21    𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑏21                          𝒘𝟏 = 𝟎. 𝟏𝟓
+                                             𝑖1                       ℎ1
+                                                                                            𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                             𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                          𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                𝑜1                 0.01
+                                        𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                     𝐸𝑜1
+                                             𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                      ℎ2
+                                                                             𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2
+       =       .      .                                                                         𝑜2                0.99
+ 𝜕𝑏22    𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑏22                                                                            𝐸𝑜2
+                                             1                        1
+                                                    𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                    27
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒃𝟐𝒏𝒆𝒘 = 𝒃𝟐 − 𝜼
+                       𝝏𝒃𝟐
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+       =       .      .                            𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+ 𝜕𝑏21    𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑏21                                     𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                        𝑖1                       ℎ1
+                                                                                                       𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+       𝑛𝑒𝑡𝑜1 = 𝑤5 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤7 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏21 ∗ 1        𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                     𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                           𝑜1                 0.01
+                                                                             𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+       𝝏𝒏𝒆𝒕𝒐𝟏                                      𝑖2 = 0.10
+              =𝟏                                                                                                𝐸𝑜1
+        𝝏𝒃𝟐𝟏                                            𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                 ℎ2
+                                                                                        𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2
+       =       .      .                                                                                    𝑜2                0.99
+ 𝜕𝑏22    𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑏22                                                                                       𝐸𝑜2
+                                                        1                        1
+                                                               𝑏1 = 0.35                   𝑏2 = 0.60
+       𝑛𝑒𝑡𝑜2 = 𝑤6 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤8 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏22 ∗ 1
+       𝝏𝒏𝒆𝒕𝒐𝟐
+              =𝟏
+        𝝏𝒃𝟐𝟐
+                                                                                                                               28
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒃𝟐𝒏𝒆𝒘 = 𝒃𝟐 − 𝜼
+                       𝝏𝒃𝟐
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+       =       .      .                                          𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+ 𝜕𝑏21    𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑏21                                                   𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                      𝑖1                       ℎ1
+                                                                                                                     𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+       𝑛𝑒𝑡𝑜1 = 𝑤5 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤7 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏21 ∗ 1                      𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                   𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                         𝑜1                 0.01
+                                                                                           𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+       𝝏𝒏𝒆𝒕𝒐𝟏          𝜕𝐸𝑇𝑜𝑡𝑎𝑙                                   𝑖2 = 0.10
+              =𝟏               = 0.7470 ∗ 0.1839 ∗ 1 = 0.1374                                                                 𝐸𝑜1
+        𝝏𝒃𝟐𝟏            𝜕𝑏21                                          𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                               ℎ2
+                                                                                                      𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2
+       =       .      .                                                                                                  𝑜2                0.99
+ 𝜕𝑏22    𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑏2                                                                                                      𝐸𝑜2
+                                                                      1                        1
+                                                                             𝑏1 = 0.35                   𝑏2 = 0.60
+       𝑛𝑒𝑡𝑜2 = 𝑤6 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤8 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏22 ∗ 1
+       𝝏𝒏𝒆𝒕𝒐𝟐         𝜕𝐸𝑇𝑜𝑡𝑎𝑙
+              =𝟏              = −0.2222 ∗ 0.1782 ∗ 1 = −0.0395
+        𝝏𝒃𝟐𝟐           𝜕𝑏22                                                                                                                  29
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒃𝟐𝒏𝒆𝒘 = 𝒃𝟐 − 𝜼
+                       𝝏𝒃𝟐
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+       =       .      .                                           𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+ 𝜕𝑏21    𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑏21                                                    𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                       𝑖1                       ℎ1
+                                                                                                                      𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+       𝑛𝑒𝑡𝑜1 = 𝑤5 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤7 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏21 ∗ 1                       𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                    𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                          𝑜1                 0.01
+                                                                                            𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+       𝝏𝒏𝒆𝒕𝒐𝟏          𝜕𝐸𝑇𝑜𝑡𝑎𝑙                                    𝑖2 = 0.10
+              =𝟏               = 0.7470 ∗ 0.1839 ∗ 1 = 0.1374                                                                  𝐸𝑜1
+        𝝏𝒃𝟐𝟏            𝜕𝑏21                                           𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                ℎ2
+                                                                                                       𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2    𝒃𝟐𝟏𝒏𝒆𝒘 = 0.6 − 0.5 ∗ (0.1374) = 𝟎. 𝟓𝟑𝟏𝟑
+       =       .      .                                                                                                   𝑜2                0.99
+ 𝜕𝑏22    𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑏2                                                                                                       𝐸𝑜2
+                                                                       1                        1
+                                                                              𝑏1 = 0.35                   𝑏2 = 0.60
+       𝑛𝑒𝑡𝑜2 = 𝑤6 ∗ 𝑜𝑢𝑡ℎ1 + 𝑤8 ∗ 𝑜𝑢𝑡ℎ2 + 𝑏22 ∗ 1
+       𝝏𝒏𝒆𝒕𝒐𝟐         𝜕𝐸𝑇𝑜𝑡𝑎𝑙
+              =𝟏              = −0.2222 ∗ 0.1782 ∗ 1 = −0.0395
+        𝝏𝒃𝟐𝟐           𝜕𝑏22                                                                                                                   30
+                                 𝒃𝟐𝟐𝒏𝒆𝒘 = 0.6 − 0.5 ∗ (−0.0395) = 𝟎. 𝟔𝟏𝟗𝟕
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+                      𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+     𝒃𝟐𝒏𝒆𝒘 = 𝒃𝟐 − 𝜼
+                       𝝏𝒃𝟐
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1
+            =       .      .                    𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+      𝜕𝑏21    𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑏21                             𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                     𝑖1                       ℎ1
+                                                                                                    𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+      𝒃𝟐𝟏𝒏𝒆𝒘 = 0.6 − 0.5 ∗ (0.1374) = 𝟎. 𝟓𝟑𝟏𝟑        𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                  𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                        𝑜1                 0.01
+                                                𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                             𝐸𝑜1
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2                   𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                              ℎ2
+                                                                                     𝒘𝟖 = 𝟎. 𝟓𝟓
+            =       .      .                                                                        𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝜕𝑏22    𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑏2
+                                                                                                        𝑜2                0.99
+     𝒃𝟐𝟐𝒏𝒆𝒘 = 0.6 − 0.5 ∗ (−0.0395) = 𝟎. 𝟔𝟏𝟗𝟕                                                                  𝐸𝑜2
+                                                     1                        1
+                                                            𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                            31
+             Part - III
+Parameter Update w.r.t Hidden Layer
+
+
+
+
+                                      33
+Backpropagation
+
+➢ Parameter Update w.r.t Output Layer
+
+ ❑ So far, we have backpropagated from the output
+   layer to the hidden layer (to find the weights
+   connecting hidden layer and the output layer)          𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+                                                                       𝒘𝟏 = 𝟎. 𝟏𝟓
+ ❑ Now we will backpropagate from the output layer             𝑖1                       ℎ1
+                                                                                                              𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1    𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+   to the input layer through the hidden layer (to find        𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                            𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                  𝑜1             0.01
+   the weights connecting input layer and the hidden      𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                       𝐸𝑜1
+   layer)                                                      𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                        ℎ2
+                                                                                               𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+                                                                                                                  𝑜2             0.99
+
+                                                                                                                         𝐸𝑜2
+                                                               1                        1
+                                                                      𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                  34
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+
+ ❑ Next, we’ll continue the backwards pass by calculating new values for w1
+
+                                                         𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+                                                                      𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                              𝑖1                       ℎ1
+                                                                                                             𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1    𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                              𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                           𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                 𝑜1             0.01
+                                                         𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                      𝐸𝑜1
+                                                              𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                       ℎ2
+                                                                                              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+                                                                                                                 𝑜2             0.99
+
+                                                                                                                        𝐸𝑜2
+                                                              1                        1
+                                                                     𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                 35
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+                     𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+    𝒘𝟏𝒏𝒆𝒘 = 𝒘𝟏 − 𝜼
+                      𝝏𝒘𝟏
+    𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙
+           =                         𝑢𝑠𝑖𝑛𝑔 𝑐ℎ𝑎𝑖𝑛 𝑟𝑢𝑙𝑒 𝑜𝑓 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑡𝑖𝑜𝑛   𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+     𝜕𝑤1     𝜕𝑜𝑢𝑡ℎ1                                                                     𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                𝑖1                       ℎ1
+                                                                                                                               𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                             𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                   𝑜1                 0.01
+       𝒘𝟏                                                                  𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                                        𝐸𝑜1
+      𝒘𝟐      𝑛𝑒𝑡ℎ1 𝑜𝑢𝑡ℎ1      𝑛𝑒𝑡𝑜1 𝑜𝑢𝑡𝑜1 𝐸𝑜                                   𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                         ℎ2
+                                               1                                                                𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝑏1                           𝑜1
+                                          𝐸𝑇𝑜𝑡𝑎𝑙 = 𝐸𝑜1 + 𝐸𝑜2                                                                       𝑜2                0.99
+                     ℎ1
+                                                                                                                                          𝐸𝑜2
+                                                                                1                        1
+                                                                                       𝑏1 = 0.35                   𝑏2 = 0.60
+
+                                                  𝐸𝑜2
+                                    𝑜2
+                                                                                                                                                       36
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+                     𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+    𝒘𝟏𝒏𝒆𝒘 = 𝒘𝟏 − 𝜼
+                      𝝏𝒘𝟏
+
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡ℎ1
+            =       .                𝑢𝑠𝑖𝑛𝑔 𝑐ℎ𝑎𝑖𝑛 𝑟𝑢𝑙𝑒 𝑜𝑓 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑡𝑖𝑜𝑛   𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+      𝜕𝑤1     𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡ℎ1                                                             𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                𝑖1                       ℎ1
+                                                                                                                               𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                             𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                   𝑜1                 0.01
+       𝒘𝟏                                                                  𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                                        𝐸𝑜1
+      𝒘𝟐      𝑛𝑒𝑡ℎ1 𝑜𝑢𝑡ℎ1      𝑛𝑒𝑡𝑜1 𝑜𝑢𝑡𝑜1 𝐸𝑜                                   𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                         ℎ2
+                                               1                                                                𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝑏1                           𝑜1
+                                          𝐸𝑇𝑜𝑡𝑎𝑙 = 𝐸𝑜1 + 𝐸𝑜2                                                                       𝑜2                0.99
+                     ℎ1
+                                                                                                                                          𝐸𝑜2
+                                                                                1                        1
+                                                                                       𝑏1 = 0.35                   𝑏2 = 0.60
+
+                                                  𝐸𝑜2
+                                    𝑜2
+                                                                                                                                                       37
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+                     𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+    𝒘𝟏𝒏𝒆𝒘 = 𝒘𝟏 − 𝜼
+                      𝝏𝒘𝟏
+
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡ℎ1
+            =       .      .          𝑢𝑠𝑖𝑛𝑔 𝑐ℎ𝑎𝑖𝑛 𝑟𝑢𝑙𝑒 𝑜𝑓 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑡𝑖𝑜𝑛   𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+      𝜕𝑤1     𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡ℎ1 𝜕𝑤1                                                          𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                 𝑖1                       ℎ1
+                                                                                                                                𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                 𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                              𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                    𝑜1                 0.01
+       𝒘𝟏                                                                   𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                                         𝐸𝑜1
+      𝒘𝟐      𝑛𝑒𝑡ℎ1 𝑜𝑢𝑡ℎ1      𝑛𝑒𝑡𝑜1 𝑜𝑢𝑡𝑜1 𝐸𝑜                                    𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                          ℎ2
+                                               1                                                                 𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+      𝑏1                           𝑜1
+                                          𝐸𝑇𝑜𝑡𝑎𝑙 = 𝐸𝑜1 + 𝐸𝑜2                                                                        𝑜2                0.99
+                     ℎ1
+                                                                                                                                           𝐸𝑜2
+                                                                                 1                        1
+                                                                                        𝑏1 = 0.35                   𝑏2 = 0.60
+
+                                                   𝐸𝑜2
+                                     𝑜2
+                                                                                                                                                        38
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝝏𝑬𝑻𝒐𝒕𝒂𝒍 𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡ℎ1
+            =       .      .
+      𝜕𝑤1     𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡ℎ1 𝜕𝑤1
+    𝐸𝑡𝑜𝑡𝑎𝑙 = 𝐸𝑜1 + 𝐸𝑜2
+                                                                 𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            1                  2
+                                                                      𝑖1
+                                                                              𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝐸𝑜1 =   𝑡𝑎𝑟𝑔𝑒𝑡𝑜1 − 𝑜𝑢𝑡𝑜1                                                                 ℎ1                                         𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                                                     𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1
+            2                                                         𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+
+            1                  2
+                                                                                                   𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                         𝑜1                 0.01
+      𝐸𝑜2 =   𝑡𝑎𝑟𝑔𝑒𝑡𝑜2 − 𝑜𝑢𝑡𝑜2                                   𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+            2                                                                                                                 𝐸𝑜1
+                                                                      𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                               ℎ2
+                                                                                                      𝒘𝟖 = 𝟎. 𝟓𝟓
+    𝐸𝑜1 𝑎𝑛𝑑 𝐸𝑜2 𝑑𝑜 𝑛𝑜𝑡 𝑑𝑖𝑟𝑒𝑐𝑡𝑙𝑦 𝑑𝑒𝑝𝑒𝑛𝑑 𝑜𝑛 𝑜𝑢𝑡ℎ1                                                                      𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+    𝑆𝑜 𝑤𝑒 𝑤𝑖𝑙𝑙 𝑐𝑜𝑛𝑠𝑖𝑑𝑒𝑟 𝑏𝑜𝑡ℎ 𝑜𝑓 𝑡ℎ𝑒𝑚 𝑠𝑒𝑝𝑎𝑟𝑎𝑡𝑒𝑙𝑦                                                                          𝑜2                0.99
+
+                                                                                                                                𝐸𝑜2
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙   𝜕𝐸𝑜1   𝜕𝐸𝑜2                                            1                        1
+                                                                             𝑏1 = 0.35                   𝑏2 = 0.60
+             =      +
+     𝜕𝑜𝑢𝑡ℎ1 𝜕𝑜𝑢𝑡ℎ1 𝜕𝑜𝑢𝑡ℎ1
+
+
+                                           𝐶𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠 𝑎𝑟𝑒 𝑑𝑒𝑝𝑖𝑐𝑡𝑒𝑑 𝑖𝑛 𝑟𝑒𝑑                                                                     39
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+      𝜕𝐸𝑇𝑜𝑡𝑎𝑙   𝝏𝑬𝒐𝟏   𝜕𝐸𝑜2
+              =      +
+      𝜕𝑜𝑢𝑡ℎ1 𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑜𝑢𝑡ℎ1
+
+       𝝏𝑬𝒐𝟏   𝜕𝐸𝑜1 𝜕𝑛𝑒𝑡𝑜1                                         𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            =      ∗                                                           𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑜𝑢𝑡ℎ1                                             𝑖1                       ℎ1
+                                                                                                                      𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                       𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+          𝜕𝐸𝑜1   𝜕𝐸𝑜1 𝜕𝑜𝑢𝑡𝑜1                                                                        𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                          𝑜1                 0.01
+               =      ∗             𝐵𝑜𝑡ℎ 𝑎𝑟𝑒 𝑎𝑙𝑟𝑒𝑎𝑑𝑦 𝑐𝑎𝑙𝑐𝑢𝑙𝑎𝑡𝑒𝑑   𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+         𝜕𝑛𝑒𝑡𝑜1 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1                                                                                                  𝐸𝑜1
+                                                                       𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                ℎ2
+                                                                                                       𝒘𝟖 = 𝟎. 𝟓𝟓
+          𝜕𝐸𝑜1                                                                                                        𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+                = 0.7470 ∗ 0.1839 = 0.1374
+         𝜕𝑛𝑒𝑡𝑜1                                                                                                           𝑜2                0.99
+
+                                                                                                                                 𝐸𝑜2
+                                                                       1                        1
+                                                                              𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                              40
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+      𝜕𝐸𝑇𝑜𝑡𝑎𝑙   𝝏𝑬𝒐𝟏   𝜕𝐸𝑜2
+              =      +
+      𝜕𝑜𝑢𝑡ℎ1 𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑜𝑢𝑡ℎ1
+
+       𝝏𝑬𝒐𝟏   𝜕𝐸𝑜1 𝜕𝑛𝑒𝑡𝑜1                              𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            =      ∗                                                𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑜𝑢𝑡ℎ1                                  𝑖1                       ℎ1
+                                                                                                           𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                            𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+      𝜕𝑛𝑒𝑡𝑜1                                                                             𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                               𝑜1                 0.01
+             = ?                                       𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+      𝜕𝑜𝑢𝑡ℎ1                                                                                                        𝐸𝑜1
+                                                            𝑖2                       ℎ2
+     𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑒 𝑒𝑥𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑓𝑜𝑟 𝒏𝒆𝒕𝒐𝟏 ,                             𝒘𝟒 = 𝟎. 𝟑𝟓              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+     𝒏𝒆𝒕𝒐𝟏 = 𝒘𝟓 ∗ 𝒐𝒖𝒕𝒉𝟏 + 𝒘𝟔 ∗ 𝒐𝒖𝒕𝒉𝟐 + 𝒃𝟐 ∗ 𝟏
+                                                                                                               𝑜2                0.99
+
+     𝜕𝑛𝑒𝑡𝑜1                                                                                                           𝐸𝑜2
+            = 𝑤5 = 0.40                                     1                        1
+     𝜕𝑜𝑢𝑡ℎ1                                                        𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+       𝝏𝑬𝒐𝟏   𝜕𝐸𝑜1 𝜕𝑛𝑒𝑡𝑜2
+            =      ∗       = 0.1374 ∗ 0.40 = 0.05496
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑜𝑢𝑡ℎ1
+                                                                                                                                   41
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+      𝜕𝐸𝑇𝑜𝑡𝑎𝑙   𝜕𝐸𝑜1   𝝏𝑬𝒐𝟐
+              =      +
+      𝜕𝑜𝑢𝑡ℎ1 𝜕𝑜𝑢𝑡ℎ1 𝝏𝒐𝒖𝒕𝒉𝟏
+
+       𝝏𝑬𝒐𝟐   𝜕𝐸𝑜2 𝜕𝑛𝑒𝑡𝑜2                                      𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            =      ∗                                                        𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑜𝑢𝑡ℎ1                                          𝑖1                       ℎ1
+                                                                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                    𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+           𝜕𝐸𝑜2     𝜕𝐸𝑜2 𝜕𝑜𝑢𝑡𝑜2                                                                  𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                       𝑜1                 0.01
+                 =        ∗          𝐵𝑜𝑡ℎ 𝑎𝑟𝑒 𝑛𝑜𝑡 𝑐𝑎𝑙𝑐𝑢𝑙𝑎𝑡𝑒𝑑   𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+          𝜕𝑛𝑒𝑡𝑜2 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2                                                                                              𝐸𝑜1
+                                                                    𝑖2                       ℎ2
+             1                   2                                          𝒘𝟒 = 𝟎. 𝟑𝟓              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+       𝐸𝑜2 =    𝑡𝑎𝑟𝑔𝑒𝑡𝑜2 − 𝑜𝑢𝑡𝑜2
+             2
+                                                                                                                       𝑜2                0.99
+        𝜕𝐸𝑜2    1                                                                                                             𝐸𝑜2
+              =   2 𝑡𝑎𝑟𝑔𝑒𝑡𝑜2 − 𝑜𝑢𝑡𝑜2 (−1)                           1                        1
+       𝜕𝑜𝑢𝑡𝑜2   2                                                          𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+        𝜕𝐸𝑜2
+              = −0.2222
+       𝜕𝑜𝑢𝑡𝑜2
+                                                                                                                                           42
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+      𝜕𝐸𝑇𝑜𝑡𝑎𝑙   𝜕𝐸𝑜1   𝝏𝑬𝒐𝟐
+              =      +
+      𝜕𝑜𝑢𝑡ℎ1 𝜕𝑜𝑢𝑡ℎ1 𝝏𝒐𝒖𝒕𝒉𝟏
+
+       𝝏𝑬𝒐𝟐   𝜕𝐸𝑜2 𝜕𝑛𝑒𝑡𝑜2                                       𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            =      ∗                                                         𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑜𝑢𝑡ℎ1                                           𝑖1                       ℎ1
+                                                                                                                    𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                     𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+           𝜕𝐸𝑜2      𝜕𝐸𝑜2 𝜕𝑜𝑢𝑡𝑜2                                                                  𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                        𝑜1                 0.01
+                 =         ∗          𝐵𝑜𝑡ℎ 𝑎𝑟𝑒 𝑛𝑜𝑡 𝑐𝑎𝑙𝑐𝑢𝑙𝑎𝑡𝑒𝑑   𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+          𝜕𝑛𝑒𝑡𝑜2 𝜕𝑜𝑢𝑡𝑜2 𝜕𝑛𝑒𝑡𝑜2                                                                                               𝐸𝑜1
+                           1                                         𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                              ℎ2
+                                                                                                     𝒘𝟖 = 𝟎. 𝟓𝟓
+              𝑜𝑢𝑡2 =                                                                                                𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+                      1 + 𝑒 −𝑛𝑒𝑡𝑜2
+              𝜕𝑜𝑢𝑡𝑜2                                                                                                    𝑜2                0.99
+                     = 𝑜𝑢𝑡𝑜2 1 − 𝑜𝑢𝑡𝑜2 𝐷𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒 𝑜𝑓 𝑠𝑖𝑔𝑚𝑜𝑖𝑑
+              𝜕𝑛𝑒𝑡𝑜2                                                                                                           𝐸𝑜2
+               𝜕𝑜𝑢𝑡𝑜2                                                1                        1
+                                                                            𝑏1 = 0.35                   𝑏2 = 0.60
+                      = 0.7678 1 − 0.7678 = 0.1783
+               𝜕𝑛𝑒𝑡𝑜2
+        𝜕𝐸𝑜2
+              = −0.2222 ∗ 0.1783 = −0.0396
+       𝜕𝑛𝑒𝑡𝑜2                                                                                                                               43
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+      𝜕𝐸𝑇𝑜𝑡𝑎𝑙   𝜕𝐸𝑜1   𝝏𝑬𝒐𝟐
+              =      +
+      𝜕𝑜𝑢𝑡ℎ1 𝜕𝑜𝑢𝑡ℎ1 𝝏𝒐𝒖𝒕𝒉𝟏
+
+       𝝏𝑬𝒐𝟐   𝜕𝐸𝑜2 𝜕𝑛𝑒𝑡𝑜2                       𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            =      ∗                                         𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑜𝑢𝑡ℎ1                           𝑖1                       ℎ1
+                                                                                                    𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                     𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+      𝜕𝑛𝑒𝑡𝑜2                                                                      𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                        𝑜1                 0.01
+             = ?                                𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+      𝜕𝑜𝑢𝑡ℎ1                                                                                                 𝐸𝑜1
+                                                     𝑖2                       ℎ2
+     𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑒 𝑒𝑥𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑓𝑜𝑟 𝒏𝒆𝒕𝒐𝟐 ,                      𝒘𝟒 = 𝟎. 𝟑𝟓              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+     𝒏𝒆𝒕𝒐𝟐 = 𝒘𝟔 ∗ 𝒐𝒖𝒕𝒉𝟏 + 𝒘𝟖 ∗ 𝒐𝒖𝒕𝒉𝟐 + 𝒃𝟐 ∗ 𝟏
+                                                                                                        𝑜2                0.99
+
+     𝜕𝑛𝑒𝑡𝑜2                                                                                                    𝐸𝑜2
+            = 𝑤6 = 0.45                              1                        1
+     𝜕𝑜𝑢𝑡ℎ1                                                 𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                            44
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+      𝝏𝑬𝑻𝒐𝒕𝒂𝒍   𝜕𝐸𝑜1   𝜕𝐸𝑜2
+              =      +
+      𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑜𝑢𝑡ℎ1 𝜕𝑜𝑢𝑡ℎ1
+
+       𝜕𝐸𝑜2   𝜕𝐸𝑜2 𝜕𝑛𝑒𝑡𝑜2                                                 𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+            =      ∗                                                                   𝒘𝟏 = 𝟎. 𝟏𝟓
+      𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡𝑜2 𝜕𝑜𝑢𝑡ℎ1                                                     𝑖1                       ℎ1
+                                                                                                                              𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                               𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+       𝜕𝐸𝑜2                                  𝜕𝑛𝑒𝑡𝑜2                                                         𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                                  𝑜1                 0.01
+             = −0.0396 𝑎𝑛𝑑                          = 0.45                                          𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+      𝜕𝑛𝑒𝑡𝑜2                                 𝜕𝑜𝑢𝑡ℎ1                       𝑖2 = 0.10
+                                                                                                                                       𝐸𝑜1
+       𝜕𝐸𝑜2                                                                    𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                        ℎ2
+                                                                                                               𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+             = −0.0396 ∗ 0.45 = −0.01782
+      𝜕𝑜𝑢𝑡ℎ1
+                                                                                                                                  𝑜2                0.99
+
+     𝝏𝑬𝑻𝒐𝒕𝒂𝒍        𝜕𝐸𝑜1         𝜕𝐸𝑜2                                                                                                    𝐸𝑜2
+               =            +            = 0.0549 + (−0.01782) = 0.0371        1                        1
+                                                                                      𝑏1 = 0.35                   𝑏2 = 0.60
+     𝝏𝒐𝒖𝒕𝒉𝟏        𝜕𝑜𝑢𝑡ℎ1       𝜕𝑜𝑢𝑡ℎ1
+
+
+
+
+                                                                                                                                                      45
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝝏𝑬𝑻𝒐𝒕𝒂𝒍 𝝏𝒐𝒖𝒕𝒉𝟏 𝜕𝑛𝑒𝑡ℎ1           𝐺𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑜𝑓 𝐿𝑜𝑠𝑠 𝑜𝑟 𝐸𝑟𝑟𝑜𝑟 𝑤𝑟𝑡 𝑤1
+            =       .      .
+      𝜕𝑤1     𝝏𝒐𝒖𝒕𝒉𝟏 𝝏𝒏𝒆𝒕𝒉𝟏 𝜕𝑤1
+
+     𝝏𝑬𝑻𝒐𝒕𝒂𝒍                                                   𝑖1 = 0.05
+             = 0.0371                                                                𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+     𝝏𝒐𝒖𝒕𝒉𝟏                                                         𝑖1
+                                                                            𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                             ℎ1
+                                                                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                    𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+      𝝏𝒐𝒖𝒕𝒉𝟏                                                                                     𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                       𝑜1                 0.01
+             = ?                                               𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+      𝝏𝒏𝒆𝒕𝒉𝟏                                                                                                                𝐸𝑜1
+                                                                    𝑖2                       ℎ2
+     𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑒 𝑒𝑥𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑓𝑜𝑟 𝒐𝒖𝒕𝒉𝟏 ,                                     𝒘𝟒 = 𝟎. 𝟑𝟓              𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+                    1
+       𝑜𝑢𝑡ℎ1 =                                                                                                         𝑜2
+               1 + 𝑒 −𝑛𝑒𝑡ℎ1
+                                                                                                                                         0.99
+
+                            𝐷𝑒𝑟𝑖𝑣𝑎𝑡𝑖𝑣𝑒 𝑜𝑓 𝑠𝑖𝑔𝑚𝑜𝑖𝑑                                                                             𝐸𝑜2
+      𝝏𝒐𝒖𝒕𝒉𝟏                                                        1                        1
+              = 𝑜𝑢𝑡ℎ1 1 − 𝑜𝑢𝑡ℎ1 = 0.5933 ∗ (1 − 0.5933)                    𝑏1 = 0.35                   𝑏2 = 0.60
+      𝝏𝒏𝒆𝒕𝒉𝟏
+        𝝏𝒐𝒖𝒕𝒉𝟏
+               = 0.2413
+        𝝏𝒏𝒆𝒕𝒉𝟏                                                                                                                             46
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝝏𝑬𝑻𝒐𝒕𝒂𝒍 𝝏𝒐𝒖𝒕𝒉𝟏 𝝏𝒏𝒆𝒕𝒉𝟏
+            =       .      .
+      𝜕𝑤1     𝝏𝒐𝒖𝒕𝒉𝟏 𝝏𝒏𝒆𝒕𝒉𝟏 𝝏𝒘𝟏
+
+     𝝏𝑬𝑻𝒐𝒕𝒂𝒍                                𝑖1 = 0.05
+             = 0.0371                                             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+     𝝏𝒐𝒖𝒕𝒉𝟏                                      𝑖1
+                                                         𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                          ℎ1
+                                                                                                𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+     𝝏𝒐𝒖𝒕𝒉𝟏                                      𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+            = 0.2413                                                          𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                    𝑜1                 0.01
+     𝝏𝒏𝒆𝒕𝒉𝟏                                 𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                         𝐸𝑜1
+      𝝏𝒏𝒆𝒕𝒉𝟏                                     𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                          ℎ2
+                                                                                 𝒘𝟖 = 𝟎. 𝟓𝟓
+             = ?                                                                                𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+       𝝏𝒘𝟏
+                                                                                                    𝑜2                0.99
+      𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑒 𝑒𝑥𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑓𝑜𝑟 𝒏𝒆𝒕𝒉𝟏 ,                                                                   𝐸𝑜2
+       𝒏𝒆𝒕𝒉𝟏 = 𝒘𝟏 ∗ 𝒊𝟏 + 𝒘𝟑 ∗ 𝒊𝟐 + 𝒃𝟏 ∗ 𝟏        1                        1
+                                                        𝑏1 = 0.35                   𝑏2 = 0.60
+
+      𝝏𝒏𝒆𝒕𝒉𝟏
+             = 𝑖1 = 0.05
+       𝝏𝒘𝟏
+                                                                                                                        47
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+    𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝝏𝑬𝑻𝒐𝒕𝒂𝒍 𝝏𝒐𝒖𝒕𝒉𝟏 𝝏𝒏𝒆𝒕𝒉𝟏
+           =       .      .
+     𝜕𝑤1     𝝏𝒐𝒖𝒕𝒉𝟏 𝝏𝒏𝒆𝒕𝒉𝟏 𝝏𝒘𝟏
+
+     𝝏𝑬𝑻𝒐𝒕𝒂𝒍                                          𝑖1 = 0.05
+             = 0.0371                                                       𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+     𝝏𝒐𝒖𝒕𝒉𝟏                                                𝑖1
+                                                                   𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                    ℎ1
+                                                                                                          𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+      𝝏𝒐𝒖𝒕𝒉𝟏                                               𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+             = 0.2413                                                                   𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                              𝑜1                 0.01
+      𝝏𝒏𝒆𝒕𝒉𝟏                                          𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                   𝐸𝑜1
+      𝝏𝒏𝒆𝒕𝒉𝟏                                               𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                    ℎ2
+                                                                                           𝒘𝟖 = 𝟎. 𝟓𝟓
+             = 0.05                                                                                       𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+       𝝏𝒘𝟏
+                                                                                                              𝑜2                0.99
+
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙                                                                                                         𝐸𝑜2
+             = 𝟎. 𝟎𝟑𝟕𝟏 ∗ 𝟎. 𝟐𝟒𝟏𝟑 ∗ 𝟎. 𝟎𝟓 = 𝟎. 𝟎𝟎𝟎𝟒𝟓        1                        1
+      𝜕𝑤1                                                         𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+
+                                                                                                                                  48
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝝏𝑬𝑻𝒐𝒕𝒂𝒍 𝝏𝒐𝒖𝒕𝒐𝟏 𝝏𝒏𝒆𝒕𝒉𝟏
+            =       .      .       = 𝟎. 𝟎𝟎𝟎𝟒𝟑
+      𝜕𝑤1     𝝏𝒐𝒖𝒕𝒉𝟏 𝝏𝒏𝒆𝒕𝒉𝟏 𝝏𝒘𝟏
+
+     𝑅𝑒𝑤𝑟𝑖𝑡𝑡𝑖𝑛𝑔 𝑢𝑠𝑖𝑛𝑔 𝑐ℎ𝑎𝑖𝑛 𝑟𝑢𝑙𝑒 𝑜𝑓 𝑑𝑖𝑓𝑓𝑒𝑟𝑒𝑛𝑡𝑖𝑎𝑡𝑖𝑜𝑛,           𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+                                                                            𝒘𝟏 = 𝟎. 𝟏𝟓
+     𝜕𝐸𝑇𝑜𝑡𝑎𝑙       𝜕𝐸𝑇𝑜𝑡𝑎𝑙 𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡ℎ1              𝑖1                       ℎ1
+               =          .      .      .      .                                                                   𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+                                                                                                                                    𝐸𝑇𝑜𝑡𝑎𝑙
+      𝜕𝑤1          𝜕𝑜𝑢𝑡𝑜1 𝜕𝑛𝑒𝑡𝑜1 𝜕𝑜𝑢𝑡ℎ1 𝜕𝑛𝑒𝑡ℎ1   𝜕𝑤1                𝒘𝟐 = 𝟎. 𝟐𝟓
+                                                                                                 𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                       𝑜1                 0.01
+                                                               𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+                                                                                                                            𝐸𝑜1
+     𝑈𝑝𝑑𝑎𝑡𝑖𝑛𝑔 𝑡ℎ𝑒 𝑤𝑒𝑖𝑔ℎ𝑡 𝑤1 𝑢𝑠𝑖𝑛𝑔 𝐺𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝐷𝑒𝑠𝑐𝑒𝑛𝑡 𝐴𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚        𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                             ℎ2
+                                                                                                    𝒘𝟖 = 𝟎. 𝟓𝟓     𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+                          𝝏𝑬𝑻𝒐𝒕𝒂𝒍
+    𝒘𝟏𝒏𝒆𝒘 = 𝒘𝟏 − 𝜼                                                                                                     𝑜2                0.99
+                           𝝏𝒘𝟏                                                                                                𝐸𝑜2
+                                                                    1                        1
+    η 𝑖𝑠 𝑡ℎ𝑒 𝑙𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑎𝑡𝑒 𝑎𝑛𝑑 𝑖𝑠 𝑡𝑎𝑘𝑒𝑛 𝑡𝑜 𝑏𝑒 0.5                          𝑏1 = 0.35                   𝑏2 = 0.60
+
+
+
+     𝒘𝟏𝒏𝒆𝒘 = 0.15 − 0.5 ∗ 𝟎. 𝟎𝟎𝟎𝟒𝟓 = 𝟎. 𝟏𝟒𝟗𝟕
+
+                                                                                                                                           49
+Backpropagation
+
+➢ Parameter Update w.r.t Hidden Layer
+   𝑤1 𝑖𝑠 𝑛𝑜𝑤 𝑢𝑝𝑑𝑎𝑡𝑒𝑑 𝑡𝑜 𝑤1𝑛𝑒𝑤 𝑢𝑠𝑖𝑛𝑔 𝐺𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝐷𝑒𝑠𝑐𝑒𝑛𝑡 𝐴𝑙𝑔𝑜𝑟𝑖𝑡ℎ𝑚
+   𝐼𝑛 𝑡ℎ𝑒 𝑛𝑒𝑥𝑡 𝑓𝑜𝑟𝑤𝑎𝑟𝑑 𝑝𝑎𝑠𝑠, 𝑤1𝑛𝑒𝑤 𝑖𝑠 𝑢𝑠𝑒𝑑 𝑖𝑛𝑠𝑡𝑒𝑎𝑑 𝑜𝑓 𝑤1 𝑓𝑜𝑟 𝑐𝑜𝑚𝑝𝑢𝑡𝑎𝑡𝑖𝑜𝑛𝑠
+                                                                     𝑖1 = 0.05             𝑛𝑒𝑡ℎ1        𝑜𝑢𝑡ℎ1
+  ❑ Updated weights of 𝑤2, 𝑤3, 𝑤4 and bias 𝑏1 are                         𝑖1
+                                                                                  𝒘𝟏 = 𝟎. 𝟏𝟓
+                                                                                                   ℎ1
+                                                                                                                         𝑛𝑒𝑡𝑜1   𝑜𝑢𝑡𝑜1        𝑇𝑎𝑟𝑔𝑒𝑡𝑠
+    calculated using the same procedure                                   𝒘𝟐 = 𝟎. 𝟐𝟓                                                      𝐸𝑇𝑜𝑡𝑎𝑙
+                                                                                                       𝒘𝟔 = 𝟎. 𝟒𝟓
+                                                                                                                             𝑜1                 0.01
+                                                                     𝑖2 = 0.10                 𝑛𝑒𝑡ℎ2 𝑜𝑢𝑡ℎ2
+        𝑤2𝑛𝑒𝑤 = 0.2497                                                                                                            𝐸𝑜1
+                                                                          𝑖2      𝒘𝟒 = 𝟎. 𝟑𝟓
+                                                                                                   ℎ2
+                                                                                                          𝒘𝟖 = 𝟎. 𝟓𝟓
+        𝑤3𝑛𝑒𝑤 = 0.1995                                                                                                   𝑛𝑒𝑡𝑜2    𝑜𝑢𝑡𝑜2
+
+
+        𝑤4𝑛𝑒𝑤 = 0.3420                                                                                                       𝑜2                0.99
+
+                                                                                                                                    𝐸𝑜2
+        𝑏11𝑛𝑒𝑤 = 0.3434                                                   1                        1
+                                                                                 𝑏1 = 0.35                   𝑏2 = 0.60
+
+        𝑏12𝑛𝑒𝑤 = 0.3526
+   ∗Remember new values only considered in next Forward pass after complete updation of weights.
+                                                                                                                                                 50
+Backpropagation
+
+➢ Overview
+
+  ❑ Finally, we’ve updated all of our weights! When we fed forward the 0.05 and 0.1 inputs
+    originally, the error on the network was 0.298371109.
+
+  ❑ After this first round of backpropagation, the total error is now down to 0.291027924.
+
+  ❑ It might not seem like much, but after repeating this process 10,000 times, for example,
+    the error drops to 0.0000351085.
+
+  ❑ At this point, when we feed forward 0.05 and 0.1, the two outputs neurons generate
+    0.015912196 (vs 0.01 target) and 0.984065734 (vs 0.99 target).
+
+  ∗Remember new values only considered in next Forward pass after complete updation of weights.
+
+                                                                                                  51
+Backpropagation
+
+➢ Overview
+
+  ❑ The weights are iteratively updated to minimize the error.
+
+
+  ❑ Once each update step is completed using the backpropagation of gradients, the error
+    is recalculated.
+
+
+  ❑ This process continues until the error convergence — that is, when further updates no
+    longer lead to significant improvement.
+
+
+
+
+                                                                                            52
+53
+       Part - IV
+Backpropagation Intuition
+
+
+
+
+                            54
+Backpropagation Intuition
+
+➢ How to compute 𝛻𝜃 which is composed of:
+
+                   𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                   𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+
+
+
+
+                                                               55
+Backpropagation Intuition
+
+➢ Let us focus on this one weight 𝛻𝑊112.
+                                                                  𝑦ො = መ
+                                                                       𝑓(𝑥)
+➢ To learn this weight using Gradient Descent we
+                     𝜕𝐿(𝜃)
+  need a formula for                                     𝑎3
+                      𝜕𝑊112
+                                                         𝑊3                        𝑏3
+➢ We will see how to calculate this.
+                                                   ℎ2
+                                                   𝑎2
+                                                        𝑊2
+                                                   ℎ1                               𝑏2
+                                                   𝑎1
+                                                                  𝑊112
+                                                        𝑊1 𝑊111
+                                                                                        𝑏1
+                                                         𝑥1              𝑥2   𝑥𝑛
+
+                                                                                    56
+Backpropagation Intuition
+
+➢ First let us take the simple case when we have a deep but thin network.   𝐿(𝜃)
+                                                                                             መ
+                                                                                        𝑦ො = 𝑓(𝑥)
+
+
+
+                                                                             𝑎𝐿11
+
+                                                                                    𝑊𝐿11
+
+                                                                            ℎ21
+
+                                                                            𝑎21
+
+                                                                                    𝑊211
+                                                                            ℎ11
+                                                                            𝑎11
+
+                                                                                    𝑊111
+
+                                                                                   𝑥1
+
+                                                                                                    57
+Backpropagation Intuition
+
+➢ First let us take the simple case when we have a deep but thin network.   𝐿(𝜃)
+                                                                                             መ
+                                                                                        𝑦ො = 𝑓(𝑥)
+➢ In this case, it is easy to find the derivative by chain rule.
+             𝜕𝐿 𝜃
+                   =                                                         𝑎𝐿11
+             𝜕𝑊111
+                                                                                    𝑊𝐿11
+
+                                                                            ℎ21
+
+                                                                            𝑎21
+
+                                                                                    𝑊211
+                                                                            ℎ11
+                                                                            𝑎11
+
+                                                                                    𝑊111
+
+                                                                                   𝑥1
+
+                                                                                                    58
+Backpropagation Intuition
+
+➢ First let us take the simple case when we have a deep but thin network.   𝐿(𝜃)
+                                                                                             መ
+                                                                                        𝑦ො = 𝑓(𝑥)
+➢ In this case, it is easy to find the derivative by chain rule.
+             𝜕𝐿 𝜃        𝜕𝐿 𝜃     𝜕 𝑦ො   𝜕𝑎𝐿11 𝜕ℎ21 𝜕𝑎21 𝜕ℎ11   𝜕𝑎11
+                     =                                                       𝑎𝐿11
+             𝜕𝑊111        𝜕 𝑦ො   𝜕𝑎𝐿11   𝜕ℎ21   𝜕𝑎21 𝜕ℎ11 𝜕𝑎11 𝜕𝑊111
+                                                                                    𝑊𝐿11
+
+                                                                            ℎ21
+
+                                                                            𝑎21
+
+                                                                                    𝑊211
+                                                                            ℎ11
+                                                                            𝑎11
+
+                                                                                    𝑊111
+
+                                                                                   𝑥1
+
+                                                                                                    59
+Backpropagation Intuition
+
+➢ First let us take the simple case when we have a deep but thin network.     𝐿(𝜃)
+                                                                                               መ
+                                                                                          𝑦ො = 𝑓(𝑥)
+➢ In this case, it is easy to find the derivative by chain rule.
+             𝜕𝐿 𝜃        𝜕𝐿 𝜃     𝜕 𝑦ො   𝜕𝑎𝐿11 𝜕ℎ21 𝜕𝑎21 𝜕ℎ11   𝜕𝑎11
+                     =                                                         𝑎𝐿11
+             𝜕𝑊111        𝜕 𝑦ො   𝜕𝑎𝐿11   𝜕ℎ21   𝜕𝑎21 𝜕ℎ11 𝜕𝑎11 𝜕𝑊111
+
+             𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ11                                                 𝑊𝐿11
+                     =                    (just compressing the chain rule)
+             𝜕𝑊111       𝜕ℎ11 𝜕𝑊111
+                                                                              ℎ21
+
+                                                                              𝑎21
+
+                                                                                      𝑊211
+                                                                              ℎ11
+                                                                              𝑎11
+
+                                                                                      𝑊111
+
+                                                                                     𝑥1
+
+                                                                                                      60
+Backpropagation Intuition
+
+➢ First let us take the simple case when we have a deep but thin network.       𝐿(𝜃)
+                                                                                                 መ
+                                                                                            𝑦ො = 𝑓(𝑥)
+➢ In this case, it is easy to find the derivative by chain rule.
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃     𝜕 𝑦ො   𝜕𝑎𝐿11 𝜕ℎ21 𝜕𝑎21 𝜕ℎ11   𝜕𝑎11
+                       =                                                         𝑎𝐿11
+               𝜕𝑊111        𝜕 𝑦ො   𝜕𝑎𝐿11   𝜕ℎ21   𝜕𝑎21 𝜕ℎ11 𝜕𝑎11 𝜕𝑊111
+
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ11                                                 𝑊𝐿11
+                       =                    (just compressing the chain rule)
+               𝜕𝑊111       𝜕ℎ11 𝜕𝑊111
+                                                                                ℎ21
+
+                                                                                𝑎21
+➢ Similarly,                                                                            𝑊211
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ21                                         ℎ11
+                       =
+               𝜕𝑊211       𝜕ℎ21 𝜕𝑊211                                           𝑎11
+
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ𝐿1                                                 𝑊111
+                       =
+               𝜕𝑊𝐿11       𝜕ℎ𝐿1 𝜕𝑊𝐿11
+                                                                                       𝑥1
+
+                                                                                                        61
+Backpropagation Intuition
+
+➢ First let us take the simple case when we have a deep but thin network.         𝐿(𝜃)
+                                                                                                   መ
+                                                                                              𝑦ො = 𝑓(𝑥)
+➢ In this case, it is easy to find the derivative by chain rule.
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃     𝜕 𝑦ො   𝜕𝑎𝐿11 𝜕ℎ21 𝜕𝑎21 𝜕ℎ11   𝜕𝑎11
+                       =                                                           𝑎𝐿11
+               𝜕𝑊111        𝜕 𝑦ො   𝜕𝑎𝐿11   𝜕ℎ21   𝜕𝑎21 𝜕ℎ11 𝜕𝑎11 𝜕𝑊111
+
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ11                                                   𝑊𝐿11
+                       =                    (just compressing the chain rule)
+               𝜕𝑊111       𝜕ℎ11 𝜕𝑊111
+                                                                                  ℎ21
+
+                                                                                  𝑎21
+➢ Similarly,                                                                              𝑊211
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ21                                           ℎ11
+                       =
+               𝜕𝑊211       𝜕ℎ21 𝜕𝑊211                                             𝑎11
+
+               𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕ℎ𝐿1                                                   𝑊111
+                       =
+               𝜕𝑊𝐿11       𝜕ℎ𝐿1 𝜕𝑊𝐿11
+                                                                                         𝑥1
+➢ Let us see an intuitive explanation of backpropagation before we get into the
+  mathematical details                                                                                    62
+Backpropagation Intuition
+
+➢ We get a certain loss at the output and we try to figure out              −𝑙𝑜𝑔𝑦ෝ𝑙
+  who is responsible for this loss.
+➢ So, we talk to the output layer and say "Hey! You are not
+  producing the desired output, better take responsibility".           𝑎3
+                                                                       𝑊3                  𝑏3
+                                                                 ℎ2
+                                                                 𝑎2
+                                                                      𝑊2
+                                                                 ℎ1                         𝑏2
+                                                                 𝑎1
+                                                                      𝑊1
+                                                                                                𝑏1
+                                                                       𝑥1       𝑥2    𝑥𝑛
+
+                                                                                            63
+Backpropagation Intuition
+
+➢ We get a certain loss at the output and we try to figure out              −𝑙𝑜𝑔𝑦ෝ𝑙
+  who is responsible for this loss.
+➢ So, we talk to the output layer and say "Hey! You are not
+  producing the desired output, better take responsibility".           𝑎3
+                                                                       𝑊3                  𝑏3
+➢ The output layer says "Well, I take responsibility for my
+  part but please understand that I am only as good as the       ℎ2
+  hidden layer and weights below me". After all.                 𝑎2
+                  𝑓 𝑥 = 𝑦ො = 𝑂(𝑊𝐿 ℎ𝐿−1 + 𝑏𝐿 )                         𝑊2
+                                                                 ℎ1                         𝑏2
+
+➢ So, we talk to 𝑊𝐿, 𝑏𝐿 and ℎ𝐿 and ask them "What is             𝑎1
+  wrong with you?"                                                    𝑊1
+                                                                                                𝑏1
+                                                                       𝑥1       𝑥2    𝑥𝑛
+
+                                                                                            64
+Backpropagation Intuition
+
+➢ So, we talk to 𝑊𝐿, 𝑏𝐿 and ℎ𝐿 and ask them "What is wrong              −𝑙𝑜𝑔𝑦ෝ𝑙
+  with you?"
+
+                                                                   𝑎3
+                                                                   𝑊3                  𝑏3
+                                                             ℎ2
+                                                             𝑎2
+                                                                  𝑊2
+                                                             ℎ1                         𝑏2
+                                                             𝑎1
+                                                                  𝑊1
+                                                                                            𝑏1
+                                                                   𝑥1       𝑥2    𝑥𝑛
+
+                                                                                        65
+Backpropagation Intuition
+
+➢ So, we talk to 𝑊𝐿, 𝑏𝐿 and ℎ𝐿 and ask them "What is wrong              −𝑙𝑜𝑔𝑦ෝ𝑙
+  with you?"
+➢ 𝑊𝐿 and 𝑏𝐿 take full responsibility but ℎ𝐿 says "Well,
+  please understand that I am only as good as the pre-             𝑎3
+  activation layer"                                                𝑊3                  𝑏3
+                                                             ℎ2
+                                                             𝑎2
+                                                                  𝑊2
+                                                             ℎ1                         𝑏2
+                                                             𝑎1
+                                                                  𝑊1
+                                                                                            𝑏1
+                                                                   𝑥1       𝑥2    𝑥𝑛
+
+                                                                                        66
+Backpropagation Intuition
+
+➢ So, we talk to 𝑊𝐿, 𝑏𝐿 and ℎ𝐿 and ask them "What is wrong              −𝑙𝑜𝑔𝑦ෝ𝑙
+  with you?"
+➢ 𝑊𝐿 and 𝑏𝐿 take full responsibility but ℎ𝐿 says "Well,
+  please understand that I am only as good as the pre-             𝑎3
+  activation layer"                                                𝑊3                  𝑏3
+➢ The pre-activation layer in turn says that I am only as    ℎ2
+  good as the hidden layer and weights below me.             𝑎2
+                                                                  𝑊2
+                                                             ℎ1                         𝑏2
+                                                             𝑎1
+                                                                  𝑊1
+                                                                                            𝑏1
+                                                                   𝑥1       𝑥2    𝑥𝑛
+
+                                                                                        67
+Backpropagation Intuition
+
+➢ So, we talk to 𝑊𝐿, 𝑏𝐿 and ℎ𝐿 and ask them "What is wrong                   −𝑙𝑜𝑔𝑦ෝ𝑙
+  with you?"
+➢ 𝑊𝐿 and 𝑏𝐿 take full responsibility but ℎ𝐿 says "Well,
+  please understand that I am only as good as the pre-                  𝑎3
+  activation layer"                                                     𝑊3                  𝑏3
+➢ The pre-activation layer in turn says that I am only as         ℎ2
+  good as the hidden layer and weights below me.                  𝑎2
+                                                                       𝑊2
+➢ We continue in this manner and realize that the                 ℎ1                         𝑏2
+  responsibility lies with all the weights and biases (i.e. all   𝑎1
+  the parameters of the model)
+                                                                       𝑊1
+                                                                                                 𝑏1
+                                                                        𝑥1       𝑥2    𝑥𝑛
+
+                                                                                             68
+Backpropagation Intuition
+
+➢ So, we talk to 𝑊𝐿, 𝑏𝐿 and ℎ𝐿 and ask them "What is wrong                   −𝑙𝑜𝑔𝑦ෝ𝑙
+  with you?"
+➢ 𝑊𝐿 and 𝑏𝐿 take full responsibility but ℎ𝐿 says "Well,
+  please understand that I am only as good as the pre-                  𝑎3
+  activation layer"                                                     𝑊3                  𝑏3
+➢ The pre-activation layer in turn says that I am only as         ℎ2
+  good as the hidden layer and weights below me.                  𝑎2
+                                                                       𝑊2
+➢ We continue in this manner and realize that the                 ℎ1                         𝑏2
+  responsibility lies with all the weights and biases (i.e. all   𝑎1
+  the parameters of the model)
+                                                                       𝑊1
+➢ But instead of talking to them directly, it is easier to talk                                  𝑏1
+  to them through the hidden layers and output layers (and              𝑥1       𝑥2    𝑥𝑛
+  this is exactly what the chain rule allows us to do)
+                                                                                             69
+Backpropagation Intuition
+
+  𝜕𝐿 𝜃                                 −𝑙𝑜𝑔𝑦ෝ𝑙
+        =
+  𝜕𝑊111
+
+                                  𝑎3
+                                  𝑊3                  𝑏3
+                            ℎ2
+                            𝑎2
+                                 𝑊2
+                            ℎ1                         𝑏2
+                            𝑎1
+                                 𝑊1
+                                                           𝑏1
+                                  𝑥1       𝑥2    𝑥𝑛
+
+                                                       70
+Backpropagation Intuition
+
+  𝜕𝐿 𝜃        𝜕𝐿 𝜃    𝜕 𝑦ො   𝜕𝑎3 𝜕ℎ2   𝜕𝑎2 𝜕ℎ1   𝜕𝑎1                −𝑙𝑜𝑔𝑦ෝ𝑙
+          =
+  𝜕𝑊111        𝜕 𝑦ො   𝜕𝑎3    𝜕ℎ2 𝜕𝑎2   𝜕ℎ1 𝜕𝑎1   𝜕𝑊111
+
+
+
+                                                               𝑎3
+                                                               𝑊3                  𝑏3
+                                                         ℎ2
+                                                         𝑎2
+                                                              𝑊2
+                                                         ℎ1                         𝑏2
+                                                         𝑎1
+                                                              𝑊1
+                                                                                        𝑏1
+                                                               𝑥1       𝑥2    𝑥𝑛
+
+                                                                                    71
+Backpropagation Intuition
+
+    𝜕𝐿 𝜃         𝜕𝐿 𝜃    𝜕𝑦ො      𝜕𝑎3 𝜕ℎ2        𝜕𝑎2 𝜕ℎ1         𝜕𝑎1                      −𝑙𝑜𝑔𝑦ෝ𝑙
+            =
+    𝜕𝑊111         𝜕 𝑦ො   𝜕𝑎3      𝜕ℎ2 𝜕𝑎2        𝜕ℎ1 𝜕𝑎1       𝜕𝑊111
+
+
+𝑇𝑎𝑙𝑘 𝑡𝑜 𝑤𝑒𝑖𝑔ℎ𝑡   𝑇𝑎𝑙𝑘 𝑡𝑜 𝑜𝑢𝑡𝑝𝑢𝑡     𝑇𝑎𝑙𝑘 𝑡𝑜        𝑇𝑎𝑙𝑘 𝑡𝑜    𝑎𝑛𝑑 𝑛𝑜𝑤 𝑡𝑎𝑙𝑘
+   𝑑𝑖𝑟𝑒𝑐𝑡𝑙𝑦           𝑙𝑎𝑦𝑒𝑟         𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠       𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠   𝑡𝑜 𝑡ℎ𝑒 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                                     𝑎3
+                                  ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟
+                                                                                     𝑊3                  𝑏3
+➢ Gradient with respect to output units
+                                                                               ℎ2
+➢ Gradient with respect to hidden units                                        𝑎2
+                                                                                    𝑊2
+➢ Gradient with respect to weights and biases
+                                                                               ℎ1                         𝑏2
+➢ Our focus is on Cross Entropy and Softmax output                             𝑎1
+                                                                                    𝑊1
+                                                                                                              𝑏1
+                                                                                     𝑥1       𝑥2    𝑥𝑛
+
+                                                                                                          72
+73
+                       Part - V
+Backpropagation – Computing Gradients w.r.t Output units
+
+
+
+
+                                                           74
+Backpropagation – Computing Gradients w.r.t Output units
+
+     𝜕𝐿 𝜃         𝜕𝐿 𝜃    𝜕𝑦ො      𝜕𝑎3 𝜕ℎ2        𝜕𝑎2 𝜕ℎ1         𝜕𝑎1                      −𝑙𝑜𝑔𝑦ෝ𝑙
+             =
+     𝜕𝑊111         𝜕 𝑦ො   𝜕𝑎3      𝜕ℎ2 𝜕𝑎2        𝜕ℎ1 𝜕𝑎1       𝜕𝑊111
+
+
+ 𝑇𝑎𝑙𝑘 𝑡𝑜 𝑤𝑒𝑖𝑔ℎ𝑡   𝑇𝑎𝑙𝑘 𝑡𝑜 𝑜𝑢𝑡𝑝𝑢𝑡     𝑇𝑎𝑙𝑘 𝑡𝑜        𝑇𝑎𝑙𝑘 𝑡𝑜    𝑎𝑛𝑑 𝑛𝑜𝑤 𝑡𝑎𝑙𝑘
+    𝑑𝑖𝑟𝑒𝑐𝑡𝑙𝑦           𝑙𝑎𝑦𝑒𝑟         𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠       𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠   𝑡𝑜 𝑡ℎ𝑒 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                                      𝑎3
+                                   ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟
+                                                                                      𝑊3                  𝑏3
+                                                                                ℎ2
+                                                                                𝑎2
+                                                                                     𝑊2
+                                                                                ℎ1                         𝑏2
+➢ Let us first consider the partial derivative w.r.t. ith output                𝑎1
+                                                                                     𝑊1
+                                                                                                               𝑏1
+                                                                                      𝑥1       𝑥2    𝑥𝑛
+
+                                                                                                           75
+Backpropagation – Computing Gradients w.r.t Output units
+
+➢ Let us first consider the partial derivative w.r.t. ith output              −𝑙𝑜𝑔𝑦ෝ𝑙
+                𝐿 𝜃 = − log 𝑦ො𝑙       (𝑙 = 𝑡𝑟𝑢𝑒 𝑐𝑙𝑎𝑠𝑠 𝑙𝑎𝑏𝑒𝑙)
+                 𝜕              𝜕
+                     𝐿 𝜃   =        (−𝑙𝑜𝑔𝑦ො𝑙 )                           𝑎3
+                𝜕𝑦ො𝑖           𝜕𝑦ො𝑖
+                               1                                         𝑊3                  𝑏3
+                           = − 𝑖𝑓 𝑖 = 𝑙
+                              𝑦ෝ𝑙                                  ℎ2
+                           =      0      𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒                 𝑎2
+                                                                        𝑊2
+➢ More compactly                                                   ℎ1                         𝑏2
+                 𝜕               1𝑖=1                              𝑎1
+                     𝐿 𝜃   =−
+                𝜕𝑦ො𝑖              𝑦ො𝑙                                   𝑊1
+                                                                                                  𝑏1
+                                                                         𝑥1       𝑥2    𝑥𝑛
+
+                                                                                              76
+Backpropagation – Computing Gradients w.r.t Output units
+
+                 𝜕              1𝑖=1                                       −𝑙𝑜𝑔𝑦ෝ𝑙
+                     𝐿 𝜃   =−
+                𝜕𝑦ො𝑖             𝑦ො𝑙
+
+➢ We can now talk about the gradient w.r.t. the vector 𝑦ො
+                     𝜕𝐿(𝜃)                                            𝑎3
+                      𝜕 𝑦ො1     1 1𝑙=1                                𝑊3                  𝑏3
+           𝛻𝑦ො L θ =    :   =−        :
+                     𝛿𝐿(𝜃)     𝑦ො𝑙 1                            ℎ2
+                                     𝑙=𝑘
+                      𝜕𝑦ො𝑘                                      𝑎2
+                                  1                                  𝑊2
+                            =−       𝑒(𝑙)                       ℎ1                         𝑏2
+                                 𝑦ො𝑙
+                                                                𝑎1
+       Where 𝑒(𝑙) is a k-dimensional vector whose lth element
+                                                                     𝑊1
+       is 1 and all other elements are 0.                                                      𝑏1
+                                                                      𝑥1       𝑥2    𝑥𝑛
+
+                                                                                           77
+Backpropagation – Computing Gradients w.r.t Output units
+
+➢ What we are actually interested in is                   −𝑙𝑜𝑔𝑦ෝ𝑙
+              𝜕𝐿(𝜃) 𝜕(− log 𝑦ො𝑙 )
+                    =
+               𝜕𝑎𝐿𝑖    𝜕𝑎𝐿𝑖
+                                                     𝑎3
+               𝜕𝐿(𝜃) 𝜕(− log 𝑦ො𝑙 ) 𝜕(𝑦ො𝑙 )
+                     =                               𝑊3                  𝑏3
+                𝜕𝑎𝐿𝑖     𝜕𝑦ො𝑙      𝜕𝑎𝐿𝑖
+                                               ℎ2
+➢ More compactly                               𝑎2
+                 𝜕              1𝑖=1                𝑊2
+                     𝐿 𝜃   =−                  ℎ1                         𝑏2
+                𝜕𝑦ො𝑖             𝑦ො𝑙
+                                               𝑎1
+                                                    𝑊1
+                                                                              𝑏1
+                                                     𝑥1       𝑥2    𝑥𝑛
+
+                                                                          78
+Backpropagation – Computing Gradients w.r.t Output units
+
+➢ What we are actually interested in is                             −𝑙𝑜𝑔𝑦ෝ𝑙
+               𝜕𝐿(𝜃) 𝜕(− log 𝑦ො𝑙 )
+                     =
+                𝜕𝑎𝐿𝑖    𝜕𝑎𝐿𝑖
+                                                               𝑎3
+                𝜕𝐿(𝜃) 𝜕(− log 𝑦ො𝑙 ) 𝜕(𝑦ො𝑙 )
+                      =                                        𝑊3                  𝑏3
+                 𝜕𝑎𝐿𝑖     𝜕𝑦ො𝑙      𝜕𝑎𝐿𝑖
+                                                         ℎ2
+➢ Does 𝑦ො𝑙 depend on 𝑎𝐿𝑖 ?                               𝑎2
+                         exp(𝑎𝐿𝑙 )                            𝑊2
+                𝑦ො𝑙 =                                    ℎ1                         𝑏2
+                        σ𝑖 exp(𝑎𝐿𝑖 )
+                                                         𝑎1
+➢ Having established this, we will now derive the full        𝑊1
+  expression on the next slide                                                          𝑏1
+                                                               𝑥1       𝑥2    𝑥𝑛
+
+                                                                                    79
+Backpropagation – Computing Gradients w.r.t Output units
+ 𝜕              −1 𝜕
+     − 𝑙𝑜𝑔𝑦ො𝑙 =           𝑦ො
+𝜕𝑎𝐿𝑖            𝑦ො𝑙 𝜕𝑎𝐿𝑖 𝑙
+                −1 𝜕
+              =            𝑠𝑜𝑓𝑡𝑚𝑎𝑥(𝑎𝐿 )𝑙
+                  𝑦ො𝑙 𝜕𝑎𝐿𝑖
+                −1 𝜕          exp(𝑎𝐿 )𝑙
+              =
+                𝑦ො𝑙 𝜕𝑎𝐿𝑖 σ𝑖` exp(𝑎𝐿 )𝑖`
+                −1 𝜕          exp(𝑎𝐿 )𝑙
+              =                                                       𝑄𝑢𝑜𝑡𝑖𝑒𝑛𝑡 𝑟𝑢𝑙𝑒:
+                𝑦ො𝑙 𝜕𝑎𝐿𝑖 σ𝑖` exp(𝑎𝐿 )𝑖`
+                                                                         𝑔(𝑥)
+                         𝜕                   𝜕                         𝜕
+                −1 𝜕𝑎𝐿𝑖 exp(𝑎𝐿 )𝑙 exp(𝑎𝐿 )𝑙 𝜕𝑎𝐿𝑖 σ𝑖` exp(𝑎𝐿 )𝑖`          ℎ(𝑥) 𝜕𝑔(𝑥) 1      𝜕𝑔 𝑥 𝜕ℎ(𝑥)
+              =                        −                                      =          −
+                 𝑦ො𝑙    σ𝑖` exp(𝑎𝐿 )𝑖`                 2                 𝜕𝑥       𝜕𝑥 ℎ(𝑥) ℎ 𝑥 2 𝜕𝑥
+                                         σ exp(𝑎 )
+                                             𝑖`     𝐿 𝑖`
+               −1 1𝑙=1 exp(𝑎𝐿 )𝑙         exp(𝑎𝐿 )𝑙  exp(𝑎𝐿 )𝑖
+             =                         −
+               𝑦ො𝑙 σ𝑖` exp(𝑎𝐿 )𝑖` σ𝑖` exp(𝑎𝐿 )𝑖` σ𝑖` exp(𝑎𝐿 )𝑖`
+               −1
+             =       1 𝑙=𝑖 𝑠𝑜𝑓𝑡𝑚𝑎𝑥 𝑎𝐿 𝑙 − 𝑠𝑜𝑓𝑡𝑚𝑎𝑥 𝑎𝐿 𝑙 𝑠𝑜𝑓𝑡𝑚𝑎𝑥 𝑎𝐿 𝑖
+                𝑦ො𝑙
+                −1
+             =       1 𝑙=𝑖 𝑦ො𝑙 − 𝑦ො𝑙 𝑦ො𝑖 = − 1 𝑙=𝑖 − 𝑦ො𝑖
+                 𝑦ො𝑙                                                                                    80
+Backpropagation – Computing Gradients w.r.t Output units
+
+➢ So far we have derived the partial derivatives w.r.t the ith              −𝑙𝑜𝑔𝑦ෝ𝑙
+  element of 𝑎𝐿
+               𝜕𝐿(𝜃)
+                     = − 1 𝑙=𝑖 − 𝑦ො𝑖
+                𝜕𝑎𝐿𝑖                                                   𝑎3
+                                                                       𝑊3                  𝑏3
+                                                                 ℎ2
+                                                                 𝑎2
+                                                                      𝑊2
+                                                                 ℎ1                         𝑏2
+                                                                 𝑎1
+                                                                      𝑊1
+                                                                                                𝑏1
+                                                                       𝑥1       𝑥2    𝑥𝑛
+
+                                                                                            81
+Backpropagation – Computing Gradients w.r.t Output units
+
+➢ So far we have derived the partial derivatives w.r.t the ith              −𝑙𝑜𝑔𝑦ෝ𝑙
+  element of 𝑎𝐿
+               𝜕𝐿(𝜃)
+                     = − 1 𝑙=𝑖 − 𝑦ො𝑖
+                𝜕𝑎𝐿𝑖                                                   𝑎3
+➢ We can now talk about the gradient w.r.t. the vector 𝑎𝐿              𝑊3                  𝑏3
+                      𝜕𝐿(𝜃)                                      ℎ2
+                      𝜕𝑎𝐿1     1 − 1 𝑙=1 − 𝑦ො1                   𝑎2
+            𝛻𝑎𝐿 L θ =   :   =−          :
+                      𝜕𝐿(𝜃)    𝑦
+                               ො𝑙                                     𝑊2
+                                  − 1 𝑙=𝑘 − 𝑦ො𝑘
+                      𝜕𝑎𝐿𝑘                                       ℎ1                         𝑏2
+                              = −(𝑒 𝑙 − ො
+                                        𝑦)                       𝑎1
+                                                                      𝑊1
+                                                                                                𝑏1
+                                                                       𝑥1       𝑥2    𝑥𝑛
+
+                                                                                            82
+83
+                       Part - VI
+Backpropagation – Computing Gradients w.r.t Hidden units
+
+
+
+
+                                                           84
+Backpropagation – Computing Gradients w.r.t Hidden units
+
+    𝜕𝐿 𝜃         𝜕𝐿 𝜃    𝜕𝑦ො      𝜕𝑎3 𝜕ℎ2        𝜕𝑎2 𝜕ℎ1         𝜕𝑎1                      −𝑙𝑜𝑔𝑦ෝ𝑙
+            =
+    𝜕𝑊111         𝜕 𝑦ො   𝜕𝑎3      𝜕ℎ2 𝜕𝑎2        𝜕ℎ1 𝜕𝑎1       𝜕𝑊111
+
+
+𝑇𝑎𝑙𝑘 𝑡𝑜 𝑤𝑒𝑖𝑔ℎ𝑡   𝑇𝑎𝑙𝑘 𝑡𝑜 𝑜𝑢𝑡𝑝𝑢𝑡     𝑇𝑎𝑙𝑘 𝑡𝑜        𝑇𝑎𝑙𝑘 𝑡𝑜    𝑎𝑛𝑑 𝑛𝑜𝑤 𝑡𝑎𝑙𝑘
+   𝑑𝑖𝑟𝑒𝑐𝑡𝑙𝑦           𝑙𝑎𝑦𝑒𝑟         𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠       𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠   𝑡𝑜 𝑡ℎ𝑒 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                                     𝑎3
+                                  ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟
+                                                                                     𝑊3                  𝑏3
+                                                                               ℎ2
+                                                                               𝑎2
+                                                                                    𝑊2
+                                                                               ℎ1                         𝑏2
+                                                                               𝑎1
+                                                                                    𝑊1
+                                                                                                              𝑏1
+                                                                                     𝑥1       𝑥2    𝑥𝑛
+
+                                                                                                          85
+Backpropagation – Computing Gradients w.r.t Hidden units
+
+➢ Chain rule along multiple paths: If a function 𝑝(𝑧) can be                −𝑙𝑜𝑔𝑦ෝ𝑙
+  written as a function of intermediate results 𝑞𝑖 (𝑧) then we
+  have :
+               𝜕𝑝(𝑧)    𝜕𝑝(𝑧) 𝜕𝑞𝑚                                      𝑎3
+                     =෍
+                𝜕𝑧       𝜕𝑞𝑚 𝜕𝑧                                        𝑊3
+                       𝑚                                                                   𝑏3
+                                                                 ℎ2
+➢ In our case, 𝑝(𝑧) is the loss function.                        𝑎2
+                                                                      𝑊2
+                  𝑧 = ℎ𝑖𝑗                                                                   𝑏2
+                                                                 ℎ1
+              𝑞𝑚 𝑧 = 𝑎𝐿𝑚                                         𝑎1
+                                                                      𝑊1
+                                                                                                𝑏1
+                                                                       𝑥1       𝑥2    𝑥𝑛
+
+                                                                                            86
+Backpropagation – Computing Gradients w.r.t Hidden units
+               𝑘                   𝑘
+       𝜕𝐿(𝜃)      𝜕𝐿(𝜃) 𝜕𝑎𝑖+1,𝑚      𝜕𝐿(𝜃)                       −𝑙𝑜𝑔𝑦ෝ𝑙
+             = ෍                = ෍        𝑊
+        𝜕ℎ𝑖𝑗     𝜕𝑎𝑖+1,𝑚 𝜕ℎ𝑖𝑗       𝜕𝑎𝑖+1,𝑚 𝑖+1,𝑚,𝑗
+              𝑚=1                𝑚=1
+
+
+                                                            𝑎3
+                                                            𝑊3                  𝑏3
+                                                      ℎ2
+                                                      𝑎2
+                                                           𝑊2
+                                                      ℎ1                         𝑏2
+                                                      𝑎1
+                                                           𝑊1
+                                                                                     𝑏1
+                                                            𝑥1       𝑥2    𝑥𝑛
+
+                                                                                 87
+Backpropagation – Computing Gradients w.r.t Hidden units
+                   𝑘                       𝑘
+          𝜕𝐿(𝜃)      𝜕𝐿(𝜃) 𝜕𝑎𝑖+1,𝑚      𝜕𝐿(𝜃)                       −𝑙𝑜𝑔𝑦ෝ𝑙
+                = ෍                = ෍        𝑊
+           𝜕ℎ𝑖𝑗     𝜕𝑎𝑖+1,𝑚 𝜕ℎ𝑖𝑗       𝜕𝑎𝑖+1,𝑚 𝑖+1,𝑚,𝑗
+                  𝑚=1                     𝑚=1
+
+
+➢ Now consider these two vectors,                              𝑎3
+                      𝜕𝐿(𝜃)
+                      𝜕𝑎𝑖+1,1                𝑊𝑖+1,1 ,𝑗         𝑊3                  𝑏3
+          𝛻𝑎𝑖+1 L θ =    :    ; 𝑊𝑖+1, . ,𝑗 =    :        ℎ2
+                      𝜕𝐿(𝜃)                  𝑊𝑖+1,𝑘 ,𝑗
+                      𝜕𝑎𝑖+1,𝑘                            𝑎2
+                                                              𝑊2
+                                                         ℎ1                         𝑏2
+                                                         𝑎1
+                                                              𝑊1
+                                                                                        𝑏1
+                                                               𝑥1       𝑥2    𝑥𝑛
+
+                                                                                    88
+Backpropagation – Computing Gradients w.r.t Hidden units
+                         𝑘                      𝑘
+               𝜕𝐿(𝜃)      𝜕𝐿(𝜃) 𝜕𝑎𝑖+1,𝑚      𝜕𝐿(𝜃)                          −𝑙𝑜𝑔𝑦ෝ𝑙
+                     = ෍                = ෍        𝑊
+                𝜕ℎ𝑖𝑗     𝜕𝑎𝑖+1,𝑚 𝜕ℎ𝑖𝑗       𝜕𝑎𝑖+1,𝑚 𝑖+1,𝑚,𝑗
+                       𝑚=1                     𝑚=1
+
+
+➢ Now consider these two vectors,                                      𝑎3
+                           𝜕𝐿(𝜃)
+                           𝜕𝑎𝑖+1,1                𝑊𝑖+1,1 ,𝑗            𝑊3                  𝑏3
+               𝛻𝑎𝑖+1 L θ =    :    ; 𝑊𝑖+1, . ,𝑗 =    :           ℎ2
+                           𝜕𝐿(𝜃)                  𝑊𝑖+1,𝑘 ,𝑗
+                           𝜕𝑎𝑖+1,𝑘                               𝑎2
+                                                                      𝑊2
+➢ 𝑊𝑖+1, . ,𝑗   is the jth column of 𝑊  𝑖+1 ;                     ℎ1                         𝑏2
+                                           𝑘                     𝑎1
+                                               𝜕𝐿(𝜃)
+                 (𝑊𝑖+1, . ,𝑗 )𝑇 𝛻𝑎𝑖+1 𝐿 𝜃 = ෍        𝑊
+                                              𝜕𝑎𝑖+1,𝑚 𝑖+1, 𝑚,𝑗        𝑊1
+                                         𝑚=1
+                                                                                                𝑏1
+                                                                       𝑥1       𝑥2    𝑥𝑛
+
+                                                                                            89
+Backpropagation – Computing Gradients w.r.t Hidden units
+
+➢ We have,                                                −𝑙𝑜𝑔𝑦ෝ𝑙
+
+       𝜕𝐿(𝜃)
+             = (𝑊𝑖+1, . ,𝑗 )𝑇 𝛻𝑎𝑖+1 𝐿 𝜃
+        𝜕ℎ𝑖𝑗
+                                                     𝑎3
+                                                     𝑊3                  𝑏3
+                                              ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                               ℎ1                         𝑏2
+                                               𝑎1
+                                                    𝑊1
+                                                                              𝑏1
+                                                     𝑥1       𝑥2    𝑥𝑛
+
+                                                                          90
+Backpropagation – Computing Gradients w.r.t Hidden units
+
+➢ We have,                                                                     −𝑙𝑜𝑔𝑦ෝ𝑙
+
+          𝜕𝐿(𝜃)
+                = (𝑊𝑖+1, . ,𝑗 )𝑇 𝛻𝑎𝑖+1 𝐿 𝜃
+           𝜕ℎ𝑖𝑗
+                                                                          𝑎3
+➢ We can now write the gradient w.r.t.of ℎ𝑖 ;                             𝑊3                  𝑏3
+                    𝜕𝐿(𝜃)                                           ℎ2
+                     𝜕ℎ𝑖1                (𝑊𝑖+1, . ,1 )𝑇 𝛻𝑎𝑖+1 𝐿 𝜃   𝑎2
+          𝛻ℎ𝑖 L θ =   :   ; 𝑊𝑖+1, . ,𝑗 =              :
+                    𝜕𝐿(𝜃)                             𝑇
+                                         (𝑊𝑖+1, . ,𝑛 ) 𝛻𝑎𝑖+1 𝐿 𝜃         𝑊2
+                                                                    ℎ1                         𝑏2
+                     𝜕ℎ𝑖𝑛
+                                                                    𝑎1
+                                                                         𝑊1
+                                                                                                   𝑏1
+                                                                          𝑥1       𝑥2    𝑥𝑛
+
+                                                                                               91
+Backpropagation – Computing Gradients w.r.t Hidden units
+
+➢ We have,                                                                     −𝑙𝑜𝑔𝑦ෝ𝑙
+
+          𝜕𝐿(𝜃)
+                = (𝑊𝑖+1, . ,𝑗 )𝑇 𝛻𝑎𝑖+1 𝐿 𝜃
+           𝜕ℎ𝑖𝑗
+                                                                          𝑎3
+➢ We can now write the gradient w.r.t.of ℎ𝑖 ;                             𝑊3                  𝑏3
+                    𝜕𝐿(𝜃)                                           ℎ2
+                     𝜕ℎ𝑖1                (𝑊𝑖+1, . ,1 )𝑇 𝛻𝑎𝑖+1 𝐿 𝜃   𝑎2
+          𝛻ℎ𝑖 L θ =   :   ; 𝑊𝑖+1, . ,𝑗 =              :
+                    𝜕𝐿(𝜃)                             𝑇
+                                         (𝑊𝑖+1, . ,𝑛 ) 𝛻𝑎𝑖+1 𝐿 𝜃         𝑊2
+                                                                    ℎ1                         𝑏2
+                     𝜕ℎ𝑖𝑛
+                                                                    𝑎1
+➢ We are almost done except that we do not know how to
+  calculate 𝛻𝑎𝑖+1 𝐿 𝜃 for i < L-1                                        𝑊1
+                                                                                                   𝑏1
+                                                                          𝑥1       𝑥2    𝑥𝑛
+➢ We will see how to compute that
+                                                                                               92
+Backpropagation – Computing Gradients w.r.t Hidden units
+            𝜕𝐿(𝜃)
+             𝜕ℎ𝑖1                                         −𝑙𝑜𝑔𝑦ෝ𝑙
+  𝛻ℎ𝑖 L θ =   :
+            𝜕𝐿(𝜃)
+             𝜕ℎ𝑖𝑛
+                                                     𝑎3
+                                                     𝑊3                  𝑏3
+                                              ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                               ℎ1                         𝑏2
+                                               𝑎1
+                                                    𝑊1
+                                                                              𝑏1
+                                                     𝑥1       𝑥2    𝑥𝑛
+
+                                                                          93
+Backpropagation – Computing Gradients w.r.t Hidden units
+            𝜕𝐿(𝜃)
+             𝜕ℎ𝑖1   𝜕𝐿(𝜃) 𝜕ℎ𝑖𝑗                               −𝑙𝑜𝑔𝑦ෝ𝑙
+  𝛻ℎ𝑖 L θ =   :   =
+            𝜕𝐿(𝜃)    𝜕ℎ𝑖𝑗 𝜕𝑎𝑖𝑗
+             𝜕ℎ𝑖𝑛
+                                                        𝑎3
+             𝜕𝐿(𝜃) ′                                    𝑊3
+         =         𝑔 𝑎𝑖𝑗   [𝑠𝑖𝑛𝑐𝑒 ℎ𝑖𝑗 = 𝑔(𝑎𝑖𝑗 )                             𝑏3
+              𝜕ℎ𝑖𝑗
+                                                  ℎ2
+                                                  𝑎2
+                                                       𝑊2
+                                                  ℎ1                         𝑏2
+                                                  𝑎1
+                                                       𝑊1
+                                                                                 𝑏1
+                                                        𝑥1       𝑥2    𝑥𝑛
+
+                                                                             94
+Backpropagation – Computing Gradients w.r.t Hidden units
+            𝜕𝐿(𝜃)
+             𝜕ℎ𝑖1   𝜕𝐿(𝜃) 𝜕ℎ𝑖𝑗                               −𝑙𝑜𝑔𝑦ෝ𝑙
+  𝛻ℎ𝑖 L θ =   :   =
+            𝜕𝐿(𝜃)    𝜕ℎ𝑖𝑗 𝜕𝑎𝑖𝑗
+             𝜕ℎ𝑖𝑛
+                                                        𝑎3
+             𝜕𝐿(𝜃) ′                                    𝑊3
+         =         𝑔 𝑎𝑖𝑗   [𝑠𝑖𝑛𝑐𝑒 ℎ𝑖𝑗 = 𝑔(𝑎𝑖𝑗 )                             𝑏3
+              𝜕ℎ𝑖𝑗
+                                                  ℎ2
+             𝜕𝐿(𝜃) ′                              𝑎2
+                   𝑔 𝑎𝑖1
+              𝜕ℎ𝑖1                                     𝑊2
+   𝛻𝑎𝑖 L θ =       :                                                         𝑏2
+             𝜕𝐿(𝜃) ′                              ℎ1
+                   𝑔 𝑎𝑖𝑛                          𝑎1
+              𝜕ℎ𝑖𝑛
+                                                       𝑊1
+                                                                                 𝑏1
+                                                        𝑥1       𝑥2    𝑥𝑛
+
+                                                                             95
+Backpropagation – Computing Gradients w.r.t Hidden units
+            𝜕𝐿(𝜃)
+             𝜕ℎ𝑖1   𝜕𝐿(𝜃) 𝜕ℎ𝑖𝑗                                   −𝑙𝑜𝑔𝑦ෝ𝑙
+  𝛻ℎ𝑖 L θ =   :   =
+            𝜕𝐿(𝜃)    𝜕ℎ𝑖𝑗 𝜕𝑎𝑖𝑗
+             𝜕ℎ𝑖𝑛
+                                                            𝑎3
+             𝜕𝐿(𝜃) ′                                        𝑊3
+         =         𝑔 𝑎𝑖𝑗       [𝑠𝑖𝑛𝑐𝑒 ℎ𝑖𝑗 = 𝑔(𝑎𝑖𝑗 )                             𝑏3
+              𝜕ℎ𝑖𝑗
+                                                      ℎ2
+             𝜕𝐿(𝜃) ′                                  𝑎2
+                   𝑔 𝑎𝑖1
+              𝜕ℎ𝑖1                                         𝑊2
+   𝛻𝑎𝑖 L θ =       :                                                             𝑏2
+             𝜕𝐿(𝜃) ′                                  ℎ1
+                   𝑔 𝑎𝑖𝑛                              𝑎1
+              𝜕ℎ𝑖𝑛
+                                                           𝑊1
+          = 𝛻ℎ𝑖 L θ ⊙ [..., 𝑔′ 𝑎𝑖𝑘 , … ]
+                                                                                     𝑏1
+                                                            𝑥1       𝑥2    𝑥𝑛
+
+                                                                                 96
+97
+                      Part - VII
+Backpropagation – Computing Gradients w.r.t Parameters
+
+
+
+
+                                                         98
+Backpropagation – Computing Gradients w.r.t Parameters
+
+    𝜕𝐿 𝜃         𝜕𝐿 𝜃    𝜕𝑦ො      𝜕𝑎3 𝜕ℎ2        𝜕𝑎2 𝜕ℎ1         𝜕𝑎1                      −𝑙𝑜𝑔𝑦ෝ𝑙
+            =
+    𝜕𝑊111         𝜕 𝑦ො   𝜕𝑎3      𝜕ℎ2 𝜕𝑎2        𝜕ℎ1 𝜕𝑎1       𝜕𝑊111
+
+
+𝑇𝑎𝑙𝑘 𝑡𝑜 𝑤𝑒𝑖𝑔ℎ𝑡   𝑇𝑎𝑙𝑘 𝑡𝑜 𝑜𝑢𝑡𝑝𝑢𝑡     𝑇𝑎𝑙𝑘 𝑡𝑜        𝑇𝑎𝑙𝑘 𝑡𝑜    𝑎𝑛𝑑 𝑛𝑜𝑤 𝑡𝑎𝑙𝑘
+   𝑑𝑖𝑟𝑒𝑐𝑡𝑙𝑦           𝑙𝑎𝑦𝑒𝑟         𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠       𝑝𝑟𝑒𝑣𝑖𝑜𝑢𝑠   𝑡𝑜 𝑡ℎ𝑒 𝑤𝑒𝑖𝑔ℎ𝑡𝑠
+                                                                                     𝑎3
+                                  ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟   ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟
+                                                                                     𝑊3                  𝑏3
+                                                                               ℎ2
+                                                                               𝑎2
+                                                                                    𝑊2
+                                                                               ℎ1                         𝑏2
+                                                                               𝑎1
+                                                                                    𝑊1
+                                                                                                              𝑏1
+                                                                                     𝑥1       𝑥2    𝑥𝑛
+
+                                                                                                          99
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Recall that,                                           −𝑙𝑜𝑔𝑦ෝ𝑙
+                 𝑎𝑘 = 𝑊𝑘 ℎ𝑘−1 + 𝑏𝑘
+
+                                                    𝑎3
+                                                    𝑊3                  𝑏3
+                                              ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                              ℎ1                         𝑏2
+                                              𝑎1
+                                                   𝑊1
+                                                                             𝑏1
+                                                    𝑥1       𝑥2    𝑥𝑛
+
+                                                                        100
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Recall that,                                           −𝑙𝑜𝑔𝑦ෝ𝑙
+                 𝑎𝑘 = 𝑊𝑘 ℎ𝑘−1 + 𝑏𝑘
+            𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖
+                  =                                 𝑎3
+            𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗
+                                                    𝑊3                  𝑏3
+                                              ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                              ℎ1                         𝑏2
+                                              𝑎1
+                                                   𝑊1
+                                                                             𝑏1
+                                                    𝑥1       𝑥2    𝑥𝑛
+
+                                                                        101
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Recall that,                                           −𝑙𝑜𝑔𝑦ෝ𝑙
+                 𝑎𝑘 = 𝑊𝑘 ℎ𝑘−1 + 𝑏𝑘
+            𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖
+                  =                                 𝑎3
+            𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗
+            𝜕𝐿 𝜃    𝜕𝐿 𝜃                            𝑊3                  𝑏3
+                  =      ℎ
+            𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗               ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                              ℎ1                         𝑏2
+                                              𝑎1
+                                                   𝑊1
+                                                                             𝑏1
+                                                    𝑥1       𝑥2    𝑥𝑛
+
+                                                                        102
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Recall that,                                           −𝑙𝑜𝑔𝑦ෝ𝑙
+                 𝑎𝑘 = 𝑊𝑘 ℎ𝑘−1 + 𝑏𝑘
+            𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖
+                  =                                 𝑎3
+            𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗
+            𝜕𝐿 𝜃    𝜕𝐿 𝜃                            𝑊3                  𝑏3
+                  =      ℎ
+            𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗               ℎ2
+                                              𝑎2
+                  𝜕𝐿(𝜃)         𝜕𝐿(𝜃)              𝑊2
+                              ⋯               ℎ1                         𝑏2
+                  𝜕𝑊𝑘11         𝜕𝑊𝑘1𝑛
+        𝛻𝑊𝑘 𝐿 𝜃 =   ⋮         ⋱   ⋮           𝑎1
+                  𝜕𝐿(𝜃)         𝜕𝐿(𝜃)
+                              ⋯                    𝑊1
+                  𝜕𝑊𝑘𝑛1         𝜕𝑊𝑘𝑛𝑛
+                                                                             𝑏1
+                                                    𝑥1       𝑥2    𝑥𝑛
+
+                                                                        103
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12   𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22   𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32   𝜕𝑊𝑘33
+
+
+
+
+                                                                                    104
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12   𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22   𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32   𝜕𝑊𝑘33
+                          𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖     𝜕𝐿 𝜃
+         𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑎𝑡,          =            =      ℎ
+                          𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗
+
+
+
+
+                                                                                    105
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12    𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22    𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32    𝜕𝑊𝑘33
+                          𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖     𝜕𝐿 𝜃
+         𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑎𝑡,          =            =      ℎ
+                          𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗
+
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘1 𝑘−1,1     𝜕𝑎𝑘1 𝑘−1,2   𝜕𝑎𝑘1 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                𝛻𝑊𝑘 𝐿 𝜃 =      ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘2 𝑘−1,1     𝜕𝑎𝑘2 𝑘−1,2    𝜕𝑎𝑘𝑖 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘3 𝑘−1,1     𝜕𝑎𝑘3 𝑘−1,2   𝜕𝑎𝑘3 𝑘−1,3                    106
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12    𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22    𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32    𝜕𝑊𝑘33
+                          𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖     𝜕𝐿 𝜃
+         𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑎𝑡,          =            =      ℎ
+                          𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗
+
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘1 𝑘−1,1     𝜕𝑎𝑘1 𝑘−1,2   𝜕𝑎𝑘1 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                𝛻𝑊𝑘 𝐿 𝜃 =      ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘2 𝑘−1,1     𝜕𝑎𝑘2 𝑘−1,2    𝜕𝑎𝑘𝑖 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘3 𝑘−1,1     𝜕𝑎𝑘3 𝑘−1,2   𝜕𝑎𝑘3 𝑘−1,3                    107
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12    𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22    𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32    𝜕𝑊𝑘33
+                          𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖     𝜕𝐿 𝜃
+         𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑎𝑡,          =            =      ℎ
+                          𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗
+
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘1 𝑘−1,1     𝜕𝑎𝑘1 𝑘−1,2   𝜕𝑎𝑘1 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                𝛻𝑊𝑘 𝐿 𝜃 =      ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘2 𝑘−1,1     𝜕𝑎𝑘2 𝑘−1,2    𝜕𝑎𝑘𝑖 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘3 𝑘−1,1     𝜕𝑎𝑘3 𝑘−1,2   𝜕𝑎𝑘3 𝑘−1,3                    108
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12    𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22    𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32    𝜕𝑊𝑘33
+                          𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖     𝜕𝐿 𝜃
+         𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑎𝑡,          =            =      ℎ
+                          𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗
+
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘1 𝑘−1,1     𝜕𝑎𝑘1 𝑘−1,2   𝜕𝑎𝑘1 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                𝛻𝑊𝑘 𝐿 𝜃 =      ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘2 𝑘−1,1     𝜕𝑎𝑘2 𝑘−1,2    𝜕𝑎𝑘𝑖 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘3 𝑘−1,1     𝜕𝑎𝑘3 𝑘−1,2   𝜕𝑎𝑘3 𝑘−1,3                    109
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Lets take a simple example of a 𝑊𝑘 𝜖 ℝ (3×3) and see what each entry looks like
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘11   𝜕𝑊𝑘12    𝜕𝑊𝑘13
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+               𝛻𝑊𝑘 𝐿 𝜃 =
+                         𝜕𝑊𝑘21   𝜕𝑊𝑘22    𝜕𝑊𝑘23
+                         𝜕𝐿(𝜃)   𝜕𝐿(𝜃)    𝜕𝐿(𝜃)
+                         𝜕𝑊𝑘31   𝜕𝑊𝑘32    𝜕𝑊𝑘33
+                          𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖     𝜕𝐿 𝜃
+         𝑊𝑒 𝑘𝑛𝑜𝑤 𝑡ℎ𝑎𝑡,          =            =      ℎ
+                          𝜕𝑊𝑘𝑖𝑗   𝜕𝑎𝑘𝑖 𝜕𝑊𝑘𝑖𝑗    𝜕𝑎𝑘𝑖 𝑘−1,𝑗
+
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘1 𝑘−1,1     𝜕𝑎𝑘1 𝑘−1,2   𝜕𝑎𝑘1 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                𝛻𝑊𝑘 𝐿 𝜃 =      ℎ              ℎ             ℎ       = 𝛻𝑎𝑘 𝐿(𝜃). ℎ𝑘−1 𝑇
+                          𝜕𝑎𝑘2 𝑘−1,1     𝜕𝑎𝑘2 𝑘−1,2    𝜕𝑎𝑘𝑖 𝑘−1,3
+                          𝜕𝐿 𝜃           𝜕𝐿 𝜃         𝜕𝐿 𝜃
+                               ℎ              ℎ             ℎ
+                          𝜕𝑎𝑘3 𝑘−1,1     𝜕𝑎𝑘3 𝑘−1,2   𝜕𝑎𝑘3 𝑘−1,3                         110
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Finally coming to biases,                              −𝑙𝑜𝑔𝑦ෝ𝑙
+             𝑎𝑘𝑖 = 𝑊𝑘𝑖𝑗 ℎ𝑘−1,𝑗 + 𝑏𝑘𝑖
+
+                                                    𝑎3
+                                                    𝑊3                  𝑏3
+                                              ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                              ℎ1                         𝑏2
+                                              𝑎1
+                                                   𝑊1
+                                                                             𝑏1
+                                                    𝑥1       𝑥2    𝑥𝑛
+
+                                                                        111
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Finally coming to biases,                              −𝑙𝑜𝑔𝑦ෝ𝑙
+             𝑎𝑘𝑖 = 𝑊𝑘𝑖𝑗 ℎ𝑘−1,𝑗 + 𝑏𝑘𝑖
+            𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖
+                  =                                 𝑎3
+             𝜕𝑏𝑘𝑖   𝜕𝑎𝑘𝑖 𝜕𝑏𝑘𝑖
+            𝜕𝐿 𝜃    𝜕𝐿 𝜃                            𝑊3                  𝑏3
+                  =
+             𝜕𝑏𝑘𝑖    𝜕𝑎𝑘𝑖                     ℎ2
+                                              𝑎2
+                                                   𝑊2
+                                              ℎ1                         𝑏2
+                                              𝑎1
+                                                   𝑊1
+                                                                             𝑏1
+                                                    𝑥1       𝑥2    𝑥𝑛
+
+                                                                        112
+Backpropagation – Computing Gradients w.r.t Parameters
+
+➢ Finally coming to biases,                                      −𝑙𝑜𝑔𝑦ෝ𝑙
+              𝑎𝑘𝑖 = 𝑊𝑘𝑖𝑗 ℎ𝑘−1,𝑗 + 𝑏𝑘𝑖
+            𝜕𝐿(𝜃) 𝜕𝐿(𝜃) 𝜕𝑎𝑘𝑖
+                  =                                         𝑎3
+             𝜕𝑏𝑘𝑖   𝜕𝑎𝑘𝑖 𝜕𝑏𝑘𝑖
+             𝜕𝐿 𝜃    𝜕𝐿 𝜃                                   𝑊3                  𝑏3
+                   =
+              𝜕𝑏𝑘𝑖    𝜕𝑎𝑘𝑖                            ℎ2
+                                                      𝑎2
+➢ We can now write the gradient w.r.t the vector 𝑏𝑘
+                                                           𝑊2
+                                                      ℎ1                         𝑏2
+                   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)
+                   𝜕𝑏𝑘1    𝜕𝑎𝑘1                       𝑎1
+         𝛻𝑏𝑘 L θ =   :   =   :   = 𝛻𝑎𝑘 L θ
+                   𝜕𝐿(𝜃)   𝜕𝐿(𝜃)                           𝑊1
+                                                                                     𝑏1
+                   𝜕𝑏𝑘𝑛    𝜕𝑎𝑘𝑛                             𝑥1       𝑥2    𝑥𝑛
+
+                                                                                113
+114
+         Part - VIII
+Backpropagation - Pseudocode
+
+
+
+
+                               115
+Backpropagation – Pseudocode
+
+➢ Finally we have all pieces of the puzzle
+
+                  𝛻aL L θ   (𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑤. 𝑟. 𝑡 𝑜𝑢𝑡𝑝𝑢𝑡 𝑙𝑎𝑦𝑒𝑟)
+
+        𝛻ℎ𝑘 L θ , 𝛻𝑎𝑘 L θ   (𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑤. 𝑟. 𝑡 ℎ𝑖𝑑𝑑𝑒𝑛 𝑙𝑎𝑦𝑒𝑟 1 ≤ 𝑘 ≤ 𝐿)
+
+        𝛻𝑤𝑘 L θ , 𝛻𝑏𝑘 L θ   (𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡 𝑤. 𝑟. 𝑡 𝑤𝑒𝑖𝑔ℎ𝑡𝑠 𝑎𝑛𝑑 𝑏𝑖𝑎𝑠𝑒𝑠 1 ≤ 𝑘 ≤ 𝐿)
+
+
+➢ We can now write the full learning algorithm
+
+
+
+
+                                                                              116
+Backpropagation – Pseudocode
+
+
+    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+     𝑡 ← 0;
+    max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+    𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝜃0 = 𝑊1 0 , … , 𝑊𝐿 0 , 𝑏1 0 , … , 𝑏𝐿 0 ;
+     𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+
+
+
+
+     𝒆𝒏𝒅
+
+
+
+
+                                                          117
+Backpropagation – Pseudocode
+
+
+    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+     𝑡 ← 0;
+    max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+    𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝜃0 = 𝑊1 0 , … , 𝑊𝐿 0 , 𝑏1 0 , … , 𝑏𝐿 0 ;
+     𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+       𝑎1 , ℎ1 , 𝑎2 , ℎ2 , … , 𝑎𝐿−1 , ℎ𝐿−1 , 𝑦ො = 𝑓𝑜𝑟𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(𝜃𝑡 )
+
+
+
+     𝒆𝒏𝒅
+
+
+
+
+                                                                             118
+Backpropagation – Pseudocode
+
+
+    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+     𝑡 ← 0;
+    max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+    𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝜃0 = 𝑊1 0 , … , 𝑊𝐿 0 , 𝑏1 0 , … , 𝑏𝐿 0 ;
+     𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+       𝑎1 , ℎ1 , 𝑎2 , ℎ2 , … , 𝑎𝐿−1 , ℎ𝐿−1 , 𝑦ො = 𝑓𝑜𝑟𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(𝜃𝑡 )
+       𝛻𝜃𝑡 = 𝑏𝑎𝑐𝑘𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(ℎ1 , ℎ2 , … , ℎ𝐿−1 , 𝑎1 , 𝑎2 , … , 𝑎𝐿−1 , 𝑦, ො
+                                                                               𝑦)
+
+
+     𝒆𝒏𝒅
+
+
+
+
+                                                                                    119
+Backpropagation – Pseudocode
+
+
+    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+     𝑡 ← 0;
+    max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+    𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑧𝑒 𝜃0 = 𝑊1 0 , … , 𝑊𝐿 0 , 𝑏1 0 , … , 𝑏𝐿 0 ;
+     𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+       𝑎1 , ℎ1 , 𝑎2 , ℎ2 , … , 𝑎𝐿−1 , ℎ𝐿−1 , 𝑦ො = 𝑓𝑜𝑟𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(𝜃𝑡 )
+       𝛻𝜃𝑡 = 𝑏𝑎𝑐𝑘𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(ℎ1 , ℎ2 , … , ℎ𝐿−1 , 𝑎1 , 𝑎2 , … , 𝑎𝐿−1 , 𝑦, ො
+                                                                               𝑦)
+        𝜃𝑡+1 ← 𝜃𝑡 − η𝛻𝜃𝑡 ;
+     𝒆𝒏𝒅
+
+
+
+
+                                                                                    120
+Backpropagation – Pseudocode
+
+
+    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝑓𝑜𝑟𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(𝜃𝑡 )
+     𝒇𝒐𝒓 𝑘 = 1 𝑡𝑜 𝐿 − 1 𝒅𝒐
+       𝑎𝑘 = 𝑏𝑘 + 𝑊𝑘 ℎ𝑘−1 ;
+       ℎ𝑘 = 𝑔(𝑎𝑘 )
+     𝒆𝒏𝒅
+     𝑎𝐿 = 𝑏𝐿 + 𝑊𝐿 ℎ𝐿−1 ;
+     𝑦ො = 𝑂(𝑎𝐿 )
+
+
+
+
+                                          121
+Backpropagation – Pseudocode
+
+
+    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝑏𝑎𝑐𝑘𝑤𝑎𝑟𝑑_𝑝𝑟𝑜𝑝𝑎𝑔𝑎𝑡𝑖𝑜𝑛(ℎ1 , ℎ2 , … , ℎ𝐿−1 , 𝑎1 , 𝑎2 , … , 𝑎𝐿−1 , 𝑦, ො
+                                                                                 𝑦)
+    # 𝐶𝑜𝑚𝑝𝑢𝑡𝑒 𝑜𝑢𝑡𝑝𝑢𝑡 𝑔𝑟𝑎𝑑𝑖𝑒𝑛𝑡
+    𝛻𝑎𝐿 𝐿 𝜃 = − 𝑒 𝑦 − 𝑦ො ;
+    𝒇𝒐𝒓 𝑘 = 1 𝑡𝑜 𝐿 − 1 𝒅𝒐
+       # Compute gradients w. r. t parameters
+       𝛻𝑊𝑘 𝐿 𝜃 = 𝛻𝑎𝑘 𝐿 𝜃 ℎ𝑘−1 𝑇 ;
+       𝛻𝑏𝑘 𝐿 𝜃 = 𝛻𝑎𝑘 𝐿 𝜃 ;
+       # Compute gradients w. r. t layer below
+       𝛻𝑊𝑘−1 𝐿 𝜃 = 𝑊𝑘 𝑇 𝛻𝑎𝑘 𝐿 𝜃 ;
+      # Compute gradients w. r. t layer below (pre − activation)
+      𝛻𝑎𝑘−1 𝐿 𝜃 = 𝛻ℎ𝑘−1 𝐿 𝜃 ⊙ [… , 𝑔′ 𝑎𝑘−1,𝑗 , … ];
+    𝒆𝒏𝒅
+
+
+                                                                                      122
+123
+Summary
+
+➢ Forward Pass: Inputs move through the network layer by layer to generate predictions and
+  compute the loss.
+➢ Error at Output Layer: Gradients are calculated at the output layer to measure how predictions
+  deviate from targets.
+➢ Error Propagation to Hidden Layers: Using the chain rule, error signals are passed backward
+  to hidden layers so every neuron learns its contribution.
+➢ Gradients w.r.t Parameters: Gradients for all weights and biases are computed, guiding
+  precise parameter updates.
+➢ Backpropagation Algorithm: Forward pass, loss calculation, backward pass, and parameter
+  updates form a systematic loop that powers deep learning.
+
+
+                                                                                             124
+

@@ -1,0 +1,599 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+       Basics of
+Distributed Computing
+
+                     by
+
+            Dr. Manas Khatua
+
+    Computer Science and Engineering
+  Indian Institute of Technology Guwahati
+     Guwahati, Assam – 781039, India.
+
+        Email: manaskhatua@iitg.ac.in
+Computing Models
+▪   Many application today require more computing power than a sequential computer can offer.
+▪   However, in silicon-based processor, the processing speed is constrained by physical law.
+
+▪   Solution: Connect multiple processors working in coordination with each other to solve grand
+    challenge problems
+
+    ❖ Fundamental shift in computing model: Sequential → Parallel
+
+
+
+                                             Sequential
+                                             Computing
+
+
+
+                                 Parallel
+                                 Computing
+
+                                                                                                   3
+Parallel Computing
+▪    In parallel computing,
+       •   a program is broken down into several units of execution,
+       •   each unit can be allocated to different processor, and
+       •   processors can communicate with each other by means of the shared memory.
+
+                                 Program   ….
+
+
+                                                              Real-life example:
+                                                              Online gaming
+
+
+
+
+    ❖ Core elements of parallel computing are CPUs.
+           ✓   We have observed significant improvement in CPU design.
+
+    ❖ Second most important aspect is parallel programming.
+           ✓   Few common approaches – Data Parallelism, Process
+               Parallelism, Farmer and Worker Model, etc.
+                                                                                       4
+Advantages of Parallel Computing
+▪   Increased Performance
+      ✓ by distributing tasks across multiple processing units
+
+▪   Scalability
+      ✓ it can efficiently handle larger workloads as the number of processing
+          units increases
+
+▪   Resource Utilization
+      ✓ it ensures that no processing power goes unused by load-balancing
+
+▪   Fault Tolerance and Reliability
+      ✓ If one CPU fails, the system can continue operating with the remaining
+          CPUs.
+
+▪   Real-time Processing
+      ✓ certain applications (e.g. video processing, real-time simulations, online
+          gaming, etc.) require rapid and continuous processing of data.
+
+                                                                                     5
+Disadvantages of Parallel Computing
+▪   Increased Complexity in System Design
+      ✓ Managing communication and synchronization between CPUs requires
+          sophisticated algorithms and hardware support.
+
+▪   Overhead in Communication
+      ✓ Multiple CPUs require efficient communication channels to exchange data
+          and synchronize tasks
+
+▪   Software Compatibility Challenges
+      ✓ Many existing software might need to be restructured or rewritten to take full
+          advantage of a multi-CPU architecture.
+
+▪   Limited Performance Gains for Non-Parallelizable Tasks
+      ✓ Tasks that involve complex dependencies or require sequential processing
+          may not benefit significantly from a multi-CPU setup.
+
+▪   Higher Initial Setup and Maintenance Costs
+      ✓ The need for additional hardware, such as interconnects, cooling solutions,
+          and power supplies, can increase the overall cost of deployment.
+                                                                                         6
+7
+Distributed Computing
+▪   Distributed Computing encompasses any architecture or system that allows
+     ✓ the computation to be broken down into units, and
+     ✓ the units are executed concurrently on different computing element.
+
+▪   Computing elements can be:
+                                                                                   Multiprocessor
+     ✓ Multiple processor in the same computer                                     System
+     ✓ Multiple core within the same processor
+     ✓ Processors in different nodes/computer
+           •   Nodes can be heterogeneous
+           •   Nodes location can be distributed
+
+
+                                                                             Multi-Core
+                                                                             System
+
+
+     4 or more Core     Intel Dual-CPU
+                        Motherboard
+                                                                                                    8
+Distributed Computing
+▪   Distributed Computing encompasses any architecture or system that allows
+     ✓ the computation to be broken down into units, and
+     ✓ the units are executed concurrently on different computing element.
+
+▪   Computing elements can be:
+     ✓ Multiple processor in the same computer
+     ✓ Multiple core within the same processor
+     ✓ Processors in different nodes/computer
+          •   Nodes can be heterogeneous
+          •   Nodes location can be distributed
+
+
+
+
+                                                                     Multicomputer System
+
+
+
+                                                                                            9
+    Distributed System
+▪   Distributed System is the base of Distributed Computing.
+
+▪   “A distributed system is a collection of independent computers that appears to its users
+    as a single coherent system” – Tanenbaum et al.
+
+➢ Distributed System focuses on
+     ✓ providing reliability, availability, scalability, fault tolerance
+         by distributing services and data across multiple nodes.
+
+
+➢ Distributed Computing focuses on
+     ✓ splitting large computational tasks into smaller chunks
+         that can be executed concurrently.
+
+      ❖ We should know the following:
+           ▪   Components of Distributed System
+           ▪   Architectural Styles of Distributed Computing
+           ▪   Communication in Distributed System
+                                                                                               10
+    Components of a Distributed System
+▪    Main Components:
+      ✓   Bottom Layer – Computer and Network hardware
+      ✓   System Software Layer – Operating Systems, Hypervisor
+      ✓   Middleware Layer – Uniform runtime environment or Framework for application deployment
+      ✓   Application Layer – Application and Services designed and developed to use middleware
+
+
+
+
+                                                                                                             11
+              Image Source: Mastering Cloud Computing by Rajkumar Buyya et al., 2nd Ed, McGraw Hill, 2024.
+12
+Architectural Styles for Distributed Computing
+▪   Among multiple layers, mainly the middleware enables distributed computing
+     ▪    Because, it provides a coherent and uniform runtime environment for applications.
+
+    ➢ There exist many different ways to organize the components
+         that constitute such an runtime environment.
+
+    ➢ The interaction among these components and their
+         responsibilities define their architecture.
+
+
+      Two major classes of architectural style:
+
+      ✓ Software Architectural Style: logical arrangement of
+        software components.
+
+      ✓ System Architectural Style: physical organization of
+        distributed systems
+                                                                                              13
+Software Architectural Styles
+▪   It is based on logical arrangement of software components.
+
+▪   It provides an intuitive view of the whole system.
+
+▪   It identifies expected interaction patterns between the components.
+
+
+    Example:
+    • Data-Centered Architecture
+    • Layered Architecture
+    • Service-Oriented Architecture
+    • Microservices Architecture
+
+
+
+
+                                                                          14
+Data-Centered Architecture
+•       Data is treated as a critical asset
+•       The system is designed around data management, storage, integrity, and retrieval processes
+        rather than just the application logic or user interfaces.
+•       Data is centrally managed and accessed by multiple applications or services, ensuring
+        consistency and coherence across the system.
+
+                                                          Examples
+                                                          •   Relational Databases
+                                                              (e.g. MySQL)
+                                                          •   ERP systems (e.g. SAP)
+
+
+
+
+    Few Advantages             Few Disadvantages
+    •     Data consistency     •   Single point failure
+    •     Data integration     •   Design complexity
+    •     Minimal redundancy   •   Lesser scalability
+                                                                                                     15
+16
+    Layered Architecture
+•   It organizes the system into hierarchical layers, each with specific functions and responsibilities
+•   Managing complexity, and scalability and reusability are the major concerns
+•   It is also called Multi-tier architecture
+
+•   Typically broken down into 3 main layers / tiers
+
+      1) Presentation Layer: main responsibility is to handle user interaction
+           and display data. E.g. user interfaces, templates, etc.
+
+      2) Logic Layer: handles the functionality of the system and processes
+           commands, makes logical decisions, and performs calculations.
+           E.g. application server, business workflows, and business rules.
+
+      3) Data Layer: back-end layer of the architecture where data is stored
+           and retrieved. E.g. database servers, database APIs, file shares
+
+
+       Few Advantages        Few Disadvantages               Examples
+       •   Modularity        •    Interaction Complexity     •       Web Applications
+       •   Reusability       •    Overhead on Layers         •       Enterprise Systems
+       •   Scalability       •    Strict Separation                                                       17
+Service-Oriented Architecture
+▪   It enables the creation of software components, known as “services”, that are provided and
+    consumed across a network
+▪   Each service is a discrete unit that performs a specific business function
+▪   One service communicates with other services through standardized protocols or service bus
+
+•   Two major roles within SOA
+      •   Service provider – advertise or publish services      Few Examples
+          in a registry, together with a service contract       •   Enterprise Systems
+                                                                    (e.g. ERP, CRM)
+      •   Service consumer – develop the required client        •   Web Services
+          components to bind and use the service; can
+          locate the service metadata in the registry
+
+
+     Few Advantages          Few Disadvantages
+     •    Flexibility        •   Management Complexity
+     •    Reusability        •   Performance Overhead
+     •    Scalability        •   Deployment and Maintenance
+     •    Interoperability   •   Security Policy for Services
+                                                                                                 18
+Microservices Architecture
+▪   An application is composed of small, independent services that each perform a specific function.
+▪   Microservices are independently deployable and scalable, allowing for changes and updates without affecting others
+▪   Each microservice manages its own data, reducing dependencies
+▪   Services interact with each other through API or lightweight protocols, often over HTTP
+
+
+
+
+Few Advantages     Few Disadvantages        Few Examples
+•   Scalability    •   Data Consistency     •   E-Commerce Platforms (e.g.
+•   Resilience     •   Complexity               Amazon uses it for user
+•   Flexibility    •   Network Overhead         authentication, payment
+                                                processing, order management)                                            19
+System Architectural Styles
+▪   It covers the physical organization of components and processes over a distributed infrastructure.
+▪   It provides a set of reference models for the deployment of such systems.
+
+▪   Two fundamental reference models:
+      ✓ Client-Server
+      ✓ Peer-to-Peer
+
+
+
+
+                                                                                                         20
+Client-Server Architecture
+•   Client-Server model is very popular in distributed computing
+•   Client and Server interact with each other through a network connection by using a given protocol.
+
+•   It is suitable in many-to-one scenarios (i.e. multiple clients and single server)
+•   Important operations – at Client end: request, accept; at Server end: listen, response.
+
+
+
+
+    Few Advantages                     Few Disadvantages
+    •   Centralized Control            •   Single Point of Failure
+    •   Resource Optimization          •   Network Dependency
+    •   Security Management            •   Performance Bottlenecks
+    •   Simplified Maintenance         •   Scalability Challenges
+
+                                                                                                         21
+Peer-to-Peer Architecture
+•   It is a symmetric architecture where all peers play the same role
+•   All peers act as both client and server.
+
+•   Two well known applications:
+      ✓ BitTorrent file sharing system
+      ✓ Skype telecommunications application
+
+
+
+
+     Few Advantages          Few Disadvantages
+     •   Fault Tolerance     •   Security
+     •   Scalability         •   Performance Variability
+     •   Cost Efficiency     •   Complex Management
+                                                                        22
+23
+    Communication in Distributed System
+    •    Inter-Process Communication (IPC) in distributed systems is crucial for enabling processes across
+         different nodes or computers to exchange data and coordinate activities.
+
+
+                                             •    At the lower level, Sockets is
+                                                  the IPC primitive for realizing
+                                                  communication between
+                                                  distributed processes.
+
+
+
+                                                                                         IPC in a system
+•       Approaches for IPC:              •       Patterns in communication:
+          •   Shared Memory                        •   Point-to-Point
+          •   Message Queueing                     •   Publish-Subscribe
+          •   Remote Procedure Calls               •   Request-Reply
+          •   Distributed Object Framework
+          •   Web Services
+                                                                                                             24
+Sockets
+•   Sockets provide low-level interface for network communication between processes running on
+    different computers.
+
+•   They allow processes to establish connections, send data streams (in TCP) or datagrams (in UDP),
+    and receive responses.
+•   Sockets are the backbone for implementing higher-level communication protocols.
+
+                                                                                       •   Components of a Socket:
+                                                                                            •   IP Address
+                                                                                            •   Port Number
+
+
+
+
+                                                                                                                     25
+      Image Source: https://www.baeldung.com/cs/send-recv-parallel-calls-same-socket
+Architectural Patterns in Communication
+Point-to-Point systems enable communication between components who know each other.
+
+•   There is no central infrastructure that dispatches the messages.
+
+•   The communication is initiated by the sender of the message.
+
+
+Request-Reply model ensures that there is a reply for each message
+requested by a process
+
+•   It does not concentrate on the number of components involved in
+    communication, but on how the interaction evolves.
+
+•   Unlike point-to-point model, there is a central infrastructure, called
+    Server, that dispatches the messages to requester, called Client.
+
+•   It is most popular in distributed system
+
+                                                                                      26
+Architectural Patterns in Communication
+•     Publish-subscribe (pub-sub) systems enable communication between components
+      without requiring them to directly know each other
+
+•     Publishers publish messages to topics, and subscribers receive messages based
+      on their subscriptions in specific topics.
+
+•     This model supports one-to-many communication and is scalable for large-scale
+      distributed systems.
+
+
+
+
+    MQTT (Message Queuing Telemetry Transport)                                    AMQP (Advanced Message Queuing Protocol)
+                                                                                                                                         27
+          Image Source: https://www.innorobix.com/message-queuing-telemetry-transport-mqtt/, https://www.wallarm.com/what/what-is-amqp
+28
+    Message Passing / Message Queuing
+•   Message passing involves sending data directly from one process to another.
+•   Message passing can be either synchronous (the sender waits for acknowledgment)
+    or asynchronous (the sender doesn't wait for the receiver to process the message).
+
+•   In message queue model, messages are placed into a queue,
+    which acts as an intermediary between the sender and receiver.
+•   Message queues typically facilitate asynchronous
+    communication.
+
+•   Message queues provide a more robust and scalable way to
+    handle communication, especially in distributed and
+    asynchronous systems.
+
+
+    ✓ These are implemented using various protocols like
+        TCP/IP, or higher-level protocols like AMQP, MQTT
+                                                                                         29
+    Remote Procedure Call (RPC)
+•    RPC allows extending the concept of a procedure call beyond the boundaries of a process and a single memory
+     address space.
+•    The called procedure and calling procedure may be on the same system or on different systems in a network
+
+•    Marshaling in RPC converts parameters and return values into a form that is suitable to be transported over a
+     network through a sequence of bytes.
+                                                                                                        •   RPC follows Client-Server model.
+
+
+
+
+                                                          Server Skeleton
+
+
+
+
+                                                                                                                                               30
+        Image Source: https://www.druby.org/sidruby/2-1-understanding-distributed-object-systems.html
+    Distributed Object Framework
+•    Distributed object frameworks allowing objects to be distributed across a heterogeneous network
+     and provide facilities so that they can coherently act as if they were in the same address space.
+
+•    It leverage the basic mechanism of RPC.
+•    It extends object-oriented programming system to be distributed
+
+                                                                                                       •   It gives the illusion of interaction with a local instance
+                                                                                                           while invoking remote methods.
+                                                                                                       •   This is done by mechanism called - stub & skeleton
+
+                                                                                                            Technologies for distributed object
+                                                                                                            programming:
+                                                        Server Skeleton
+                                                                                                            •    Common object request broker
+                                                                                                                 architecture (CORBA)
+                                                                                                            •    Distributed component object model
+                                                                                                                 (DCOM/COM+)
+                                                                                                            •    Java remote method invocation (RMI)
+                                                                                                            •    .NET remoting
+                                                                                                                                                                    31
+       Image Source: https://www.druby.org/sidruby/2-1-understanding-distributed-object-systems.html
+32
+    Web Services
+•   Web service leverages Internet technologies for propagating messages between client and
+    server applications
+•   A Web service exposes a set of operations that can be invoked remotely over the Internet.
+•   Web services are made accessible by being hosted in a Web Server.
+
+                                                                        •     Several aspects make Web services to its best:
+
+                                                                                 a)     Supports interoperability across different platforms
+                                                                                        and programming languages.
+
+                                                                                 b)     Uses vendor agnostic standards such as HTTP,
+                                                                                        SOAP, XML, WSDL, REST in communication.
+
+                                                                                 c)     The quick composition of services is provided by
+                                                                                        connecting heterogeneous software systems at ease
+
+
+
+          HTTP (Hypertext Transfer Protocol); SOAP (Simple Object Access Protocol); WSDL (Web Services Description Language); XML (Extensible Markup Language);   33
+          REST (Representational state transfer); UDDI (Universal Description, Discovery, and Integration)
+How Does Web Service Work?
+1) System architect develop a Web service and deploy it in compatible
+    Web or Application Server.
+
+2) The service description document, expressed by WSDL, can be either
+    uploaded to a global registry or attached as a metadata to the service.
+
+3) Service consumers can look up and discover services in global catalogs
+    using UDDI or, most likely, directly retrieve the service metadata by
+    interrogating the Web service first.
+
+4) The Web service description document allows service consumers to
+    automatically generate clients for the given service and embed them in
+    their existing application.
+
+
+
+
+                                                                                                           34
+            WSDL: Web Service Definition Language; UDDI: Universal Description Discovery and Integration
+    How Does Web Service Work?
+5) The client would use requests to send a sequence of web service calls to a server that would
+     host the actual web service.
+      •   RPC is used to make these requests.
+
+6) The data, that is exchanged between the client and the server, is typically an XML file.
+
+7) For transmitting XML data between applications, Web Services employ SOAP.
+
+
+
+•   Web services are made accessible through Internet. So, HTTP is the
+    mostly used transport protocol for interacting with Web services.
+
+•   Most relevant and lightweight alternative to SOAP/XML pair is REST
+
+
+
+
+                                                                                                  35
+             SOAP (Simple Object Access Protocol); REST (Representational State Transfer)
+36
+    Associated Technologies in Web Service
+SOAP (Simple Object Access Protocol)
+•    It is a platform-independent messaging protocol.
+
+•    SOAP is built for sending XML data in the form of SOAP Messages.
+
+WSDL (Web Services Description Language)
+•    WSDL is XML-based language for the description of Web Services.
+•    It defines the interface of a Web Service in terms of methods to be
+     called, and types and structures of the parameters and return
+     values.
+
+UDDI (Universal Description, Discovery, and Integration)
+•    UDDI is a standard for specifying, publishing and discovering a
+     service provider's online services.
+•    UDDI provides a repository where WSDL files can be hosted             37
+    Associated Technologies in Web Service
+(REST) REpresentational State Transfer
+•   REST provides a model for designing network based software
+    systems utilizing the client-server model
+•   It leverages the facilities of HTTP for inter-process communication
+      •   HTTP methods: GET, PUT, POST, and DELETE constitute a minimal
+          set of operations to retrieving, adding, modifying, and deleting data.
+
+•   The data is still transmitted by using XML as part of the HTTP
+    content but the additional markup required by SOAP is removed.
+•   RESTful Web API are quite popular as it is lightweight and simple
+
+
+JSON (Javascript Standard Object Notation)
+•   An alternative to XML is JSON which allows representing objects and
+    collection of objects in a platform independent manner.
+                                                                                   38
+Summary of Learning
+▪ Computing Models
+     ▪ Sequential; Parallel; Distributed
+
+▪ Introduction to Distributed Systems
+
+▪ Components of Distributed System
+
+▪ Architectural Styles of Distributed Computing
+     ▪ Software Architectural Style; System Architectural Style
+
+▪ Communication in Distributed System
+     ▪ Architectural Pattern in Communication
+          ▪ Pub-Sub; Request-Response; Point-to-Point
+
+
+     ▪ Logical Models for Inter-Process Communication
+          ▪ Message Passing; Message Queuing; Remote Procedure
+            Calls; Distributed Object Framework; Web Services
+                                                                  39
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                40
+

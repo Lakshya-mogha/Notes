@@ -1,0 +1,1680 @@
+Bachelor of Science (Honours) in Data Science and Artificial Intelligence
+
+              DA302: Deep Learning Essentials
+
+
+
+                               Module 3
+
+                    Feed Forward Neural Networks
+Learning objective of Module 3
+
+
+
+
+➢ Understand the foundational concepts of Gradient Descent and Feed
+  Forward Neural Networks.
+
+
+
+
+                                                                  2
+Parts
+
+➢ Gradient Descent
+
+➢ Gradient Descent for Sigmoid Neuron
+
+➢ Introduction to Feed Forward Neural Network
+
+➢ Gradient Descent for FFN Learning Parameters
+
+➢ Loss Functions
+
+
+
+
+                                                 3
+    Part - I
+Gradient Descent
+
+
+
+
+                   5
+So far we covered Error Surface for guess work
+
+➢ Since we have only 2 data points and 2 parameters (𝑤, 𝑏) we can easily plot 𝐿(𝑤, 𝑏) for
+  different values of (𝑤, 𝑏) and pick the one where 𝐿(𝑤, 𝑏) is minimum
+➢ But of course, this becomes intractable once you have many more data points and many
+  more parameters !!
+➢ Further, even here we have plotted the
+  error surface only for a small range of
+  (w, b) [from (−6, +6) and not from
+  (−∞,+∞)]
+
+
+
+
+                                                                                            6
+So far we covered Error Surface for guess work
+
+➢ Is there a more efficient and principled way of finding a better way of traversing the error
+  surface so that we can reach the minimum value quickly without resorting to brute force search
+  or guess work?
+
+➢ Yes!
+
+
+                                Gradient Descent Algorithm!!
+
+
+
+
+                                                                                               7
+So far we covered Typical supervised ML setup of a Sigmoid Neuron
+
+➢ Data: 𝑥𝑖 , 𝑦𝑖 𝑁
+                𝑖=1
+
+
+➢ Model: Approximation of the relation between x and y
+                                                    1
+                                         𝑦ො =           𝑇
+                                                1 + 𝑒 −𝑤 𝑥
+
+➢ Parameters: 𝒘 is a parameter which needs to be learned from the data
+
+➢ Learning algorithm: An algorithm for learning the parameter 𝒘 of the model.
+
+➢ Objective/Loss/Error function: To guide the learning algorithm,
+                                                   𝑁
+                                             1
+                                       𝐿(𝑤) = ෍(𝑦ො𝑖 − 𝑦𝑖 )2
+                                             𝑁
+                                                  𝑖=1
+
+
+                                                                                8
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+
+
+
+
+                                                               9
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+                   𝜃 = [𝑤 , 𝑏]
+                                                               𝜃
+
+
+
+
+                                                                   10
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+                    𝜃 = [𝑤 , 𝑏]
+                                                               𝜃
+➢ Change in value of w, b (the small value to be added to
+  𝜃 to move towards the direction of less error),
+                  ∆𝜃 = [∆𝑤 , ∆𝑏]
+                                                                   ∆𝜃
+
+
+
+
+                                                                        11
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+                    𝜃 = [𝑤 , 𝑏]
+                                                               𝜃    𝜃𝑛𝑒𝑤
+➢ Change in value of w, b (the small value to be added to
+  𝜃 to move towards the direction of less error),
+                  ∆𝜃 = [∆𝑤 , ∆𝑏]
+                                                                   ∆𝜃
+➢ Adding 𝜃 to ∆𝜃 we get, 𝜃𝑛𝑒𝑤 = 𝜃 + ∆𝜃
+                  𝜃𝑛𝑒𝑤 = [𝑤𝑛𝑒𝑤 , 𝑏𝑛𝑒𝑤 ]
+
+
+
+
+                                                                           12
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+                    𝜃 = [𝑤 , 𝑏]
+                                                               𝜃    𝜃𝑛𝑒𝑤
+➢ Change in value of w, b (the small value to be added to
+  𝜃 to move towards the direction of less error),
+                  ∆𝜃 = [∆𝑤 , ∆𝑏]
+                                                                   ∆𝜃
+➢ Adding 𝜃 to ∆𝜃 we get, 𝜃𝑛𝑒𝑤 = 𝜃 + ∆𝜃
+                  𝜃𝑛𝑒𝑤 = [𝑤𝑛𝑒𝑤 , 𝑏𝑛𝑒𝑤 ]
+➢ Consider we move in the direction of ∆𝜃
+
+
+
+
+                                                                           13
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+                    𝜃 = [𝑤 , 𝑏]
+                                                                    𝜃             𝜃𝑛𝑒𝑤
+➢ Change in value of w, b (the small value to be added to
+  𝜃 to move towards the direction of less error),
+                  ∆𝜃 = [∆𝑤 , ∆𝑏]
+                                                                     𝜂. ∆𝜃       ∆𝜃
+➢ Adding 𝜃 to ∆𝜃 we get, 𝜃𝑛𝑒𝑤 = 𝜃 + ∆𝜃
+                  𝜃𝑛𝑒𝑤 = [𝑤𝑛𝑒𝑤 , 𝑏𝑛𝑒𝑤 ]
+➢ Consider we move in the direction of ∆𝜃
+
+➢ Let us be a bit conservative: move only by a small amount 𝜂 instead of moving by large steps
+                 𝜃𝑛𝑒𝑤 = 𝜃 + 𝜂∆𝜃
+
+
+                                                                                                 14
+Gradient Descent
+
+➢ Consider randomly initialized, Vector of parameters 𝜃 ∈ ℝ2
+                    𝜃 = [𝑤 , 𝑏]
+                                                                    𝜃             𝜃𝑛𝑒𝑤
+➢ Change in value of w, b (the small value to be added to
+  𝜃 to move towards the direction of less error),
+                  ∆𝜃 = [∆𝑤 , ∆𝑏]
+                                                                     𝜂. ∆𝜃       ∆𝜃
+➢ Adding 𝜃 to ∆𝜃 we get, 𝜃𝑛𝑒𝑤 = 𝜃 + ∆𝜃
+                  𝜃𝑛𝑒𝑤 = [𝑤𝑛𝑒𝑤 , 𝑏𝑛𝑒𝑤 ]
+➢ Consider we move in the direction of ∆𝜃
+
+➢ Let us be a bit conservative: move only by a small amount 𝜂 instead of moving by large steps
+                 𝜃𝑛𝑒𝑤 = 𝜃 + 𝜂∆𝜃
+
+➢ What is the right ∆𝜃 to use? (can be determined using Taylor series)
+                                                                                                 15
+Gradient Descent
+
+➢ Taylor Series
+  ❑ Taylor series is a way of approximating any continuously differentiable function 𝐿(𝑤) using
+    polynomials of degree n. The higher the degree the better the approximation!
+  ❑ For ease of notation let ∆𝜃 = 𝑢 , then from Taylor Series, we have
+                                𝑇
+                                         𝜂2 𝑇 2        𝜂3  𝜂4
+             𝐿 𝜃 + 𝜂𝑢 = 𝐿 𝜃 + 𝜂𝑢 𝛻𝜃 𝐿 𝜃 + 𝑢 𝛻 𝜃 𝐿 𝜃 𝑢 + … + …
+                                         2!            3!  4!
+
+
+
+
+                                                                                                  16
+Gradient Descent
+
+➢ Taylor Series
+  ❑ Taylor series is a way of approximating any continuously differentiable function 𝐿(𝑤) using
+    polynomials of degree n. The higher the degree the better the approximation!
+  ❑ For ease of notation let ∆𝜃 = 𝑢 , then from Taylor Series, we have
+                                  𝑇
+                                         𝜂2 𝑇 2        𝜂3  𝜂4
+             𝐿 𝜃 + 𝜂𝑢 = 𝐿 𝜃 + 𝜂𝑢 𝛻𝜃 𝐿 𝜃 + 𝑢 𝛻 𝜃 𝐿 𝜃 𝑢 + … + …
+                                         2!            3!  4!
+             𝐿 𝜃 + 𝜂𝑢 = 𝐿 𝜃 + 𝜂 ∗ 𝜇𝑇 𝛻𝜃 𝐿(𝜃)    𝑆𝑖𝑛𝑐𝑒 𝜂 𝑖𝑠 𝑡𝑦𝑝𝑖𝑐𝑎𝑙𝑙𝑦 𝑠𝑚𝑎𝑙𝑙, 𝜂2 , 𝜂3 , … , → 0
+
+
+
+
+                                                                                                  17
+Gradient Descent
+
+➢ Taylor Series
+  ❑ Taylor series is a way of approximating any continuously differentiable function 𝐿(𝑤) using
+    polynomials of degree n. The higher the degree the better the approximation!
+  ❑ For ease of notation let ∆𝜃 = 𝑢 , then from Taylor Series, we have
+                                  𝑇
+                                         𝜂2 𝑇 2        𝜂3  𝜂4
+             𝐿 𝜃 + 𝜂𝑢 = 𝐿 𝜃 + 𝜂𝑢 𝛻𝜃 𝐿 𝜃 + 𝑢 𝛻 𝜃 𝐿 𝜃 𝑢 + … + …
+                                         2!            3!  4!
+             𝐿 𝜃 + 𝜂𝑢 = 𝐿 𝜃 + 𝜂 ∗ 𝜇𝑇 𝛻𝜃 𝐿(𝜃)      𝑆𝑖𝑛𝑐𝑒 𝜂 𝑖𝑠 𝑡𝑦𝑝𝑖𝑐𝑎𝑙𝑙𝑦 𝑠𝑚𝑎𝑙𝑙, 𝜂2 , 𝜂3 , … , → 0
+
+
+  ❑ Note that the move ηu would be favourable only if
+
+                  𝐿 𝜃 + 𝜂𝑢 − 𝐿 𝜃 < 0    i.e., if the new loss is less than the previous loss
+
+
+
+                                                                                                  18
+Gradient Descent
+
+              𝐿 𝜃 + 𝜂𝑢 − 𝐿 𝜃 < 0     i.e., if the new loss is less than the previous loss
+
+➢ This implies,
+
+            𝜇𝑇 𝛻𝜃 𝐿 𝜃 < 0     𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝐿 𝜃 + 𝜂𝑢 − 𝐿 𝜃 = 𝜂 ∗ 𝜇𝑇 𝛻𝜃 𝐿 𝜃 𝑎𝑛𝑑 𝜂 𝑖𝑠 𝑎 + 𝑣𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡
+
+➢ But what is the range of 𝜇𝑇 𝛻𝜃 𝐿 𝜃 ?
+
+
+
+
+                                                                                                19
+Gradient Descent
+
+              𝐿 𝜃 + 𝜂𝑢 − 𝐿 𝜃 < 0     i.e., if the new loss is less than the previous loss
+
+➢ This implies,
+
+            𝜇𝑇 𝛻𝜃 𝐿 𝜃 < 0     𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝐿 𝜃 + 𝜂𝑢 − 𝐿 𝜃 = 𝜂 ∗ 𝜇𝑇 𝛻𝜃 𝐿 𝜃 𝑎𝑛𝑑 𝜂 𝑖𝑠 𝑎 + 𝑣𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡
+
+➢ But what is the range of 𝜇𝑇 𝛻𝜃 𝐿 𝜃 ?
+
+
+➢ Let β be the angle between 𝜇 and 𝛻𝜃 𝐿 𝜃 , since 𝜇 𝑇 𝛻𝜃 𝐿 𝜃 is a dot product, we can write,
+
+                                    𝜇𝑇 𝛻𝜃 𝐿 𝜃
+                       −1 ≤ 𝑐𝑜𝑠𝛽 = 𝑇                ≤1
+                                   𝑢 ∗ 𝛻𝜃 𝐿 𝜃
+
+
+
+                                                                                                20
+Gradient Descent
+
+              𝐿 𝜃 + η𝑢 − 𝐿 𝜃 < 0      i.e., if the new loss is less than the previous loss
+
+➢ This implies,
+
+            𝜇𝑇 𝛻𝜃 𝐿 𝜃 < 0     𝑏𝑒𝑐𝑎𝑢𝑠𝑒 𝐿 𝜃 + 𝜂𝑢 − 𝐿 𝜃 = 𝜂 ∗ 𝜇𝑇 𝛻𝜃 𝐿 𝜃 𝑎𝑛𝑑 𝜂 𝑖𝑠 𝑎 + 𝑣𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡
+
+➢ But what is the range of 𝜇𝑇 𝛻𝜃 𝐿 𝜃 ?
+
+
+➢ Let β be the angle between 𝜇 and 𝛻𝜃 𝐿 𝜃 , since 𝜇 𝑇 𝛻𝜃 𝐿 𝜃 is a dot product, we can write,
+
+                                    𝜇𝑇 𝛻𝜃 𝐿 𝜃
+                       −1 ≤ 𝑐𝑜𝑠𝛽 = 𝑇                ≤1
+                                   𝑢 ∗ 𝛻𝜃 𝐿 𝜃
+➢ Multiply throughout by, 𝑘 = 𝑢𝑇 ∗ 𝛻𝜃 𝐿 𝜃       we get,
+
+                            −𝑘 ≤ 𝑘 ∗ 𝑐𝑜𝑠𝛽 = 𝜇𝑇 𝛻𝜃 𝐿 𝜃 ≤ 𝑘
+                                                                                                21
+Gradient Descent
+
+                          −𝑘 ≤ 𝑘 ∗ 𝑐𝑜𝑠𝛽 = 𝜇𝑇 𝛻𝜃 𝐿 𝜃 ≤ 𝑘
+
+
+➢ Thus, 𝐿 𝜃 + η𝑢 − 𝐿 𝜃 = 𝜇𝑇 𝛻𝜃 𝐿 𝜃 = 𝑘 ∗ 𝑐𝑜𝑠𝛽 is most negative when cos(𝛽) = −1 𝑖. 𝑒. , 𝛽 = 180°
+
+
+➢ The direction 𝑢 that we intend to move in should be at 180° w.r.t. the gradient
+
+
+➢ In other words, we need to move in a direction opposite to the gradient
+
+
+
+
+                                                                                               22
+Gradient Descent
+
+➢ Parameter update rule
+                                  𝑤𝑡+1 = 𝑤𝑡 − 𝜂𝛻𝑤𝑡
+                                  𝑏𝑡+1 = 𝑏𝑡 − 𝜂𝛻𝑏𝑡
+
+                   Where
+                                  𝜕𝐿(𝑤, 𝑏)
+                          𝛻𝑤𝑡 =            𝑎𝑡 𝑤 = 𝑤𝑡 𝑎𝑛𝑑 𝑏 = 𝑏𝑡
+                                    𝜕𝑤
+                                  𝜕𝐿(𝑤, 𝑏)
+                          𝛻𝑏𝑡 =            𝑎𝑡 𝑤 = 𝑤𝑡 𝑎𝑛𝑑 𝑏 = 𝑏𝑡
+                                    𝜕𝑏
+
+➢ So, we now have a more principled way of moving in the (w, b) plane than our “guess work”
+  algorithm till convergence.
+
+
+
+                                                                                              23
+Gradient Descent
+
+➢ Algorithm
+                  𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+                    𝑡 ← 0;
+                    max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+                    𝐰𝐡𝐢𝐥𝐞 t < max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+                      𝑤𝑡+1 ← 𝑤𝑡 − 𝜂𝛻𝑤𝑡 ;
+                      𝑏𝑡+1 ← 𝑏𝑡 − 𝜂𝛻𝑏𝑡 ;
+                    𝒆𝒏𝒅
+
+
+
+➢ To see this algorithm in practice, let us first derive ∇w and ∇b for sigmoid neuron
+
+
+
+
+                                                                                        24
+              Part - II
+Gradient Descent with Sigmoid Neuron
+
+
+
+
+                                       26
+Gradient Descent for Sigmoid Neuron
+
+➢ To see this algorithm in practice let us first derive ∇w and ∇b for our      𝑦ො = 𝑓(𝑥)
+  toy neural network
+➢ Let us assume there is only one point to fit
+               𝐿 𝑤, 𝑏 = (𝑓 𝑥 − 𝑦)2
+
+
+
+
+                                                                                𝑤
+
+
+                                                                        1         𝑥
+                                                                                      1
+                                                                      𝑓(𝑥) =
+                                                                               1 + 𝑒 −(𝑤𝑥+𝑏)
+
+
+                                                                                               27
+Gradient Descent for Sigmoid Neuron
+
+➢ To see this algorithm in practice let us first derive ∇w and ∇b for our      𝑦ො = 𝑓(𝑥)
+  toy neural network
+➢ Let us assume there is only one point to fit
+               𝐿 𝑤, 𝑏 = (𝑓 𝑥 − 𝑦)2
+
+
+                   𝜕𝐿(𝑤, 𝑏)    𝜕
+            𝛻𝑤 =            =    (𝑓 𝑥 − 𝑦)2
+                     𝜕𝑤       𝜕𝑤
+                                                                                𝑤
+
+
+                                                                        1         𝑥
+                                                                                      1
+                                                                      𝑓(𝑥) =
+                                                                               1 + 𝑒 −(𝑤𝑥+𝑏)
+
+
+                                                                                               28
+Gradient Descent for Sigmoid Neuron
+
+➢ To see this algorithm in practice let us first derive ∇w and ∇b for our      𝑦ො = 𝑓(𝑥)
+  toy neural network
+➢ Let us assume there is only one point to fit
+               𝐿 𝑤, 𝑏 = (𝑓 𝑥 − 𝑦)2
+
+
+                   𝜕𝐿(𝑤, 𝑏)    𝜕
+            𝛻𝑤 =            =    (𝑓 𝑥 − 𝑦)2
+                     𝜕𝑤       𝜕𝑤
+                                𝜕                                               𝑤
+            𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗    (𝑓 𝑥 − 𝑦)
+                               𝜕𝑤
+                                  𝜕                                     1         𝑥
+            𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗      𝑓 𝑥
+                                 𝜕𝑤                                                   1
+                                                                      𝑓(𝑥) =
+                                𝜕       1                                      1 + 𝑒 −(𝑤𝑥+𝑏)
+            𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗
+                               𝜕𝑤 1 + 𝑒 −(𝑤𝑥+𝑏)
+                                                                                               29
+Gradient Descent for Sigmoid Neuron
+                            𝜕       1
+      𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗
+                           𝜕𝑤 1 + 𝑒 −(𝑤𝑥+𝑏)
+
+
+
+
+                                              30
+Gradient Descent for Sigmoid Neuron
+                            𝜕       1          𝜕       1
+      𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗
+                           𝜕𝑤 1 + 𝑒 −(𝑤𝑥+𝑏)   𝜕𝑤 1 + 𝑒 −(𝑤𝑥+𝑏)
+                                                        −1            𝜕
+                                              =          − 𝑤𝑥+𝑏  2
+                                                                   ∗    𝑒 −(𝑤𝑥+𝑏)
+                                                  (1 + 𝑒        )    𝜕𝑤
+                                                        −1                               𝜕
+                                              =                       ∗   𝑒 −(𝑤𝑥+𝑏) .      (− 𝑤𝑥 + 𝑏 )
+                                                  (1 + 𝑒 − 𝑤𝑥+𝑏 )   2                   𝜕𝑤
+                                                      −1          𝑒 − 𝑤𝑥+𝑏
+                                              =                ∗                          ∗ −𝑥
+                                                (1 + 𝑒 − 𝑤𝑥+𝑏 ) 1 + 𝑒 − 𝑤𝑥+𝑏
+                                                         1        𝑒 − 𝑤𝑥+𝑏
+                                              =                ∗                          ∗ 𝑥
+                                                (1 + 𝑒 − 𝑤𝑥+𝑏 ) 1 + 𝑒 − 𝑤𝑥+𝑏
+                                              = 𝑓(𝑥)(1 − 𝑓(𝑥))
+
+
+
+
+                                                                                                     31
+Gradient Descent for Sigmoid Neuron
+                            𝜕       1               𝜕       1
+      𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗
+                           𝜕𝑤 1 + 𝑒 −(𝑤𝑥+𝑏)        𝜕𝑤 1 + 𝑒 −(𝑤𝑥+𝑏)
+                                                             −1            𝜕
+      𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥        ∗𝑥   =                    ∗    𝑒 −(𝑤𝑥+𝑏)
+                                                       (1 + 𝑒 − 𝑤𝑥+𝑏 )2   𝜕𝑤
+                                                             −1                               𝜕
+                                                   =                       ∗   𝑒 −(𝑤𝑥+𝑏) .      (− 𝑤𝑥 + 𝑏 )
+                                                       (1 + 𝑒 − 𝑤𝑥+𝑏 )   2                   𝜕𝑤
+                                                           −1          𝑒 − 𝑤𝑥+𝑏
+                                                   =                ∗                          ∗ −𝑥
+                                                     (1 + 𝑒 − 𝑤𝑥+𝑏 ) 1 + 𝑒 − 𝑤𝑥+𝑏
+                                                              1        𝑒 − 𝑤𝑥+𝑏
+                                                   =                ∗                          ∗ 𝑥
+                                                     (1 + 𝑒 − 𝑤𝑥+𝑏 ) 1 + 𝑒 − 𝑤𝑥+𝑏
+                                                   = 𝑓(𝑥)(1 − 𝑓(𝑥))
+
+
+
+
+                                                                                                          32
+Gradient Descent for Sigmoid Neuron
+                                                       𝑦ො = 𝑓(𝑥)
+➢ So, if we have only one point (x, y),
+                                                                            1
+           𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥   ∗𝑥              𝑓(𝑥) =
+                                                                       1 + 𝑒 −(𝑤𝑥+𝑏)
+           𝛻𝑏 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥
+
+                                                        𝑤
+
+                                                   1     𝑥
+
+
+
+
+                                                                                 33
+Gradient Descent for Sigmoid Neuron
+                                                           𝑦ො = 𝑓(𝑥)
+➢ So, if we have only one point (x, y),
+                                                                                1
+           𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥   ∗𝑥                  𝑓(𝑥) =
+                                                                           1 + 𝑒 −(𝑤𝑥+𝑏)
+           𝛻𝑏 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥
+
+                                                            𝑤
+
+➢ For two points,                                      1     𝑥
+                  2
+
+           𝛻𝑤 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖   ∗ 𝑥𝑖
+                 𝑖=1
+
+
+
+
+                                                                                     34
+Gradient Descent for Sigmoid Neuron
+                                                            𝑦ො = 𝑓(𝑥)
+➢ So, if we have only one point (x, y),
+                                                                                 1
+           𝛻𝑤 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥   ∗𝑥                   𝑓(𝑥) =
+                                                                            1 + 𝑒 −(𝑤𝑥+𝑏)
+           𝛻𝑏 = 2 ∗ 𝑓 𝑥 − 𝑦 ∗ 𝑓 𝑥 ∗ 1 − 𝑓 𝑥
+
+                                                             𝑤
+
+➢ For two points,                                       1     𝑥
+                  2
+
+           𝛻𝑤 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖    ∗ 𝑥𝑖
+                 𝑖=1
+                  2
+
+            𝛻𝑏 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖
+                 𝑖=1
+
+
+                                                                                      35
+Gradient Descent for Sigmoid Neuron
+
+➢ Algorithm
+                    𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+                     𝑡 ← 0;
+                     max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+                     𝐰𝐡𝐢𝐥𝐞 t < max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+                        𝑤𝑡+1 ← 𝑤𝑡 − 𝜂𝛻𝑤𝑡 ;
+                        𝑏𝑡+1 ← 𝑏𝑡 − 𝜂𝛻𝑏𝑡 ;
+                     𝒆𝒏𝒅
+➢ For 2 points,
+                        2
+
+                  𝛻𝑤 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖   ∗ 𝑥𝑖
+                       𝑖=1
+                        2
+
+                  𝛻𝑏 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖
+                       𝑖=1
+                                                              36
+Gradient Descent for Sigmoid Neuron
+
+➢ Algorithm
+                  𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+                   𝑡 ← 0;
+                   max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+                   𝐰𝐡𝐢𝐥𝐞 t < max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐
+                     𝑤𝑡+1 ← 𝑤𝑡 − 𝜂𝛻𝑤𝑡 ;
+                     𝑏𝑡+1 ← 𝑏𝑡 − 𝜂𝛻𝑏𝑡 ;
+                   𝒆𝒏𝒅
+➢ For N points,
+                     𝑁
+                  2
+              𝛻𝑤 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖   ∗ 𝑥𝑖
+                  𝑁
+                     𝑖=1
+                     𝑁
+                  2
+              𝛻𝑏 = ෍ 𝑓 𝑥𝑖 − 𝑦𝑖 ∗ 𝑓 𝑥𝑖 ∗ 1 − 𝑓 𝑥𝑖
+                  𝑁
+                     𝑖=1
+                                                          37
+Typical SML setup of a Sigmoid Neuron with Gradient Descent
+
+➢ Data: 𝑥𝑖 , 𝑦𝑖 𝑁
+                𝑖=1
+
+
+➢ Model: Approximation of the relation between x and y
+                                                      1
+                                         𝑦ො =             𝑇
+                                                1 + 𝑒 −𝑤 𝑥
+
+➢ Parameters: w is a parameter which needs to be learned from the data
+
+ ➢ Learning algorithm: Gradient descent algorithm for learning the parameters 𝑤 of the model.
+
+➢ Objective/Loss/Error function: To guide the learning algorithm,
+                                                  𝑁
+                                             1
+                                       𝐿(𝑤) = ෍(𝑦ො𝑖 − 𝑦𝑖 )2
+                                             𝑁
+                                                  𝑖=1
+
+
+                                                                                           38
+Typical SML setup of a Sigmoid Neuron with Gradient Descent
+
+
+         Input        Sigmoid Neuron   Loss Function   Gradients   Update rule
+
+
+
+➢ The training loop works like
+
+      ❑ Take input.
+      ❑ Compute prediction.
+      ❑ Compute loss.
+      ❑ Compute gradients.
+      ❑ Update parameters.
+      ❑ Repeat until convergence.
+                                                                                 39
+                 Part - III
+Introduction to Feed Forward Neural Networks
+
+
+
+
+                                               41
+Feed Forward Neural Network
+
+➢ A feedforward neural network is a neural network where the connections between the nodes
+  do not form any cycles.
+
+➢ In other words, the data flows only in one direction — from input to output
+
+
+
+
+                                                                                             42
+Feed Forward Neural Network
+
+➢ The input to the network is an 𝑛-dimensional vector.
+
+
+
+
+                                                         𝑥1   𝑥2   𝑥𝑛
+
+                                                                        43
+Feed Forward Neural Network
+
+➢ The input to the network is an 𝑛-dimensional vector.
+
+➢ The network contains 𝐿 − 1 hidden layers (2, in this
+  case) having n neurons each.
+
+
+
+
+                                                         𝑥1   𝑥2   𝑥𝑛
+
+                                                                        44
+Feed Forward Neural Network
+
+➢ The input to the network is an 𝑛-dimensional vector
+
+➢ The network contains 𝐿 − 1 hidden layers (2, in this
+  case) having n neurons each
+
+➢ Finally, there is one output layer containing 𝑘
+  neurons (say, corresponding to 𝑘 classes)
+
+
+
+
+                                                         𝑥1   𝑥2   𝑥𝑛
+
+                                                                        45
+Feed Forward Neural Network
+
+➢ The input to the network is an 𝑛-dimensional vector
+
+➢ The network contains 𝐿 − 1 hidden layers (2, in this
+  case) having n neurons each                                 𝑎3
+
+➢ Finally, there is one output layer containing 𝑘
+  neurons (say, corresponding to 𝑘 classes)
+                                                         𝑎2
+➢ Each neuron in the hidden layer and output layer
+  can be split into two parts : pre-activation
+                                                         𝑎1
+
+
+                                                              𝑥1   𝑥2   𝑥𝑛
+
+                                                                             46
+Feed Forward Neural Network
+
+➢ The input to the network is an 𝑛-dimensional vector
+
+➢ The network contains 𝐿 − 1 hidden layers (2, in this        ℎ3
+  case) having n neurons each                                 𝑎3
+
+➢ Finally, there is one output layer containing 𝑘
+  neurons (say, corresponding to 𝑘 classes)              ℎ2
+                                                         𝑎2
+➢ Each neuron in the hidden layer and output layer
+  can be split into two parts : pre-activation and       ℎ1
+  activation                                             𝑎1
+
+
+                                                              𝑥1   𝑥2   𝑥𝑛
+
+                                                                             47
+Feed Forward Neural Network
+
+➢ The input to the network is an 𝑛-dimensional vector
+                                                                             መ
+                                                                   ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ The network contains 𝐿 − 1 hidden layers (2, in this
+  case) having n neurons each                                 𝑎3
+
+➢ Finally, there is one output layer containing 𝑘
+  neurons (say, corresponding to 𝑘 classes)              ℎ2
+                                                         𝑎2
+➢ Each neuron in the hidden layer and output layer
+  can be split into two parts : pre-activation and       ℎ1
+  activation                                             𝑎1
+➢ The input layer can be called the 0𝑡ℎ layer and the
+  output layer can be called the 𝐿𝑡ℎ layer               ℎ0
+                                                              𝑥1          𝑥2        𝑥𝑛
+                                                         𝑎0
+                                                                                         48
+Feed Forward Neural Network
+
+➢ The input layer can be called the 0𝑡ℎ layer and the
+  output layer can be called the 𝐿𝑡ℎ layer                                   መ
+                                                                   ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+
+➢ 𝑊𝑖 ∈ ℝ(𝑛×𝑛) and 𝑏𝑖 ∈ ℝ𝑛 are the weights and bias            𝑎3
+  between layers 𝑖−1 and 𝑖 (0 < 𝑖< 𝐿)
+
+                                                        ℎ2
+                                                        𝑎2
+
+                                                        ℎ1
+                                                        𝑎1
+                                                             𝑊1
+                                                                                          𝑏1
+                                                              𝑥1          𝑥2        𝑥𝑛
+
+                                                                                         49
+Feed Forward Neural Network
+
+➢ The input layer can be called the 0𝑡ℎ layer and the
+  output layer can be called the 𝐿𝑡ℎ layer                                   መ
+                                                                   ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+
+➢ 𝑊𝑖 ∈ ℝ(𝑛×𝑛) and 𝑏𝑖 ∈ ℝ𝑛 are the weights and bias            𝑎3
+  between layers 𝑖−1 and 𝑖 (0 < 𝑖< 𝐿)
+
+                                                        ℎ2
+                                                        𝑎2
+                                                             𝑊2
+                                                        ℎ1                               𝑏2
+                                                        𝑎1
+                                                             𝑊1
+                                                                                          𝑏1
+                                                              𝑥1          𝑥2        𝑥𝑛
+
+                                                                                         50
+Feed Forward Neural Network
+
+➢ The input layer can be called the 0𝑡ℎ layer and the
+  output layer can be called the 𝐿𝑡ℎ layer                                   መ
+                                                                   ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+
+➢ 𝑊𝑖 ∈ ℝ(𝑛×𝑛) and 𝑏𝑖 ∈ ℝ𝑛 are the weights and bias            𝑎3
+  between layers 𝑖−1 and 𝑖 (0 < 𝑖< 𝐿)
+                                                              𝑊3                         𝑏3
+➢ 𝑊L  ∈ ℝ(𝑘×𝑛) and 𝑏L  ∈ ℝ𝑘
+                         are the weight and bias        ℎ2
+  between the last hidden layer and the output layer    𝑎2
+  (𝐿 = 3 in this case)
+                                                             𝑊2
+                                                        ℎ1                                𝑏2
+                                                        𝑎1
+                                                             𝑊1
+                                                                                              𝑏1
+                                                              𝑥1          𝑥2        𝑥𝑛
+
+                                                                                          51
+Feed Forward Neural Network
+
+➢ The pre-activation at layer 𝑖 is given by,
+                                                                    መ
+                                                          ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+                   𝑎𝑖 𝑥 = 𝑊𝑖 ℎ𝑖−1 𝑥 + 𝑏𝑖
+
+                                                     𝑎3
+                                                     𝑊3                         𝑏3
+                                               ℎ2
+                                               𝑎2
+                                                    𝑊2
+                                               ℎ1                                𝑏2
+                                               𝑎1
+                                                    𝑊1
+                                                                                     𝑏1
+                                                     𝑥1          𝑥2        𝑥𝑛
+
+                                                                                 52
+Feed Forward Neural Network
+
+➢ The pre-activation at layer 𝑖 is given by,
+                                                                                     መ
+                                                                           ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+                   𝑎𝑖 𝑥 = 𝑊𝑖 ℎ𝑖−1 𝑥 + 𝑏𝑖
+
+➢ The post-activation at layer 𝑖 is given by,                         𝑎3
+
+                   ℎ𝑖 𝑥 = 𝑔(𝑎𝑖 𝑥 )                                    𝑊3                         𝑏3
+                                                                ℎ2
+     where, 𝑔 is called the activation function (for example,
+     sigmoid, tanh, linear, etc.)                               𝑎2
+                                                                     𝑊2
+                                                                ℎ1                                𝑏2
+                                                                𝑎1
+                                                                     𝑊1
+                                                                                                      𝑏1
+                                                                      𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                  53
+Feed Forward Neural Network
+
+➢ The pre-activation at layer 𝑖 is given by,
+                                                                                     መ
+                                                                           ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+                   𝑎𝑖 𝑥 = 𝑊𝑖 ℎ𝑖−1 𝑥 + 𝑏𝑖
+
+➢ The post-activation at layer 𝑖 is given by,                         𝑎3
+
+                   ℎ𝑖 𝑥 = 𝑔(𝑎𝑖 𝑥 )                                    𝑊3                         𝑏3
+                                                                ℎ2
+     where, 𝑔 is called the activation function (for example,
+     sigmoid, tanh, linear, etc.)                               𝑎2
+                                                                     𝑊2
+➢ The post-activation at the output layer is given by,          ℎ1                                𝑏2
+
+                   𝑓 𝑥 = ℎ𝐿 𝑥 = 𝑂(𝑎𝐿 𝑥 )                        𝑎1
+                                                                     𝑊1
+     where, 𝑂 is the output activation function (for example,                                         𝑏1
+     SoftMax, linear, etc.)                                           𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                  54
+Feed Forward Neural Network
+
+➢ The pre-activation at layer 𝑖 is given by,
+                                                                                              መ
+                                                                                    ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+                     𝑎𝑖 𝑥 = 𝑊𝑖 ℎ𝑖−1 𝑥 + 𝑏𝑖
+
+➢ The post-activation at layer 𝑖 is given by,                                  𝑎3
+
+                     ℎ𝑖 𝑥 = 𝑔(𝑎𝑖 𝑥 )                                           𝑊3                         𝑏3
+                                                                         ℎ2
+      where, 𝑔 is called the activation function (for example,
+      sigmoid, tanh, linear, etc.)                                       𝑎2
+                                                                              𝑊2
+➢ The post-activation at the output layer is given by,                   ℎ1                                𝑏2
+
+                     𝑓 𝑥 = ℎ𝐿 𝑥 = 𝑂(𝑎𝐿 𝑥 )                               𝑎1
+                                                                              𝑊1
+     where, 𝑂 is the output activation function (for example,                                                  𝑏1
+     SoftMax, linear, etc.)                                                    𝑥1          𝑥2        𝑥𝑛
+
+➢ To simplify notation we will refer to 𝑎𝑖(𝑥) to 𝑎𝑖 , 𝑎L(𝑥) to 𝑎L , ℎL(𝑥) to ℎL and ℎ𝑖(𝑥) to ℎ𝑖            55
+Feed Forward Neural Network
+
+➢ The pre-activation at layer 𝑖 is given by,
+                                                                                     መ
+                                                                           ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+                   𝑎𝑖 = 𝑊𝑖 ℎ𝑖−1 + 𝑏𝑖
+
+➢ The post-activation at layer 𝑖 is given by,                         𝑎3
+
+                   ℎ𝑖 = 𝑔(𝑎𝑖 )                                        𝑊3                         𝑏3
+                                                                ℎ2
+     where, 𝑔 is called the activation function (for example,
+     sigmoid, tanh, linear, etc.)                               𝑎2
+                                                                     𝑊2
+➢ The post-activation at the output layer is given by,          ℎ1                                𝑏2
+
+                   𝑓 𝑥 = ℎ𝐿 = 𝑂(𝑎𝐿 )                            𝑎1
+                                                                     𝑊1
+     Where, 𝑂 is the output activation function (for example,                                         𝑏1
+     SoftMax, linear, etc.)                                           𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                  56
+Feed Forward Neural Network
+
+➢ Typical Supervised Learning Setup:
+                                                            መ
+                                                  ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+  ❑ Data :
+                                             𝑎3
+  ❑ Model :
+                                             𝑊3                         𝑏3
+   ❑ Parameters :                      ℎ2
+                                       𝑎2
+  ❑ Learning Algorithm :
+                                            𝑊2
+                                       ℎ1                                𝑏2
+  ❑ Objective/Loss/Error Function :    𝑎1
+                                            𝑊1
+                                                                             𝑏1
+                                             𝑥1          𝑥2        𝑥𝑛
+
+                                                                         57
+Feed Forward Neural Network
+
+➢ Typical Supervised Learning Setup:
+                                                                                       መ
+                                                                             ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+  ❑ Data: 𝑥𝑖 , 𝑦𝑖 𝑁
+                  𝑖=1
+                                                                        𝑎3
+  ❑ Model: 𝑦ො𝑖 = 𝑓መ 𝑥𝑖 = 𝑂(𝑊3 . 𝑔 𝑊2 . 𝑔 𝑊1 𝑥𝑖 + 𝑏1 + 𝑏2 + 𝑏3
+                                                                        𝑊3                         𝑏3
+                                                              𝑇
+   ❑ Parameters: 𝜃 = [𝑤1 , 𝑤2 , … , 𝑤𝐿 , 𝑏1 , 𝑏2 , … , 𝑏𝐿 ]       ℎ2
+                                                                  𝑎2
+  ❑ Learning Algorithm: Gradient Descent with Back-
+    propagation                                                        𝑊2
+                                                                  ℎ1                                𝑏2
+  ❑ Objective/Loss/Error Function :                               𝑎1
+                             𝑁   𝑘
+                           1
+                     min     ෍ ෍(𝑦ො𝑖𝑗 − 𝑦𝑖𝑗 )2                         𝑊1
+                           𝑁                                                                            𝑏1
+                             𝑖=1 𝑗=1
+                                                                        𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                    58
+Feed Forward Neural Network
+
+➢ We have introduced feed forward neural network.
+                                                                           መ
+                                                                 ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ We are now interested in finding an algorithm for
+  learning the parameters of this model.                    𝑎3
+                                                            𝑊3                         𝑏3
+                                                      ℎ2
+                                                      𝑎2
+                                                           𝑊2
+                                                      ℎ1                                𝑏2
+                                                      𝑎1
+                                                           𝑊1
+                                                                                            𝑏1
+                                                            𝑥1          𝑥2        𝑥𝑛
+
+                                                                                        59
+                  Part - IV
+Gradient Descent algorithm for Learning Parameters
+
+
+
+
+                                                     61
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Recall our gradient descent algorithm
+                                                                    መ
+                                                          ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+     𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+      𝑡 ← 0;                                         𝑎3
+      max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+      𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑠𝑒 𝑤0 , 𝑏0 ;                           𝑊3                         𝑏3
+      𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐            ℎ2
+        𝑤𝑡+1 ← 𝑤𝑡 − 𝜂𝛻𝑤𝑡 ;                     𝑎2
+        𝑏𝑡+1 ← 𝑏𝑡 − 𝜂𝛻𝑏𝑡 ;                          𝑊2
+                                               ℎ1                                𝑏2
+      𝒆𝒏𝒅
+                                               𝑎1
+                                                    𝑊1
+                                                                                     𝑏1
+➢ Can we rewrite in more concise way?                𝑥1          𝑥2        𝑥𝑛
+
+                                                                                 62
+Gradient Descent Algorithm for Learning Parameters
+
+➢ More concise gradient descent algorithm
+                                                                    መ
+                                                          ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+     𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+      𝑡 ← 0;                                         𝑎3
+      max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+      𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑠𝑒 𝑤0 , 𝑏0 ;                           𝑊3                         𝑏3
+      𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐            ℎ2
+                                               𝑎2
+        𝜃𝑡+1 ← 𝜃𝑡 − 𝜂𝛻𝜃𝑡 ;
+                                                    𝑊2
+                                               ℎ1                                𝑏2
+      𝒆𝒏𝒅
+                                               𝑎1
+                                                    𝑊1
+                                                                                     𝑏1
+                                                     𝑥1          𝑥2        𝑥𝑛
+
+                                                                                 63
+Gradient Descent Algorithm for Learning Parameters
+
+➢ More concise gradient descent algorithm
+                                                                                        መ
+                                                                              ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+     𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+      𝑡 ← 0;                                                             𝑎3
+      max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+      𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑠𝑒 𝑤0 , 𝑏0 ;                                               𝑊3                         𝑏3
+      𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐                                ℎ2
+                                                                   𝑎2
+        𝜃𝑡+1 ← 𝜃𝑡 − 𝜂𝛻𝜃𝑡 ;
+                                                                        𝑊2
+                                                                   ℎ1                                𝑏2
+      𝒆𝒏𝒅
+                                     𝑇                             𝑎1
+                  𝜕𝐿(𝜃) 𝜕𝐿(𝜃)
+      𝑤ℎ𝑒𝑟𝑒 𝛻𝜃𝑡 =                                                       𝑊1
+                   𝜕𝑤𝑡   𝜕𝑏𝑡
+                                                                                                         𝑏1
+                                                                         𝑥1          𝑥2        𝑥𝑛
+➢ Now, in this feedforward neural network, instead of
+          𝜽 = 𝒘 , 𝒃 → 𝜽 = [𝑾𝟏 , 𝑾𝟐 , … , 𝑾𝑳 , 𝒃𝟏 , 𝒃𝟐 , … , 𝒃𝑳 ]                                     64
+Gradient Descent Algorithm for Learning Parameters
+
+➢ More concise gradient descent algorithm
+                                                                                           መ
+                                                                                 ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+     𝑨𝒍𝒈𝒐𝒓𝒊𝒕𝒉𝒎: 𝒈𝒓𝒂𝒅𝒊𝒆𝒏𝒕_𝒅𝒆𝒔𝒄𝒆𝒏𝒕( )
+      𝑡 ← 0;                                                                𝑎3
+      max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠 ← 1000
+      𝐼𝑛𝑖𝑡𝑖𝑎𝑙𝑖𝑠𝑒 𝜽𝟎 = [𝒘𝟏 , 𝒘𝟐 , … , 𝒘𝑳 , 𝒃𝟏 , 𝒃𝟐 , … , 𝒃𝑳 ]𝑻 ;             𝑊3                         𝑏3
+      𝐰𝐡𝐢𝐥𝐞 t ++< max _𝑖𝑡𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝑠𝒅𝒐                                   ℎ2
+                                                                      𝑎2
+         𝜃𝑡+1 ← 𝜃𝑡 − 𝜂𝛻𝜃𝑡 ;
+                                                                           𝑊2
+                                                                      ℎ1                                𝑏2
+      𝒆𝒏𝒅
+                                                                  𝑻   𝑎1
+                  𝝏𝑳(𝜽)     𝝏𝑳 𝜽                𝝏𝑳 𝜽      𝝏𝑳(𝜽)
+      𝑤ℎ𝑒𝑟𝑒 𝜵𝜽𝒕 =       ,…,                           ,…,                  𝑊1
+                  𝝏𝒘𝟏,𝒕     𝝏𝒘𝑳,𝒕               𝝏𝒃𝟏,𝒕      𝝏𝒃𝒕
+                                                                                                            𝑏1
+                                                                            𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                        65
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Expanding 𝛻𝜃,
+
+        𝜕𝐿(𝜃)        𝜕𝐿(𝜃)        𝛿𝐿(𝜃)          𝛿𝐿(𝜃)       𝛿𝐿(𝜃)         𝛿𝐿(𝜃)    𝛿𝐿(𝜃)       𝛿𝐿(𝜃)
+              ⋯                         ⋯                           ⋯                     ⋯
+        𝜕𝑊111        𝜕𝑊11𝑛        𝛿𝑊211          𝛿𝑊21𝑛       𝛿𝑊𝐿,11        𝛿𝑊𝐿,1𝑘    𝛿𝑏11        𝛿𝑏𝐿1
+        𝜕𝐿(𝜃)        𝜕𝐿(𝜃)        𝛿𝐿(𝜃)          𝛿𝐿(𝜃)       𝛿𝐿(𝜃)         𝛿𝐿(𝜃)    𝛿𝐿(𝜃)       𝛿𝐿(𝜃)
+              ⋯                         ⋯                           ⋯                     ⋯
+        𝜕𝑊121        𝜕𝑊12𝑛        𝛿𝑊221          𝛿𝑊22𝑛       𝛿𝑊𝐿,21        𝛿𝑊𝐿,2𝑘    𝛿𝑏12        𝛿𝑏𝐿2
+         ⋮    ⋱        ⋮           ⋮    ⋱          ⋮          ⋮     ⋱        ⋮      ⋮     ⋱       ⋮
+        𝜕𝐿(𝜃)        𝜕𝐿(𝜃)        𝛿𝐿(𝜃)          𝛿𝐿(𝜃)       𝛿𝐿(𝜃)         𝛿𝐿(𝜃)    𝛿𝐿(𝜃)       𝛿𝐿(𝜃)
+              ⋯                         ⋯                           ⋯                     ⋯
+        𝜕𝑊1𝑛1        𝜕𝑊1𝑛𝑛        𝛿𝑊2𝑛1          𝛿𝑊2𝑛𝑛       𝛿𝑊𝐿,𝑛1        𝛿𝑊𝐿,𝑛𝑘   𝛿𝑏1𝑛        𝛿𝑏𝐿𝑛
+
+       Input layer weights       Hidden layer weights        Last layer weights      All layer biases
+
+➢ 𝛻𝜃 is this composed of,
+                     𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                     𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+                                                                                                        66
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Expanding 𝛻𝜃,
+
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝛿𝐿(𝜃)        𝛿𝐿(𝜃)    𝛿𝐿(𝜃)        𝛿𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊111         𝜕𝑊11𝑛       𝜕𝑊211           𝜕𝑊21𝑛       𝛿𝑊𝐿,11       𝛿𝑊𝐿,1𝑘    𝛿𝑏11         𝛿𝑏𝐿1
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝛿𝐿(𝜃)        𝛿𝐿(𝜃)    𝛿𝐿(𝜃)        𝛿𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊121         𝜕𝑊12𝑛       𝜕𝑊221           𝜕𝑊22𝑛       𝛿𝑊𝐿,21       𝛿𝑊𝐿,2𝑘    𝛿𝑏12         𝛿𝑏𝐿2
+        ⋮    ⋱         ⋮          ⋮    ⋱           ⋮          ⋮     ⋱       ⋮      ⋮     ⋱        ⋮
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝛿𝐿(𝜃)        𝛿𝐿(𝜃)    𝛿𝐿(𝜃)        𝛿𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊1𝑛1         𝜕𝑊1𝑛𝑛       𝜕𝑊2𝑛1           𝜕𝑊2𝑛𝑛       𝛿𝑊𝐿,𝑛1       𝛿𝑊𝐿,𝑛𝑘   𝛿𝑏1𝑛         𝛿𝑏𝐿𝑛
+
+       Input layer weights       Hidden layer weights        Last layer weights      All layer biases
+
+➢ 𝛻𝜃 is this composed of,
+                     𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                     𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+                                                                                                        67
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Expanding 𝛻𝜃,
+
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝜕𝐿(𝜃)        𝜕𝐿(𝜃)    𝛿𝐿(𝜃)        𝛿𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊111         𝜕𝑊11𝑛       𝜕𝑊211           𝜕𝑊21𝑛       𝜕𝑊𝐿,11       𝜕𝑊𝐿,1𝑘    𝛿𝑏11         𝛿𝑏𝐿1
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝜕𝐿(𝜃)        𝜕𝐿(𝜃)    𝛿𝐿(𝜃)        𝛿𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊121         𝜕𝑊12𝑛       𝜕𝑊221           𝜕𝑊22𝑛       𝜕𝑊𝐿,21       𝜕𝑊𝐿,2𝑘    𝛿𝑏12         𝛿𝑏𝐿2
+        ⋮    ⋱         ⋮          ⋮    ⋱           ⋮          ⋮     ⋱       ⋮      ⋮     ⋱        ⋮
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝜕𝐿(𝜃)        𝜕𝐿(𝜃)    𝛿𝐿(𝜃)        𝛿𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊1𝑛1         𝜕𝑊1𝑛𝑛       𝜕𝑊2𝑛1           𝜕𝑊2𝑛𝑛       𝜕𝑊𝐿,𝑛1       𝜕𝑊𝐿,𝑛𝑘   𝛿𝑏1𝑛         𝛿𝑏𝐿𝑛
+
+       Input layer weights       Hidden layer weights        Last layer weights      All layer biases
+
+➢ 𝛻𝜃 is this composed of,
+                     𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                     𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+                                                                                                        68
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Expanding 𝛻𝜃,
+
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝜕𝐿(𝜃)        𝜕𝐿(𝜃)    𝜕𝐿(𝜃)        𝜕𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊111         𝜕𝑊11𝑛       𝜕𝑊211           𝜕𝑊21𝑛       𝜕𝑊𝐿,11       𝜕𝑊𝐿,1𝑘    𝜕𝑏11         𝜕𝑏𝐿1
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝜕𝐿(𝜃)        𝜕𝐿(𝜃)    𝜕𝐿(𝜃)        𝜕𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊121         𝜕𝑊12𝑛       𝜕𝑊221           𝜕𝑊22𝑛       𝜕𝑊𝐿,21       𝜕𝑊𝐿,2𝑘    𝜕𝑏12         𝜕𝑏𝐿2
+        ⋮    ⋱         ⋮          ⋮    ⋱           ⋮          ⋮     ⋱       ⋮      ⋮     ⋱        ⋮
+       𝜕𝐿(𝜃)         𝜕𝐿(𝜃)       𝜕𝐿(𝜃)           𝜕𝐿(𝜃)       𝜕𝐿(𝜃)        𝜕𝐿(𝜃)    𝜕𝐿(𝜃)        𝜕𝐿(𝜃)
+             ⋯                         ⋯                            ⋯                    ⋯
+       𝜕𝑊1𝑛1         𝜕𝑊1𝑛𝑛       𝜕𝑊2𝑛1           𝜕𝑊2𝑛𝑛       𝜕𝑊𝐿,𝑛1       𝜕𝑊𝐿,𝑛𝑘   𝜕𝑏1𝑛         𝜕𝑏𝐿𝑛
+
+       Input layer weights       Hidden layer weights        Last layer weights      All layer biases
+
+➢ 𝛻𝜃 is this composed of,
+                     𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                     𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+                                                                                                        69
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Now that we have studied the learning algorithm to update parameters, we
+  would need to answer two questions:
+
+
+    ❑ How to choose the loss function 𝐿(𝜃)?
+
+    ❑ How to compute 𝛻𝜃 is this composed of,
+
+                    𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                    𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+
+
+
+
+                                                                             70
+   Part - V
+Loss Functions
+
+
+
+
+                 72
+Gradient Descent Algorithm for Learning Parameters
+
+➢ Now that we have studied the learning algorithm to update parameters, we
+  would need to answer two questions:
+
+
+    ➢ How to choose the loss function 𝐿(𝜃) ?
+
+    ➢ How to compute 𝛻𝜃 is this composed of,
+
+                    𝛻𝑊1 , 𝛻𝑊2 , … , 𝛻𝑊𝐿−1 ∈ ℝ𝑛×𝑛 , 𝛻𝑊𝐿 ∈ ℝ𝑘×𝑛
+
+                    𝛻𝑏1 , 𝛻𝑏2 , … , 𝛻𝑏𝐿−1 ∈ ℝ𝑛 , 𝛻𝑏𝐿 ∈ ℝ𝑘
+
+
+
+
+                                                                             73
+Loss Function (𝑳 𝜽 )
+
+➢ A mathematical function that measures how well a model's predictions match the actual target
+  values.
+
+➢ Crucial for training because it guides the model on how to adjust its weights during
+  backpropagation using gradient descent or its variants.
+
+➢ It quantifies the error or difference between the predicted output and the ground truth.
+
+➢ The choice of loss function depends on the problem at hand.
+
+➢ We will illustrate this with the help of two examples
+
+
+
+
+                                                                                             74
+Loss Function (𝑳 𝜽 )
+
+➢ Consider the movie example again where we are interested in predicting ratings
+
+                                                                𝑦𝑗 = {7.5          8.2       7.7}
+                                                                         Imdb     Critics    RT
+                                                                         Rating   Rating    Rating
+
+
+
+
+                                                                Neural Network with L-1 hidden
+                                                                           layers
+
+
+
+
+                                                               isActor              …                isDirector
+
+
+
+                                                                                                                  75
+Loss Function (𝑳 𝜽 )
+
+➢ Consider the movie example again where we are interested in predicting ratings
+
+➢ Here, 𝑦𝑗 ∈ ℝ3                                                 𝑦𝑗 = {7.5          8.2       7.7}
+                                                                         Imdb     Critics    RT
+➢ The loss function should capture how much 𝑦ො𝑗 deviates                 Rating   Rating    Rating
+  from 𝑦𝑗
+
+➢ If 𝑦𝑗 ∈ ℝ𝑘 then the squared error loss can capture this
+  deviation                                                     Neural Network with L-1 hidden
+                                                                           layers
+                          𝟏
+                  𝑳 𝜽 =       σ𝑵    𝒌
+                                        𝒚𝒊𝒋 − 𝒚𝒊𝒋 )𝟐
+                               𝒊=𝟏 σ𝒋=𝟏(ෝ
+                          𝑵
+
+
+
+                                                               isActor              …                isDirector
+
+
+
+                                                                                                                  76
+Loss Function (𝑳 𝜽 )
+
+➢ A related question: What should the output
+  function ′𝑂′ be if 𝑦𝑗 ∈ ℝ ?                                       መ
+                                                          ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+
+                                                     𝑎3
+                                                     𝑊3                         𝑏3
+                                               ℎ2
+                                               𝑎2
+                                                    𝑊2
+                                               ℎ1                                𝑏2
+                                               𝑎1
+                                                    𝑊1
+                                                                                     𝑏1
+                                                     𝑥1          𝑥2        𝑥𝑛
+
+                                                                                 77
+Loss Function (𝑳 𝜽 )
+
+➢ A related question: What should the output
+  function ′𝑂′ be if 𝑦𝑗 ∈ ℝ ?                                                  መ
+                                                                     ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ More specifically, can it be the logistic function?
+                                                                𝑎3
+   ▪ No, because it restricts 𝑦𝑗 to a value between 0 &         𝑊3                         𝑏3
+     1 but we want 𝑦𝑗 ∈ ℝ                                 ℎ2
+                                                          𝑎2
+                                                               𝑊2
+                                                          ℎ1                                𝑏2
+                                                          𝑎1
+                                                               𝑊1
+                                                                                                𝑏1
+                                                                𝑥1          𝑥2        𝑥𝑛
+
+                                                                                            78
+Loss Function (𝑳 𝜽 )
+
+➢ A related question: What should the output
+  function ′𝑂′ be if 𝑦𝑗 ∈ ℝ ?                                                  መ
+                                                                     ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ More specifically, can it be the logistic function?
+                                                                𝑎3
+   ▪ No, because it restricts 𝑦𝑗 to a value between 0 &         𝑊3                         𝑏3
+     1 but we want 𝑦𝑗 ∈ ℝ                                 ℎ2
+➢ So, in such cases it makes sense to have ′𝑂′ as         𝑎2
+  linear function                                              𝑊2
+                                                          ℎ1                                𝑏2
+                   𝑓መ 𝑥 = ℎ𝐿 = 𝑂(𝑎𝐿 )
+                                                          𝑎1
+                   𝑓መ 𝑥 = 𝑊𝑂 𝑎𝐿 + 𝑏𝑂
+                                                               𝑊1
+                                                                                                𝑏1
+                                                                𝑥1          𝑥2        𝑥𝑛
+
+                                                                                            79
+Loss Function (𝑳 𝜽 )
+
+➢ A related question: What should the output
+  function ′𝑂′ be if 𝑦𝑗 ∈ ℝ ?                                                  መ
+                                                                     ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ More specifically, can it be the logistic function?
+                                                                𝑎3
+   ▪ No, because it restricts 𝑦𝑗 to a value between 0 &         𝑊3                         𝑏3
+     1 but we want 𝑦𝑗 ∈ ℝ                                 ℎ2
+➢ So, in such cases it makes sense to have ′𝑂′ as         𝑎2
+  linear function                                              𝑊2
+                                                          ℎ1                                𝑏2
+                   𝑓መ 𝑥 = ℎ𝐿 = 𝑂(𝑎𝐿 )
+                                                          𝑎1
+                   𝑓መ 𝑥 = 𝑊𝑂 𝑎𝐿 + 𝑏𝑂
+                                                               𝑊1
+➢ 𝑦ො𝑗 is no longer bounded between 0 and 1                                                      𝑏1
+                                                                𝑥1          𝑥2        𝑥𝑛
+
+                                                                                            80
+Loss Function (𝑳 𝜽 )
+
+
+                                     4
+
+  ➢ Expectation     𝐸𝑥𝑝𝑒𝑐𝑡𝑎𝑡𝑖𝑜𝑛 = ෍ 𝑃𝑖 𝑉(𝑖)
+                                     𝑖=1
+                                4
+
+  ➢ Entropy         𝐸𝑛𝑡𝑟𝑜𝑝𝑦 = ෍ 𝑃𝑖 log(𝑃𝑖 )
+                               𝑖=1
+                                           4
+
+  ➢ Cross Entropy   𝐶𝑟𝑜𝑠𝑠 𝐸𝑛𝑡𝑟𝑜𝑝𝑦 = ෍ 𝑃𝑖 log(𝑞𝑖 )
+                                         𝑖=1
+
+
+
+
+                                                    81
+Loss Function (𝑳 𝜽 )
+
+➢ Now let us consider another problem for which a different loss function would be appropriate
+
+                                                                 𝑦𝑗 = {7.5          8.2       7.7}
+                                                                          Imdb     Critics    RT
+                                                                          Rating   Rating    Rating
+
+
+
+
+                                                                 Neural Network with L-1 hidden
+                                                                            layers
+
+
+
+
+                                                                isActor              …                isDirector
+
+
+
+                                                                                                                   82
+Loss Function (𝑳 𝜽 )
+
+➢ Now let us consider another problem for which a different loss function would be appropriate
+
+                                                               𝑦𝑗 = [0       1       0     0]
+➢ Suppose we want to classify an image into 1 of 𝑘 classes
+                                                                   Apple   Mango   Orange Banana
+
+
+
+
+                                                                 Neural Network with L-1 hidden
+                                                                            layers
+
+
+
+
+                                                                                                   83
+Loss Function (𝑳 𝜽 )
+
+➢ Now let us consider another problem for which a different loss function would be appropriate
+
+                                                               𝑦𝑗 = [0       1       0     0]
+➢ Suppose we want to classify an image into 1 of 𝑘 classes
+                                                                   Apple   Mango   Orange Banana
+
+➢ Here, again we could use the squared error loss to
+  capture the deviation
+
+                                                                 Neural Network with L-1 hidden
+                                                                            layers
+
+
+
+
+                                                                                                   84
+Loss Function (𝑳 𝜽 )
+
+➢ Now let us consider another problem for which a different loss function would be appropriate
+
+                                                               𝑦𝑗 = [0       1       0     0]
+➢ Suppose we want to classify an image into 1 of 𝑘 classes
+                                                                   Apple   Mango   Orange Banana
+
+➢ Here, again we could use the squared error loss to
+  capture the deviation
+
+➢ But, can you think of a better function?                       Neural Network with L-1 hidden
+                                                                            layers
+
+
+
+
+                                                                                                   85
+Loss Function (𝑳 𝜽 )
+
+➢ Notice that y is a probability distribution
+
+                                                               𝑦𝑗 = [0       1       0     0]
+➢ Therefore, we should also ensure that 𝑦ෝ𝑗 is a probability
+                                                                   Apple   Mango   Orange Banana
+  distribution
+
+
+
+
+                                                                Neural Network with L-1 hidden
+                                                                           layers
+
+
+
+
+                                                                                                   86
+Loss Function (𝑳 𝜽 )
+
+➢ Notice that y is a probability distribution
+                                                                                     መ
+                                                                           ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ Therefore, we should also ensure that 𝑦ෝ𝑗 is a probability
+  distribution                                                        𝑎3
+
+➢ What choice of the output activation ′𝑂′ will ensure this ?         𝑊3                         𝑏3
+                                                                ℎ2
+                                                                𝑎2
+                                                                     𝑊2
+                                                                ℎ1                                𝑏2
+                                                                𝑎1
+                                                                     𝑊1
+                                                                                                      𝑏1
+                                                                      𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                  87
+Loss Function (𝑳 𝜽 )
+
+➢ Notice that y is a probability distribution
+
+                                                                     𝑦𝑗 = [0       1       0     0]
+➢ Therefore, we should also ensure that 𝑦ෝ𝑗 is a probability
+                                                                         Apple   Mango   Orange Banana
+  distribution
+➢ What choice of the output activation ′𝑂′ will ensure this ?
+                     𝑎𝐿 = 𝑊𝐿 ℎ𝐿−1 + 𝑏𝐿
+
+                                        𝑒 𝑎𝐿,𝑗                        Neural Network with L-1 hidden
+                   𝑦ෝ𝑗 = 𝑂(𝑎𝐿 )𝑗 =                                               layers
+                                     σ𝑘𝑖=1 𝑒 𝑎𝐿,𝑖
+
+
+
+➢ 𝑂(𝑎𝐿)𝑗 is the 𝑗𝑡ℎ element of 𝑦ො and 𝑎(𝐿,𝑗) is the 𝑗𝑡ℎ element of
+  vector 𝑎𝐿
+➢ This loss function is called the SoftMax function.
+                                                                                                         88
+Loss Function (𝑳 𝜽 )
+
+➢ Now that we have ensured that both y & 𝑦ො are probability distributions can you think of a
+  function which captures the difference between them?
+                                                            𝑦𝑗 = [0       1       0     0]
+                                                                Apple   Mango   Orange Banana
+
+
+
+
+                                                              Neural Network with L-1 hidden
+                                                                         layers
+
+
+
+
+                                                                                                89
+Loss Function (𝑳 𝜽 )
+
+➢ Now that we have ensured that both y & 𝑦ො are probability distributions can you think of a
+  function which captures the difference between them?
+                                                             𝑦𝑗 = [0       1       0     0]
+➢ Cross Entropy                𝑘                                 Apple   Mango   Orange Banana
+
+                      L 𝜃 = − ෍ 𝑦𝑐 𝑙𝑜𝑔 𝑦ො𝑐
+                              𝑐=1
+
+
+
+➢ So, for classification problem (where you have to choose    Neural Network with L-1 hidden
+  1 of K classes), we use the following objective function               layers
+                min 𝐿 𝜃 = −𝑦𝑐 𝑙𝑜𝑔 𝑦ො 𝑐= − 𝑙𝑜𝑔 𝑦ො𝑙
+                  𝜃
+
+
+                max −𝐿 𝜃 = 𝑦𝑐 𝑙𝑜𝑔 𝑦ො 𝑐 = 𝑙𝑜𝑔 𝑦ො 𝑙
+                  𝜃
+
+
+
+
+                                                                                                 90
+Loss Function (𝑳 𝜽 )
+
+➢ Is 𝑦ෝ𝑙 a function of θ = [𝑊1 , 𝑊2 , … , 𝑊𝐿 , 𝑏1 , 𝑏2 , … , 𝑏𝐿 ]
+                                                                                         መ
+                                                                               ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+
+                                                                          𝑎3
+                                                                          𝑊3                         𝑏3
+                                                                    ℎ2
+                                                                    𝑎2
+                                                                         𝑊2
+                                                                    ℎ1                                𝑏2
+                                                                    𝑎1
+                                                                         𝑊1
+                                                                                                          𝑏1
+                                                                          𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                      91
+Loss Function (𝑳 𝜽 )
+
+➢ Is 𝑦ෝ𝑙 a function of θ = [𝑊1 , 𝑊2 , … , 𝑊𝐿 , 𝑏1 , 𝑏2 , … , 𝑏𝐿 ]
+                                                                                         መ
+                                                                               ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ Yes, it is indeed a function of 𝜃
+                                                                          𝑎3
+              𝑦ො𝑙 = [𝑂(𝑊3 𝑔 𝑊2 𝑔 𝑊1 𝑥𝑖 + 𝑏1 + 𝑏2 + 𝑏1 )] 𝑙
+                                                                          𝑊3                         𝑏3
+➢ What does 𝑦ෝ𝑙 encode?
+                                                                    ℎ2
+                                                                    𝑎2
+                                                                         𝑊2
+                                                                    ℎ1                                𝑏2
+                                                                    𝑎1
+                                                                         𝑊1
+                                                                                                          𝑏1
+                                                                          𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                      92
+Loss Function (𝑳 𝜽 )
+
+➢ Is 𝑦ෝ𝑙 a function of θ = [𝑊1 , 𝑊2 , … , 𝑊𝐿 , 𝑏1 , 𝑏2 , … , 𝑏𝐿 ]
+                                                                                         መ
+                                                                               ℎ𝐿 = 𝑦ො = 𝑓(𝑥)
+➢ Yes, it is indeed a function of 𝜃
+                                                                          𝑎3
+              𝑦ො𝑙 = [𝑂(𝑊3 𝑔 𝑊2 𝑔 𝑊1 𝑥𝑖 + 𝑏1 + 𝑏2 + 𝑏1 )] 𝑙
+                                                                          𝑊3                         𝑏3
+➢ What does 𝑦ෝ𝑙 encode?
+                                                                    ℎ2
+                                                                    𝑎2
+     ❑ It is the probability that 𝑥 belongs to the 𝑙𝑡ℎ class
+                                                                         𝑊2
+       (bring it as close to 1).                                    ℎ1                                𝑏2
+                                                                    𝑎1
+                                                                         𝑊1
+                                                                                                          𝑏1
+                                                                          𝑥1          𝑥2        𝑥𝑛
+
+                                                                                                      93
+Loss Function (𝑳 𝜽 )
+
+➢ Activation and Loss functions for different output types
+
+
+
+
+                                    Real Values              Probabilities
+
+                Output Activation
+
+                Loss Function
+
+
+
+
+                                                                             94
+Loss Function (𝑳 𝜽 )
+
+➢ Activation and Loss functions for different output types
+
+
+
+
+                                    Real Values              Probabilities
+
+                Output Activation   Linear
+
+                Loss Function       Squared Error
+
+
+
+
+                                                                             95
+Loss Function (𝑳 𝜽 )
+
+➢ Activation and Loss functions for different output types
+
+
+
+
+                                    Real Values              Probabilities
+
+                Output Activation   Linear                   Softmax
+
+                Loss Function       Squared Error            Cross Entropy
+
+
+➢ Of course, there could be other loss functions depending on the problem at hand but the two
+  loss functions that we just saw are encountered very often.
+
+
+
+                                                                                           96
+Loss Function (𝑳 𝜽 )
+
+➢ Activation and Loss functions for different output types
+
+
+
+
+                                    Real Values              Probabilities
+
+                Output Activation   Linear                   Softmax
+
+                Loss Function       Squared Error            Cross Entropy
+
+
+➢ Of course, there could be other loss functions depending on the problem at hand but the two
+  loss functions that we just saw are encountered very often.
+
+➢ For the backpropagation, we will focus on the case where the output activation is a softmax
+  function and the loss function is cross entropy.
+                                                                                           97
+Summary
+
+➢ Gradient Descent – iteratively updates model parameters in the direction that reduces the loss,
+  using the negative gradient of the loss function.
+
+➢ Gradient Descent with Sigmoid Neuron – leveraging its differentiability to adjust weights
+  smoothly for continuous outputs.
+
+➢ Introduction to Feed Forward Neural Network – A network where data flows from input to
+  output through one or more hidden layers without feedback loops.
+
+➢ Gradient Descent for Learning Parameters – Uses computed gradients to update weights
+  and biases in the network, minimizing the loss over the training set.
+
+➢ Loss Functions – Mathematical measures that quantify the difference between predicted and
+  actual outputs for effective learning.
+
+
+                                                                                              99
+

@@ -1,0 +1,819 @@
+                             Bachelor of Science (Honours)
+                                           in
+                          Data Science and Artificial Intelligence
+
+
+                               DA301: Cloud Computing
+
+
+
+
+Optional Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting
+images to a website, or commercial usage that could be considered copyright infringement. In such case, you are required to
+reach out to the author(s) or the Institute for permission before the usage.
+Cloud Computing Security
+
+
+                       by
+
+             Dr. Manas Khatua
+
+  Dept. of Computer Science and Engineering
+   Indian Institute of Technology Guwahati
+      Guwahati, Assam – 781039, India.
+
+          Email: manaskhatua@iitg.ac.in
+Learning Objectives
+
+ 1) Introduction to Security
+
+ 2) Computer System and Network Security
+
+ 3) Cloud Security
+      •   Importance of Cloud Security
+      •   Cloud Security Risks, Threats, and Challenges
+
+ 4) Cloud Security Architecture
+
+ 5) Cloud Security Frameworks
+
+ 6) Cloud Security as a Service
+
+
+                                                          3
+ Introduction
+▪ Cloud Security is a subdomain of Cyber Security which can protect resources from cyber attacks .
+
+▪ Cyber attack is any intentional effort to steal, expose, alter, disable, or destroy data, applications,
+   or other assets through unauthorized access to a network, computer system or digital device.
+
+        Cyberattack doesn’t happen in vacuum, by ghost !
+
+
+
+
+                                                                                                            4
+               Image Source: https://cyberhoot.com/cybrary/session-hijacking-attack/
+    Introduction
+▪ Cloud Security is a subdomain of Cyber Security which can protect resources from cyber attacks .
+
+▪ Cyber attack is any intentional effort to steal, expose, alter, disable, or destroy data, applications,
+    or other assets through unauthorized access to a network, computer system or digital device.
+
+         Cyberattack doesn’t happen in vacuum, by ghost !
+
+
+▪   Actors in cyberattacks can be    ▪   Potential targeted domains
+      ✓ Lone Hackers                       ✓ Critical Infrastructure
+      ✓ Organized cybercriminals                 ✓   Power Sector, Telecom, Military
+                                                     Surveillance, etc.
+      ✓ State-sponsored groups
+         engaged in long-term              ✓ Financial Assets
+         cyberwarfare                            ✓   Banking and Financial Services,
+                                                     Insurance, Business, etc.
+▪   Malicious actors can be
+                                           ✓ Data and Intellectual Property
+      ✓ External                                 ✓   Personal, Healthcare, Research
+      ✓ Internal                                     & Development records, etc.
+
+                                                                                                            5
+    Cyber Security
+▪ Cyber Security – how individuals and organizations reduce the risk of cyber attacks
+
+▪   Cyber Security is a subdomain of Computer System and Network Security
+
+
+
+
+                                                                                        6
+             Image Source: https://www.google.com/
+    Cyber Security
+▪ Cyber Security – how individuals and organizations reduce the risk of cyber attacks
+
+▪   Cyber Security is a subdomain of Computer System and Network Security
+
+▪ Cyber security's core function is to protect
+      ✓ the data we store and use
+            •   User’s personal and operational data, application data, etc.
+      ✓ the services we access both online and offline
+            •   application, storage, computation, communication, etc.
+      ✓ the devices we all use
+            •   smartphone, laptop, computer, etc.
+
+
+▪   Cloud Security is a subdomain of cyber security
+      •   Focuses specifically on safeguarding cloud-based data,
+          application, and infrastructure from cyber threats
+
+                                                                                        7
+8
+    Common Types of Cyber Attacks
+                       ▪   Malware (malicious software) - all kinds of software created by bad actors
+                           to damage devices, systems, and networks.
+
+Different types:
+▪   Trojan horses: Attacks masquerade as legitimate programs to trick users into
+    installation.
+
+▪   Ransomware: Uses strong encryption to hold data or systems hostage until a
+    ransom is paid.
+
+▪   Spyware: Secretly collects usernames, passwords and credit card numbers,
+    sending them back to the attacker.
+
+▪   Scareware: Bombards victims with fake warnings to induce downloads or the
+    surrender of sensitive information.
+
+▪   Rootkits: Grants administrator-level control of an OS while remaining hidden.
+
+▪   Self-replicating worms: Spread automatically between applications and devices.
+
+                                                                                                        9
+     Common Types of Cyber Attacks
+▪     Social Engineering – Social engineering attacks exploit human trust rather than
+      technical flaws, persuading people to reveal information or even install malware.
+              ✓      E.g. Phishing, Spear phishing, Business email compromise (BEC).
+
+
+                        ▪       Phishing – act of sending infected emails or messages
+                                disguised as legitimate to trick victims into giving
+                                personal and valuable data or downloading malware.
+
+
+
+    ▪ Spear Phishing – It involves manipulating
+      victims through fake stories and fraudulent
+      scenarios.
+
+    ▪ It can be conducted through email messages,
+      text messages, chat apps or phone calls.
+
+
+                                                                                          10
+              Image Source: https://www.google.com/
+11
+ Common Types of Cyber Attacks
+▪ MITM attack – when a perpetrator positions himself
+  in a conversation between two legitimate parties -
+  either to eavesdrop or to impersonate one of the
+  parties, making it appear as if a normal exchange
+  of information is underway.
+
+
+
+
+                          ▪       Account compromise / Data breach –
+                                  an unauthorized user gains access to
+                                  valuable and confidential data such as
+                                  user and credit card information.
+
+
+
+
+                                                                           12
+         Image Source: https://www.google.com/
+    Common Types of Cyber Attacks
+                                                   ▪ DoS / DDoS attack – attackers use many techniques to
+                                                     flood networks and servers with traffic, causing resource
+                                                     drain, and making them unavailable.
+
+
+
+
+▪   Advanced Persistent Threat (APT) – APT attacks capable of
+    evading traditional defensive and perimeter security tools
+    due to their stealthy nature
+     ▪   advanced: the use of customized tools, zero-day exploits, and
+         dedicated evasion techniques that are designed to bypass
+         security defenses.
+     ▪   persistent: operate silently over months or years to achieve its
+         objectives.
+
+                                                                                                                 13
+           Image Source: https://www.google.com/
+14
+    Fundamentals of Computer Security
+▪   Computer Security mechanisms are categorized into various types based on the
+    protection provided to software, hardware, data, or networks in computer systems.
+
+▪   Primary Categories of Computer Security
+     ✓ Application Security – to protect applications and the
+         associated data
+     ✓ Network Security – to protect data, systems and services
+         across networks
+     ✓ Information Security – to mitigate risks associated with
+         unauthorized access, use, disclosure, destruction,
+         modification, and disruption of information within systems
+     ✓ Endpoint Security – to safeguard the end-user devices
+         such as mobile devices, laptops, systems, IoT devices,
+         etc. from potential attacks
+
+                                                                                        15
+    Computer Security Requirements
+Fundamental Requirements:
+▪   Confidentiality – refers to protecting information from being accessed by unauthorized parties
+▪   Integrity – data must not be changed in transit.
+▪   Availability – is a guarantee of reliable access to the information by authorized parties.
+
+
+❖ Other Important Requirements
+     ▪   Authentication – ensures that the individual is who s/he
+         claims to be
+     ▪   Non-repudiation – is the assurance that someone cannot
+         deny the validity of something
+     ▪   Resilience – is the ability to prepare for, respond to, and
+         recover from an attack
+     ▪   Privacy – is the protection of personal information
+                                                                                                 16
+ Vulnerabilities, Threats, and Risks
+▪ Vulnerability – It is a flaw, bug, misconfiguration, or weakness in applications,
+   databases, networks, or infrastructure that exposes the data and assets to threats.
+     ▪ Mainly two types:
+            ➢ Technical vulnerabilities - bugs in the code, errors in software systems, etc.
+
+            ➢ Human vulnerabilities - phishing email, poor or default password, etc.
+
+▪ Threat – a threat could exploit the vulnerability, and that can affect the
+   confidentiality, integrity, and availability of the software systems and data.
+      ▪   The threat is when an adversary or attacker has the opportunity or ability to
+          bring harm to the systems or applications, assets, or workforce
+
+
+▪ Risk – Risk is the probability of a negative or harmful event occurring,
+   which can lead to the loss of an asset due to exposure to threats.
+      ▪   Risk management should be a key component in the cybersecurity measures
+          of an organization.
+
+                                                                                               17
+18
+    Cryptography – A fundamental security tool
+▪   Cryptography is the science of securing information and communications through the use of codes
+    so that unintended recipients should not use and process it.
+      •   It involves the use of mathematical concepts and a set of rule-based calculations known as algorithms
+
+▪   Cryptographic techniques allow a sender to disguise data so that intruder can gain no information from the intercepted data.
+
+▪   The receiver, of course, must be able to recover the original data from the disguised data.
+
+
+
+
+                                           Fig: Cryptographic Components
+
+                                                                                                                                             19
+              Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    Types of Cryptographic Techniques
+▪   Broadly classified into two categories: Symmetric and Asymmetric Key Cryptography
+
+▪   Symmetric Key Cryptography:                             ▪   Asymmetric Key Cryptography:
+      ✓ It allows both the sender and receiver to utilize        ✓ It involves the use of two distinct keys, namely the
+          the secret but same key for both the encryption            Public Key and Private Key. Public Key is know to
+          and decryption processes.                                  both, but the Private Key is known to either sender
+                                                                     or receiver, but not both.
+
+
+▪   Popular Symmetric Key Cryptography Algorithms:
+      ✓ Data Encryption Standard (DES)
+      ✓ Triple DES
+      ✓ Advanced Encryption Standard (AES)
+
+
+▪   Popular Asymmetric Key Cryptography Algorithms:
+      ✓ RSA Algorithm
+      ✓ Diffie-Hellman Key Exchange (DHK)
+      ✓ Elliptic Curve Cryptography (ECC)
+
+                                                                                                                           20
+    Confidentiality
+▪   Only the sender and intended receiver should be able to understand the contents of transmitted message.
+
+▪   Primary objective of Symmetric and Asymmetric Key cryptographic algorithms is to provide confidentiality.
+
+
+
+
+                                                                                                                                           21
+            Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+22
+    Message Integrity
+▪   Sender and Receiver want to ensure that the content of their communication is not altered,
+    either maliciously or by accident, in transit.
+
+▪   In general, Cryptographic Hash Functions are used for achieving message integrity.
+
+
+
+
+                                                                                                                   23
+           Image Source: B. Forouzan, “Data Communications and Networking”, 5th Ed., McGraw Hill Education, 2012
+    Message Integrity
+▪   Sender and Receiver want to ensure that the content of their communication is not altered,
+    either maliciously or by accident, in transit.
+
+▪   In general, Cryptographic Hash Functions are used for achieving message integrity.
+
+
+
+▪   Cryptographic Hash Functions have the following properties:
+
+      ✓ It takes an input, m, and computes a fixed size string H(m)
+          known as a hash / digest
+
+      ✓ It is computationally infeasible to find any two different
+          messages x and y such that H(x) = H(y)
+
+
+▪   Popular Cryptographic Hash Functions:
+      ✓ MD4 / MD5
+      ✓ SHA-1 / SHA-2
+                                                                                                 24
+25
+    Message Authentication
+▪    A hash/digest can be used to check the integrity of a message.
+▪    But, how to ensure the authentication of the message - the message indeed originated from claimed party
+
+▪    Solution: we need to include a secret share between the sender and receiver
+        ✓ This shared secret, which is nothing more than a string of bits, is called the authentication key.
+        ✓ Message digest of message and authentication key is called Message Authentication Code (MAC).
+        ✓ Standard MAC algorithm: HMAC
+
+
+
+      message
+
+
+
+
+    shared secret
+
+
+
+                                                                                                                                               26
+                Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    Digital Signature
+▪   Digital signature is a type of electronic signature based on Asymmetric Key cryptography.
+
+▪   Purpose is to validate the authenticity and integrity of digital documents, messages, or software.
+
+
+
+
+                                                                                                         27
+            Image Source: https://kyle-crypto.medium.com/digital-signature-c601da3c0c02
+    Public Key Infrastructure (PKI)
+▪   For public key cryptography to be useful, we need to be able to verify that we have the actual public key
+    of the entity with whom we want to communicate.
+
+▪   PKI makes the public key trustable. PKI uses trusted Certification Authority and Public Key Certificates.
+
+
+
+
+                                                                                                                                           28
+            Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+29
+    End-Point Authentication
+▪   It is the process of one entity providing its identity to another entity over a computer network.
+▪   Authenticating a “live” party, at the point in time when communication is actually occurring.
+
+▪   Solution #1: Simplest one is party #1 sends its ID/name to party #2.                                                             Not Secured
+
+
+
+
+                                                                                                                                                   30
+      Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    End-Point Authentication
+▪   It is the process of one entity providing its identity to another entity over a computer network.
+▪   Authenticating a “live” party, at the point in time when communication is actually occurring.
+
+▪   Solution #1: Simplest one is party #1 sends its ID/name to party #2.                                                                                    Not Secured
+
+▪   Solution #2: Mostly used one is party #1 uses
+                                                                                                                                     Not Secured, as password can be sniffed
+    its user ID and password in authentication.
+
+
+
+
+                                                                                                                                                                               31
+      Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    End-Point Authentication
+▪   It is the process of one entity providing its identity to another entity over a computer network.
+▪   Authenticating a “live” party, at the point in time when communication is actually occurring.
+
+▪   Solution #1: Simplest one is party #1 sends its ID/name to party #2.                                                                                    Not Secured
+
+▪   Solution #2: Mostly used one is party #1 uses
+                                                                                                                                     Not Secured, as password can be sniffed
+    its user ID and password in authentication.
+▪   Solution #3: Lets assume both the parties have a
+    secret key K. Then, party #1 can encrypts its
+    user ID and password and send to part #2 for
+    authentication.
+
+     Not Secured, as replay attack is possible
+
+▪   Solution #4: Use nonce along with password encryption.
+                                                                                                                                                                               32
+      Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+33
+    Secure E-mail
+▪   Let’s consider designing an e-mail system that provides confidentiality, sender
+    authentication, and message integrity.
+Solution:
+✓   Applies a hash function, H, on the message, m, to obtain a digest                                                                 Receiver uses its private key, KB–, to obtain the
+                                                                                                                                      symmetric key, KS, and uses this symmetric key to
+✓   Signs the digest with sender’s private key, KA–, to create a digital signature
+                                                                                                                                      decrypt the encrypted message followed the
+✓   Concatenates the original (unencrypted) message with the signature                                                                decryption using sender’s public key KA+ and then
+✓   Selects a random symmetric session key, KS                                                                                        apply hash function H to get the original m and to
+✓   Encrypts the concatenated message with the symmetric key                                                                          verify it.
+✓   Encrypts the symmetric key with the receiver’s public key, KB+
+✓   Concatenates the encrypted concatenated message and the encrypted
+    symmetric key and sends this package to the receiver
+
+
+
+
+                                                                                                                                                                                           34
+       Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    SSL,TLS, SSH
+❑ Secure Socket Layer (SSL) is a cryptographic protocol designed to provide
+    secure communication over a computer network.
+•   SSL comprises several protocols to ensure secure communication
+
+•   SSL involves several key steps:
+      ✓ SSL initiates a handshake process to confirm mutual authentication
+      ✓ SSL encrypts data to maintain confidentiality
+      ✓ SSL digitally signs data to ensure data integrity
+
+❑ Transport Layer Security (TLS) is the successor of SSL.
+      ✓ TLS offers improved security features than SSL.
+      ✓ TLS is widely used in many applications such as HTTPS (securing HTTP
+          traffic on the Web).
+
+❑ Secure Shell (SSH) is a cryptographic protocol designed to access and
+    communicate with remote computers over an unsecured network
+      ✓ SSH uses encryption to ensure confidentiality
+      ✓ SSH employs public-key cryptography for user authenticating
+      ✓ SSH uses MAC for message authentication and integrity
+                                                                               35
+36
+    Importance of Cloud Security
+▪   The cloud security refers to the
+      ✓ cybersecurity policies, controls, standard practices, tools, and technologies
+      ✓ used to secure cloud applications, storage, networks, and infrastructure in the cloud environment.
+
+▪   Before the cloud technology, data was primarily stored locally in
+    PC/ desktop/ servers protected by organization’s firewalls.
+▪   However, the data and applications now seamlessly float and
+    synchronize between PCs, smartphones, and web applications.
+▪   In cloud computing realm, the data and applications are dispersed
+    across multiple regions within cloud data centers
+▪   Multi-tenant storage architecture uses a centralized infrastructure
+    to provide storage service for multiple customer or tenants.
+
+    So, clout security has emerged as important requirement primary driven
+    by the extensive adoption of cloud technologies across various sectors.
+
+                                                                                                             37
+    Cloud Security Threats
+▪   A cloud security threat refers to an attack aimed at exploiting vulnerabilities in cloud assets
+▪   Few common threats associated with cloud security
+      ✓ Zero-day Exploits
+           •   They target vulnerabilities in popular software and OS that the vendor
+               hasn’t patched yet.
+
+      ✓ Advanced Persistent Threats (APT)
+           •   It is a sophisticated, sustained cyberattack in which an intruder
+               establishes an undetected presence in a network to steal sensitive data
+               over a prolonged time.
+
+      ✓ Cyberattacks
+           •   Common cyberattacks performed on companies cloud resources include
+               malware, phishing, DoS/DDoS, SQL Injections, and IoT based attacks.
+
+      ✓ Insider Threats
+           •   It comes from within the organization – usually by a current or former
+               employee or other person who has direct access to the company
+               network, sensitive data and intellectual property (IP).                                38
+39
+    Cloud Security Risks
+▪   What is a Security Risk?
+      ➢ A security risk is a potential future event that could cause harm on assets
+
+▪   It is important to completely eliminate risks for cloud environment, but it looks impossible !
+▪   So, a comprehensive risk management plan is essential to have secure environment.
+
+▪   The main security risks of cloud computing include
+     ✓   misconfigurations,
+     ✓   unauthorized access or data breaches,
+     ✓   insider threats or human errors,
+     ✓   insecure APIs.
+
+▪   These risks often stem from
+     ✓   lack of visibility,
+     ✓   shared infrastructure or multi-tenant architecture,
+     ✓   human error,
+     ✓   the complexity of managing cloud services.                                                  40
+    Cloud Security Risks
+▪   Misconfigurations: Errors in setting up cloud services that leave vulnerabilities open to attack, which is a
+    leading cause of major security breaches
+      ✓ E.g. Leaving all ports open by default on the server; Leaving the cloud storage publicly accessible; Forgetting to
+          change default security settings
+
+▪   Unauthorized access: Access to sensitive information stored in the
+    cloud or during data communication by the unauthorized entity
+      ✓ E.g. Due to weak access controls; Not enforcing multi-factor
+          authentication (MFA); Failing to encrypt data both at rest and in transit
+
+
+▪   Insider threats: Malicious or unintentional actions by employees,
+    contractors, or partners who have legitimate access to resources
+      ✓ E.g. Individuals with ill intent; Unintentional human error such as
+          acting on phishing emails
+
+▪   Insecure APIs: Unsecure or improperly configured APIs can
+    provide a gateway for attackers to access cloud infrastructure.
+      ✓ E.g. Weaknesses in authentication, authorization, or encryption
+          within an API
+                                                                                                                             41
+42
+    Cloud Security Challenges
+▪   Cloud security challenges are the obstacles you may encounter when safeguarding your
+    cloud-based systems, data, and applications from unauthorized access, data breaches, and
+    other security threats.
+    ➢ Lack of cloud security strategy and skills
+         •   Traditional data center security models are not suitable for the cloud.
+             Administrators must learn new strategies and skills specific to cloud computing.
+
+    ➢ Identity and Access Management (IAM)
+         •   Steps to build a holistic IAM strategy: role design, privileged access
+             management, and implementation. It’s a daunting task.
+
+    ➢ Shadow IT
+         •   Shadow IT presents security challenges by circumventing the
+             standard IT approval and management process
+
+    ➢ Cloud Compliance
+         •   It involves a set of procedures and practices that ensures a cloud
+             environment adheres to governance rules
+                                                                                                43
+44
+    Cloud Security Architecture
+▪   The layered reference architecture of cloud computing serves
+                                                                                                                                     ▪   Each service layer has distinct
+    as a foundation and framework for the cloud security model
+                                                                                                                                         security measures and components
+                                                                                                                                         with a shared security responsibility
+                                                                                                                                         model between the cloud service
+                                                                                                                                         providers and users.
+
+
+
+
+                                                                                                                                                                             45
+      Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    IaaS Security
+▪   The IaaS layer comprises of underlying system infrastructure (cloud resources), including physical
+    infrastructure (for compute, storage and network), racks , cooling systems, and other essential data center
+    components.
+▪   So, cloud service providers (CSP) offer security for system infrastructure, and also disaster recovery plan
+    to reduce risks due to natural disasters.
+
+▪   At the hypervisor level, security features are implemented through
+    isolation, ISA based security, and safeguarding VM’s data to
+    ensure the protection of VMs.
+
+
+
+
+                                                                                                                                     46
+      Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    IaaS Security
+▪   At the hypervisor level, security features are implemented through isolation, ISA based security, and
+    safeguarding VM’s data to ensure the protection of VMs.
+
+▪   Core middleware offers security functionalities for computing services such as
+      ✓   access to VM through SSH,
+      ✓   utilizing PKI and password based authentication,
+      ✓   employs Identity and Access Management (IAM) to control public access,
+      ✓   enabling administrators to grant or revoke access as needed.
+
+
+
+▪   Network security is also enforced by filtering inbound & outbound
+    traffic, and establishing shield for private networks using
+    virtualization and NAT (network address translation) rules
+
+▪   At the organization level, security measures are implemented
+    through AAA (Authentication, Authorization, Accounting)
+    based control using IAM policies.
+                                                                                                            47
+48
+    PaaS Security
+▪   PaaS Security primarily focuses on application code, including securing code artifacts such as
+    repositories and container images.
+
+▪   It offers strict control over development workflows, securing sensitive data, and ensuring comprehensive
+    monitoring, logging, and auditability throughout the entire development lifecycle.
+
+▪   PaaS CPSs also offer data encryption capabilities for both data at
+    rest and in transit.
+
+
+
+
+                                                                                                                                     49
+      Image Source: J.F. Kurose and K.W. Ross, “Computer Networking – A Top-Down Approach”, 8th Ed, Pearson India Education, 2023.
+    SaaS Security
+▪   SaaS security is primarily focused on safeguarding private and enterprise data, as well as
+    services and applications delivered through cloud platforms.
+
+▪   Cloud Service Provider (CSP) ensures
+     ✓   Security of data and sensitive information
+     ✓   Prevent unauthorized access and data breaches
+     ✓   Mitigate the risk of DoS attacks in web-applications
+     ✓   Implement robust defense against different cyber attacks
+
+▪   User should use
+     ✓ Stronger login credentials (used id & password)
+     ✓ Updated and secured web browser
+
+
+
+
+                                                                                                 50
+51
+Cloud Management Responsibility
+ On-Premise                 IaaS           PaaS             SaaS
+
+ Applications           Applications    Applications     Applications
+     Data                  Data             Data             Data
+   Runtime               Runtime          Runtime          Runtime
+ Middleware             Middleware       Middleware      Middleware
+      OS                    OS               OS               OS
+ Virtualization        Virtualization   Virtualization   Virtualization
+   Servers                Servers         Servers          Servers
+   Storage                Storage         Storage          Storage
+ Networking             Networking       Networking      Networking
+
+
+                  Managed by User / Consumer
+
+                  Managed by Cloud Service Provider
+
+                                                                          52
+    Shared Responsibility in Cloud Service Models
+▪     Shared responsibility model is a cloud security framework that outlines the security responsibilities
+      of both the user and the cloud service provider.
+      Security Elements             On-Premise           IaaS             PaaS             SaaS
+
+      Endpoint / User Security          User             User             User             Both
+    Identity and Access Control         User             User             Both             CSP
+        Application Security            User             User             User             CSP
+      Application data security         User             User             Both             CSP
+     Application Code security          User             User             User             CSP
+         Platform security              User             User             CSP              CSP
+       Middleware and APIs              User             User             Both             CSP
+                OS                      User             User             CSP              CSP
+           Virtualization               User             User             CSP              CSP
+    Host Infrastructure (Servers)       User             Both             CSP              CSP
+         Network Security               User             Both             CSP              CSP
+         Physical Security              User             CSP              CSP              CSP
+                                                                                                              53
+54
+    Cloud Security Frameworks
+▪ Cloud security frameworks provide a set of guidelines and standard practices to protect
+  cloud resources.
+▪ These are for general use, and further granulated to specific applications.
+
+▪   Few widely used Frameworks:
+     ✓ NIST’s Cyber Security Framework (CSF)
+         •  National Institute of Standards and Technology’s CSF
+     ✓ FedRAMP
+         •  Federal Risk and Authorization Management
+            Framework, is a US Govt. initiative
+     ✓ CSA STAR
+          •   Cloud Security Alliance’s Security Trust Assurance and Risk
+     ✓ ISO/IEC 27017:2015
+         •  ISO (the International Organization for
+            Standardization) and IEC (the International
+            Electrotechnical Commission) provides a guideline for
+            information security controls for cloud services
+                                                                                            55
+    NIST CSF 2.0
+▪   The NIST CSF 2.0 provides guidance to industry, government agencies, and other
+    organizations to manage cybersecurity risks.
+
+▪   NIST CSF comprises of three main components:
+
+     ✓ CSF Core – It is a taxonomy of high-level cybersecurity risk
+            management plan of any organization.
+
+     ✓ CSF Organizational Profiles – These are the mechanism for
+            describing an organization’s current and/or target cybersecurity
+            posture in terms of the CSF Core’s outcomes.
+
+     ✓ CSF Tiers – These can be applied to CSF Organizational
+            Profiles to characterize the rigor of an organization’s
+            cybersecurity risk governance and management practices.
+
+                                                                                     56
+      Source: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+    NIST CSF Core Functions
+                                                                               ▪   GOVERN – The organization’s cybersecurity risk
+                                                                                   management strategy, expectations, and policy are
+                                                                                   established, communicated, and monitored.
+
+                                                                               ▪   IDENTIFY – The organization’s current cybersecurity risks
+                                                                                   are understood.
+
+                                                                               ▪   PROTECT – Safeguards to manage the organization’s
+                                                                                   cybersecurity risks are used.
+
+                                                                               ▪   DETECT – Possible cybersecurity attacks and compromises
+                                                                                   are found and analyzed.
+
+▪   RECOVER – Assets and operations                                            ▪   RESPOND – Actions regarding a detected cybersecurity
+    affected by a cybersecurity incident                                           incident are taken.
+    are restored.
+
+                                                                                                                                               57
+       Image Source: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+NIST CSF Profiles
+▪    Every Organizational Profile includes one or both of Current Profile (the CSF Core outcomes that
+     an organization is currently achieving) and Target Profile (the desired CSF Core outcomes)
+
+▪    Below figure illustrate one way that an organization could use an Organizational Profile to help
+     inform continuous improvement of its cybersecurity
+
+
+
+
+                                                                                                        58
+    Image Source: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+    NIST CSF Tiers
+▪   An organization can choose to use the below four Tiers to inform its Current and Target Profiles.
+
+▪   Partial: organizations do not have any cybersecurity process in place.
+▪   Risk-informed: organizations know about cyber threats and also have risk management process in place
+▪   Repeatable: organizations have standardized and clearly defined risk management policies and processes.
+▪   Adaptive: organizations try to improve and adapt
+
+
+
+
+                                                                                                         59
+      Image Source: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+60
+    Cloud Security as a Service (CSaaS)
+▪   Cloud Security as a Service (CSaaS), often referred to as Security as a Service (SECaaS), is a
+    cloud-based model where a third-party provider delivers comprehensive security solutions to
+    organizations over the internet on a subscription basis.
+▪   CSaaS providers offer a broad range of security functions designed to protect data, applications,
+    and infrastructure in the cloud
+▪   It eliminates the need for expensive on-premises hardware, software, and dedicated security staff,
+    while benefiting from expert-level protection and continuous updates.
+
+
+▪   Few important security functions:                 ▪   Key Providers:
+      ▪   Identity and Access Management (IAM)              ▪   Major cloud service providers (CSPs) like
+      ▪   Data Loss Prevention (DLP)                            AWS, Microsoft Azure, and Goggle Cloud
+      ▪   Encryption
+      ▪   Threat Detection and Response                     ▪   Specialized third-party vendors like
+      ▪   Network Security                                      Fortinet, CrowdStrike, Zscaler, and IBM
+      ▪   Vulnerability Management
+      ▪   Compliance Management
+
+                                                                                                            61
+Summary of Learnings
+▪   Introduction to Security
+     ✓    Computer Security, Cyber Security, Cloud Security
+     ✓    Common types of Cyber Attacks
+
+
+▪   Computer System and Network Security
+     ✓    Computer Security Requirements
+     ✓    Cryptography – Confidentially, Message Integrity and Authentication,
+          End-Point Authentication, Digital Signature, PKI, SSL, TLS, SSH
+
+
+▪   Cloud Security
+     ✓    Importance of Cloud Security
+     ✓    Cloud Security Risks, Threats, and Challenges
+     ✓    Cloud Security Architecture
+
+
+▪   Cloud Security Frameworks
+     ✓    NIST CSF
+
+
+▪   Cloud Security as a Service (CSaaS)
+                                                                                 62
+Note: Usage of this material for teaching and education is considered fair use. However, if that includes posting images to a
+website, or commercial usage that could be considered copyright infringement. In such case, you are required to reach out to
+the author(s) or the Institute for permission before the usage.
+                                                                                                                                63
+
