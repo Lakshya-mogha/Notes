@@ -149,7 +149,8 @@
               "title": "Graph view"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -245,7 +246,7 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "5480a69894d27bd7",
+  "active": "a1ecdf3d4d02e424",
   "lastOpenFiles": [
     "education/college notes/deep learning essentials/exam prep/from-zero/03-backpropagation.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
