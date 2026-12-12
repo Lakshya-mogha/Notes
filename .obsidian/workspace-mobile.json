@@ -11,10 +11,24 @@
             "id": "d423221d552785b6",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "module-04-backpropagation"
             }
           }
         ]
@@ -99,6 +113,7 @@
         "state": {
           "type": "backlink",
           "state": {
+            "file": "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -117,6 +132,7 @@
         "state": {
           "type": "outgoing-link",
           "state": {
+            "file": "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
             "linksCollapsed": false,
             "unlinkedCollapsed": true
           },
@@ -130,6 +146,7 @@
         "state": {
           "type": "outline",
           "state": {
+            "file": "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -160,10 +177,55 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "obsidian-git:Open Git source control": false,
       "obsidian-kanban:Create new board": false
     }
   },
   "active": "d423221d552785b6",
-  "lastOpenFiles": []
+  "lastOpenFiles": [
+    "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
+    "education/college notes/deep learning essentials/Module1_Introduction_to_Deep_Learning.pdf",
+    "notes/daily notes/2026-12-12.md",
+    "notes/daily notes/2026-12-11.md",
+    "education/college notes/from-zero-plan.md",
+    "education/college notes/exam-plan-sunday.md",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/wide1_K3fo.avif",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/wide1_003_K3fo.avif",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/wide1_002_K3fo.avif",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/pendo_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.asyncCommonJS.bd9d6c948c656243527d_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.app.5a93e76b4367388f6427_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.7.702f31c9e08c82210939_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.27.8c03d57f2c2f7d4344c7_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.21.a35f03b8f053506b4c7a_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.20.9cbdebed239f78e1b6b8_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/chatPanel_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/allStyles.73c26b6ad2d1140d711d_K3fo.js",
+    "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
+    "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_003_tFZ4.avif",
+    "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-12-applications.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-11-generative.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-10-lstm-attention.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-09-rnn.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-08-architectures.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-07-cnn-backprop.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-06-cnn.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-05-optimization.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-03-feedforward.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-02-foundations.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-01-introduction.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/07-generative.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/05-architectures.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/03-backpropagation.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/02-learning.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/01-neurons.md",
+    "education/college notes/deep learning essentials/exam prep/videos.md",
+    "education/college notes/deep learning essentials/exam prep/mock-paper.md",
+    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/wide1_ZmMo.avif",
+    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/wide1_003_ZmMo.avif",
+    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/wide1_002_ZmMo.avif",
+    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera_files/wide1_ngLi.avif"
+  ]
 }
