@@ -37,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
+                "file": "education/college notes/last-minute/cloud-computing.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,7 +52,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "06-sequences"
+              "title": "cloud-computing"
             }
           }
         ],
@@ -248,14 +248,19 @@
   },
   "active": "5480a69894d27bd7",
   "lastOpenFiles": [
+    "education/college notes/last-minute/deep-learning.md",
+    "education/college notes/last-minute/cloud-computing.md",
+    "education/college notes/deep learning essentials/exam prep/mock-paper.md",
+    "education/college notes/last-minute/last-minute-revision.html",
+    "education/college notes/deep learning essentials/exam prep/05-real-papers.md",
+    "education/college notes/deep learning essentials/exam prep/04-bank-index.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/07-generative.md",
+    "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/05-architectures.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/03-backpropagation.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
-    "education/college notes/last-minute/cloud-computing.md",
     "education/college notes/last-minute/last-minute-revision.pdf",
-    "education/college notes/last-minute/deep-learning.md",
     "education/college notes/last-minute/page-1.png",
-    "education/college notes/last-minute/last-minute-revision.html",
     "education/college notes/last-minute",
     "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
@@ -266,8 +271,6 @@
     "notes/daily notes/2026-12-11.md",
     "notes/daily notes/2026-12-12.md",
     "education/college notes/from-zero-plan.md",
-    "education/college notes/deep learning essentials/exam prep/from-zero/07-generative.md",
-    "education/college notes/deep learning essentials/exam prep/from-zero/06-sequences.md",
     "education/college notes/cloud computing/exam prep/from-zero/03-architecture-edge-security.md",
     "education/college notes/cloud computing/exam prep/from-zero/02-distributed-and-virtualization.md",
     "education/college notes/cloud computing/exam prep/from-zero/01-networks-and-cloud.md",
@@ -277,7 +280,6 @@
     "education/college notes/deep learning essentials/exam prep/sheets/module-05-optimization.md",
     "education/college notes/deep learning essentials/exam prep/06-real-papers-key.md",
     "education/college notes/cloud computing/exam prep/02-real-papers.md",
-    "education/college notes/deep learning essentials/exam prep/05-real-papers.md",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera.html",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/searchvideos_ZmMo.js",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files",
@@ -286,7 +288,6 @@
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
     "education/college notes/deep learning essentials/exam prep/sheets/module-02-foundations.md",
-    "projects/automations.md",
     "Pasted image 20260903182022.png",
     "time table.png",
     "Untitled.canvas",
