@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
+                "file": "education/college notes/last-minute/deep-learning.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "module-04-backpropagation"
+              "title": "deep-learning"
             }
           }
         ]
@@ -182,6 +182,12 @@
   },
   "active": "d423221d552785b6",
   "lastOpenFiles": [
+    "education/college notes/last-minute/cloud-computing.md",
+    "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
+    "education/college notes/last-minute/last-minute-revision.pdf",
+    "education/college notes/last-minute/last-minute-revision.html",
+    "education/college notes/last-minute/deep-learning.md",
+    "education/college notes/last-minute",
     "education/college notes/deep learning essentials/exam prep/from-zero/04-convolution.md",
     "education/college notes/deep learning essentials/Module1_Introduction_to_Deep_Learning.pdf",
     "notes/daily notes/2026-12-12.md",
@@ -197,9 +203,6 @@
     "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.7.702f31c9e08c82210939_K3fo.js",
     "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.27.8c03d57f2c2f7d4344c7_K3fo.js",
     "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.21.a35f03b8f053506b4c7a_K3fo.js",
-    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/en.20.9cbdebed239f78e1b6b8_K3fo.js",
-    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/chatPanel_K3fo.js",
-    "education/college notes/deep learning essentials/question bank/PT-02 _ Coursera_files/allStyles.73c26b6ad2d1140d711d_K3fo.js",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_003_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
@@ -211,7 +214,6 @@
     "education/college notes/deep learning essentials/exam prep/sheets/module-07-cnn-backprop.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-06-cnn.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-05-optimization.md",
-    "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-03-feedforward.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-02-foundations.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-01-introduction.md",
@@ -221,8 +223,6 @@
     "education/college notes/deep learning essentials/exam prep/from-zero/03-backpropagation.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/02-learning.md",
     "education/college notes/deep learning essentials/exam prep/from-zero/01-neurons.md",
-    "education/college notes/deep learning essentials/exam prep/videos.md",
-    "education/college notes/deep learning essentials/exam prep/mock-paper.md",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/wide1_ZmMo.avif",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/wide1_003_ZmMo.avif",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/wide1_002_ZmMo.avif",
