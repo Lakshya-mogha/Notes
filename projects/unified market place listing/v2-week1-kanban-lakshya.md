@@ -11,36 +11,6 @@ Plan source: KUINN V2 Week 1 Google Doc, v1.1. Rules and numbers: [[v2-week1-lak
 
 ## Not started
 
-- [ ] **Day 1 reading: V1 pipeline code I have to wrap** · due Mon 7 Dec · `t_f386e142` · unassigned
-    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Module M1, Mon 7 Dec. Risk the doc names: almost all V1 knowledge sits with Yash, so read it early.
-    - Read on the pipeline side: checks/copy.py, checks/claims.py, nodes/claim_model.py, nodes/scope.py, nodes/quality.py, llm/client.py, prompts/registry.py, plus evals/ and calibration/. Read their tests too.
-    - Why: M2-03 and M2-04 wrap these files. T02 comes from copy.py main keyword in title, T07 from LENGTH_TARGETS, T08 from stuffing issues, T06 and S07 from claims.py and voice issues, S05 from description issues, S06 from keyword density, A02 from template requirement_levels(), A04 from fact_backed keep_attribute, A06 from the category gate and PTD product type, A07 from the family rules in ADR-0007.
-    - Done when: I can say what each check reuses from V1 and what V1 threshold it imports, without opening the file again.
-
-- [ ] **M1-07 Benchmark and test plan** · due Wed 9 Dec · `t_4ed75a63` · unassigned
-    - Unblocks: M2-03 Title and description code checks, M4-05 Golden sets, 40 labelled listings and the eval gate in CI
-    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M1-07, plus 8.6 and 9. Module M1 Foundation. 3 days: 2 planning, 1 build. Due Wed 9 Dec, end of day. Gate item. Depends on: nothing. Ashish reviews the outputs. Krishna and Lakshya sign off on the contract separately.
-    - Do today: send the benchmark request for 100 to 150 real listings with operator labels. Week 1 itself runs on our own 40. Write the labelling rubric: dimension scores, top 3 fixes, and a "no change needed" verdict. Write the test outline, including the founder's 8 cases: clean listing, one defect, multiple defects, duplicate defect, missing data, category mismatch, critical issue, stale data. Write the check definition seed content from section 2.5 and hand it to Ashish for M1-04, so the check registry seeds with the real weights. Write the benchmark slice plan: how many labelled listings per category and per marketplace. Create the G-health-dev skeleton: 20 listings across all 7 categories including bottomwear. Then start the T and S code check wrappers. 1 day here, the remaining 0.5 day is M2-03.
-    - Done when: request sent on Day 1, rubric, tests outline and seed content reviewed by Ashish, and evals/sets/G-health-dev.jsonl skeleton merged.
-    - Watch out: founder approval A1 covers the weights and the hard gate reading, and it is needed by Wed 9 Dec because this task seeds them. If approval lands late, seed the proposal and change one row in the registry later.
-
-- [ ] **M2-03 Title and description code checks** · due Mon 14 Dec · `t_916ce186` · unassigned
-    - Blocked by: M1-07 Benchmark and test plan
-    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-03. Module M2 Engine core and checks, Thu 10 to Mon 14 Dec. 0.5 day, the rest of the 1.5 started in M1-07. Depends on: M2-01 engine core, Ashish.
-    - Wrap the V1 checks so each returns a 0 to 100 score plus evidence: T02 code part, T06, T07 code part, T08 code part, S05 code part, S06, S07. Import V1 thresholds, never copy the numbers. T03 and S02 return no_data until M3-03 ships the category packs. T07 scores soft length targets only and links to C03 for hard rule breaks. T06 owns title claims, S07 owns description claims. Do not penalise the same finding twice.
-    - Done when: every check has pass, warn, fail and no_data tests, scores are identical over 3 runs on G-health-dev, and the V1 G-gen and G-claims gates are still green.
-
-- [ ] **M2-04 Attribute checks A02, A04, A06, A07 and the code half of A05** · due Mon 14 Dec · `t_04d5d24e` · unassigned
-    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-04. Module M2, Thu 10 to Mon 14 Dec. 1.5 days. Depends on: M2-01 engine core, Ashish.
-    - Build A02 recommended attributes filled, A04 values match the verified facts, A06 right category and product type, A07 variant family, and the code half of A05. A01, A03 and A08 are not mine. They arrive already mapped from backend results. Sources: template requirement_levels(), fact_backed keep_attribute, the category gate and PTD product type, the family rules in ADR-0007. A05 code part covers cross field contradictions between title, description and attributes. A05 owns the penalty for contradictions, so other checks show it as evidence for free.
-    - Done when: dimension A scores on G-health-dev with evidence on every check.
-
-- [ ] **M2-07 Category pack structure and the generator script** · due Mon 14 Dec · `t_4eccc46f` · unassigned
-    - Unblocks: M3-03 Category packs for the 7 current categories
-    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-07 and section 2.12. Module M2, 1 day. No dependencies. Feeds M3-03 and Krishna's keyword clusters. Depends on: nothing.
-    - Build the one category pack structure every category uses: identity, mandatory attributes, recommended attributes, valid values, keyword clusters, relevance and benefits, marketplace mappings. Versioned, released packs never change. Write the script that fills the attribute parts from V1 templates and PTDs instead of typing them by hand. One source, no drift. Files live in mkos_pipeline/health/knowledge/ as versioned YAML or JSON.
-    - Done when: the pack structure is merged and 3 categories are drafted.
-
 - [ ] **M3-02 K code checks K01, K02, K05, K06** · due Wed 16 Dec · `t_8140940d` · unassigned
     - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M3-02. Module M3 Understanding and bulk, Tue 15 to Wed 16 Dec. 1 day of mine, 0.5 day is Krishna's judge work. Depends on: M3-01 keyword clusters from Krishna.
     - Mine: K01 main cluster covered in title and bullets, weight 30. K02 secondary clusters for material, fit and style, weight 20. K05 no stuffing, weight 10. K06 backend search terms, weight 10 and Amazon only. Krishna has K03 and the judge half of K04. K06 is switched on by applicability in the check registry, never by an if on the marketplace name. A CI test fails if a marketplace name appears in the engine package. Copy is "content relevance", never "visibility". No invented search volumes anywhere.
@@ -74,6 +44,30 @@ Plan source: KUINN V2 Week 1 Google Doc, v1.1. Rules and numbers: [[v2-week1-lak
 
 ## Blocked
 
+- [ ] **M1-07 Benchmark and test plan** · due Wed 9 Dec · `t_4ed75a63` · unassigned
+    - Unblocks: M2-03 Title and description code checks, M4-05 Golden sets, 40 labelled listings and the eval gate in CI
+    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M1-07, plus 8.6 and 9. Module M1 Foundation. 3 days: 2 planning, 1 build. Due Wed 9 Dec, end of day. Gate item. Depends on: nothing. Ashish reviews the outputs. Krishna and Lakshya sign off on the contract separately.
+    - Do today: send the benchmark request for 100 to 150 real listings with operator labels. Week 1 itself runs on our own 40. Write the labelling rubric: dimension scores, top 3 fixes, and a "no change needed" verdict. Write the test outline, including the founder's 8 cases: clean listing, one defect, multiple defects, duplicate defect, missing data, category mismatch, critical issue, stale data. Write the check definition seed content from section 2.5 and hand it to Ashish for M1-04, so the check registry seeds with the real weights. Write the benchmark slice plan: how many labelled listings per category and per marketplace. Create the G-health-dev skeleton: 20 listings across all 7 categories including bottomwear. Then start the T and S code check wrappers. 1 day here, the remaining 0.5 day is M2-03.
+    - Done when: request sent on Day 1, rubric, tests outline and seed content reviewed by Ashish, and evals/sets/G-health-dev.jsonl skeleton merged.
+    - Watch out: founder approval A1 covers the weights and the hard gate reading, and it is needed by Wed 9 Dec because this task seeds them. If approval lands late, seed the proposal and change one row in the registry later.
+
+- [ ] **M2-03 Title and description code checks** · due Mon 14 Dec · `t_916ce186` · unassigned
+    - Blocked by: M1-07 Benchmark and test plan
+    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-03. Module M2 Engine core and checks, Thu 10 to Mon 14 Dec. 0.5 day, the rest of the 1.5 started in M1-07. Depends on: M2-01 engine core, Ashish.
+    - Wrap the V1 checks so each returns a 0 to 100 score plus evidence: T02 code part, T06, T07 code part, T08 code part, S05 code part, S06, S07. Import V1 thresholds, never copy the numbers. T03 and S02 return no_data until M3-03 ships the category packs. T07 scores soft length targets only and links to C03 for hard rule breaks. T06 owns title claims, S07 owns description claims. Do not penalise the same finding twice.
+    - Done when: every check has pass, warn, fail and no_data tests, scores are identical over 3 runs on G-health-dev, and the V1 G-gen and G-claims gates are still green.
+
+- [ ] **M2-04 Attribute checks A02, A04, A06, A07 and the code half of A05** · due Mon 14 Dec · `t_04d5d24e` · unassigned
+    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-04. Module M2, Thu 10 to Mon 14 Dec. 1.5 days. Depends on: M2-01 engine core, Ashish.
+    - Build A02 recommended attributes filled, A04 values match the verified facts, A06 right category and product type, A07 variant family, and the code half of A05. A01, A03 and A08 are not mine. They arrive already mapped from backend results. Sources: template requirement_levels(), fact_backed keep_attribute, the category gate and PTD product type, the family rules in ADR-0007. A05 code part covers cross field contradictions between title, description and attributes. A05 owns the penalty for contradictions, so other checks show it as evidence for free.
+    - Done when: dimension A scores on G-health-dev with evidence on every check.
+
+- [ ] **M2-07 Category pack structure and the generator script** · due Mon 14 Dec · `t_4eccc46f` · unassigned
+    - Unblocks: M3-03 Category packs for the 7 current categories
+    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-07 and section 2.12. Module M2, 1 day. No dependencies. Feeds M3-03 and Krishna's keyword clusters. Depends on: nothing.
+    - Build the one category pack structure every category uses: identity, mandatory attributes, recommended attributes, valid values, keyword clusters, relevance and benefits, marketplace mappings. Versioned, released packs never change. Write the script that fills the attribute parts from V1 templates and PTDs instead of typing them by hand. One source, no drift. Files live in mkos_pipeline/health/knowledge/ as versioned YAML or JSON.
+    - Done when: the pack structure is merged and 3 categories are drafted.
+
 ## Scheduled
 
 ## Standing
@@ -93,6 +87,12 @@ Plan source: KUINN V2 Week 1 Google Doc, v1.1. Rules and numbers: [[v2-week1-lak
     - End of day update in the team thread: done, next, blocked, with PR links. Standup only if needed, 15 minutes: yesterday, today, blockers. Raise a blocker within 2 hours. Founder expectation. API access, missing data, an unclear rule, or workload all count.
 
 ## Done
+
+- [ ] **Day 1 reading: V1 pipeline code I have to wrap** · due Mon 7 Dec · `t_f386e142` · @default
+    - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Module M1, Mon 7 Dec. Risk the doc names: almost all V1 knowledge sits with Yash, so read it early.
+    - Read on the pipeline side: checks/copy.py, checks/claims.py, nodes/claim_model.py, nodes/scope.py, nodes/quality.py, llm/client.py, prompts/registry.py, plus evals/ and calibration/. Read their tests too.
+    - Why: M2-03 and M2-04 wrap these files. T02 comes from copy.py main keyword in title, T07 from LENGTH_TARGETS, T08 from stuffing issues, T06 and S07 from claims.py and voice issues, S05 from description issues, S06 from keyword density, A02 from template requirement_levels(), A04 from fact_backed keep_attribute, A06 from the category gate and PTD product type, A07 from the family rules in ADR-0007.
+    - Done when: I can say what each check reuses from V1 and what V1 threshold it imports, without opening the file again.
 
 %% kanban:settings
 ```
