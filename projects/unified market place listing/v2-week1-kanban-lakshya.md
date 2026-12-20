@@ -59,7 +59,7 @@ Plan source: KUINN V2 Week 1 Google Doc, v1.1. Rules and numbers: [[v2-week1-lak
 
 - [ ] **M2-04 Attribute checks A02, A04, A06, A07 and the code half of A05** · due Mon 14 Dec · `t_04d5d24e` · unassigned
     - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Section 6 M2-04. Module M2, Thu 10 to Mon 14 Dec. 1.5 days. Depends on: M2-01 engine core, Ashish.
-    - Build A02 recommended attributes filled, A04 values match the verified facts, A06 right category and product type, A07 variant family, and the code half of A05. A01, A03 and A08 are not mine. They arrive already mapped from backend results. Sources: template requirement_levels(), fact_backed keep_attribute, the category gate and PTD product type, the family rules in ADR-0007. A05 code part covers cross field contradictions between title, description and attributes. A05 owns the penalty for contradictions, so other checks show it as evidence for free.
+    - Build A02 recommended attributes filled, A04 values match the verified facts, A06 right category and product type, A07 variant family, and the code half of A05. A01, A03 and A08 are not mine. They arrive already mapped from backend results. Sources: template requirement_levels(), fact_backed keep_attribute, the category gate and Pdf product type, the family rules in ADR-0007. A05 code part covers cross field contradictions between title, description and attributes. A05 owns the penalty for contradictions, so other checks show it as evidence for free.
     - Done when: dimension A scores on G-health-dev with evidence on every check.
 
 - [ ] **M2-07 Category pack structure and the generator script** · due Mon 14 Dec · `t_4eccc46f` · unassigned
@@ -91,11 +91,13 @@ Plan source: KUINN V2 Week 1 Google Doc, v1.1. Rules and numbers: [[v2-week1-lak
 - [ ] **Day 1 reading: V1 pipeline code I have to wrap** · due Mon 7 Dec · `t_f386e142` · @default
     - Source: KUINN V2 Week 1 Plan, v1.1 (founder review 5 Dec). Snapshot 7 Dec 2026. Module M1, Mon 7 Dec. Risk the doc names: almost all V1 knowledge sits with Yash, so read it early.
     - Read on the pipeline side: checks/copy.py, checks/claims.py, nodes/claim_model.py, nodes/scope.py, nodes/quality.py, llm/client.py, prompts/registry.py, plus evals/ and calibration/. Read their tests too.
-    - Why: M2-03 and M2-04 wrap these files. T02 comes from copy.py main keyword in title, T07 from LENGTH_TARGETS, T08 from stuffing issues, T06 and S07 from claims.py and voice issues, S05 from description issues, S06 from keyword density, A02 from template requirement_levels(), A04 from fact_backed keep_attribute, A06 from the category gate and PTD product type, A07 from the family rules in ADR-0007.
+    - Why: M2-03 and M2-04 wrap these files. T02 comes from copy.py main keyword in title, T07 from LENGTH_TARGETS, T08 from stuffing issues, T06 and S07 from claims.py and voice issues, S05 from description issues, S06 from keyword density, A02 from template requirement_levels(), A04 from fact_backed keep_attribute, A06 from the category gate and Pdf product type, A07 from the family rules in ADR-0007.
     - Done when: I can say what each check reuses from V1 and what V1 threshold it imports, without opening the file again.
 
 %% kanban:settings
+
 ```
 {"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false]}
 ```
+
 %%

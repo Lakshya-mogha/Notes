@@ -37,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "education/college notes/last-minute/cloud-computing.md",
+                "file": "projects/unified market place listing/v2-week1-lakshya-brief.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,7 +52,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "cloud-computing"
+              "title": "v2-week1-lakshya-brief"
             }
           }
         ],
@@ -248,8 +248,11 @@
   },
   "active": "5480a69894d27bd7",
   "lastOpenFiles": [
-    "education/college notes/last-minute/deep-learning.md",
+    "projects/unified market place listing/v2-week1-kanban-lakshya.md",
+    "projects/unified market place listing/v2-week1-lakshya-brief.md",
+    "projects/unified market place listing/run the whole pipeline.md",
     "education/college notes/last-minute/cloud-computing.md",
+    "education/college notes/last-minute/deep-learning.md",
     "education/college notes/deep learning essentials/exam prep/mock-paper.md",
     "education/college notes/last-minute/last-minute-revision.html",
     "education/college notes/deep learning essentials/exam prep/05-real-papers.md",
@@ -278,8 +281,6 @@
     "education/college notes/deep learning essentials/exam prep/from-zero",
     "education/college notes/deep learning essentials/exam prep/backprop-walkthrough.html",
     "education/college notes/deep learning essentials/exam prep/sheets/module-05-optimization.md",
-    "education/college notes/deep learning essentials/exam prep/06-real-papers-key.md",
-    "education/college notes/cloud computing/exam prep/02-real-papers.md",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera.html",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/searchvideos_ZmMo.js",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files",
@@ -287,7 +288,6 @@
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_003_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
-    "education/college notes/deep learning essentials/exam prep/sheets/module-02-foundations.md",
     "Pasted image 20260903182022.png",
     "time table.png",
     "Untitled.canvas",
