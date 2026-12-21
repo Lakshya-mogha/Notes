@@ -37,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/unified market place listing/v2-week1-lakshya-brief.md",
+                "file": "projects/unified market place listing/judge-runs-comparison.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,7 +52,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "v2-week1-lakshya-brief"
+              "title": "judge-runs-comparison"
             }
           }
         ],
@@ -248,8 +248,8 @@
   },
   "active": "5480a69894d27bd7",
   "lastOpenFiles": [
-    "projects/unified market place listing/v2-week1-kanban-lakshya.md",
     "projects/unified market place listing/v2-week1-lakshya-brief.md",
+    "projects/unified market place listing/v2-week1-kanban-lakshya.md",
     "projects/unified market place listing/run the whole pipeline.md",
     "education/college notes/last-minute/cloud-computing.md",
     "education/college notes/last-minute/deep-learning.md",
