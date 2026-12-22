@@ -236,7 +236,7 @@ The confidence miss on f8-03 is not a timeout. It is the missing description, so
 
 - A completed call cost between $0.00016 and $0.00044 depending on how much the model wrote.
 - A timed-out call cost about $0.001.
-- One run is roughly $0.08 to $0.15 on this model. The exact number is on the OpenRouter dashboard.
+- One run is roughly $0.08 to $0.15 on this model. The exact number is on the OpenRouter dashboa rd.
 - One production scan is up to 12 calls, about $0.0015 to $0.0025, which is above the $0.001 target in section 9.
 
 ## Appendix A: listing by listing
