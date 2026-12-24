@@ -13,10 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
+                "file": "projects/real time video upscalling/roadmap.md",
                 "mode": "source",
                 "source": false,
-                "backlinks": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
                 "backlinkOpts": {
                   "collapseAll": false,
                   "extraContext": false,
@@ -28,35 +30,10 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "01-study-plan"
-            }
-          },
-          {
-            "id": "5480a69894d27bd7",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "projects/unified market place listing/judge-runs-comparison.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "judge-runs-comparison"
+              "title": "roadmap"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -246,8 +223,21 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5480a69894d27bd7",
+  "active": "80b4c8707215d635",
   "lastOpenFiles": [
+    "projects/real time video upscalling/phase0_baseline.py",
+    "projects/real time video upscalling/videos.md",
+    "projects/real time video upscalling/reseach papers/todo.md",
+    "projects/real time video upscalling/notes.md",
+    "projects/real time video upscalling/Tasks.md",
+    "projects/real time video upscalling/roadmap.md",
+    "projects/real time video upscalling/reseach papers/super resolution for single image.pdf",
+    "projects/automations.md",
+    "projects/webmetric/hospital crm.md",
+    "notes/daily notes/2026-12-23.md",
+    "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
+    "projects/unified market place listing/judge-runs-comparison.md",
+    "projects/webmetric",
     "notes/daily notes/2026-12-22.md",
     "projects/unified market place listing/v2-week1-lakshya-brief.md",
     "projects/unified market place listing/v2-week1-kanban-lakshya.md",
@@ -266,25 +256,12 @@
     "education/college notes/last-minute/last-minute-revision.pdf",
     "education/college notes/last-minute/page-1.png",
     "education/college notes/last-minute",
-    "education/college notes/deep learning essentials/exam prep/01-study-plan.md",
     "education/college notes/deep learning essentials/exam prep/sheets/module-04-backpropagation.md",
-    "education/college notes/deep learning essentials/exam prep/videos.md",
-    "education/college notes/deep learning essentials/exam prep/from-zero/02-learning.md",
-    "education/college notes/deep learning essentials/exam prep/from-zero/01-neurons.md",
-    "education/college notes/deep learning essentials/exam prep/03-formulas.md",
-    "notes/daily notes/2026-12-11.md",
-    "notes/daily notes/2026-12-12.md",
-    "education/college notes/from-zero-plan.md",
-    "education/college notes/cloud computing/exam prep/from-zero/03-architecture-edge-security.md",
-    "education/college notes/cloud computing/exam prep/from-zero/02-distributed-and-virtualization.md",
-    "education/college notes/cloud computing/exam prep/from-zero/01-networks-and-cloud.md",
     "education/college notes/cloud computing/exam prep/from-zero",
     "education/college notes/deep learning essentials/exam prep/from-zero",
     "education/college notes/deep learning essentials/exam prep/backprop-walkthrough.html",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera.html",
     "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files/searchvideos_ZmMo.js",
-    "education/college notes/cloud computing/question bank/Proctored Test-02 _ Coursera_files",
-    "education/college notes/cloud computing/question bank/Proctored Test-01 _ Coursera.html",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_003_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_002_tFZ4.avif",
     "education/college notes/deep learning essentials/question bank/PT-01 _ Coursera_files/wide1_tFZ4.avif",
