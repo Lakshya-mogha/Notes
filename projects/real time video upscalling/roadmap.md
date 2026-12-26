@@ -30,6 +30,7 @@ Six phases. Each phase ends with one runnable artifact and a number. A phase is 
 What to understand: a video is frames plus timestamps. Pixels are usually YUV 4:2:0 at 8 bit, not RGB. A codec removes high frequencies before you ever see the frame: 8x8 and 16x16 blocks, ringing around edges, banding in gradients. There are two problems pretending to be one: upscaling a clean bicubic-downscaled frame (academic benchmark) and upscaling a compressed frame (real streaming).
 
 Watch, in this order:
+
 - [How Video Compression Works](https://www.youtube.com/watch?v=QoZ8pccsYo4) by Leo Isikdogan. Start here. Blocks, quantization, why the high frequencies are gone.
 - [Videos are NOT stored in RGB - YUV vs RGB](https://www.youtube.com/watch?v=kOcmYxylP5g) by Tony Tascioglu. Why chroma is 4:2:0 and what that costs.
 - [FFmpeg Tutorial for Beginners](https://www.youtube.com/watch?v=4SduPbaX77Y) by CodeLucky. Enough ffmpeg for the build below.
@@ -49,13 +50,19 @@ ffmpeg -y -i source_1080p.mp4 -vf scale=960:540:flags=bicubic -pix_fmt yuv420p -
 ffmpeg -y -i source_1080p.mp4 -vf scale=960:540:flags=bicubic -pix_fmt yuv420p -c:v libx264 -crf 23 540p_crf23.mp4
 ffmpeg -y -i source_1080p.mp4 -vf scale=960:540:flags=bicubic -pix_fmt yuv420p -c:v libx264 -crf 35 540p_crf35.mp4
 ```
+
 `-vf scale=960:540:flags=bicubic` halves the frame with bicubic. `-crf` is the quality knob: 12 is nearly clean, 23 is typical streaming, 35 is visibly blocky. `-pix_fmt yuv420p` is the layout players expect.
+
 3. Run the measuring script. It sits one folder up, in the project root:
+
 ```
 uv run --with opencv-python-headless --with numpy python ../phase0_baseline.py
 ```
+
 The first run downloads about 75 MB and takes a minute. uv keeps it in a throwaway environment; nothing global is installed.
+
 4. Read the output. One line per clip and method: milliseconds per frame and PSNR in dB. The milliseconds include decoding the video, so it is decode plus resize on the CPU, not resize alone. PSNR compares every upscaled frame with the matching clean 1080p frame. Reference numbers on this laptop for 540p to 1080p: about 1.1 ms bilinear, 1.3 ms bicubic, 5.6 ms Lanczos. With a `testsrc2` source the PSNR column comes out flat across methods because synthetic patterns are easy.
+
 5. Paste the table at the top of `notes.md` with the date and clip names. From now on that file is your log: date, config, numbers.
 
 Done when: the table is in `notes.md`, and you can say in one sentence where the milliseconds go and why the crf 35 column scores lower PSNR (the codec removed detail before your upscaler saw the frame, and a bigger resize kernel cannot invent it back).
@@ -67,6 +74,7 @@ Done when: the table is in `notes.md`, and you can say in one sentence where the
 What to understand: sampling and aliasing. Interpolation kernels: bilinear, bicubic, Lanczos, what each does in frequency terms. SR is ill-posed: many high-res images map to the same low-res one, so every method needs a prior. Multi-frame shift-and-add (Irani and Peleg 1991): sub-pixel shifts between frames supply the missing constraints. Example-based SR (Freeman et al. 2002) and sparse coding (Yang et al. 2010) as the bridge into deep learning.
 
 Watch:
+
 - [Super-Resolution: Computational and Deep Learning-Based Approaches](https://www.youtube.com/watch?v=czlEG-QkKRI) by Rochester IS&T. Lecture covering classical multi-frame SR through deep learning. Closest thing to this phase in one video.
 - [Why Is Art Blurry: Resampling](https://www.youtube.com/watch?v=sm90tWzAc_U) by Crowne Prince. Visual comparison of nearest, bilinear, bicubic, Lanczos. Ignore the art framing and watch the kernels.
 - [Lanczos resampling](https://www.youtube.com/watch?v=wnbGCI3q6L0) by Audiopedia. Dry encyclopedia read of the math. Skip unless you want the formula aloud.
@@ -82,6 +90,7 @@ Done when: the shift-and-add toy visibly beats bicubic and scores higher PSNR, a
 What to understand: conv arithmetic and receptive field. ESPCN pixel shuffle for fast upsampling. FSRCNN hourglass, which is the PDF already in the folder. Residual stacks in EDSR and channel attention in RCAN. Losses: L1, VGG perceptual loss, GAN loss, LPIPS. Why PSNR rewards blur and why perceptual models score worse PSNR. Degradation modeling (Real-ESRGAN: blur, noise, resize, JPEG and video compression in the training pipeline), the difference between a demo and something that works on real footage. Datasets: DIV2K for clean pairs.
 
 Watch:
+
 - [How Super Resolution Works](https://www.youtube.com/watch?v=KULkSwLk62I) by Leo Isikdogan. The idea before you train anything.
 - [Super-Resolution Convolutional Neural Network, Lecture 33 (Part 1)](https://www.youtube.com/watch?v=s0i12tUcCb0) by Maziar Raissi. SRCNN explained properly, layer by layer.
 - [Implementing SRCNN in Python using Keras](https://www.youtube.com/watch?v=UYFS0ZbbhCg) by AdiTOSH. Code companion. Write yours in PyTorch and actually train it.
@@ -101,6 +110,7 @@ Done when: your model beats bicubic on your own crf 35 clip in PSNR and to your 
 What to understand: frame-by-frame upscaling flickers and crawls because each frame is reconstructed independently and small errors jump around. Alignment: flow-based warping (VESPCN 2017, FRVSR 2018), deformable convolution (EDVR 2019), recurrent propagation (BasicVSR 2021, BasicVSR++ 2022). Why BasicVSR++'s bidirectional pass is unusable live: it needs future frames. RealBasicVSR for real compression. Temporal metrics: warping error (tOF) between consecutive SR frames.
 
 Watch:
+
 - [BasicVSR++: Improving Video Super-Resolution with Enhanced Propagation and Alignment](https://www.youtube.com/watch?v=iIDml09CUc4) by Kelvin Chan. Paper walkthrough. It is in your todo.md and will make sense after phase 2.
 - [Optical Flow](https://www.youtube.com/watch?v=5AUypv5BNbI) by Computerphile. Motion estimation, the basis of every warping method.
 - [Upscale-A-Video: Temporal-Consistent Diffusion Model for Video Super-Resolution](https://www.youtube.com/watch?v=b9J3lqiKnLM) by Shangchen Zhou (CVPR 2024). The diffusion route for video, and why it is offline.
@@ -117,6 +127,7 @@ Done when: the flicker number drops measurably, you can state what it cost in ms
 What to understand: frame budget (33 ms at 30 fps, 16.6 ms at 60 fps). Latency vs throughput. Every pipeline stage and its cost: hardware decode (NVDEC), upload to GPU, inference, present or encode (NVENC). Most SR nets are memory-bandwidth bound, not FLOP bound, so count bytes moved per layer. Profiling with torch profiler and Nsight Systems. Tiling with overlap to fit memory and avoid seams. Batching frames cuts throughput cost but adds latency. FP16 and INT8 quantization (PTQ first, QAT when accuracy drops). Distillation and pruning. TensorRT. Adaptive quality: fall back to a cheaper path when frame time spikes. Thermal throttling on a laptop.
 
 Watch:
+
 - [How Meta Deployed Video Super Resolution at Scale](https://www.youtube.com/watch?v=9LgKq4Mvjaw) by Ryan Lei, Meta (@Scale). Production constraints, the closest single match to this phase.
 - [Ffmpeg Nvidia Hardware Acceleration Tutorial | NVENC](https://www.youtube.com/watch?v=p2bSncTm4qw) by Chalkrivet Software. GPU decode and encode and the flags that turn them on.
 - [Deploy AI Models Faster on RTX PCs with TensorRT](https://www.youtube.com/watch?v=eun4_3fde_E) by NVIDIA Developer. ONNX to TensorRT engine on your 3050.
@@ -136,6 +147,7 @@ Done when: sustained 30 fps at 1080p with a written breakdown, you can name the 
 What to understand: WGSL compute shaders, mapping one conv layer to a shader (workgroup tile, shared memory, output tiling), multi-pass shader structure (denoise, deblur, upscale) as in Anime4K-WebGPU. WebCodecs VideoDecoder and VideoFrame into a GPU texture without a CPU round trip. Command encoding overhead, which is a real part of a 16 ms budget. Presenting to canvas without copies.
 
 Watch:
+
 - [Real-Time Video Super Resolution for Live Streaming with WebGPU](https://www.youtube.com/watch?v=AX8pJgjF4t8) by Demuxed (John Bartos and James Hurley). Your todo item; it is on YouTube.
 - [Real-time video upscaling using CNNs and WebGPU](https://www.youtube.com/watch?v=CozLYpZ5i1c) by Chrome for Developers. The team behind websr and the web.dev case study.
 - [WebGPU Compute Shaders in the Browser: A Practical Intro](https://www.youtube.com/watch?v=rQU39ZkE2WQ) by chamomille. WGSL compute from scratch.
@@ -154,12 +166,14 @@ Done when: 720p to 1080p at 30+ fps sustained in Chrome, and you can say where e
 Read the streaming work now, it will make sense: the MDPI redundancy-aware inference paper, the StreamSR benchmarking and fine-tuning paper, and NVIDIA RTX Video Super Resolution docs (one network removing compression artifacts while recovering fine detail such as hair, text, fabric). Diffusion SR (SUPIR, OSEDiff) and why it is not real-time on 6GB yet. Domains that break models: UI text, anime and flat shading, HDR, film grain, already-sharp content that gets over-sharpened. Licensing: Real-ESRGAN (BSD-3-Clause), codec patent pools, NVIDIA SDK terms.
 
 Watch:
+
 - [Understanding graphics upscalers like DLSS and FSR](https://www.youtube.com/watch?v=AVd3ds5U2xc) by Techquickie. The consumer version of the problem, useful for calibrating expectations.
 - [RTX Video Playback Enhancements | Super Resolution and HDR](https://www.youtube.com/watch?v=6HFsJ36iuGw) by MSI USA. What NVIDIA's product looks like on real content.
 - [Lecture 17 - Image Super-Resolution via Iterative Refinement](https://www.youtube.com/watch?v=DJpjPVksc1A) by UCF CRCV. Diffusion SR (SR3), the offline frontier.
 - [Upscaling Explained: DLSS vs XeSS vs FSR & More](https://www.youtube.com/watch?v=Chpb3yNypxY) by PCWorld. Optional, more consumer comparison.
 
 Mastery evidence, pick at least one:
+
 - Take an unseen VSR paper and estimate real-time feasibility from FLOPs, memory traffic, receptive field and lookahead before running any code. Then check.
 - Take a constraint sheet ("720p30 live, 100 ms glass to glass, mid laptop, no server") and deliver a working design with numbers.
 - Reproduce a paper's numbers on your own test set, or get a stated fps gain on a known model and explain the win.
